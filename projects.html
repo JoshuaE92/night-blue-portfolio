@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>projects ~ Joshua Estime ~ night blue</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<img class="moon" src="assets/decor/crescent-moon-face-silver.gif" alt="">
+<img class="cd" src="assets/cd/cd-silver-rainbow-01.png" alt="">
+
+<div class="frame">
+
+<header class="logo">
+  <h1>~JOSHUA✧ESTIME~</h1>
+  <p>stand-in logo · the real one will be an image</p>
+</header>
+<div class="strip"><span>「 the night is still young... 」</span><span>////</span></div>
+
+<div class="cols">
+
+<!-- ========== LEFT: nav (same on every page) ========== -->
+<aside>
+  <div class="box nav">
+    <div class="bar">✧ Menu</div>
+    <ul>
+      <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><a href="index.html">home</a></li>
+      <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><a href="about.html">about me</a></li>
+      <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><a href="experience.html">experience</a></li>
+      <li class="on"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><a href="projects.html">projects</a></li>
+      <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><a href="resume.html">resume</a></li>
+      <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><a href="contact.html">contact</a></li>
+    </ul>
+  </div>
+  <div class="box">
+    <div class="bar">✧ Find me</div>
+    <div class="inner small">
+      <a href="https://github.com/JoshuaE92">github</a><br>
+      <a href="https://linkedin.com/in/joshua-estime">linkedin</a><br>
+      josh.n.estime@gmail.com
+    </div>
+  </div>
+  <div class="box">
+    <div class="bar">✧ Link me</div>
+    <div class="inner center"><img class="my-button" src="assets/img/my-button.png" alt="Joshua Estime 88x31 button" width="88" height="31"></div>
+  </div>
+</aside>
+
+<!-- ========== MIDDLE: the only part that changes per page ========== -->
+<main class="main">
+  <div class="box">
+    <div class="inner">
+      <h2>「 Projects 」<img class="ico-head" src="assets/icons/sparkle-white-burst-04.gif" alt=""></h2>
+      <p>things i've built, newest first.</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="bar">✧ Pay Pals ~ SwampHacks 2026 winner</div>
+    <div class="inner">
+      <img class="shot" src="assets/projects/paypals/paypals-10-tint.png" alt="Pay Pals arena screen">
+      <p class="small">won <b>Capital One Best Financial Hack</b>. a gamified financial prediction market where friends track and wager on each other's AI-generated financial goals.</p>
+      <ul>
+        <li>engineered the frontend-to-backend architecture: React UI, FastAPI backend, MongoDB schemas turning Nessie API transaction data into financial metrics.</li>
+        <li>embedded Three.js 3D visualizations in a type-safe React + TypeScript app.</li>
+      </ul>
+      <span class="tag">typescript</span><span class="tag">react</span><span class="tag">three.js</span><span class="tag">fastapi</span><span class="tag">mongodb</span>
+      <p class="small view-link links"><a href="https://devpost.com/software/project-c1nomzfei7a0">» devpost</a><a href="https://github.com/GridGxly/PayPals">» github</a><a href="https://pay-pals.up.railway.app/">» live</a></p>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="bar">✧ TroyGPT ~ AI persuasion game</div>
+    <div class="inner">
+      <img class="shot" src="assets/projects/troygpt/troygpt-02-briefing-tint.png" alt="TroyGPT briefing scene">
+      <p class="small">talk your way past the guards of Troy. convince three guards your giant wooden horse is a harmless gift while a hidden conviction meter tracks how much they trust you.</p>
+      <ul>
+        <li>LLM dialogue via FastAPI + Groq with structured response parsing driving the gameplay.</li>
+        <li>persistent NPC memory in PostgreSQL/SQLAlchemy: guards remember you across days and grow more suspicious.</li>
+        <li>centralized LLM calls with retries and fallbacks; deployed on Render + Neon Postgres with per-IP rate limiting.</li>
+      </ul>
+      <span class="tag">python</span><span class="tag">fastapi</span><span class="tag">postgresql</span><span class="tag">sqlalchemy</span><span class="tag">groq</span>
+      <p class="small view-link links"><a href="https://troygpt.onrender.com">» play it live</a><a href="https://github.com/JoshuaE92/TroyGPT">» github</a></p>
+    </div>
+  </div>
+</main>
+
+<!-- ========== RIGHT: widgets (same on every page) ========== -->
+<aside class="side">
+  <div class="box">
+    <div class="bar">✧ Status</div>
+    <div class="inner">currently building:<br><b>this website :]</b><br>+ the Knightlytics datathon site</div>
+  </div>
+  <div class="box">
+    <div class="bar">✧ Update log</div>
+    <div class="inner log">
+      <div>12.12.26 ~ real projects + experience added</div>
+      <div>12.12.26 ~ site preview up</div>
+    </div>
+  </div>
+  <div class="box">
+    <div class="bar"><img class="ico ico-music" src="assets/icons/music-note-08.gif" alt="">Now playing</div>
+    <div class="inner np" id="now-playing">
+      <span class="np-label">♫ not connected yet</span><br>
+      <span id="np-track">song title</span><br>
+      ~ <span id="np-artist">artist name</span><br>
+      <span class="np-controls">◂◂ ▮▮ ▸▸</span>
+    </div>
+  </div>
+</aside>
+
+</div>
+
+<div class="buttons">
+  <img src="assets/img/my-button.png" alt="Joshua Estime" width="88" height="31">
+  <img src="assets/buttons/best-viewed-with-eyes-animated.gif" alt="best viewed with eyes" width="88" height="31">
+  <img src="assets/buttons/up-all-night.gif" alt="up all night" width="88" height="31">
+  <img src="assets/buttons/made-with-css.gif" alt="made with css" width="88" height="31">
+  <img src="assets/buttons/viewable-with-any-browser.gif" alt="viewable with any browser" width="88" height="31">
+  <img src="assets/buttons/made-with-neocities.gif" alt="made with neocities" width="88" height="31">
+</div>
+<footer class="foot">✧ ---------- joshua estime · night blue · since 2026 ---------- ✧</footer>
+
+</div>
+<script src="nowplaying.js"></script>
+<!-- TEMPORARY: asset picker panel. delete this line once assets are chosen -->
+<script src="picker.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>experience ~ Joshua Estime ~ night blue</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<img class="moon" src="assets/decor/crescent-moon-face-silver.gif" alt="">
+<img class="cd" src="assets/cd/cd-silver-rainbow-01.png" alt="">
+
+<div class="frame">
+
+<header class="logo">
+  <h1>~JOSHUA✧ESTIME~</h1>
+  <p>stand-in logo · the real one will be an image</p>
+</header>
+<div class="strip"><span>「 the night is still young... 」</span><span>////</span></div>
+
+<div class="cols">
+
+<!-- ========== LEFT: nav (same on every page) ========== -->
+<aside>
+  <div class="box nav">
+    <div class="bar">✧ Menu</div>
+    <ul>
+      <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><a href="index.html">home</a></li>
+      <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><a href="about.html">about me</a></li>
+      <li class="on"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><a href="experience.html">experience</a></li>
+      <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><a href="projects.html">projects</a></li>
+      <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><a href="resume.html">resume</a></li>
+      <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><a href="contact.html">contact</a></li>
+    </ul>
+  </div>
+  <div class="box">
+    <div class="bar">✧ Find me</div>
+    <div class="inner small">
+      <a href="https://github.com/JoshuaE92">github</a><br>
+      <a href="https://linkedin.com/in/joshua-estime">linkedin</a><br>
+      josh.n.estime@gmail.com
+    </div>
+  </div>
+  <div class="box">
+    <div class="bar">✧ Link me</div>
+    <div class="inner center"><img class="my-button" src="assets/img/my-button.png" alt="Joshua Estime 88x31 button" width="88" height="31"></div>
+  </div>
+</aside>
+
+<!-- ========== MIDDLE: the only part that changes per page ========== -->
+<main class="main">
+  <div class="box">
+    <div class="inner">
+      <h2>「 Experience 」<img class="ico-head" src="assets/icons/sparkle-white-burst-04.gif" alt=""></h2>
+      <p>where i've worked and what i did there.</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="bar">✧ BNY ~ Applied Technology Intern</div>
+    <img class="banner" src="assets/experience/bny-building-sign-tint.png" alt="BNY building">
+    <div class="inner">
+      <div class="role">
+        <b>cloud architecture</b> <span class="when">aug 2026 – present</span>
+        <ul>
+        <li>co-designed a 3-region cloud architecture (europe, north america, india) for a transaction-processing app: geo-routed DNS, edge WAF + DDoS protection, auto-scaling app tiers, cross-region database replication.</li>
+        <li>own the public subnet tier: regional load balancers with security groups that only accept HTTPS from the WAF and route traffic into private app subnets.</li>
+      </ul>
+      </div>
+      <div class="role">
+        <b>AI ops agents</b> <span class="when">jan 2026 – may 2026</span>
+        <ul>
+        <li>built a Gemini-powered agent that correlated Isolation Forest anomaly results with live Prometheus & AppDynamics telemetry to diagnose service health and suggest CLI fixes.</li>
+        <li>built a second agent with source-code access and Git tools to investigate code changes and historical commits.</li>
+        <li>implemented the Isolation Forest model for anomaly detection on streaming metrics; PostgreSQL for metrics and agent state.</li>
+      </ul>
+      </div>
+      <span class="tag">gemini</span><span class="tag">python</span><span class="tag">postgresql</span><span class="tag">prometheus</span><span class="tag">cloud</span>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="bar">✧ UCF ~ Undergraduate Research Assistant</div>
+    <img class="banner" src="assets/experience/ucf-campus-night-tint.png" alt="UCF campus at night">
+    <div class="inner">
+      <div class="role">
+        <span class="when">may 2026 – present</span>
+        <ul>
+        <li>built data-efficiency visualizations for a topological layer-profiling method on Llama 3.1 8B, sweeping training data from 1–99% and measuring layer-ordering stability with Kendall’s τ.</li>
+        <li>generated topological visualizations of transformer Q/K/V attention matrices (persistence diagrams, weight-difference heatmaps) to interpret continual fine-tuning.</li>
+        <li>screened continual-learning literature to build the competitor baseline shortlist and evaluation protocol.</li>
+      </ul>
+      </div>
+      <span class="tag">llms</span><span class="tag">topology</span><span class="tag">python</span><span class="tag">research</span>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="bar">✧ ASA @ UCF ~ Datathon Director</div>
+    <img class="banner" src="assets/experience/asa-knightlytics-site-tint.png" alt="Knightlytics datathon website">
+    <div class="inner">
+      <div class="role">
+        <span class="when">aug 2026 – present</span>
+        <ul>
+        <li>building the Next.js + React/TypeScript site for Knightlytics, UCF’s first datathon: registration and onboarding for participants, mentors, judges and volunteers (100+ projected).</li>
+        <li>leading planning for UCF’s first university-wide data science competition: logistics, outreach, sponsors and prizes.</li>
+      </ul>
+      </div>
+      <span class="tag">next.js</span><span class="tag">react</span><span class="tag">typescript</span><span class="tag">leadership</span>
+    </div>
+  </div>
+</main>
+
+<!-- ========== RIGHT: widgets (same on every page) ========== -->
+<aside class="side">
+  <div class="box">
+    <div class="bar">✧ Status</div>
+    <div class="inner">currently building:<br><b>this website :]</b><br>+ the Knightlytics datathon site</div>
+  </div>
+  <div class="box">
+    <div class="bar">✧ Update log</div>
+    <div class="inner log">
+      <div>12.12.26 ~ real projects + experience added</div>
+      <div>12.12.26 ~ site preview up</div>
+    </div>
+  </div>
+  <div class="box">
+    <div class="bar"><img class="ico ico-music" src="assets/icons/music-note-08.gif" alt="">Now playing</div>
+    <div class="inner np" id="now-playing">
+      <span class="np-label">♫ not connected yet</span><br>
+      <span id="np-track">song title</span><br>
+      ~ <span id="np-artist">artist name</span><br>
+      <span class="np-controls">◂◂ ▮▮ ▸▸</span>
+    </div>
+  </div>
+</aside>
+
+</div>
+
+<div class="buttons">
+  <img src="assets/img/my-button.png" alt="Joshua Estime" width="88" height="31">
+  <img src="assets/buttons/best-viewed-with-eyes-animated.gif" alt="best viewed with eyes" width="88" height="31">
+  <img src="assets/buttons/up-all-night.gif" alt="up all night" width="88" height="31">
+  <img src="assets/buttons/made-with-css.gif" alt="made with css" width="88" height="31">
+  <img src="assets/buttons/viewable-with-any-browser.gif" alt="viewable with any browser" width="88" height="31">
+  <img src="assets/buttons/made-with-neocities.gif" alt="made with neocities" width="88" height="31">
+</div>
+<footer class="foot">✧ ---------- joshua estime · night blue · since 2026 ---------- ✧</footer>
+
+</div>
+<script src="nowplaying.js"></script>
+<!-- TEMPORARY: asset picker panel. delete this line once assets are chosen -->
+<script src="picker.js"></script>
+</body>
+</html>

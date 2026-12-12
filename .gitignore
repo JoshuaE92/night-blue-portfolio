@@ -1,0 +1,6 @@
+# macOS folder junk
+.DS_Store
+
+# editor / local-only stuff
+.vscode/
+*.swp

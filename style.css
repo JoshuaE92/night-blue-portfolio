@@ -1,0 +1,352 @@
+/* ============================================================
+   night blue ~ shared stylesheet for every page
+   palette: black, #0000ff, white. yellow is ONLY for hover.
+   ============================================================ */
+
+/* local pixel fonts (all SIL Open Font License, see assets/fonts/) */
+@font-face { font-family: 'Pixelify Sans'; src: url(assets/fonts/pixelifysans-variable.ttf); font-weight: 400 700; }
+@font-face { font-family: 'Silkscreen';    src: url(assets/fonts/silkscreen-regular.ttf); }
+@font-face { font-family: 'Press Start 2P'; src: url(assets/fonts/pressstart2p-regular.ttf); }
+@font-face { font-family: 'VT323';         src: url(assets/fonts/vt323-regular.ttf); }
+
+:root {
+  color-scheme: dark;
+  /* swappable pieces: picker.js changes these while we try assets */
+  --font: 'Pixelify Sans';
+  --bg: url(assets/bg/picture-hubble-starfield.jpg);
+  --bg-size: cover;           /* 'cover' for big pictures, 'auto' for tiles */
+  --bg-attach: fixed;        /* 'fixed' keeps big pictures still while scrolling */
+  --bar-tex: none;   /* texture over the title-bar gradient */
+  --blue: #0000ff;
+  /* see-through amounts: 1 = solid, lower = background shows through */
+  --blue-a: 0.2;               /* logo header + title bars */
+  --panel-a: 0.7;              /* the black boxes */
+  --panel-blur: 4px;          /* > 0 = "frosted glass" behind boxes */
+  --bg-dim: 0.4;               /* 0 = full brightness, 0.7 = very dark */
+  --panel: rgba(0, 0, 0, var(--panel-a));
+  /* same gradient as before, written in rgba so --blue-a can fade it */
+  --bar: linear-gradient(90deg,
+    rgba(8, 8, 73, var(--blue-a)) 0%, rgba(9, 9, 121, var(--blue-a)) 9%,
+    rgba(10, 10, 177, var(--blue-a)) 24%, rgba(0, 0, 225, var(--blue-a)) 56%,
+    rgba(10, 10, 177, var(--blue-a)) 83%, rgba(9, 9, 121, var(--blue-a)) 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background-color: #00000a;
+  background-image: linear-gradient(rgba(0, 0, 0, var(--bg-dim)), rgba(0, 0, 0, var(--bg-dim))), var(--bg);
+  background-size: var(--bg-size);
+  background-attachment: var(--bg-attach);
+  background-position: center;
+  color: #fff;
+  font: 14px/1.45 var(--font), monospace;
+  text-shadow: 2px 2px var(--blue);
+  font-synthesis: none;   /* don't fake bold on pixel fonts, it smears them */
+  overflow-x: clip;
+  padding: 28px 10px 40px;
+}
+
+a { color: #fff; text-decoration: none; }
+a:hover { color: #ff0; }
+
+img { image-rendering: pixelated; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #000; border: 1px solid var(--blue); }
+::-webkit-scrollbar-thumb { background: var(--blue); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+
+/* ---------- screen decorations: moon + spinning cd ---------- */
+
+.moon {
+  position: fixed;
+  top: 8px;
+  left: 10px;
+  width: auto;
+  max-width: 200px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.cd {
+  position: absolute;
+  top: 150px;
+  left: 50%;
+  margin-left: 300px;
+  width: 420px;
+  z-index: -2;
+  animation: spin 11s linear infinite;
+  pointer-events: none;
+  image-rendering: auto;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+
+/* ---------- outer frame ---------- */
+
+.frame {
+  position: relative;
+  width: 950px;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 1px solid #fff;
+  border-radius: 15px;
+  padding: 6px;
+  background: rgba(0, 0, 0, .35);
+  box-shadow: 0 0 60px #04047d;
+}
+
+
+/* ---------- header logo + tagline strip ---------- */
+
+.logo {
+  border: 1px solid #fff;
+  border-radius: 9px 9px 0 0;
+  background: url(assets/img/logo-stars.png) rgba(0, 0, 255, var(--blue-a));
+  padding: 14px 10px 8px;
+  text-align: center;
+}
+.logo h1 {
+  font: 600 46px/1 var(--font), monospace;
+  letter-spacing: 2px;
+  text-shadow: 3px 3px #000088, 0 0 1px #fff;
+}
+.logo p { font-size: 12px; font-style: italic; margin-top: 6px; }
+
+.strip {
+  border: 1px solid #fff;
+  border-top: 0;
+  background: var(--panel);
+  padding: 4px 10px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* grey "this is a placeholder" notes; delete once real content is in */
+.ph { font-size: 11px; color: #aab; text-shadow: none; }
+
+
+/* ---------- three columns + boxes ---------- */
+
+.cols {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 190px;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.box { border: 1px solid #fff; background: var(--panel); margin-bottom: 5px; }
+
+.bar {
+  /* two layers: texture on top, gradient under it. 'screen' blending makes
+     a texture's black background see-through so only its sparkles show */
+  background: var(--bar-tex) center / auto 100% repeat-x, var(--bar);
+  background-blend-mode: screen, normal;
+  border-bottom: 1px solid #fff;
+  padding: 3px 8px;
+  font: 600 15px var(--font), monospace;
+  text-shadow: 2px 2px #000;
+}
+
+.inner { border: 1px dotted #fff; margin: 6px; padding: 6px; }
+.center { text-align: center; }
+.small { font-size: 12px; }
+
+@media (max-width: 760px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .cd { display: none; }
+}
+
+
+/* ---------- left column: nav ---------- */
+
+.nav ul { list-style: none; padding: 4px 8px 8px; }
+.nav li { border-bottom: 1px dotted #fff; padding: 5px 0; }
+.nav li img { width: 12px; margin-right: 6px; vertical-align: middle; display: inline; }
+.nav li.on a { color: #ff0; }   /* the page you're on */
+.my-button { display: inline; }
+
+
+/* ---------- middle column: main content ---------- */
+
+.main h2 {
+  font: 600 24px/1.1 var(--font), monospace;
+  margin: 4px 0 8px;
+  border-bottom: 2px dotted var(--blue);
+  padding-bottom: 4px;
+}
+.main h2 img { width: 18px; display: inline; vertical-align: middle; margin-left: 6px; }
+.main p { margin-bottom: 8px; }
+
+.feat { display: flex; gap: 10px; align-items: flex-start; }
+.feat img { border: 1px solid #fff; width: 150px; flex: none; }
+
+.tag {
+  border: 1px dotted #fff;
+  padding: 0 4px;
+  font-size: 11px;
+  margin-right: 4px;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.plist { list-style: none; padding: 0; }
+.plist li { border: 1px dotted #fff; padding: 6px; margin-bottom: 5px; }
+.plist li img { width: 12px; display: inline; margin-right: 6px; }
+
+.view-link { margin-top: 6px; }
+
+/* reserved space for Joshua's photo (pixel version coming later) */
+.photo-slot {
+  width: 150px;
+  height: 180px;
+  flex: none;
+  border: 1px dotted #fff;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 11px;
+  color: #88f;
+  text-shadow: none;
+}
+
+/* experience: tinted picture across the top of each role box */
+.banner {
+  display: block;
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-bottom: 1px solid #fff;
+  image-rendering: auto;
+}
+.role { margin-bottom: 10px; }
+.role:last-child { margin-bottom: 0; }
+.role .when { font-size: 11px; color: #aaf; }
+.role ul, .proj ul { padding-left: 16px; margin: 4px 0; font-size: 12px; }
+.role li, .proj li { margin-bottom: 3px; }
+
+/* projects: wide screenshot on top, text under */
+.shot {
+  display: block;
+  width: 100%;
+  border: 1px solid #fff;
+  margin-bottom: 6px;
+  image-rendering: auto;
+}
+.feat img { image-rendering: auto; }
+.links a { margin-right: 10px; }
+
+
+/* ---------- right column: widgets ---------- */
+
+.side .inner { font-size: 12px; }
+.log div { border-bottom: 1px dotted #fff; padding: 3px 0; }
+.log div:last-child { border: 0; }
+.np { font-size: 12px; }
+.np-controls { letter-spacing: 2px; }
+
+
+/* ---------- 88x31 button row + footer ---------- */
+
+.buttons {
+  border: 1px solid #fff;
+  background: var(--panel);
+  padding: 6px;
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* empty 88x31 slots until real buttons are picked */
+.b88 {
+  width: 88px;
+  height: 31px;
+  border: 1px dotted #fff;
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+  text-shadow: none;
+  color: #88f;
+}
+
+.foot {
+  border: 1px solid #fff;
+  border-top: 0;
+  border-radius: 0 0 9px 9px;
+  background: var(--panel);
+  text-align: center;
+  padding: 6px;
+  font-size: 11px;
+}
+
+
+/* icons: tiny gifs from assets/icons, kept at small fixed sizes */
+.bar .ico { height: 14px; vertical-align: -2px; margin-right: 4px; display: inline; }
+.buttons img { display: block; }
+
+/* frosted option: blur whatever is behind the black boxes */
+.box, .strip, .buttons, .foot {
+  backdrop-filter: blur(var(--panel-blur));
+  -webkit-backdrop-filter: blur(var(--panel-blur));
+}
+
+
+/* ---------- frame "base plate" styles (picker: frame) ----------
+   default .frame above = clear smoked glass. these swap it for grey.
+   the plate shows in the gaps between boxes, so give it a bit more padding. */
+body[data-frame] .frame { padding: 9px; }
+body[data-frame] .cols { gap: 8px; }
+
+/* dark steel: near-black grey with a light grey edge */
+body[data-frame="steel"] .frame {
+  background: #1d1d22;
+  border: 1px solid #a3a3ae;
+  box-shadow: 0 0 60px rgba(140, 140, 160, .35);
+}
+/* graphite: mid-dark grey, double border like papiermachelover */
+body[data-frame="graphite"] .frame {
+  background: #3a3a41;
+  border: 4px double #d6d6de;
+  box-shadow: 0 0 60px #04047d;
+}
+/* silver: light grey plate, black boxes sit on top of it */
+body[data-frame="silver"] .frame {
+  background: #9d9da8;
+  border: 4px double #eeeef4;
+  box-shadow: 0 0 60px rgba(180, 180, 200, .35);
+}
+/* scanline plate: silver with faint horizontal lines (papiermachelover's trick) */
+body[data-frame="scanline"] .frame {
+  background: repeating-linear-gradient(rgba(255, 255, 255, .10) 0 1px, transparent 1px 3px), #85858f;
+  border: 4px double #e2e2ea;
+  box-shadow: 0 0 60px rgba(160, 160, 190, .35);
+}
+/* win98: the classic grey OS window with a raised bevel, square corners */
+body[data-frame="win98"] .frame {
+  background: #c0c0c0;
+  border: 3px outset #dfdfdf;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ---------- moon spots (picker: moon spot) ---------- */
+/* perched: sits on the frame's top-left corner, overlapping the border */
+.moon.perch { position: absolute; top: -38px; left: -34px; z-index: 5; max-width: 110px; }
+/* in-box: tucked into the open space of the welcome box */
+.moon.inbox { position: static; float: right; max-width: 90px; margin: 0 0 6px 10px; z-index: auto; }
+/* tonight: inside the "tonight's moon" widget */
+.moon.tonight { position: static; display: block; margin: 0 auto 4px; max-width: 90px; z-index: auto; }
+.moon-box .inner { text-align: center; }
+/* bottom: below the footer, you find it when you scroll down */
+.moon.bottom { position: static; display: block; margin: 40px auto 0; max-width: 160px; z-index: auto; }
