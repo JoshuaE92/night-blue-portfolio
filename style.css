@@ -1055,3 +1055,11 @@ body:not([data-casing]) .cols { height: max(400px, calc(100vh - 336px)); }
 @media (min-width: 1290px) {
   body:not([data-casing]) .cols { margin: 5px -216px 0; gap: 36px; }
 }
+/* off mode: nav + tagline strip run flush to the machine's outer border (no gap) */
+body:not([data-casing]) .topnav {
+  margin: -6px calc(-1 * var(--mp)) 0;
+  border: 0; border-bottom: 1px solid #fff; border-radius: 14px 14px 0 0;
+}
+body:not([data-casing]) .strip { margin: 0 calc(-1 * var(--mp)) 6px; border-left: 0; border-right: 0; }
+/* off mode: no black slab behind the nav, let the frame's smoked glass show */
+body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
