@@ -52,9 +52,10 @@ document.querySelectorAll('.viewer').forEach(v => {
 
 /* ---------- iPod wheel extras: centre button = play/pause, MENU = open the song ---------- */
 document.querySelector('.ipw-center')?.addEventListener('click', () => document.getElementById('np-play').click());
+// MENU opens Joshua's Spotify profile (the song title still links to the song itself)
+const SPOTIFY_PROFILE = 'https://open.spotify.com/user/tinyturtlefan';
 document.querySelector('.ipw-menu')?.addEventListener('click', () => {
-  const a = document.getElementById('np-track');
-  if (a.href) window.open(a.href, '_blank', 'noopener');
+  window.open(SPOTIFY_PROFILE, '_blank', 'noopener');
 });
 
 /* ---------- drag the iPod widget by its grip (wide screens only) ----------

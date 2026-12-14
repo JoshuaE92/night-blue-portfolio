@@ -57,3 +57,6 @@
 - `assets/stickers/guitar-cat.webp`: kitten playing guitar, cut out (AI background removal + hand cleanup) from the video in a Pinterest pin (pinterest.com/pin/137078382402953119), fan sticker.
 - `assets/stickers/squirtle.webp`: Squirtle (© Nintendo / Game Freak / The Pokémon Company), animated, cut out frame by frame from the video in a Pinterest pin (pinterest.com/pin/710865122479787999), fan sticker.
 - `assets/stickers/soul-sun.gif` / `.png`: the sun from Soul Eater (© Atsushi Ohkubo / Square Enix, BONES), cut out from a GIF Joshua supplied, fan sticker.
+
+## Current position
+- `assets/logos/metil-seal.png`, `assets/logos/quickstart.png`: METIL lab seal and QuickStart wordmark from metil.org (UCF Mixed Emerging Technology Integration Lab), used to identify Joshua's current internship.

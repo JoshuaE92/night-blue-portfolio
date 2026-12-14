@@ -1242,3 +1242,9 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .shelf .st-sun:hover      { transform: rotate(-2deg) scale(1.06); }
 .shelf .st-squirtle:hover { transform: rotate(0deg) translateY(10px) scale(1.06); }
 .shelf .st-cat:hover      { transform: rotate(3deg) scale(1.06); }
+
+/* current position card: lab seal on the left, program blurb on the right */
+.now-job { display: flex; gap: 10px; align-items: flex-start; }
+.now-seal { width: 54px; height: 54px; flex: none; border-radius: 50%; box-shadow: 0 0 0 1px #fff, 0 0 10px rgba(90,140,255,.5); }
+.now-job p { margin: 4px 0 0; }
+.now-wordmark { display: block; width: 62%; max-width: 180px; margin: 8px auto 2px; }

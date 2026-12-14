@@ -74,7 +74,7 @@ window.siteCheck = async function siteCheck() {
     }
     seen.add(el);
     const top = document.elementFromPoint(x, y);
-    if (top && top !== el && !el.contains(top) && !top.contains(el) && !(el.control && el.control === top))
+    if (top && !top.closest('#picker') && top !== el && !el.contains(top) && !top.contains(el) && !(el.control && el.control === top))   // the picker is a temporary dev tool
       covered.set(el, top);
     else covered.delete(el);
   });
