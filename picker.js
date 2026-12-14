@@ -56,7 +56,7 @@ function placeMoon(spot) {
 }
 
 /* ---------- cat helpers ---------- */
-let catPic = A + 'cat/cat-now-tint.png';
+let catPic = A + 'cat/cat-now.jpg';
 
 function placeCat(spot) {
   // clear whatever the last spot added

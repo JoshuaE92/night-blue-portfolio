@@ -884,3 +884,11 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
 /* the system serif is lighter than EVA's Matisse EB: a stroke fakes the extra weight */
 [data-screen="nerv"] .tc-big { -webkit-text-stroke: 1.6px #fff; }
 [data-screen="nerv"] .tc-ep  { -webkit-text-stroke: .5px #fff; }
+
+/* raw photos inside the boxes: real colors, no blue tint */
+.me-photo { object-fit: cover; border: 1px solid #fff; display: block; padding: 0; }
+#np-cover { filter: none; }
+.cover:has(#np-cover:not([hidden]))::after { display: none; }
+.me-wide { margin: 10px 0 0; }
+.me-wide img { display: block; width: 100%; height: auto; border: 1px solid #fff; }
+.me-wide figcaption { font-size: 11px; text-align: center; margin-top: 4px; }
