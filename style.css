@@ -13,7 +13,7 @@
   color-scheme: dark;
   /* swappable pieces: picker.js changes these while we try assets */
   --font: 'Pixelify Sans';
-  --bg: url(assets/bg/eoe-sky-photo.jpg);   /* the sky cropped straight from the End of Evangelion artwork */
+  --bg: url(assets/bg/picture-hubble-starfield.jpg);
   --bg-size: cover;           /* 'cover' for big pictures, 'auto' for tiles */
   --bg-attach: fixed;        /* 'fixed' keeps big pictures still while scrolling */
   --bar-tex: none;   /* texture over the title-bar gradient */
@@ -22,7 +22,7 @@
   --blue-a: 0.2;               /* logo header + title bars */
   --panel-a: 0.7;              /* the black boxes */
   --panel-blur: 4px;          /* > 0 = "frosted glass" behind boxes */
-  --bg-dim: 0;               /* 0 = full brightness, 0.7 = very dark */
+  --bg-dim: 0.4;               /* 0 = full brightness, 0.7 = very dark */
   --panel: rgba(0, 0, 0, var(--panel-a));
   /* same gradient as before, written in rgba so --blue-a can fade it */
   --bar: linear-gradient(90deg,
@@ -711,3 +711,176 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
   position: absolute; top: 0; left: 0; right: 0; height: 100vh;
   overflow: hidden; pointer-events: none; z-index: -2;
 }
+
+/* eva reveal v2: closer, bigger, and the page ENDS at the bottom of the head.
+   (the old version stopped mid-animation at the page end, so the head was
+   still half see-through: the range now finishes exactly when the section
+   is fully on screen, which is the very bottom of the page) */
+.eva-reveal {
+  height: auto; min-height: 0;
+  margin-top: 18vh;             /* a bit of empty sky before the head (was 30vh, then 4vh) */
+  margin-bottom: -40px;         /* cancel the body's bottom padding: nothing below the head */
+}
+.eva-head { width: min(1300px, 100vw); margin-bottom: 0; display: block; }
+.eva-cap { position: absolute; bottom: 10px; left: 0; right: 0; margin: 0; }   /* sits on the misty bottom */
+@supports (animation-timeline: view()) {
+  .eva-head { animation-range: entry 0% entry 100%; }
+  .eva-glow { animation-range: entry 0% entry 100%; }
+}
+
+/* ============================================================
+   SCREEN STYLES (prototype, toggled with body[data-screen])
+   Goal: the middle panel looks like a 90s anime terminal / NERV
+   monitor instead of a page. All coded, no images:
+   - scanlines + vignette = repeating-linear-gradient + radial-gradient
+   - the overlay is a ::after on .cols placed in the SAME grid cell as
+     .main, so it sits on top of the content but doesn't scroll with it
+   - hex grid = an inline SVG used as a background (data: URL)
+   - hazard stripes = repeating-linear-gradient at 45deg
+   ============================================================ */
+.cols > .main { grid-column: 2; grid-row: 1; }
+.cols > aside:first-child { grid-column: 1; grid-row: 1; }
+.cols > aside.side { grid-column: 3; grid-row: 1; }
+
+/* ---------- 1. MONITOR: bezel + screen glass on the middle panel ---------- */
+[data-screen] .main {
+  border: 3px solid #0a0f2a;
+  outline: 2px solid #4a6aff;            /* thin lit edge outside the bezel */
+  border-radius: 10px;
+  box-shadow: 0 0 0 6px #050818, 0 0 22px 4px rgba(40, 90, 255, .45);
+  background: radial-gradient(ellipse at center, rgba(0, 20, 80, .35), rgba(0, 0, 0, .85));
+  padding-top: 26px;                      /* room for the screen's status line */
+}
+[data-screen] .cols::after,
+[data-screen] .cols::before {
+  grid-column: 2; grid-row: 1;            /* same cell as .main = drawn on top of it */
+  pointer-events: none; z-index: 6;
+  border-radius: 10px;
+}
+/* glass: scanlines + darker corners. doesn't scroll, like a real screen */
+[data-screen] .cols::after {
+  content: '';
+  margin: 3px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .28) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 20, .55) 100%);
+  mix-blend-mode: multiply;
+}
+/* status line across the top of the screen */
+[data-screen] .cols::before {
+  content: 'MAGI-01 :: JOSHUA.SYS          SYNC 98.2%          ● LIVE';
+  align-self: start; margin: 3px;
+  padding: 4px 12px; height: 22px;
+  font: 13px/14px 'VT323', monospace; letter-spacing: 2px; white-space: pre;
+  color: #9fd0ff; text-shadow: 0 0 6px #4a8aff;
+  background: linear-gradient(#001a55, #000a26);
+  border-bottom: 1px solid #4a6aff;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  animation: screen-flicker 6s infinite steps(1);
+}
+@keyframes screen-flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .6; } 98% { opacity: 1; } 99% { opacity: .75; } }
+
+/* ---------- 2. NERV: boxes become thin-line terminal panels ---------- */
+[data-screen="nerv"] .main .box {
+  --hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48' viewBox='0 0 28 48'%3E%3Cpath d='M14 0l14 8v16l-14 8L0 24V8zM14 32v16' fill='none' stroke='%233a6aff' stroke-opacity='.18'/%3E%3C/svg%3E");
+  position: relative;
+  border: 1px solid #4a8aff;
+  border-radius: 0;
+  background: var(--hex), linear-gradient(rgba(0, 8, 40, .82), rgba(0, 4, 20, .9));
+  box-shadow: inset 0 0 18px rgba(40, 100, 255, .18);
+}
+/* corner brackets: two pseudo-elements, each draws 2 corners with partial borders */
+[data-screen="nerv"] .main .box::before,
+[data-screen="nerv"] .main .box::after {
+  content: ''; position: absolute; width: 12px; height: 12px; pointer-events: none;
+  border-color: #cfe4ff; border-style: solid; z-index: 3;
+}
+[data-screen="nerv"] .main .box::before { top: -3px; left: -3px; border-width: 2px 0 0 2px; }
+[data-screen="nerv"] .main .box::after  { bottom: -3px; right: -3px; border-width: 0 2px 2px 0; }
+/* headers: terminal labels with a hazard-stripe tab */
+[data-screen="nerv"] .main .bar {
+  font: 15px 'VT323', monospace; letter-spacing: 2px; text-transform: uppercase;
+  color: #cfe4ff; text-shadow: 0 0 6px #4a8aff;
+  background: #000a26; border: 1px solid #4a8aff; border-radius: 0;
+  padding-left: 22px; position: absolute;
+}
+[data-screen="nerv"] .main .bar::before {
+  content: ''; position: absolute; left: 4px; top: 4px; bottom: 4px; width: 12px;
+  background: repeating-linear-gradient(45deg, #ffb000 0 3px, #000 3px 6px);
+}
+[data-screen="nerv"] .main .inner { border: 1px dashed rgba(120, 170, 255, .35); }
+/* the white intro box becomes an alert screen */
+[data-screen="nerv"] .main .skin-invert {
+  background: var(--hex), linear-gradient(rgba(0, 30, 110, .9), rgba(0, 10, 50, .95));
+  color: #fff;
+}
+[data-screen="nerv"] .main .skin-invert h2 { color: #fff; text-shadow: 0 0 8px #4a8aff; }
+[data-screen="nerv"] .main .skin-invert h2::after { content: '_'; animation: blink 1s steps(1) infinite; margin-left: 4px; }
+[data-screen="nerv"] .main .skin-invert a { color: #9fd0ff; }
+[data-screen="nerv"] .main .skin-invert .inner { border-color: rgba(120, 170, 255, .5); }
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (max-width: 760px) {           /* phones: no overlay, it's a normal page there */
+  [data-screen] .cols::after, [data-screen] .cols::before { display: none; }
+  [data-screen] .main { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-screen] .cols::before, [data-screen="nerv"] .main .skin-invert h2::after { animation: none; }
+}
+
+/* ============================================================
+   NERV v2: rules, not pictures.
+   true black, 1px hairlines, NO rounded corners, all caps,
+   one color per job, blinks that snap (steps()) instead of fading.
+     white  = labels      #8fc1ff = numbers/data
+     #5a8cff = lines      #ffb000 = warnings only
+   ============================================================ */
+[data-screen="nerv"] { --line: #5a8cff; --data: #8fc1ff; --warn: #ffb000; }
+
+/* 1. sharp hairline panels on EVERY box, sides included */
+[data-screen="nerv"] .frame,
+[data-screen="nerv"] .logo,
+[data-screen="nerv"] .main,
+[data-screen="nerv"] .player,
+[data-screen="nerv"] .topnav a { border-radius: 0; }
+[data-screen="nerv"] .cols::before, [data-screen="nerv"] .cols::after { border-radius: 0; }
+[data-screen="nerv"] .main { outline-color: var(--line); }
+[data-screen="nerv"] .cols > aside .box {
+  border: 1px solid var(--line); border-radius: 0;
+  background: rgba(0, 0, 0, .82);
+}
+[data-screen="nerv"] .cols > aside .bar {
+  font: 15px 'VT323', monospace; letter-spacing: 2px; text-transform: uppercase;
+  background: #000a26; border-bottom: 1px solid var(--line); text-shadow: 0 0 6px #4a8aff;
+}
+[data-screen="nerv"] .cols > aside .inner { border: 1px dashed rgba(120, 170, 255, .35); }
+[data-screen="nerv"] .mp-lit, [data-screen="nerv"] .mp-next,
+[data-screen="nerv"] .when, [data-screen="nerv"] .np-meta { color: var(--data); font-family: 'VT323', monospace; font-size: 13px; }
+
+/* 2. bilingual labels: 「経歴 / EXPERIENCE」. hidden unless nerv mode */
+.bar .jp { display: none; }
+[data-screen="nerv"] .bar .jp {
+  display: inline;
+  font: 700 12px 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+  letter-spacing: 1px; color: #fff; margin-right: 6px;
+}
+[data-screen="nerv"] .bar .jp::after { content: ' /'; color: var(--line); }
+
+/* 3. EVA title card: heavy serif, squeezed sideways (scaleX), stacked, flush left */
+.titlecard { display: none; }
+[data-screen="nerv"] .main .skin-invert h2 { display: none; }
+[data-screen="nerv"] .titlecard {
+  display: block; padding: 4px 0 10px; margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Times New Roman', serif;
+  color: #fff; text-shadow: none;
+}
+[data-screen="nerv"] .titlecard span { display: block; transform-origin: left; }
+[data-screen="nerv"] .tc-ep  { font-size: 15px; font-weight: 700; letter-spacing: 1px; transform: scaleX(.85); }
+[data-screen="nerv"] .tc-big { font-size: 46px; font-weight: 900; line-height: .95; letter-spacing: -1px; transform: scaleX(.78); }
+[data-screen="nerv"] .tc-sub { font: 15px 'VT323', monospace; letter-spacing: 3px; color: var(--data); margin-top: 6px; }
+[data-screen="nerv"] .tc-sub::after { content: '_'; animation: blink 1s steps(1) infinite; }
+/* the system serif is lighter than EVA's Matisse EB: a stroke fakes the extra weight */
+[data-screen="nerv"] .tc-big { -webkit-text-stroke: 1.6px #fff; }
+[data-screen="nerv"] .tc-ep  { -webkit-text-stroke: .5px #fff; }

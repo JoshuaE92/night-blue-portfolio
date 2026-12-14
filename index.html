@@ -6,7 +6,7 @@
 <title>Joshua Estime ~ night blue</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-screen="nerv">
 
 <img class="moon" src="assets/decor/crescent-moon-face-silver.gif" alt="">
 <div class="cd-wrap"><img class="cd" src="assets/cd/cd-silver-rainbow-01.png" alt=""></div>
@@ -36,7 +36,7 @@
 <!-- ========== LEFT column (same on every page) ========== -->
 <aside class="left">
   <div class="box">
-    <div class="bar">✧ Find me</div>
+    <div class="bar"><span class="jp" lang="ja">連絡先</span>✧ Find me</div>
     <div class="inner small">
       <a href="https://github.com/JoshuaE92">github</a><br>
       <a href="https://linkedin.com/in/joshua-estime">linkedin</a><br>
@@ -44,7 +44,7 @@
     </div>
   </div>
   <div class="box">
-    <div class="bar">✧ Currently</div>
+    <div class="bar"><span class="jp" lang="ja">現在</span>✧ Currently</div>
     <div class="inner small currently">
       <div><span>building</span> this website :]</div>
       <div><span>also</span> the Knightlytics datathon site</div>
@@ -53,7 +53,7 @@
     </div>
   </div>
   <div class="box" id="moon-phase">
-    <div class="bar">☾ Tonight's moon</div>
+    <div class="bar"><span class="jp" lang="ja">今夜の月</span>☾ Tonight's moon</div>
     <div class="inner small center">
       <img class="mp-img" src="assets/decor/moon-pixel-full.png" alt="">
       <div class="mp-name">...</div>
@@ -62,7 +62,7 @@
     </div>
   </div>
   <div class="box">
-    <div class="bar">✧ Link me</div>
+    <div class="bar"><span class="jp" lang="ja">リンク</span>✧ Link me</div>
     <div class="inner center"><img class="my-button" src="assets/img/my-button.png" alt="Joshua Estime 88x31 button" width="88" height="31"></div>
   </div>
 </aside>
@@ -79,6 +79,13 @@
     <div class="box skin-invert has-sticker">
       <img class="sticker tr" src="assets/stickers/sparkle.gif" alt="" width="34">
       <div class="inner">
+        <!-- EVA-style title card: only shows in "nerv" screen mode (the plain h2 shows otherwise) -->
+        <div class="titlecard" aria-hidden="true">
+          <span class="tc-ep">EPISODE:01</span>
+          <span class="tc-big">JOSHUA</span>
+          <span class="tc-big">ESTIME</span>
+          <span class="tc-sub">CS + MATH @ UCF</span>
+        </div>
         <h2>「 Welcome to my site! 」</h2>
         <p class="lede">hi, i'm Joshua ~ CS + math @ UCF. i build AI agents and full-stack apps, and right now i'm an applied technology intern at BNY.</p>
         <p class="quick-links links"><a href="resume.html">» resume</a><a href="https://github.com/JoshuaE92">» github</a><a href="https://linkedin.com/in/joshua-estime">» linkedin</a><a href="mailto:josh.n.estime@gmail.com">» email</a></p>
@@ -87,7 +94,7 @@
 
     <!-- 2. ABOUT ME (the "about" tab scrolls here) -->
     <div class="box tab skin-scan" id="about">
-      <div class="bar">✧ About me</div>
+      <div class="bar"><span class="jp" lang="ja">自己紹介</span>✧ About me</div>
       <div class="inner">
         <div class="feat">
           <div class="photo-slot">photo<br>coming soon<br>✧</div>
@@ -102,7 +109,7 @@
 
     <!-- 3. FEATURED PROJECTS -->
     <div class="box tab skin-double has-sticker" id="work">
-      <div class="bar">✧ Featured projects</div>
+      <div class="bar"><span class="jp" lang="ja">制作物</span>✧ Featured projects</div>
       <img class="sticker br" src="assets/stickers/cd.gif" alt="" width="40">
       <div class="inner">
         <div class="feat">
@@ -133,7 +140,7 @@
   <div class="mcol mcol-r">
     <!-- cats: TV static skin + moon-cat sticker on the corner -->
     <div class="box tab skin-static cat-box has-sticker">
-      <div class="bar">✧ My cats</div>
+      <div class="bar"><span class="jp" lang="ja">猫</span>✧ My cats</div>
       <img class="sticker tr" src="assets/stickers/moon-cat.gif" alt="" width="52">
       <div class="inner">
         <div class="cat-pics">
@@ -147,7 +154,7 @@
 
     <!-- things i'm into: starfield skin + 3 picture slots for your own images -->
     <div class="box tab skin-stars">
-      <div class="bar">✧ Things i'm into</div>
+      <div class="bar"><span class="jp" lang="ja">好きなもの</span>✧ Things i'm into</div>
       <div class="inner">
         <!-- swap a slot's text for <img src="assets/stickers/your-pic.png" alt="..."> -->
         <div class="pic-slots">
@@ -174,7 +181,7 @@
 
     <!-- where i've been: glow skin -->
     <div class="box tab skin-glow">
-      <div class="bar">✧ Where i've been</div>
+      <div class="bar"><span class="jp" lang="ja">経歴</span>✧ Where i've been</div>
       <div class="inner">
         <ul class="plist">
           <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><b>BNY</b> ~ applied tech intern <span class="when">jan 2026 – now</span><br><span class="small">AI ops agents, then 3-region cloud architecture</span></li>
@@ -227,7 +234,7 @@
     </div>
   </div>
   <div class="box">
-    <div class="bar">✧ Update log</div>
+    <div class="bar"><span class="jp" lang="ja">更新履歴</span>✧ Update log</div>
     <div class="inner log">
       <div>12.13.26 ~ eva ending sky + something at the bottom...</div>
       <div>12.13.26 ~ home split into two columns, box textures + stickers</div>
