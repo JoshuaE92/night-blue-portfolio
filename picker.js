@@ -61,7 +61,7 @@ let catPic = A + 'cat/cat-now-tint.png';
 function placeCat(spot) {
   // clear whatever the last spot added
   document.querySelectorAll('.cat-corner, .cat-side, .cat-perch').forEach(el => el.remove());
-  const aboutBox = document.querySelector('.cat-box');   // only exists on about.html
+  const aboutBox = document.querySelector('.cat-box');   // the about section on the home page
   if (aboutBox) aboutBox.style.display = spot.includes('about') ? '' : 'none';
 
   const img = () => Object.assign(document.createElement('img'), { className: 'cat-img', src: catPic, alt: 'my cat' });

@@ -22,11 +22,10 @@
   <span class="topnav-deco">— — — — ✧</span>
   <div class="tabs">
     <a href="index.html" class="on" aria-current="page"><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">home</a>
-    <a href="about.html"><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">about me</a>
-    <a href="experience.html"><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">experience</a>
+    <a href="index.html#about"><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">about</a>
     <a href="projects.html"><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">projects</a>
+    <a href="experience.html"><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">experience</a>
     <a href="resume.html"><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">resume</a>
-    <a href="contact.html"><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">contact</a>
   </div>
   <span class="topnav-deco">✧ — — — —</span>
 </nav>
@@ -35,13 +34,31 @@
 <div class="cols">
 
 <!-- ========== LEFT column (same on every page) ========== -->
-<aside>
+<aside class="left">
   <div class="box">
     <div class="bar">✧ Find me</div>
     <div class="inner small">
       <a href="https://github.com/JoshuaE92">github</a><br>
       <a href="https://linkedin.com/in/joshua-estime">linkedin</a><br>
-      josh.n.estime@gmail.com
+      <a href="mailto:josh.n.estime@gmail.com">email me</a>
+    </div>
+  </div>
+  <div class="box">
+    <div class="bar">✧ Currently</div>
+    <div class="inner small currently">
+      <div><span>building</span> this website :]</div>
+      <div><span>also</span> the Knightlytics datathon site</div>
+      <div><span>learning</span> cloud architecture @ BNY</div>
+      <div><span>listening</span> see now_playing.exe →</div>
+    </div>
+  </div>
+  <div class="box" id="moon-phase">
+    <div class="bar">☾ Tonight's moon</div>
+    <div class="inner small center">
+      <img class="mp-img" src="assets/decor/moon-pixel-full.png" alt="">
+      <div class="mp-name">...</div>
+      <div class="mp-lit"></div>
+      <div class="mp-next"></div>
     </div>
   </div>
   <div class="box">
@@ -52,53 +69,97 @@
 
 <!-- ========== MIDDLE: the only part that changes per page ========== -->
 <main class="main">
+  <!-- 1. INTRO: who i am in one line + where to find my stuff (the first thing a recruiter sees) -->
   <div class="box">
     <div class="inner">
       <h2>「 Welcome to my site! 」<img class="ico-head" src="assets/icons/sparkle-white-burst-04.gif" alt=""></h2>
-      <p>hi, i'm Joshua ~ a computer science student at UCF (math minor) who likes building things, especially AI agents and full-stack apps. right now i'm an applied technology intern at BNY and an undergrad researcher at UCF.</p>
-      <p>this is my little corner of the internet: my projects, my experience, and some of the stuff i'm into. pick a page from the menu ✧</p>
+      <p class="lede">hi, i'm Joshua ~ CS + math @ UCF. i build AI agents and full-stack apps, and right now i'm an applied technology intern at BNY.</p>
+      <p class="quick-links links"><a href="resume.html">» resume</a><a href="https://github.com/JoshuaE92">» github</a><a href="https://linkedin.com/in/joshua-estime">» linkedin</a><a href="mailto:josh.n.estime@gmail.com">» email</a></p>
     </div>
   </div>
 
-  <div class="box">
-    <div class="bar">✧ Featured project</div>
+  <!-- 2. ABOUT ME (the "about" tab scrolls here) -->
+  <div class="box" id="about">
+    <div class="bar">✧ About me</div>
     <div class="inner">
       <div class="feat">
-        <img src="assets/projects/paypals/paypals-01-tint.png" alt="Pay Pals title screen">
+        <div class="photo-slot">photo<br>coming soon<br>✧</div>
         <div>
-          <b>Pay Pals</b> <span class="small">~ hackathon winner</span>
-          <p class="small">won Capital One Best Financial Hack at SwampHacks 2026. a social prediction game where friends bet on each other's AI-generated financial goals.</p>
-          <span class="tag">typescript</span><span class="tag">react</span><span class="tag">three.js</span><span class="tag">fastapi</span><span class="tag">mongodb</span>
-          <p class="small view-link links"><a href="https://devpost.com/software/project-c1nomzfei7a0">» devpost</a><a href="https://github.com/GridGxly/PayPals">» github</a><a href="https://pay-pals.up.railway.app/">» live</a></p>
+          <p>i'm a computer science student at the University of Central Florida with a minor in math, graduating May 2028.</p>
+          <p>i like building things that use AI in a real way: agents that dig through telemetry, games where the NPCs remember you, research on what happens inside transformers when they keep learning.</p>
+          <p class="ph">placeholder bio · rewrite in your own words</p>
         </div>
       </div>
     </div>
   </div>
 
+  <div class="box cat-box">
+    <div class="bar">✧ My cats</div>
+    <div class="inner">
+      <div class="cat-pics">
+        <figure><img src="assets/cat/cat-kitten-tint.png" alt="my cat as a kitten, walking across my desk"><figcaption>then ~ desk inspector</figcaption></figure>
+        <figure><img src="assets/cat/cat-now-tint.png" alt="close-up of my cat's face"><figcaption>now ~ also my github pfp</figcaption></figure>
+        <figure><img src="assets/cat/cat2-closeup-tint.png" alt="close-up of my other cat's nose and whiskers"><figcaption>and the other one ~ up close</figcaption></figure>
+      </div>
+      <p class="ph">add your cats' names + a line about each</p>
+    </div>
+  </div>
+
   <div class="box">
-    <div class="bar">✧ More projects</div>
+    <div class="bar">✧ Things i'm into</div>
     <div class="inner">
       <ul class="plist">
-        <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><a href="projects.html">TroyGPT</a> <span class="small">~ talk your way past the guards of Troy. an AI persuasion game with NPCs that remember you</span></li>
+        <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">music <span class="small">~ see what i'm playing in now_playing.exe →</span></li>
+        <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">anime</li>
+        <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">pokémon</li>
       </ul>
-      <p class="small"><a href="projects.html">» all projects</a></p>
+      <p class="ph">add a line or two about each</p>
+    </div>
+  </div>
+
+  <!-- 3. FEATURED PROJECTS: what it does, why it's interesting, stack, links -->
+  <div class="box" id="work">
+    <div class="bar">✧ Featured projects</div>
+    <div class="inner">
+      <div class="feat">
+        <img src="assets/projects/paypals/paypals-01-tint.png" alt="Pay Pals title screen">
+        <div>
+          <b>Pay Pals</b> <span class="small">~ won Capital One Best Financial Hack, SwampHacks 2026</span>
+          <p class="small">a social prediction game where friends bet on each other's AI-generated financial goals.</p>
+          <span class="tag">typescript</span><span class="tag">react</span><span class="tag">three.js</span><span class="tag">fastapi</span><span class="tag">mongodb</span>
+          <p class="small links"><a href="https://devpost.com/software/project-c1nomzfei7a0">» devpost</a><a href="https://github.com/GridGxly/PayPals">» github</a><a href="https://pay-pals.up.railway.app/">» live</a></p>
+        </div>
+      </div>
+      <hr class="dots">
+      <div class="feat">
+        <img src="assets/projects/troygpt/troygpt-02-briefing-tint.png" alt="TroyGPT briefing scene">
+        <div>
+          <b>TroyGPT</b> <span class="small">~ AI persuasion game</span>
+          <p class="small">talk your way past the guards of Troy. the guards are LLM-driven NPCs with memory in Postgres, so they remember you across days and grow more suspicious.</p>
+          <span class="tag">python</span><span class="tag">fastapi</span><span class="tag">postgresql</span><span class="tag">groq</span>
+          <p class="small links"><a href="https://troygpt.onrender.com">» play it live</a><a href="https://github.com/JoshuaE92/TroyGPT">» github</a></p>
+        </div>
+      </div>
+      <p class="small"><a href="projects.html">» all projects + details</a></p>
+    </div>
+  </div>
+
+  <!-- 4. EXPERIENCE SNAPSHOT: one line each, full details on experience.html -->
+  <div class="box">
+    <div class="bar">✧ Where i've been</div>
+    <div class="inner">
+      <ul class="plist">
+        <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><b>BNY</b> ~ applied technology intern <span class="when">jan 2026 – present</span><br><span class="small">AI ops agents on live telemetry, then 3-region cloud architecture</span></li>
+        <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><b>UCF</b> ~ undergrad research assistant <span class="when">may 2026 – present</span><br><span class="small">topology-based visualizations of how LLM layers change during continual fine-tuning</span></li>
+        <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><b>ASA @ UCF</b> ~ datathon director <span class="when">aug 2026 – present</span><br><span class="small">building the site for Knightlytics, UCF's first datathon</span></li>
+      </ul>
+      <p class="small"><a href="experience.html">» full experience</a></p>
     </div>
   </div>
 </main>
 
 <!-- ========== RIGHT: widgets (same on every page) ========== -->
 <aside class="side">
-  <div class="box">
-    <div class="bar">✧ Status</div>
-    <div class="inner">currently building:<br><b>this website :]</b><br>+ the Knightlytics datathon site</div>
-  </div>
-  <div class="box">
-    <div class="bar">✧ Update log</div>
-    <div class="inner log">
-      <div>12.12.26 ~ real projects + experience added</div>
-      <div>12.12.26 ~ site preview up</div>
-    </div>
-  </div>
   <!-- now_playing.exe: music widget (look from papiermachelover's player). filled in by nowplaying.js -->
   <div class="player" id="now-playing">
     <div class="win-bar">
@@ -134,6 +195,14 @@
       <p class="np-credit" id="np-credit" hidden>30s preview via <a id="np-apple" target="_blank" rel="noopener">Apple Music</a></p>
     </div>
   </div>
+  <div class="box">
+    <div class="bar">✧ Update log</div>
+    <div class="inner log">
+      <div>12.13.26 ~ home + about merged, music player added</div>
+      <div>12.12.26 ~ real projects + experience added</div>
+      <div>12.12.26 ~ site preview up</div>
+    </div>
+  </div>
 </aside>
 
 </div>
@@ -150,6 +219,7 @@
 
 </div>
 <script src="nowplaying.js"></script>
+<script src="widgets.js"></script>
 <!-- TEMPORARY: asset picker panel. delete this line once assets are chosen -->
 <script src="picker.js"></script>
 </body>

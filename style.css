@@ -473,3 +473,60 @@ body[data-frame="win98"] .frame {
 .cat-side .cat-img { width: 100%; height: auto; margin-bottom: 4px; }
 .cat-side .inner { text-align: center; font-size: 11px; }
 .cat-perch { position: absolute; top: -30px; right: -26px; width: 76px; z-index: 5; }
+
+/* ---------- home page (landing + about in one scroll) ---------- */
+html { scroll-behavior: smooth; }            /* the "about" tab glides down instead of jumping */
+#about, #work { scroll-margin-top: 10px; }   /* leave a little gap above the box when we scroll to it */
+.lede { font-size: 15px; }
+.quick-links { margin-top: 8px; }
+.quick-links a { font-weight: 600; }
+.when { font-size: 11px; color: #aaf; }
+hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- fixed-height frame + inner scroll (papiermachelover style) ----------
+   The whole site fits in the window like a little screen: the three columns
+   get a fixed height and each one scrolls INSIDE itself instead of the page
+   growing forever. ~315px is everything above + below the columns (logo,
+   nav, strip, 88x31 row, footer, margins); max() keeps it usable on short
+   laptop screens. */
+.cols { height: max(460px, calc(100vh - 315px)); }
+.cols > aside, .main {
+  overflow-y: auto;          /* scroll inside the column when it's too tall */
+  min-height: 0;             /* lets a grid row actually shrink so overflow can happen */
+  display: flex; flex-direction: column;
+  scroll-behavior: smooth;   /* the "about" tab glides inside the middle column */
+}
+.cols > aside > *, .main > * { flex-shrink: 0; }
+/* the last box in each column stretches to the bottom, so all three
+   columns end flush: a square frame, no ragged empty space */
+.cols > aside > :last-child, .main > :last-child { flex-grow: 1; margin-bottom: 0; }
+.main { padding-right: 2px; }
+
+/* retro scrollbar: navy track, raised (outset) blue thumb, like an old OS.
+   Chrome/Safari use the ::-webkit-scrollbar parts; Firefox only knows the
+   simpler scrollbar-color, so it gets that instead. (Chrome ignores the
+   webkit parts if scrollbar-color is set, hence the @supports.) */
+.cols ::-webkit-scrollbar, .cols::-webkit-scrollbar { width: 12px; }
+.cols > aside::-webkit-scrollbar, .main::-webkit-scrollbar { width: 12px; }
+.cols > aside::-webkit-scrollbar-track, .main::-webkit-scrollbar-track { background: #000; border: 1px solid #fff; }
+.cols > aside::-webkit-scrollbar-thumb, .main::-webkit-scrollbar-thumb { background: #000088; border: 2px outset #fff; }
+.cols > aside::-webkit-scrollbar-thumb:hover, .main::-webkit-scrollbar-thumb:hover { background: #0000ff; }
+@supports not selector(::-webkit-scrollbar) {
+  .cols > aside, .main { scrollbar-color: #0000ff #000; scrollbar-width: thin; }
+}
+
+/* small widgets */
+.currently div { border-bottom: 1px dotted #fff; padding: 3px 0; }
+.currently div:last-child { border: 0; }
+.currently span { display: block; font-size: 10px; color: #aaf; }   /* label on its own line: the column is too narrow for side-by-side */
+.mp-img { width: 56px; margin: 2px auto 4px; image-rendering: pixelated; }
+.mp-name { font-weight: 600; }
+.mp-lit, .mp-next { font-size: 11px; color: #aaf; }
+.log { max-height: 150px; overflow-y: auto; }   /* update log scrolls inside itself, like petrapixel's changelog */
+
+/* phones: one column, so go back to a normal scrolling page */
+@media (max-width: 760px) {
+  .cols { height: auto; }
+  .cols > aside, .main { overflow: visible; }
+}
