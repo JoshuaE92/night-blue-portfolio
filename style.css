@@ -490,7 +490,7 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
    growing forever. ~315px is everything above + below the columns (logo,
    nav, strip, 88x31 row, footer, margins); max() keeps it usable on short
    laptop screens. */
-.cols { height: max(460px, calc(100vh - 315px)); }
+.cols { height: max(400px, calc(100vh - 315px)); }
 .cols > aside, .main {
   overflow-y: auto;          /* scroll inside the column when it's too tall */
   min-height: 0;             /* lets a grid row actually shrink so overflow can happen */
@@ -619,3 +619,23 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
 .mcol .cat-pics img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .main { overflow-x: hidden; }   /* stickers poking past an edge never cause a sideways scrollbar */
 .mcol-r .sticker.tr { right: -2px; }
+
+/* ============================================================
+   DETACHED SIDE COLUMNS (papiermachelover / petrapixel style)
+   The frame shrinks to just the middle, and the two side columns
+   hang OUTSIDE it, floating on the stars. How: the grid is made
+   wider than the frame with negative side margins (-200px each),
+   so the outer columns stick out past the frame's edges.
+   Middle goes from ~696px to ~848px.
+   Only on screens wide enough (1290px+); smaller screens keep
+   the attached layout from before.
+   ============================================================ */
+@media (min-width: 1290px) {
+  .frame { width: 860px; }
+  .cols {
+    margin: 5px -200px 0;
+    grid-template-columns: 180px minmax(0, 1fr) 180px;
+    gap: 20px;
+  }
+  .cd { margin-left: 470px; top: 170px; }   /* peeks out from behind the right column. keep it high: while it spins its corners swing ~90px past its box, and too low makes the page scroll */
+}
