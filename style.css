@@ -893,102 +893,6 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
 .me-wide img { display: block; width: 100%; height: auto; border: 1px solid #fff; }
 .me-wide figcaption { font-size: 11px; text-align: center; margin-top: 4px; }
 
-/* ============================================================
-   CASINGS
-   each box = a piece of hardware: shell (::before) -> recessed
-   bezel -> lit screen (.inner). light comes from the top-left.
-   ::after carries the small details: screws + one LED.
-     console = navy steel, cut corners (NERV / Gundam cockpit)
-     navi    = pale blue-white plastic, rounded (Lain's NAVI, old Macs)
-     mix     = console everywhere, navi for the personal boxes
-   ============================================================ */
-body[data-casing] .cols .box {
-  position: relative; isolation: isolate;   /* the shell's z-index:-1 stays inside the box */
-  border: 0; background: transparent; box-shadow: none; border-radius: 0;
-  padding: 7px 9px 17px;                    /* thick bottom edge, like a monitor chin */
-  margin-bottom: 10px;
-}
-body[data-casing] .cols .box.tab { margin-top: 10px; }
-body[data-casing] .cols .box::before,
-body[data-casing] .cols .box::after {
-  content: ''; position: absolute; inset: 0; width: auto; height: auto;
-  border: 0; pointer-events: none;
-}
-body[data-casing] .cols .box::before { z-index: -1; }
-body[data-casing] .cols .box::after { z-index: 2; }
-
-/* nameplate header, sitting on the casing */
-body[data-casing] .cols .box > .bar {
-  position: static; background: none; border: 0; border-radius: 0; box-shadow: none;
-  padding: 0 4px 5px 4px; margin: 0;
-  font: 14px 'VT323', monospace; letter-spacing: 2px; text-transform: uppercase;
-}
-body[data-casing] .cols .box.tab > .inner { margin-top: 0; }
-
-/* the screen, sunk into the bezel */
-body[data-casing] .cols .box > .inner {
-  background: #040918; color: #fff;
-  border: 2px solid #01030a;
-  box-shadow: inset 0 0 0 1px rgba(120, 160, 255, .22), inset 0 8px 16px rgba(0, 0, 0, .85), 0 1px 0 rgba(255, 255, 255, .18);
-}
-
-/* ---- console: navy steel ---- */
-body[data-casing] .cols .box::before {
-  background:
-    linear-gradient(#97a6d4, #97a6d4) top / 100% 1px no-repeat,                 /* lit top edge */
-    repeating-linear-gradient(90deg, #070a16 0 2px, transparent 2px 5px) left 16px bottom 5px / 42px 6px no-repeat,  /* vent slits */
-    linear-gradient(165deg, #4b5880 0%, #232b48 42%, #10152a 100%);
-  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-}
-body[data-casing] .cols .box::after {
-  --screw: #cdd6ee 0 1.6px, #1b2240 2.2px, transparent 3px;
-  background:
-    radial-gradient(circle at 16px 6px, var(--screw)),
-    radial-gradient(circle at calc(100% - 7px) 6px, var(--screw)),
-    radial-gradient(circle at 7px calc(100% - 6px), var(--screw)),
-    radial-gradient(circle at calc(100% - 16px) calc(100% - 6px), var(--screw)),
-    radial-gradient(circle at calc(100% - 30px) calc(100% - 6px), #8fd0ff 0 1.8px, rgba(90, 170, 255, .45) 2.6px, transparent 5px);   /* LED */
-  animation: led 3s steps(1) infinite;
-}
-body[data-casing] .cols .box > .bar { color: #dfe8ff; text-shadow: 0 1px 0 #000; }
-@keyframes led { 0%, 92% { opacity: 1; } 93%, 100% { opacity: .55; } }
-
-/* ---- navi: pale blue-white plastic ---- */
-body[data-casing="navi"] .cols .box::before,
-body[data-casing="mix"] .cols .box.cat-box::before,
-body[data-casing="mix"] .cols .box.skin-stars::before {
-  clip-path: none; border-radius: 12px 12px 14px 14px;
-  background:
-    radial-gradient(circle, #6f7fa3 0 1px, transparent 1.6px) left 14px bottom 4px / 5px 4px,   /* speaker grille */
-    linear-gradient(170deg, #f4f7fd 0%, #cdd7ea 55%, #a7b6d4 100%);
-  background-repeat: repeat-x, no-repeat;
-  background-size: 5px 4px, auto;
-  box-shadow: inset 2px 2px 0 #fff, inset -2px -3px 0 #7d8eb3, 0 3px 0 rgba(0, 0, 0, .45);
-}
-body[data-casing="mix"] .cols .box.cat-box::before,
-body[data-casing="mix"] .cols .box.skin-stars::before,
-body[data-casing="navi"] .cols .box::before {
-  background-size: 40px 8px, auto; background-position: left 14px bottom 4px, 0 0;
-}
-body[data-casing="navi"] .cols .box::after,
-body[data-casing="mix"] .cols .box.cat-box::after,
-body[data-casing="mix"] .cols .box.skin-stars::after {
-  background: radial-gradient(circle at calc(100% - 16px) calc(100% - 8px), #39f 0 2px, rgba(60, 150, 255, .4) 3px, transparent 5px);
-}
-body[data-casing="navi"] .cols .box > .bar,
-body[data-casing="mix"] .cols .box.cat-box > .bar,
-body[data-casing="mix"] .cols .box.skin-stars > .bar { color: #1b2a5c; text-shadow: 0 1px 0 #fff; }
-body[data-casing="navi"] .cols .box > .bar .jp,
-body[data-casing="mix"] .cols .box.cat-box > .bar .jp,
-body[data-casing="mix"] .cols .box.skin-stars > .bar .jp { color: #1b2a5c; }
-body[data-casing="navi"] .cols .box > .inner,
-body[data-casing="mix"] .cols .box.cat-box > .inner,
-body[data-casing="mix"] .cols .box.skin-stars > .inner { border-radius: 8px; border-color: #5d6d92; }
-
-@media (prefers-reduced-motion: reduce) { body[data-casing] .cols .box::after { animation: none; } }
-/* keep the hazard-stripe decal inside the nameplate instead of on top of the text */
-body[data-casing][data-screen="nerv"] .main .box > .bar { position: relative; padding-left: 20px; }
-body[data-casing][data-screen="nerv"] .main .box > .bar::before { left: 2px; top: 2px; bottom: 7px; }
 
 /* ---------- photo album: one big screen you click through ---------- */
 .viewer { margin-top: 12px; border: 2px solid #fff; background: #000; box-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
@@ -1019,3 +923,135 @@ body[data-casing][data-screen="nerv"] .main .box > .bar::before { left: 2px; top
 .mcol .cat-reel img, .cat-reel img { width: 104px; height: 104px; object-fit: cover; }
 @keyframes reel { to { transform: translateX(calc(-50% - 3px)); } }   /* -3px = half the gap, keeps the loop seamless */
 @media (prefers-reduced-motion: reduce) { .cat-reel { overflow-x: auto; } .cat-reel .reel-track { animation: none; } }
+
+/* ============================================================
+   THE MACHINE (like papiermachelover): name banner on top, then
+   ONE casing. its top bezel holds the nav buttons, the middle is
+   the sunken screen (your content), the bottom "chin" holds the
+   88x31 buttons + footer. picker row "casing": steel / plastic.
+   ============================================================ */
+body[data-casing] .frame { background: none; border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+
+/* shared casing material, used by the name panel AND the machine */
+body[data-casing] .logo,
+body[data-casing] .machine {
+  position: relative;
+  border-radius: 14px;
+  --case: linear-gradient(170deg, #5d6890 0%, #2c3456 45%, #161b30 100%);
+  --case-edge: #a3b0d8;
+  --case-ink: #dfe8ff;           /* text printed on the casing */
+  --case-ink-shadow: 0 1px 0 #000;
+  --screw: #d3dbf0 0 2px, #1b2240 2.6px, transparent 3.4px;
+  background: var(--case);
+  border: 1px solid var(--case-edge);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .28), inset -2px -3px 0 rgba(0, 0, 0, .55), 0 6px 0 rgba(0, 0, 0, .5), 0 0 50px rgba(20, 40, 160, .45);
+}
+body[data-casing="plastic"] .logo,
+body[data-casing="plastic"] .machine {
+  --case: linear-gradient(170deg, #f4f7fd 0%, #d3dcee 50%, #aebbd8 100%);
+  --case-edge: #ffffff;
+  --case-ink: #1b2a5c;
+  --case-ink-shadow: 0 1px 0 #fff;
+  --screw: #8d9cbd 0 2px, #5d6d92 2.6px, transparent 3.4px;
+  box-shadow: inset 2px 2px 0 #fff, inset -2px -3px 0 #8494b8, 0 6px 0 rgba(0, 0, 0, .45), 0 0 50px rgba(160, 180, 255, .35);
+}
+/* four screws in the corners */
+body[data-casing] .logo::after,
+body[data-casing] .machine::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background:
+    radial-gradient(circle at 9px 9px, var(--screw)),
+    radial-gradient(circle at calc(100% - 9px) 9px, var(--screw)),
+    radial-gradient(circle at 9px calc(100% - 9px), var(--screw)),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), var(--screw));
+}
+
+/* ---- 1. name banner: its own small terminal ---- */
+body[data-casing] .logo { padding: 12px 14px; margin-bottom: 16px; text-align: center; }
+body[data-casing] .name-screen {
+  border-radius: 6px; padding: 14px 10px 10px;
+  background: url(assets/img/logo-stars.png) #00063a;
+  border: 2px solid #01030a;
+  box-shadow: inset 0 0 0 1px rgba(120, 160, 255, .3), inset 0 10px 22px rgba(0, 0, 0, .8);
+}
+
+/* ---- 2. the machine ---- */
+body[data-casing] .machine { --mp: 16px; padding: 8px var(--mp) 10px; }
+
+/* top bezel: nav buttons */
+body[data-casing] .topnav { border: 0; background: none; backdrop-filter: none; padding: 4px 0 10px; }
+body[data-casing] .topnav-deco { display: none; }
+body[data-casing] .topnav .tabs { gap: 10px; }
+body[data-casing] .topnav a {
+  border: 0; border-radius: 4px;
+  padding: 5px 16px 5px 11px;
+  font: 600 15px var(--font), monospace; color: #fff; text-shadow: 1px 1px 0 #000;
+  background: linear-gradient(#5a78ff, #1d33c4 55%, #12208a);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .55), inset -1px -2px 0 rgba(0, 0, 0, .45), 0 3px 0 #070c33, 0 4px 4px rgba(0, 0, 0, .4);
+  transition: transform .05s;
+}
+body[data-casing] .topnav a:hover { color: #fff; background: linear-gradient(#7d95ff, #2c45e0 55%, #182aa8); }
+body[data-casing] .topnav a:active { transform: translateY(3px); box-shadow: inset 1px 2px 3px rgba(0, 0, 0, .6), 0 0 0 #070c33; }
+body[data-casing] .topnav a.on {          /* the page you're on: lit up, pressed in */
+  color: #001a4a; text-shadow: none;
+  background: linear-gradient(#e6f4ff, #8fd0ff 60%, #4aa8ff);
+  box-shadow: inset 1px 2px 2px rgba(0, 0, 0, .35), 0 1px 0 #070c33, 0 0 12px rgba(120, 200, 255, .8);
+  transform: translateY(2px);
+}
+
+/* engraved label under the buttons */
+body[data-casing] .strip {
+  border: 0; background: none; backdrop-filter: none; padding: 0 4px 6px;
+  color: var(--case-ink); text-shadow: var(--case-ink-shadow); font-size: 11px;
+}
+
+/* the screen: middle column sunk into the casing */
+body[data-casing] .cols > .main {
+  border: 3px solid #01030a; outline: 0; border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(120, 160, 255, .25), inset 0 12px 26px rgba(0, 0, 0, .85), 0 1px 0 rgba(255, 255, 255, .25);
+}
+
+/* bottom chin: 88x31 buttons + footer sit right on the casing */
+body[data-casing] .buttons,
+body[data-casing] .foot { border: 0; background: none; backdrop-filter: none; border-radius: 0; }
+body[data-casing] .buttons { padding: 10px 0 4px; }
+body[data-casing] .foot { color: var(--case-ink); text-shadow: var(--case-ink-shadow); padding: 2px 0 4px; }
+/* power LED on the chin */
+body[data-casing] .foot::after {
+  content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 10px; vertical-align: 0;
+  border-radius: 50%; background: #8fd0ff; box-shadow: 0 0 6px #4aa8ff;
+}
+
+/* wide screens: sidebars float OUTSIDE the casing.
+   middle column must equal the machine's inside width, so the negative
+   margin = side column (180) + gap (36). the 36px gap clears the casing edge. */
+@media (min-width: 1290px) {
+  body[data-casing] .cols { margin: 0 -216px; gap: 36px; }
+}
+@media (max-width: 760px) {
+  body[data-casing] .machine { --mp: 8px; }
+}
+/* the name banner gap + casing padding take ~20px more height: shorten the columns so it still fits one screen */
+body[data-casing] .cols { height: max(400px, calc(100vh - 336px)); }
+
+/* ---------- casing OFF: same layout (name banner on top, one machine
+   below, sides outside), just the old look: thin white lines + smoked glass ---------- */
+body:not([data-casing]) .frame { background: none; border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+body:not([data-casing]) .logo {
+  border: 1px solid #fff; border-radius: 15px; padding: 6px; margin-bottom: 16px;
+  background: rgba(0, 0, 0, .35); box-shadow: 0 0 60px #04047d;
+}
+body:not([data-casing]) .name-screen {
+  border: 1px solid #fff; border-radius: 9px; padding: 14px 10px 8px;
+  background: url(assets/img/logo-stars.png) rgba(0, 0, 255, var(--blue-a));
+}
+body:not([data-casing]) .machine {
+  --mp: 16px;
+  border: 1px solid #fff; border-radius: 15px; padding: 6px var(--mp) 8px;
+  background: rgba(0, 0, 0, .35); box-shadow: 0 0 60px #04047d;
+}
+body:not([data-casing]) .topnav { border-top: 1px solid #fff; border-radius: 9px 9px 0 0; }
+body:not([data-casing]) .cols { height: max(400px, calc(100vh - 336px)); }
+@media (min-width: 1290px) {
+  body:not([data-casing]) .cols { margin: 5px -216px 0; gap: 36px; }
+}
