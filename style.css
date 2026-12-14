@@ -13,7 +13,7 @@
   color-scheme: dark;
   /* swappable pieces: picker.js changes these while we try assets */
   --font: 'Pixelify Sans';
-  --bg: url(assets/bg/eoe-sky.jpg);   /* generated to match the End of Evangelion ending sky (tools/make_eoe_sky.py) */
+  --bg: url(assets/bg/eoe-sky-photo.jpg);   /* the sky cropped straight from the End of Evangelion artwork */
   --bg-size: cover;           /* 'cover' for big pictures, 'auto' for tiles */
   --bg-attach: fixed;        /* 'fixed' keeps big pictures still while scrolling */
   --bar-tex: none;   /* texture over the title-bar gradient */

@@ -93,12 +93,13 @@ const SLOTS = {
   },
   background: {
     targets: 'body',
-    default: 'eoe',
-    options: ['eoe', 'hubble'],
-    name: v => ({ eoe: 'eva ending sky (new)', hubble: 'hubble starfield (old)' })[v],
+    default: 'photo',
+    options: ['photo', 'hubble', 'generated'],
+    name: v => ({ photo: 'eva sky (from your image)', hubble: 'hubble starfield (old)', generated: 'eva sky (generated)' })[v],
     apply(v) {
-      root.setProperty('--bg', v === 'eoe' ? 'url(assets/bg/eoe-sky.jpg)' : 'url(assets/bg/picture-hubble-starfield.jpg)');
-      root.setProperty('--bg-dim', v === 'eoe' ? '0' : '0.4');   // the eva sky is already dark
+      const file = { photo: 'eoe-sky-photo.jpg', hubble: 'picture-hubble-starfield.jpg', generated: 'eoe-sky.jpg' }[v];
+      root.setProperty('--bg', `url(assets/bg/${file})`);
+      root.setProperty('--bg-dim', v === 'hubble' ? '0.4' : '0');   // the eva skies are already dark
     },
   },
   'bg dimmer': {
@@ -179,7 +180,7 @@ const SLOTS = {
 };
 
 /* ---------- saved picks ---------- */
-const KEY = 'nightblue-picks-v3';   // v3: fresh start with the eva sky defaults
+const KEY = 'nightblue-picks-v4';   // v3: fresh start with the eva sky defaults
 const picks = JSON.parse(localStorage.getItem(KEY) || '{}');
 const save = () => localStorage.setItem(KEY, JSON.stringify(picks));
 const label = v => v ? v.split('/').pop() : '(none)';
