@@ -22,6 +22,11 @@ window.siteCheck = async function siteCheck() {
     return w > 2 && h > 2 ? Math.round(w) + 'x' + Math.round(h) : null;
   };
   const wait = ms => new Promise(r => setTimeout(r, ms));
+  // the site uses scroll-behavior: smooth, which makes every scroll glide instead of
+  // jump, so probes (and screenshots) would happen mid-glide. switch it off while checking.
+  const noSmooth = document.createElement('style');
+  noSmooth.textContent = '*, html { scroll-behavior: auto !important; }';
+  document.head.appendChild(noSmooth);
   window.scrollTo(0, 0); await wait(50);
 
   // 1. page wider than the window (shifts the whole site off-center)
@@ -86,5 +91,19 @@ window.siteCheck = async function siteCheck() {
     .forEach(i => add('IMAGE', `broken: ${i.getAttribute('src')}`));
 
   window.scrollTo(0, 0);
+  noSmooth.remove();
   return { page: location.pathname, size: `${innerWidth}x${innerHeight}`, checkedControls: seen.size, ok: !issues.length, issues };
+};
+
+/* jump (no glide) so an element sits near the top of whatever scrolls it, for screenshots:
+     await fetch('/tools/check.js').then(r => r.text()).then(eval); showEl('.shelf') */
+window.showEl = function showEl(sel, offset = 40) {
+  const el = document.querySelector(sel);
+  for (let p = el.parentElement; p; p = p.parentElement) {
+    if (p.scrollHeight > p.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(p).overflowY)) {
+      p.scrollTo({ top: p.scrollTop + el.getBoundingClientRect().top - p.getBoundingClientRect().top - offset, behavior: 'instant' });
+      break;
+    }
+  }
+  return el.getBoundingClientRect().top;
 };

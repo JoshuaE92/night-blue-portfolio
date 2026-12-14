@@ -1212,10 +1212,6 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 /* cut-out sticker on the shelf (white outline baked into the image) */
 .shelf-sticker { width: 120px; height: auto; transform: rotate(-6deg); filter: drop-shadow(2px 3px 0 rgba(0,0,0,.6)); }
 .shelf-sticker:hover { transform: rotate(4deg) scale(1.05); }
-.shelf-sticker.sticker-r { width: 95px; transform: rotate(7deg); }
-.shelf-sticker.sticker-r:hover { transform: rotate(-3deg) scale(1.05); }
-.shelf-sticker.sticker-cat { width: 90px; transform: rotate(-4deg); }
-.shelf-sticker.sticker-cat:hover { transform: rotate(5deg) scale(1.05); }
 /* stickers are photos, not pixel art: let them be bigger and smooth */
 .shelf img.shelf-sticker { max-height: 105px; width: auto; image-rendering: auto; }
 
@@ -1228,3 +1224,19 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .ipod-side .np-credit { position: absolute; left: 4.5%; bottom: 0.8%; margin: 0; font: 8px/1 sans-serif; color: #444; text-shadow: none; z-index: 3; }
 .ipod-side .np-credit a { color: #333; }
 .foot-credit { font-size: 9px; opacity: .7; }
+
+/* sticker cluster: no frame, three cut-outs overlapping a little like they were
+   stuck on by hand. grid areas keep it tidy at any column width */
+.shelf {
+  border: 0; padding: 4px 0 10px; display: grid; gap: 0;
+  grid-template-columns: 1fr 1fr; grid-template-areas: "sun squirtle" "cat cat";
+  align-items: center; justify-items: center;
+}
+.shelf img.shelf-sticker { max-height: none; width: 100%; height: auto; image-rendering: auto;
+  filter: drop-shadow(2px 3px 0 rgba(0,0,0,.6)); transition: transform .15s; }
+.shelf .st-sun      { grid-area: sun;      max-width: 130px; transform: rotate(-8deg); }
+.shelf .st-squirtle { grid-area: squirtle; max-width: 115px; transform: rotate(6deg) translateY(10px); }
+.shelf .st-cat      { grid-area: cat;      max-width: 120px; transform: rotate(-3deg); margin-top: -18px; }
+.shelf .st-sun:hover      { transform: rotate(-2deg) scale(1.06); }
+.shelf .st-squirtle:hover { transform: rotate(0deg) translateY(10px) scale(1.06); }
+.shelf .st-cat:hover      { transform: rotate(3deg) scale(1.06); }
