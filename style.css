@@ -1214,3 +1214,17 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .shelf-sticker:hover { transform: rotate(4deg) scale(1.05); }
 .shelf-sticker.sticker-r { width: 95px; transform: rotate(7deg); }
 .shelf-sticker.sticker-r:hover { transform: rotate(-3deg) scale(1.05); }
+.shelf-sticker.sticker-cat { width: 90px; transform: rotate(-4deg); }
+.shelf-sticker.sticker-cat:hover { transform: rotate(5deg) scale(1.05); }
+/* stickers are photos, not pixel art: let them be bigger and smooth */
+.shelf img.shelf-sticker { max-height: 105px; width: auto; image-rendering: auto; }
+
+/* iPod widget: volume lives in the top bar now, credits moved off the column below */
+.ipw-top { display: flex; align-items: center; gap: 6px; width: 86%; margin: 0 auto;
+  background: rgba(0, 10, 60, .75); border: 1px solid #5a8cff; border-bottom: 0; border-radius: 8px 8px 0 0; padding: 0 8px; }
+.ipw-top .ipw-grip { background: none; border: 0; width: auto; margin: 0; padding: 1px 0; flex: none; }
+.ipw-top .ip-vol { display: flex; align-items: center; gap: 3px; flex: 1; margin: 0; font-size: 10px; color: #dfe8ff; }
+.ipw-top .ip-vol input { width: 100%; height: 10px; margin: 0; }
+.ipod-side .np-credit { position: absolute; left: 4.5%; bottom: 0.8%; margin: 0; font: 8px/1 sans-serif; color: #444; text-shadow: none; z-index: 3; }
+.ipod-side .np-credit a { color: #333; }
+.foot-credit { font-size: 9px; opacity: .7; }

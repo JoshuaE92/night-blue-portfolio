@@ -139,7 +139,7 @@
   <img src="assets/buttons/viewable-with-any-browser.gif" alt="viewable with any browser" width="88" height="31">
   <img src="assets/buttons/made-with-neocities.gif" alt="made with neocities" width="88" height="31">
 </div>
-<footer class="foot">✧ ---------- joshua estime · night blue · since 2026 ---------- ✧</footer>
+<footer class="foot">✧ ---------- joshua estime · night blue · since 2026 ---------- ✧<br><span class="foot-credit">ipod photo: Michał Sulik, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a></span></footer>
 </div><!-- /machine -->
 
 </div>
@@ -148,7 +148,10 @@
      a real iPod photo turned sideways, live player over its screen, clear buttons over the wheel.
      filled in by nowplaying.js, dragging in widgets.js ========== -->
 <div class="ipod-widget" id="ipod-widget">
-  <div class="ipw-grip" title="drag me around">⠿ now playing ~ drag me</div>
+  <div class="ipw-top">
+    <div class="ipw-grip" title="drag me around">⠿ now playing ~ drag</div>
+    <label class="ip-vol"><span aria-hidden="true">◂)</span><input type="range" id="np-vol" min="0" max="1" step="0.05" value="0.5" aria-label="volume"></label>
+  </div>
   <div class="player ipod ipod-side" id="now-playing">
     <img class="ipod-shell" src="assets/ipod/ipod-classic-silver-side.png" alt="">
     <div class="ipod-screen">
@@ -168,16 +171,12 @@
       <div class="ip-foot"><span id="np-time">-:--</span><span id="np-count">1/1</span></div>
     </div>
     <!-- click wheel: invisible buttons over the photo's printed labels -->
+    <p class="np-credit" id="np-credit" hidden>30s preview via <a id="np-apple" target="_blank" rel="noopener">Apple Music</a></p>
     <button type="button" class="ipw ipw-menu" aria-label="open this song on Spotify"></button>
     <button type="button" class="ipw ipw-prev" data-step="-1" aria-label="previous song"></button>
     <button type="button" class="ipw ipw-next" data-step="1" aria-label="next song"></button>
     <button type="button" class="ipw ipw-play" id="np-play" aria-label="play a 30 second preview" aria-pressed="false">▶</button>
     <button type="button" class="ipw ipw-center" aria-label="play or pause"></button>
-  </div>
-  <div class="ip-extras">
-    <label class="ip-vol"><span aria-hidden="true">◂)</span><input type="range" id="np-vol" min="0" max="1" step="0.05" value="0.5" aria-label="volume"></label>
-    <p class="np-credit" id="np-credit" hidden>30s preview via <a id="np-apple" target="_blank" rel="noopener">Apple Music</a></p>
-    <p class="ip-photo-credit">ipod photo: Michał Sulik, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a></p>
   </div>
 </div>
 <script src="nowplaying.js"></script>

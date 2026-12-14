@@ -53,5 +53,6 @@
 - `assets/films/*`: film posters from Joshua's public Letterboxd feed (letterboxd.com/jooooshe), shown as a "recently watched" shelf linking back to Letterboxd. Refresh with `python3 tools/letterboxd.py`.
 
 ## Stickers
+- `assets/stickers/guitar-cat.webp`: kitten playing guitar, cut out (AI background removal + hand cleanup) from the video in a Pinterest pin (pinterest.com/pin/137078382402953119), fan sticker.
 - `assets/stickers/squirtle.webp`: Squirtle (© Nintendo / Game Freak / The Pokémon Company), animated, cut out frame by frame from the video in a Pinterest pin (pinterest.com/pin/710865122479787999), fan sticker.
 - `assets/stickers/soul-sun.gif` / `.png`: the sun from Soul Eater (© Atsushi Ohkubo / Square Enix, BONES), cut out from a GIF Joshua supplied, fan sticker.
