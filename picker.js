@@ -55,6 +55,31 @@ function placeMoon(spot) {
   }
 }
 
+/* ---------- cat helpers ---------- */
+let catPic = A + 'cat/cat-now-tint.png';
+
+function placeCat(spot) {
+  // clear whatever the last spot added
+  document.querySelectorAll('.cat-corner, .cat-side, .cat-perch').forEach(el => el.remove());
+  const aboutBox = document.querySelector('.cat-box');   // only exists on about.html
+  if (aboutBox) aboutBox.style.display = spot.includes('about') ? '' : 'none';
+
+  const img = () => Object.assign(document.createElement('img'), { className: 'cat-img', src: catPic, alt: 'my cat' });
+  if (spot === 'corner' || spot === 'about+corner') {
+    const el = img(); el.classList.add('cat-corner'); document.body.append(el);
+  }
+  if (spot === 'perch') {
+    const el = img(); el.classList.add('cat-perch'); document.querySelector('.frame').prepend(el);
+  }
+  if (spot === 'sidebar') {
+    const box = document.createElement('div');
+    box.className = 'box cat-side';
+    box.innerHTML = `<div class="bar">✧ My cat</div><div class="inner"></div>`;
+    box.querySelector('.inner').append(img(), 'say hi ~');
+    document.querySelector('.cols aside').append(box);   // bottom of the left column
+  }
+}
+
 /* ---------- the slots ----------
    default = what the HTML/CSS already has baked in (your current picks).
    locked for now (not in the picker): background = hubble starfield */
@@ -124,6 +149,19 @@ const SLOTS = {
     targets: '.cd',
     options: list('cd', ['cd-silver-rainbow-01.png', 'cd-grayscale-flat-03.png']),
     apply(src) { setImgs('.cd', src); },
+  },
+  'cat pic': {
+    targets: '.cat-img',
+    options: list('cat', ['cat-now-tint.png', 'cat-kitten-tint.png', 'cat2-closeup-tint.png', 'cat-now.jpg', 'cat-kitten.jpg', 'cat2-closeup.jpg']),
+    name: v => ({ 'cat-now': 'cat 1 face', 'cat-kitten': 'cat 1 kitten', 'cat2-closeup': 'cat 2 close-up' })[label(v).replace(/-tint\.png|\.jpg/, '')] + (v.includes('tint') ? ' (blue)' : ' (real color)'),
+    apply(src) { catPic = src; document.querySelectorAll('.cat-img').forEach(i => i.src = src); },
+  },
+  'cat spot': {
+    targets: '.cat-box, .cat-img, .cat-side',
+    options: ['about', 'corner', 'sidebar', 'perch', 'about+corner'],
+    name: v => ({ about: 'about page box (current)', corner: 'little pic, screen corner', sidebar: 'sidebar box, every page',
+                  perch: 'perched on frame corner', 'about+corner': 'about box + corner pic' })[v],
+    apply: placeCat,
   },
   'list bullets': { targets: '.ico-bullet', default: A + 'img/star-bullet.png', options: ICONS, apply(src) { setImgs('.ico-bullet', src); } },
   'heading icon': { targets: '.ico-head', default: A + 'icons/sparkle-white-burst-04.gif', options: ICONS, apply(src) { setImgs('.ico-head', src); } },

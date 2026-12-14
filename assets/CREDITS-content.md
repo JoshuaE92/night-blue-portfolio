@@ -18,3 +18,16 @@
 | experience/ucf-knights-logo.png | https://commons.wikimedia.org/wiki/File:UCF_Knights_logo.svg | University of Central Florida | public domain (trademark: used only to name school) |
 | experience/asa-amstatucf-logo.png | ~/Projects/AmStat/Knightlytics/public/amstat-logo.png | AmStat UCF | org's own logo |
 | experience/asa-knightlytics-site.png | screenshot of the Knightlytics site (Joshua's build) | Joshua | own work |
+
+## About
+| File | Source | Creator | License / terms |
+|---|---|---|---|
+| cat/cat-kitten.jpg, cat/cat-now.jpg | Joshua's photos of his cat (Downloads/IMG_2925.HEIC, lp_image-preview.HEIC) | Joshua | own work |
+| cat/cat2-closeup.jpg | Joshua's photo of his other cat (Downloads/IMG_7694.PNG, cropped below the lock-screen clock) | Joshua | own work |
+
+## Music player (loaded live, nothing stored in the site)
+| What | Source | Terms |
+|---|---|---|
+| song list | ListenBrainz API (user JoshuaEEE) | listens are public CC0 data |
+| album covers | Spotify oEmbed thumbnail; backup: Cover Art Archive | shown as-is, tinted in CSS |
+| 30s previews | Apple iTunes Search API | played as-is, never downloaded; "30s preview via Apple Music" link shown while available |
