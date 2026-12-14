@@ -1196,3 +1196,7 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 @media (min-width: 1290px) { .ipod-widget { top: 2px; } }
 .ipod-widget .ip-extras { margin: 0; line-height: 1.15; }
 .ipod-widget .ip-vol input { height: 12px; }
+
+/* row of small screenshots under a project's main shot */
+.shot-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0; }
+.shot-row img { width: 100%; aspect-ratio: 1000 / 611; object-fit: cover; border: 1px solid #fff; display: block; }

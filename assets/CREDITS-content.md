@@ -42,3 +42,6 @@
 
 ## iPod player
 - `assets/ipod/ipod-classic-silver.png`: cut out from "IPod Classic 6th Generation 120 GB - front.jpg" by Michał Sulik, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0), via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:IPod_Classic_6th_Generation_120_GB_-_front.jpg. Changes: cropped, background removed, resized. Credited under the player on every page.
+
+## Slay the Choir
+- `assets/projects/slaythechoir/*`: README art from the team's repo (https://github.com/GridGxly/SlayTheChoir, ShellHacks 2026, Joshua's team project), resized to jpg.
