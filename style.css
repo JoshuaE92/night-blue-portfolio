@@ -80,7 +80,7 @@ img { image-rendering: pixelated; }
   position: absolute;
   top: 150px;
   left: 50%;
-  margin-left: 300px;
+  margin-left: 375px;   /* frame is 1100 wide now: keep the same amount of CD peeking out */
   width: 420px;
   z-index: -2;
   animation: spin 11s linear infinite;
@@ -95,7 +95,7 @@ img { image-rendering: pixelated; }
 
 .frame {
   position: relative;
-  width: 950px;
+  width: 1100px;   /* widened from 950 so the home middle fits two columns */
   max-width: 100%;
   margin: 0 auto;
   border: 1px solid #fff;
@@ -530,3 +530,92 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
   .cols { height: auto; }
   .cols > aside, .main { overflow: visible; }
 }
+
+/* ============================================================
+   HOME MIDDLE: two staggered columns (papiermachelover style)
+   Two columns of different widths whose boxes are different
+   heights, so nothing lines up across: the eye zigzags
+   left, right, left. align-items: start is what lets each
+   column keep its own height instead of stretching to match.
+   ============================================================ */
+.mcols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);   /* ~58% / 42% */
+  gap: 10px;
+  align-items: start;
+  padding: 12px 4px 4px;    /* room for tab labels + stickers poking out the top */
+}
+.mcol > * { margin-bottom: 18px; }
+.mcol-r { padding-top: 34px; }   /* start the right column lower = the stagger */
+
+/* ---------- tab labels: the box name sits ON the top edge ---------- */
+.box.tab { position: relative; margin-top: 12px; }
+.box.tab > .bar {
+  position: absolute; top: -12px; left: 10px;
+  border: 1px solid #fff; border-radius: 5px 5px 0 0;
+  padding: 1px 9px; font-size: 13px;
+}
+.box.tab > .inner { margin-top: 16px; }
+
+/* ---------- box skins: same colors, different texture ----------
+   (put one of these classes next to "box"; mix with "tab") */
+.skin-scan {      /* faint horizontal scanlines, like an old monitor */
+  background: repeating-linear-gradient(0deg, rgba(0,0,255,.16) 0 1px, transparent 1px 4px), var(--panel);
+}
+.skin-stars {     /* tiny-star tile under a dark layer, so text stays readable */
+  background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url(assets/bg/stars-tiny-dots-tile-04.gif);
+}
+.skin-static {    /* TV static (assets/img/static-tile.png) */
+  background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)), url(assets/img/static-tile.png);
+  image-rendering: pixelated;
+}
+.skin-invert {    /* the one white box: makes the intro pop */
+  background: rgba(235, 238, 255, .94); color: #000088; text-shadow: none;
+}
+.skin-invert a { color: #0000ff; }
+.skin-invert .inner { border-color: #000088; }
+.skin-invert h2 { color: #000088; text-shadow: 2px 2px #aab; }
+.skin-double { border: 4px double #fff; border-radius: 6px; }   /* papiermachelover's double border */
+.skin-glow {      /* blue glow rising from the bottom edge (our version of velvetblue's grass) */
+  background: linear-gradient(to top, rgba(0,0,255,.45), transparent 60px), var(--panel);
+}
+
+/* ---------- stickers: images that break out over box edges ----------
+   swap the src for your own pokémon / cat / anime pixel art.
+   pointer-events: none = they never block clicks on what's under them */
+.has-sticker { position: relative; }
+.sticker { position: absolute; z-index: 4; pointer-events: none; image-rendering: pixelated; }
+.sticker.tr { top: -22px; right: -8px; }
+.sticker.tl { top: -20px; left: -10px; }
+.sticker.br { bottom: -16px; right: -6px; }
+.sticker.bl { bottom: -14px; left: -8px; }
+
+/* sticker shelf: a gap between boxes that's just for pictures */
+.shelf {
+  border: 1px dashed rgba(255,255,255,.6); border-radius: 6px;
+  padding: 8px; text-align: center;
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: flex-end;
+}
+.shelf img { max-height: 64px; width: auto; image-rendering: pixelated; }
+.shelf .ph { width: 100%; }
+
+/* picture slots inside "things i'm into" */
+.pic-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0; }
+.pic-slot {
+  aspect-ratio: 1; border: 1px dashed #fff; display: grid; place-items: center;
+  font-size: 10px; color: #aab; text-align: center; text-shadow: none;
+}
+.pic-slot img { width: 100%; height: 100%; object-fit: cover; }
+
+/* narrow screens: the two middle columns stack */
+@media (max-width: 1000px) {
+  .mcols { grid-template-columns: minmax(0, 1fr); }
+  .mcol-r { padding-top: 0; }
+}
+
+/* fixes for the narrower right column */
+.mcol .cat-pics { gap: 5px; }
+.mcol .cat-pics figure { flex: 1 1 0; min-width: 0; }      /* 3 equal shares of the width */
+.mcol .cat-pics img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.main { overflow-x: hidden; }   /* stickers poking past an edge never cause a sideways scrollbar */
+.mcol-r .sticker.tr { right: -2px; }

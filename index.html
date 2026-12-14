@@ -69,93 +69,124 @@
 
 <!-- ========== MIDDLE: the only part that changes per page ========== -->
 <main class="main">
-  <!-- 1. INTRO: who i am in one line + where to find my stuff (the first thing a recruiter sees) -->
-  <div class="box">
-    <div class="inner">
-      <h2>「 Welcome to my site! 」<img class="ico-head" src="assets/icons/sparkle-white-burst-04.gif" alt=""></h2>
-      <p class="lede">hi, i'm Joshua ~ CS + math @ UCF. i build AI agents and full-stack apps, and right now i'm an applied technology intern at BNY.</p>
-      <p class="quick-links links"><a href="resume.html">» resume</a><a href="https://github.com/JoshuaE92">» github</a><a href="https://linkedin.com/in/joshua-estime">» linkedin</a><a href="mailto:josh.n.estime@gmail.com">» email</a></p>
-    </div>
-  </div>
+<!-- two staggered columns: left = who i am + my work, right = the fun stuff.
+     "tab" = label sits on the box edge · "skin-*" = the box's texture · "sticker" = image poking over an edge -->
+<div class="mcols">
 
-  <!-- 2. ABOUT ME (the "about" tab scrolls here) -->
-  <div class="box" id="about">
-    <div class="bar">✧ About me</div>
-    <div class="inner">
-      <div class="feat">
-        <div class="photo-slot">photo<br>coming soon<br>✧</div>
-        <div>
-          <p>i'm a computer science student at the University of Central Florida with a minor in math, graduating May 2028.</p>
-          <p>i like building things that use AI in a real way: agents that dig through telemetry, games where the NPCs remember you, research on what happens inside transformers when they keep learning.</p>
-          <p class="ph">placeholder bio · rewrite in your own words</p>
+  <!-- ===== LEFT column ===== -->
+  <div class="mcol mcol-l">
+    <!-- 1. INTRO: the one white box, so it's the first thing you see -->
+    <div class="box skin-invert has-sticker">
+      <img class="sticker tr" src="assets/stickers/sparkle.gif" alt="" width="34">
+      <div class="inner">
+        <h2>「 Welcome to my site! 」</h2>
+        <p class="lede">hi, i'm Joshua ~ CS + math @ UCF. i build AI agents and full-stack apps, and right now i'm an applied technology intern at BNY.</p>
+        <p class="quick-links links"><a href="resume.html">» resume</a><a href="https://github.com/JoshuaE92">» github</a><a href="https://linkedin.com/in/joshua-estime">» linkedin</a><a href="mailto:josh.n.estime@gmail.com">» email</a></p>
+      </div>
+    </div>
+
+    <!-- 2. ABOUT ME (the "about" tab scrolls here) -->
+    <div class="box tab skin-scan" id="about">
+      <div class="bar">✧ About me</div>
+      <div class="inner">
+        <div class="feat">
+          <div class="photo-slot">photo<br>coming soon<br>✧</div>
+          <div>
+            <p>i'm a computer science student at the University of Central Florida with a minor in math, graduating May 2028.</p>
+            <p>i like building things that use AI in a real way: agents that dig through telemetry, games where the NPCs remember you, research on what happens inside transformers when they keep learning.</p>
+            <p class="ph">placeholder bio · rewrite in your own words</p>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="box cat-box">
-    <div class="bar">✧ My cats</div>
-    <div class="inner">
-      <div class="cat-pics">
-        <figure><img src="assets/cat/cat-kitten-tint.png" alt="my cat as a kitten, walking across my desk"><figcaption>then ~ desk inspector</figcaption></figure>
-        <figure><img src="assets/cat/cat-now-tint.png" alt="close-up of my cat's face"><figcaption>now ~ also my github pfp</figcaption></figure>
-        <figure><img src="assets/cat/cat2-closeup-tint.png" alt="close-up of my other cat's nose and whiskers"><figcaption>and the other one ~ up close</figcaption></figure>
-      </div>
-      <p class="ph">add your cats' names + a line about each</p>
-    </div>
-  </div>
-
-  <div class="box">
-    <div class="bar">✧ Things i'm into</div>
-    <div class="inner">
-      <ul class="plist">
-        <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">music <span class="small">~ see what i'm playing in now_playing.exe →</span></li>
-        <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">anime</li>
-        <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">pokémon</li>
-      </ul>
-      <p class="ph">add a line or two about each</p>
-    </div>
-  </div>
-
-  <!-- 3. FEATURED PROJECTS: what it does, why it's interesting, stack, links -->
-  <div class="box" id="work">
-    <div class="bar">✧ Featured projects</div>
-    <div class="inner">
-      <div class="feat">
-        <img src="assets/projects/paypals/paypals-01-tint.png" alt="Pay Pals title screen">
-        <div>
-          <b>Pay Pals</b> <span class="small">~ won Capital One Best Financial Hack, SwampHacks 2026</span>
-          <p class="small">a social prediction game where friends bet on each other's AI-generated financial goals.</p>
-          <span class="tag">typescript</span><span class="tag">react</span><span class="tag">three.js</span><span class="tag">fastapi</span><span class="tag">mongodb</span>
-          <p class="small links"><a href="https://devpost.com/software/project-c1nomzfei7a0">» devpost</a><a href="https://github.com/GridGxly/PayPals">» github</a><a href="https://pay-pals.up.railway.app/">» live</a></p>
+    <!-- 3. FEATURED PROJECTS -->
+    <div class="box tab skin-double has-sticker" id="work">
+      <div class="bar">✧ Featured projects</div>
+      <img class="sticker br" src="assets/stickers/cd.gif" alt="" width="40">
+      <div class="inner">
+        <div class="feat">
+          <img src="assets/projects/paypals/paypals-01-tint.png" alt="Pay Pals title screen">
+          <div>
+            <b>Pay Pals</b> <span class="small">~ won Capital One Best Financial Hack, SwampHacks 2026</span>
+            <p class="small">a social prediction game where friends bet on each other's AI-generated financial goals.</p>
+            <span class="tag">typescript</span><span class="tag">react</span><span class="tag">three.js</span><span class="tag">fastapi</span><span class="tag">mongodb</span>
+            <p class="small links"><a href="https://devpost.com/software/project-c1nomzfei7a0">» devpost</a><a href="https://github.com/GridGxly/PayPals">» github</a><a href="https://pay-pals.up.railway.app/">» live</a></p>
+          </div>
         </div>
-      </div>
-      <hr class="dots">
-      <div class="feat">
-        <img src="assets/projects/troygpt/troygpt-02-briefing-tint.png" alt="TroyGPT briefing scene">
-        <div>
-          <b>TroyGPT</b> <span class="small">~ AI persuasion game</span>
-          <p class="small">talk your way past the guards of Troy. the guards are LLM-driven NPCs with memory in Postgres, so they remember you across days and grow more suspicious.</p>
-          <span class="tag">python</span><span class="tag">fastapi</span><span class="tag">postgresql</span><span class="tag">groq</span>
-          <p class="small links"><a href="https://troygpt.onrender.com">» play it live</a><a href="https://github.com/JoshuaE92/TroyGPT">» github</a></p>
+        <hr class="dots">
+        <div class="feat">
+          <img src="assets/projects/troygpt/troygpt-02-briefing-tint.png" alt="TroyGPT briefing scene">
+          <div>
+            <b>TroyGPT</b> <span class="small">~ AI persuasion game</span>
+            <p class="small">talk your way past the guards of Troy. the guards are LLM-driven NPCs with memory in Postgres, so they remember you across days and grow more suspicious.</p>
+            <span class="tag">python</span><span class="tag">fastapi</span><span class="tag">postgresql</span><span class="tag">groq</span>
+            <p class="small links"><a href="https://troygpt.onrender.com">» play it live</a><a href="https://github.com/JoshuaE92/TroyGPT">» github</a></p>
+          </div>
         </div>
+        <p class="small"><a href="projects.html">» all projects + details</a></p>
       </div>
-      <p class="small"><a href="projects.html">» all projects + details</a></p>
     </div>
   </div>
 
-  <!-- 4. EXPERIENCE SNAPSHOT: one line each, full details on experience.html -->
-  <div class="box">
-    <div class="bar">✧ Where i've been</div>
-    <div class="inner">
-      <ul class="plist">
-        <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><b>BNY</b> ~ applied technology intern <span class="when">jan 2026 – present</span><br><span class="small">AI ops agents on live telemetry, then 3-region cloud architecture</span></li>
-        <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><b>UCF</b> ~ undergrad research assistant <span class="when">may 2026 – present</span><br><span class="small">topology-based visualizations of how LLM layers change during continual fine-tuning</span></li>
-        <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><b>ASA @ UCF</b> ~ datathon director <span class="when">aug 2026 – present</span><br><span class="small">building the site for Knightlytics, UCF's first datathon</span></li>
-      </ul>
-      <p class="small"><a href="experience.html">» full experience</a></p>
+  <!-- ===== RIGHT column (starts lower = the stagger) ===== -->
+  <div class="mcol mcol-r">
+    <!-- cats: TV static skin + moon-cat sticker on the corner -->
+    <div class="box tab skin-static cat-box has-sticker">
+      <div class="bar">✧ My cats</div>
+      <img class="sticker tr" src="assets/stickers/moon-cat.gif" alt="" width="52">
+      <div class="inner">
+        <div class="cat-pics">
+          <figure><img src="assets/cat/cat-kitten-tint.png" alt="my cat as a kitten, walking across my desk"><figcaption>then</figcaption></figure>
+          <figure><img src="assets/cat/cat-now-tint.png" alt="close-up of my cat's face"><figcaption>now</figcaption></figure>
+          <figure><img src="assets/cat/cat2-closeup-tint.png" alt="close-up of my other cat's nose and whiskers"><figcaption>the other one</figcaption></figure>
+        </div>
+        <p class="ph">add your cats' names + a line about each</p>
+      </div>
+    </div>
+
+    <!-- things i'm into: starfield skin + 3 picture slots for your own images -->
+    <div class="box tab skin-stars">
+      <div class="bar">✧ Things i'm into</div>
+      <div class="inner">
+        <!-- swap a slot's text for <img src="assets/stickers/your-pic.png" alt="..."> -->
+        <div class="pic-slots">
+          <div class="pic-slot">pokémon<br>pic</div>
+          <div class="pic-slot">anime<br>pic</div>
+          <div class="pic-slot">album<br>cover</div>
+        </div>
+        <ul class="plist">
+          <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">music <span class="small">~ see now_playing.exe →</span></li>
+          <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">anime</li>
+          <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt="">pokémon</li>
+        </ul>
+        <p class="ph">add a line or two about each</p>
+      </div>
+    </div>
+
+    <!-- sticker shelf: no box, just pictures. replace these with pokémon / cat pixel art -->
+    <div class="shelf">
+      <img src="assets/stickers/star.gif" alt="">
+      <img src="assets/cat/cat-now-tint.png" alt="my cat" style="max-height:56px;border:1px solid #fff">
+      <img src="assets/stickers/sparkle.gif" alt="">
+      <p class="ph">sticker shelf · drop pixel art in assets/stickers/</p>
+    </div>
+
+    <!-- where i've been: glow skin -->
+    <div class="box tab skin-glow">
+      <div class="bar">✧ Where i've been</div>
+      <div class="inner">
+        <ul class="plist">
+          <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><b>BNY</b> ~ applied tech intern <span class="when">jan 2026 – now</span><br><span class="small">AI ops agents, then 3-region cloud architecture</span></li>
+          <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><b>UCF</b> ~ undergrad researcher <span class="when">may 2026 – now</span><br><span class="small">topology visualizations of LLM layers during fine-tuning</span></li>
+          <li><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""><b>ASA @ UCF</b> ~ datathon director <span class="when">aug 2026 – now</span><br><span class="small">building the Knightlytics datathon site</span></li>
+        </ul>
+        <p class="small"><a href="experience.html">» full experience</a></p>
+      </div>
     </div>
   </div>
+
+</div>
 </main>
 
 <!-- ========== RIGHT: widgets (same on every page) ========== -->
@@ -198,6 +229,7 @@
   <div class="box">
     <div class="bar">✧ Update log</div>
     <div class="inner log">
+      <div>12.13.26 ~ home split into two columns, box textures + stickers</div>
       <div>12.13.26 ~ home + about merged, music player added</div>
       <div>12.12.26 ~ real projects + experience added</div>
       <div>12.12.26 ~ site preview up</div>
