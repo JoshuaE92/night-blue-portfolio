@@ -51,3 +51,6 @@
 
 ## Recently watched
 - `assets/films/*`: film posters from Joshua's public Letterboxd feed (letterboxd.com/jooooshe), shown as a "recently watched" shelf linking back to Letterboxd. Refresh with `python3 tools/letterboxd.py`.
+
+## Stickers
+- `assets/stickers/soul-sun.gif` / `.png`: the sun from Soul Eater (© Atsushi Ohkubo / Square Enix, BONES), cut out from a GIF Joshua supplied, fan sticker.

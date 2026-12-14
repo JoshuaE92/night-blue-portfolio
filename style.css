@@ -1208,3 +1208,7 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .film:hover img { border-color: #ff0; }
 .film-stars { display: block; font-size: 10px; color: #8fd0ff; letter-spacing: 1px; text-shadow: none; min-height: 1.2em; }
 .films-more { text-align: right; margin: 4px 0 0; }
+
+/* cut-out sticker on the shelf (white outline baked into the image) */
+.shelf-sticker { width: 120px; height: auto; transform: rotate(-6deg); filter: drop-shadow(2px 3px 0 rgba(0,0,0,.6)); }
+.shelf-sticker:hover { transform: rotate(4deg) scale(1.05); }
