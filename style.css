@@ -1212,3 +1212,5 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 /* cut-out sticker on the shelf (white outline baked into the image) */
 .shelf-sticker { width: 120px; height: auto; transform: rotate(-6deg); filter: drop-shadow(2px 3px 0 rgba(0,0,0,.6)); }
 .shelf-sticker:hover { transform: rotate(4deg) scale(1.05); }
+.shelf-sticker.sticker-r { width: 95px; transform: rotate(7deg); }
+.shelf-sticker.sticker-r:hover { transform: rotate(-3deg) scale(1.05); }
