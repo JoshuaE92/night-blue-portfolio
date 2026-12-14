@@ -39,3 +39,6 @@
 | assets/eva/eoe-original.webp | The End of Evangelion ending artwork (as provided by Joshua) | The End of Evangelion (1997) | © khara / GAINAX. Fan use; credited on the page |
 | assets/eva/head.png | the giant head cut out of that artwork (Shinji + rocks painted out, bottom faded) | made from the file above | same as above |
 | assets/bg/eoe-sky.jpg | starfield generated to match that scene's sky colors | tools/make_eoe_sky.py | own work |
+
+## iPod player
+- `assets/ipod/ipod-classic-silver.png`: cut out from "IPod Classic 6th Generation 120 GB - front.jpg" by Michał Sulik, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0), via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:IPod_Classic_6th_Generation_120_GB_-_front.jpg. Changes: cropped, background removed, resized. Credited under the player on every page.

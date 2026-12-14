@@ -49,3 +49,10 @@ document.querySelectorAll('.viewer').forEach(v => {
   v.querySelector('.v-screen').onclick = () => show(i + 1);   // clicking the picture also goes forward
   show(0);
 });
+
+/* ---------- iPod wheel extras: centre button = play/pause, MENU = open the song ---------- */
+document.querySelector('.ipw-center')?.addEventListener('click', () => document.getElementById('np-play').click());
+document.querySelector('.ipw-menu')?.addEventListener('click', () => {
+  const a = document.getElementById('np-track');
+  if (a.href) window.open(a.href, '_blank', 'noopener');
+});

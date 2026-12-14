@@ -138,40 +138,37 @@
 
 <!-- ========== RIGHT: widgets (same on every page) ========== -->
 <aside class="side">
-  <!-- now_playing.exe: music widget (look from papiermachelover's player). filled in by nowplaying.js -->
-  <div class="player" id="now-playing">
-    <div class="win-bar">
-      <span><img class="ico ico-music" src="assets/icons/music-note-08.gif" alt="">now_playing.exe</span>
-      <span class="win-btns" aria-hidden="true"><i>▁</i><i>□</i><i>×</i></span>
-    </div>
-    <div class="player-body">
-      <div class="player-top">
+  <!-- now playing: a real iPod photo (assets/ipod) with the live player laid over its screen.
+       the clear buttons sit on top of the click wheel. filled in by nowplaying.js -->
+  <div class="player ipod" id="now-playing">
+    <img class="ipod-shell" src="assets/ipod/ipod-classic-silver.png" alt="">
+    <div class="ipod-screen">
+      <div class="ip-head"><span class="ip-state" aria-hidden="true"></span><span>Now Playing</span><i class="ip-batt" aria-hidden="true"></i></div>
+      <div class="ip-body">
         <div class="cover">
           <img id="np-cover" alt="album cover" hidden>
           <img id="np-cd" src="assets/cd/cd-silver-rainbow-01.png" alt="">
         </div>
         <div class="player-info">
-          <p id="np-label">♫ loading...</p>
           <a id="np-track" target="_blank" rel="noopener">song title</a>
           <p id="np-artist">artist</p>
+          <p id="np-label">♫ loading...</p>
         </div>
       </div>
-      <div class="player-ctrl">
-        <button type="button" data-step="-1" aria-label="previous song">◀◀</button>
-        <button type="button" id="np-play" aria-label="play a 30 second preview" aria-pressed="false">▶</button>
-        <button type="button" data-step="1" aria-label="next song">▶▶</button>
-        <span class="np-meta"><span id="np-count">1/1</span> · <span id="np-time">-:--</span></span>
-      </div>
-      <div class="player-slider">
-        <span aria-hidden="true">♪</span>
-        <input type="range" id="np-seek" min="0" max="30" step="0.1" value="0" aria-label="song position" disabled>
-      </div>
-      <div class="player-slider">
-        <span aria-hidden="true">◂)</span>
-        <input type="range" id="np-vol" min="0" max="1" step="0.05" value="0.5" aria-label="volume">
-      </div>
-      <p class="np-credit" id="np-credit" hidden>30s preview via <a id="np-apple" target="_blank" rel="noopener">Apple Music</a></p>
+      <input type="range" id="np-seek" min="0" max="30" step="0.1" value="0" aria-label="song position" disabled>
+      <div class="ip-foot"><span id="np-time">-:--</span><span id="np-count">1/1</span></div>
     </div>
+    <!-- click wheel: invisible buttons over the photo's printed labels -->
+    <button type="button" class="ipw ipw-menu" aria-label="open this song on Spotify"></button>
+    <button type="button" class="ipw ipw-prev" data-step="-1" aria-label="previous song"></button>
+    <button type="button" class="ipw ipw-next" data-step="1" aria-label="next song"></button>
+    <button type="button" class="ipw ipw-play" id="np-play" aria-label="play a 30 second preview" aria-pressed="false">▶</button>
+    <button type="button" class="ipw ipw-center" aria-label="play or pause"></button>
+  </div>
+  <div class="ip-extras">
+    <label class="ip-vol"><span aria-hidden="true">◂)</span><input type="range" id="np-vol" min="0" max="1" step="0.05" value="0.5" aria-label="volume"></label>
+    <p class="np-credit" id="np-credit" hidden>30s preview via <a id="np-apple" target="_blank" rel="noopener">Apple Music</a></p>
+    <p class="ip-photo-credit">ipod photo: Michał Sulik, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a></p>
   </div>
   <div class="box">
     <div class="bar"><span class="jp" lang="ja">更新履歴</span>✧ Update log</div>
