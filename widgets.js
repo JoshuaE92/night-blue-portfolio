@@ -26,3 +26,26 @@ if (moonBox) {
   moonBox.querySelector('.mp-lit').textContent = lit + '% lit';
   moonBox.querySelector('.mp-next').textContent = toFull === 0 ? 'full moon tonight!' : `full moon in ${toFull} day${toFull === 1 ? '' : 's'}`;
 }
+
+/* ---------- photo album: one screen, ◀ ▶ step through the slides ----------
+   only the slide with .is-on shows. video slides play only while they're on screen
+   (muted + playsinline is what lets browsers autoplay them) */
+document.querySelectorAll('.viewer').forEach(v => {
+  const slides = [...v.querySelectorAll('.v-slide')];
+  const cap = v.querySelector('.v-cap'), count = v.querySelector('.v-count');
+  let i = 0;
+  function show(n) {
+    i = (n + slides.length) % slides.length;          // wrap around both ways
+    slides.forEach((s, k) => {
+      s.classList.toggle('is-on', k === i);
+      const vid = s.querySelector('video');
+      if (vid) { if (k === i) vid.play().catch(() => {}); else vid.pause(); }
+    });
+    cap.textContent = slides[i].dataset.cap || '';
+    count.textContent = (i + 1) + '/' + slides.length;
+  }
+  v.querySelector('.v-prev').onclick = () => show(i - 1);
+  v.querySelector('.v-next').onclick = () => show(i + 1);
+  v.querySelector('.v-screen').onclick = () => show(i + 1);   // clicking the picture also goes forward
+  show(0);
+});

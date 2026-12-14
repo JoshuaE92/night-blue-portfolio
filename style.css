@@ -892,3 +892,130 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
 .me-wide { margin: 10px 0 0; }
 .me-wide img { display: block; width: 100%; height: auto; border: 1px solid #fff; }
 .me-wide figcaption { font-size: 11px; text-align: center; margin-top: 4px; }
+
+/* ============================================================
+   CASINGS
+   each box = a piece of hardware: shell (::before) -> recessed
+   bezel -> lit screen (.inner). light comes from the top-left.
+   ::after carries the small details: screws + one LED.
+     console = navy steel, cut corners (NERV / Gundam cockpit)
+     navi    = pale blue-white plastic, rounded (Lain's NAVI, old Macs)
+     mix     = console everywhere, navi for the personal boxes
+   ============================================================ */
+body[data-casing] .cols .box {
+  position: relative; isolation: isolate;   /* the shell's z-index:-1 stays inside the box */
+  border: 0; background: transparent; box-shadow: none; border-radius: 0;
+  padding: 7px 9px 17px;                    /* thick bottom edge, like a monitor chin */
+  margin-bottom: 10px;
+}
+body[data-casing] .cols .box.tab { margin-top: 10px; }
+body[data-casing] .cols .box::before,
+body[data-casing] .cols .box::after {
+  content: ''; position: absolute; inset: 0; width: auto; height: auto;
+  border: 0; pointer-events: none;
+}
+body[data-casing] .cols .box::before { z-index: -1; }
+body[data-casing] .cols .box::after { z-index: 2; }
+
+/* nameplate header, sitting on the casing */
+body[data-casing] .cols .box > .bar {
+  position: static; background: none; border: 0; border-radius: 0; box-shadow: none;
+  padding: 0 4px 5px 4px; margin: 0;
+  font: 14px 'VT323', monospace; letter-spacing: 2px; text-transform: uppercase;
+}
+body[data-casing] .cols .box.tab > .inner { margin-top: 0; }
+
+/* the screen, sunk into the bezel */
+body[data-casing] .cols .box > .inner {
+  background: #040918; color: #fff;
+  border: 2px solid #01030a;
+  box-shadow: inset 0 0 0 1px rgba(120, 160, 255, .22), inset 0 8px 16px rgba(0, 0, 0, .85), 0 1px 0 rgba(255, 255, 255, .18);
+}
+
+/* ---- console: navy steel ---- */
+body[data-casing] .cols .box::before {
+  background:
+    linear-gradient(#97a6d4, #97a6d4) top / 100% 1px no-repeat,                 /* lit top edge */
+    repeating-linear-gradient(90deg, #070a16 0 2px, transparent 2px 5px) left 16px bottom 5px / 42px 6px no-repeat,  /* vent slits */
+    linear-gradient(165deg, #4b5880 0%, #232b48 42%, #10152a 100%);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+body[data-casing] .cols .box::after {
+  --screw: #cdd6ee 0 1.6px, #1b2240 2.2px, transparent 3px;
+  background:
+    radial-gradient(circle at 16px 6px, var(--screw)),
+    radial-gradient(circle at calc(100% - 7px) 6px, var(--screw)),
+    radial-gradient(circle at 7px calc(100% - 6px), var(--screw)),
+    radial-gradient(circle at calc(100% - 16px) calc(100% - 6px), var(--screw)),
+    radial-gradient(circle at calc(100% - 30px) calc(100% - 6px), #8fd0ff 0 1.8px, rgba(90, 170, 255, .45) 2.6px, transparent 5px);   /* LED */
+  animation: led 3s steps(1) infinite;
+}
+body[data-casing] .cols .box > .bar { color: #dfe8ff; text-shadow: 0 1px 0 #000; }
+@keyframes led { 0%, 92% { opacity: 1; } 93%, 100% { opacity: .55; } }
+
+/* ---- navi: pale blue-white plastic ---- */
+body[data-casing="navi"] .cols .box::before,
+body[data-casing="mix"] .cols .box.cat-box::before,
+body[data-casing="mix"] .cols .box.skin-stars::before {
+  clip-path: none; border-radius: 12px 12px 14px 14px;
+  background:
+    radial-gradient(circle, #6f7fa3 0 1px, transparent 1.6px) left 14px bottom 4px / 5px 4px,   /* speaker grille */
+    linear-gradient(170deg, #f4f7fd 0%, #cdd7ea 55%, #a7b6d4 100%);
+  background-repeat: repeat-x, no-repeat;
+  background-size: 5px 4px, auto;
+  box-shadow: inset 2px 2px 0 #fff, inset -2px -3px 0 #7d8eb3, 0 3px 0 rgba(0, 0, 0, .45);
+}
+body[data-casing="mix"] .cols .box.cat-box::before,
+body[data-casing="mix"] .cols .box.skin-stars::before,
+body[data-casing="navi"] .cols .box::before {
+  background-size: 40px 8px, auto; background-position: left 14px bottom 4px, 0 0;
+}
+body[data-casing="navi"] .cols .box::after,
+body[data-casing="mix"] .cols .box.cat-box::after,
+body[data-casing="mix"] .cols .box.skin-stars::after {
+  background: radial-gradient(circle at calc(100% - 16px) calc(100% - 8px), #39f 0 2px, rgba(60, 150, 255, .4) 3px, transparent 5px);
+}
+body[data-casing="navi"] .cols .box > .bar,
+body[data-casing="mix"] .cols .box.cat-box > .bar,
+body[data-casing="mix"] .cols .box.skin-stars > .bar { color: #1b2a5c; text-shadow: 0 1px 0 #fff; }
+body[data-casing="navi"] .cols .box > .bar .jp,
+body[data-casing="mix"] .cols .box.cat-box > .bar .jp,
+body[data-casing="mix"] .cols .box.skin-stars > .bar .jp { color: #1b2a5c; }
+body[data-casing="navi"] .cols .box > .inner,
+body[data-casing="mix"] .cols .box.cat-box > .inner,
+body[data-casing="mix"] .cols .box.skin-stars > .inner { border-radius: 8px; border-color: #5d6d92; }
+
+@media (prefers-reduced-motion: reduce) { body[data-casing] .cols .box::after { animation: none; } }
+/* keep the hazard-stripe decal inside the nameplate instead of on top of the text */
+body[data-casing][data-screen="nerv"] .main .box > .bar { position: relative; padding-left: 20px; }
+body[data-casing][data-screen="nerv"] .main .box > .bar::before { left: 2px; top: 2px; bottom: 7px; }
+
+/* ---------- photo album: one big screen you click through ---------- */
+.viewer { margin-top: 12px; border: 2px solid #fff; background: #000; box-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+.v-screen { position: relative; aspect-ratio: 4 / 3; cursor: pointer; overflow: hidden; }
+.v-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .35s; }
+.v-slide.is-on { opacity: 1; }
+.v-slide img, .v-slide video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+.v-bar { display: flex; align-items: center; gap: 6px; padding: 4px; border-top: 2px solid #fff; background: #0a1440; }
+.v-bar button {
+  font: inherit; color: #fff; background: #000088; border: 2px outset #fff;
+  padding: 2px 10px; cursor: pointer; animation: nudge 2.4s ease-in-out infinite;
+}
+.v-bar button:active { border-style: inset; }
+.v-next { animation-delay: 1.2s !important; }
+@keyframes nudge { 0%, 80%, 100% { transform: none; } 90% { transform: scale(1.15); } }   /* "click me" */
+.v-cap { flex: 1; margin: 0; font-size: 11px; line-height: 1.3; }
+.v-count { font: 14px 'VT323', monospace; color: #9fd0ff; }
+@media (prefers-reduced-motion: reduce) { .v-slide { transition: none; } .v-bar button { animation: none; } }
+
+.pic-real { object-fit: cover; padding: 0; width: 100%; height: auto; aspect-ratio: 1; }
+.shelf .shelf-pic { max-height: 72px; image-rendering: auto; border: 1px solid #fff; transform: rotate(-4deg); }
+
+/* ---------- cat carousel: slides sideways forever, pauses on hover ---------- */
+.cat-reel { display: block; overflow: hidden; }
+.cat-reel .reel-track { display: flex; gap: 6px; width: max-content; animation: reel 40s linear infinite; }
+.cat-reel:hover .reel-track { animation-play-state: paused; }
+.mcol .cat-reel figure, .cat-reel figure { flex: none; width: 104px; }
+.mcol .cat-reel img, .cat-reel img { width: 104px; height: 104px; object-fit: cover; }
+@keyframes reel { to { transform: translateX(calc(-50% - 3px)); } }   /* -3px = half the gap, keeps the loop seamless */
+@media (prefers-reduced-motion: reduce) { .cat-reel { overflow-x: auto; } .cat-reel .reel-track { animation: none; } }

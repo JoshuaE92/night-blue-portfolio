@@ -6,7 +6,7 @@
 <title>Joshua Estime ~ night blue</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-screen="nerv">
+<body data-screen="nerv" data-casing="mix">
 
 <img class="moon" src="assets/decor/crescent-moon-face-silver.gif" alt="">
 <div class="cd-wrap"><img class="cd" src="assets/cd/cd-silver-rainbow-01.png" alt=""></div>
@@ -104,10 +104,28 @@
             <p class="ph">placeholder bio · rewrite in your own words</p>
           </div>
         </div>
-        <figure class="me-wide">
-          <img src="assets/me/knighthacks.jpg" alt="Joshua holding the Knight Hacks mascot at Lake Eola">
-          <figcaption>me + the knight hacks mascot ~ lake eola</figcaption>
-        </figure>
+        <!-- photo album: one big screen, click ◀ ▶ to go through it (widgets.js).
+             slides can be <img> or a muted looping <video>. data-cap is the caption -->
+        <div class="viewer" aria-label="photo album">
+          <div class="v-screen">
+            <figure class="v-slide is-on" data-cap="the crew @ shellhacks (FIU). all four of us fit in the tv, barely.">
+              <img src="assets/album/shellhacks-crew.jpg" alt="the crew in the ShellHacks TV photo frame"></figure>
+            <figure class="v-slide" data-cap="3am at shellhacks. laptops out, snacks gone, still building.">
+              <img src="assets/album/shellhacks-3am.jpg" alt="hacking with friends at ShellHacks"></figure>
+            <figure class="v-slide" data-cap="game night: ucf basketball @ addition financial arena. it got loud.">
+              <video src="assets/album/clips/game-night-1.mp4" muted loop playsinline preload="metadata" aria-label="video clip of the crowd at a UCF basketball game"></video></figure>
+            <figure class="v-slide" data-cap="still game night. the crowd did not calm down.">
+              <video src="assets/album/clips/game-night-2.mp4" muted loop playsinline preload="metadata" aria-label="video clip of the crowd cheering at the game"></video></figure>
+            <figure class="v-slide" data-cap="walking the hall. caption coming soon.">
+              <video src="assets/album/clips/the-hall.mp4" muted loop playsinline preload="metadata" aria-label="video clip walking through a crowded event hall"></video></figure>
+          </div>
+          <div class="v-bar">
+            <button class="v-prev" type="button" aria-label="previous">◀</button>
+            <p class="v-cap"></p>
+            <span class="v-count"></span>
+            <button class="v-next" type="button" aria-label="next">▶</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -147,10 +165,27 @@
       <div class="bar"><span class="jp" lang="ja">猫</span>✧ My cats</div>
       <img class="sticker tr" src="assets/stickers/moon-cat.gif" alt="" width="52">
       <div class="inner">
-        <div class="cat-pics">
-          <figure><img src="assets/cat/cat-kitten.jpg" alt="my cat as a kitten, walking across my desk"><figcaption>then</figcaption></figure>
-          <figure><img src="assets/cat/cat-now.jpg" alt="close-up of my cat's face"><figcaption>now</figcaption></figure>
-          <figure><img src="assets/cat/cat2-closeup.jpg" alt="close-up of my other cat's nose and whiskers"><figcaption>the other one</figcaption></figure>
+        <!-- cat carousel: the set is listed twice so the slide can loop without a jump
+             (the track moves left by exactly half its width, then starts over) -->
+        <div class="cat-pics cat-reel">
+          <div class="reel-track">
+            <figure><img src="assets/cat/cat-kitten.jpg" alt="my cat as a kitten, walking across my desk"><figcaption>then</figcaption></figure>
+            <figure><img src="assets/cat/cat-now.jpg" alt="close-up of my cat's face"><figcaption>now</figcaption></figure>
+            <figure><img src="assets/cat/cat2-closeup.jpg" alt="close-up of my other cat's nose and whiskers"><figcaption>the other one</figcaption></figure>
+            <figure><img src="assets/cat/cat-sombrero.jpg" alt="cat wearing a small sombrero"><figcaption>special guest</figcaption></figure>
+            <figure><img src="assets/cat/cat-blep.jpg" alt="cat sticking its tongue out"><figcaption>blep</figcaption></figure>
+            <figure><img src="assets/cat/cat-drip.jpg" alt="cat wearing a silver chain"><figcaption>drip check</figcaption></figure>
+            <figure><img src="assets/cat/cat-sitting.jpg" alt="grey and white cat sitting and looking up"><figcaption>posing</figcaption></figure>
+            <figure><img src="assets/cat/cat-orange.jpg" alt="orange kitten looking into the camera"><figcaption>tiny orange one</figcaption></figure>
+            <figure aria-hidden="true"><img src="assets/cat/cat-kitten.jpg" alt=""><figcaption>then</figcaption></figure>
+            <figure aria-hidden="true"><img src="assets/cat/cat-now.jpg" alt=""><figcaption>now</figcaption></figure>
+            <figure aria-hidden="true"><img src="assets/cat/cat2-closeup.jpg" alt=""><figcaption>the other one</figcaption></figure>
+            <figure aria-hidden="true"><img src="assets/cat/cat-sombrero.jpg" alt=""><figcaption>special guest</figcaption></figure>
+            <figure aria-hidden="true"><img src="assets/cat/cat-blep.jpg" alt=""><figcaption>blep</figcaption></figure>
+            <figure aria-hidden="true"><img src="assets/cat/cat-drip.jpg" alt=""><figcaption>drip check</figcaption></figure>
+            <figure aria-hidden="true"><img src="assets/cat/cat-sitting.jpg" alt=""><figcaption>posing</figcaption></figure>
+            <figure aria-hidden="true"><img src="assets/cat/cat-orange.jpg" alt=""><figcaption>tiny orange one</figcaption></figure>
+          </div>
         </div>
         <p class="ph">add your cats' names + a line about each</p>
       </div>
@@ -163,7 +198,7 @@
         <!-- swap a slot's text for <img src="assets/stickers/your-pic.png" alt="..."> -->
         <div class="pic-slots">
           <div class="pic-slot">pokémon<br>pic</div>
-          <div class="pic-slot">anime<br>pic</div>
+          <img class="pic-slot pic-real" src="assets/album/anime-c-book.jpg" alt="anime girl holding The C Programming Language">
           <div class="pic-slot">album<br>cover</div>
         </div>
         <ul class="plist">
@@ -178,7 +213,7 @@
     <!-- sticker shelf: no box, just pictures. replace these with pokémon / cat pixel art -->
     <div class="shelf">
       <img src="assets/stickers/star.gif" alt="">
-      <img src="assets/cat/cat-now.jpg" alt="my cat" style="max-height:56px;border:1px solid #fff">
+      <img class="shelf-pic" src="assets/album/anime-python-book.jpg" alt="anime girl holding a Python programming book">
       <img src="assets/stickers/sparkle.gif" alt="">
       <p class="ph">sticker shelf · drop pixel art in assets/stickers/</p>
     </div>
