@@ -56,3 +56,44 @@ document.querySelector('.ipw-menu')?.addEventListener('click', () => {
   const a = document.getElementById('np-track');
   if (a.href) window.open(a.href, '_blank', 'noopener');
 });
+
+/* ---------- drag the iPod widget by its grip (wide screens only) ----------
+   pointer events cover mouse + touch + pen in one API. setPointerCapture keeps
+   the drag going even if the cursor slips off the grip. the spot is saved in
+   localStorage so it stays where you left it on every page. */
+(() => {
+  const w = document.getElementById('ipod-widget'), grip = w?.querySelector('.ipw-grip');
+  if (!w || !grip) return;
+  const wide = matchMedia('(min-width: 1290px)');
+  const KEY = 'nightblue-ipod-pos';
+  function place(x, y) {
+    // keep it on the page
+    x = Math.max(0, Math.min(x, document.documentElement.clientWidth - w.offsetWidth));
+    y = Math.max(0, y);
+    w.style.left = x + 'px'; w.style.top = y + 'px'; w.style.right = 'auto';
+  }
+  function restore() {
+    if (!wide.matches) { w.style.left = w.style.top = w.style.right = ''; return; }
+    const p = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (p) place(p.x, p.y);
+  }
+  let dx = 0, dy = 0;
+  grip.addEventListener('pointerdown', e => {
+    if (!wide.matches) return;
+    const r = w.getBoundingClientRect();
+    dx = e.clientX - r.left; dy = e.clientY - r.top;
+    grip.setPointerCapture(e.pointerId); w.classList.add('dragging');
+  });
+  grip.addEventListener('pointermove', e => {
+    if (!w.classList.contains('dragging')) return;
+    place(e.clientX - dx + scrollX, e.clientY - dy + scrollY);
+  });
+  grip.addEventListener('pointerup', () => {
+    if (!w.classList.contains('dragging')) return;
+    w.classList.remove('dragging');
+    localStorage.setItem(KEY, JSON.stringify({ x: parseFloat(w.style.left), y: parseFloat(w.style.top) }));
+  });
+  grip.addEventListener('dblclick', () => { localStorage.removeItem(KEY); w.style.left = w.style.top = w.style.right = ''; });  // double-click = back home
+  wide.addEventListener('change', restore);
+  restore();
+})();

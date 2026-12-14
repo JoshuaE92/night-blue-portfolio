@@ -138,10 +138,40 @@
 
 <!-- ========== RIGHT: widgets (same on every page) ========== -->
 <aside class="side">
-  <!-- now playing: a real iPod photo (assets/ipod) with the live player laid over its screen.
-       the clear buttons sit on top of the click wheel. filled in by nowplaying.js -->
-  <div class="player ipod" id="now-playing">
-    <img class="ipod-shell" src="assets/ipod/ipod-classic-silver.png" alt="">
+  <div class="box">
+    <div class="bar"><span class="jp" lang="ja">更新履歴</span>✧ Update log</div>
+    <div class="inner log">
+      <div>12.13.26 ~ eva ending sky + something at the bottom...</div>
+      <div>12.13.26 ~ home split into two columns, box textures + stickers</div>
+      <div>12.13.26 ~ home + about merged, music player added</div>
+      <div>12.12.26 ~ real projects + experience added</div>
+      <div>12.12.26 ~ site preview up</div>
+    </div>
+  </div>
+</aside>
+
+</div>
+
+<div class="buttons">
+  <img src="assets/img/my-button.png" alt="Joshua Estime" width="88" height="31">
+  <img src="assets/buttons/best-viewed-with-eyes-animated.gif" alt="best viewed with eyes" width="88" height="31">
+  <img src="assets/buttons/up-all-night.gif" alt="up all night" width="88" height="31">
+  <img src="assets/buttons/made-with-css.gif" alt="made with css" width="88" height="31">
+  <img src="assets/buttons/viewable-with-any-browser.gif" alt="viewable with any browser" width="88" height="31">
+  <img src="assets/buttons/made-with-neocities.gif" alt="made with neocities" width="88" height="31">
+</div>
+<footer class="foot">✧ ---------- joshua estime · night blue · since 2026 ---------- ✧</footer>
+</div><!-- /machine -->
+
+</div>
+
+  <!-- ========== iPOD WIDGET: floats on its own (not in a column), drag it by the grip.
+     a real iPod photo turned sideways, live player over its screen, clear buttons over the wheel.
+     filled in by nowplaying.js, dragging in widgets.js ========== -->
+<div class="ipod-widget" id="ipod-widget">
+  <div class="ipw-grip" title="drag me around">⠿ now playing ~ drag me</div>
+  <div class="player ipod ipod-side" id="now-playing">
+    <img class="ipod-shell" src="assets/ipod/ipod-classic-silver-side.png" alt="">
     <div class="ipod-screen">
       <div class="ip-head"><span class="ip-state" aria-hidden="true"></span><span>Now Playing</span><i class="ip-batt" aria-hidden="true"></i></div>
       <div class="ip-body">
@@ -170,31 +200,6 @@
     <p class="np-credit" id="np-credit" hidden>30s preview via <a id="np-apple" target="_blank" rel="noopener">Apple Music</a></p>
     <p class="ip-photo-credit">ipod photo: Michał Sulik, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a></p>
   </div>
-  <div class="box">
-    <div class="bar"><span class="jp" lang="ja">更新履歴</span>✧ Update log</div>
-    <div class="inner log">
-      <div>12.13.26 ~ eva ending sky + something at the bottom...</div>
-      <div>12.13.26 ~ home split into two columns, box textures + stickers</div>
-      <div>12.13.26 ~ home + about merged, music player added</div>
-      <div>12.12.26 ~ real projects + experience added</div>
-      <div>12.12.26 ~ site preview up</div>
-    </div>
-  </div>
-</aside>
-
-</div>
-
-<div class="buttons">
-  <img src="assets/img/my-button.png" alt="Joshua Estime" width="88" height="31">
-  <img src="assets/buttons/best-viewed-with-eyes-animated.gif" alt="best viewed with eyes" width="88" height="31">
-  <img src="assets/buttons/up-all-night.gif" alt="up all night" width="88" height="31">
-  <img src="assets/buttons/made-with-css.gif" alt="made with css" width="88" height="31">
-  <img src="assets/buttons/viewable-with-any-browser.gif" alt="viewable with any browser" width="88" height="31">
-  <img src="assets/buttons/made-with-neocities.gif" alt="made with neocities" width="88" height="31">
-</div>
-<footer class="foot">✧ ---------- joshua estime · night blue · since 2026 ---------- ✧</footer>
-</div><!-- /machine -->
-
 </div>
 <script src="nowplaying.js"></script>
 <script src="widgets.js"></script>

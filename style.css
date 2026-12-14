@@ -1151,3 +1151,48 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .ip-vol input { width: 70%; }
 .ip-extras .np-credit, .ip-photo-credit { font-size: 9px; color: #aab; text-shadow: none; margin: 2px 0 0; text-align: center; }
 .ip-photo-credit a { color: #aab; }
+
+/* ============================================================
+   iPOD WIDGET: sideways iPod, floating on its own.
+   wide screens: sits in the free space top-right, draggable.
+   smaller screens: just sits under the site, centred.
+   sideways photo positions (the portrait ones turned 90°):
+   screen 4.31% in / 7.25% down, 38.8% x 85.5%; wheel centre 70.8% / 50%
+   ============================================================ */
+.ipod-widget { width: 290px; margin: 18px auto 0; z-index: 30; }
+@media (min-width: 1290px) {
+  .ipod-widget {
+    position: absolute; top: 10px; right: 20px; margin: 0;
+    /* shrink to fit the gap beside the name banner (frame is 860 wide) */
+    width: clamp(200px, calc((100vw - 860px) / 2 - 44px), 300px);
+  }
+}
+.ipw-grip {
+  font: 13px 'VT323', monospace; letter-spacing: 1px; text-align: center;
+  color: #dfe8ff; background: rgba(0, 10, 60, .75); border: 1px solid #5a8cff; border-bottom: 0;
+  border-radius: 8px 8px 0 0; width: 60%; margin: 0 auto; padding: 1px 0;
+  cursor: grab; user-select: none; touch-action: none;
+}
+.ipod-widget.dragging .ipw-grip { cursor: grabbing; }
+.ipod-widget.dragging { opacity: .92; }
+.ipod-widget .player.ipod { max-width: none; margin: 0; }
+
+/* sideways: screen is now taller than wide, so the content stacks */
+.ipod-side .ipod-screen { left: 4.31%; top: 7.25%; width: 38.8%; height: 85.5%; }
+.ipod-side .ip-body { flex-direction: column; align-items: center; gap: 3px; padding: 4px 5px 2px; text-align: center; }
+.ipod-side .cover { width: 58%; }
+.ipod-side .player-info { align-items: center; width: 100%; }
+.ipod-side #np-track { -webkit-line-clamp: 2; }
+.ipod-side #np-artist { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.ipod-side #np-label { white-space: nowrap; }
+.ipod-side .ipw { width: 11.2%; }
+/* the wheel itself was turned back upright, so MENU is on top again */
+.ipod-side .ipw-menu   { left: 70.8%; top: 26.8%; }
+.ipod-side .ipw-prev   { left: 57.2%; top: 50%; }
+.ipod-side .ipw-next   { left: 84.4%; top: 50%; }
+.ipod-side .ipw-play   { left: 70.8%; top: 73.2%; }
+.ipod-side .ipw-center { left: 70.8%; top: 50%; width: 13.2%; }
+.ipod-widget .ip-extras { margin: 2px 0 0; }
+@media (min-width: 1290px) { .ipod-widget { top: 2px; } }
+.ipod-widget .ip-extras { margin: 0; line-height: 1.15; }
+.ipod-widget .ip-vol input { height: 12px; }
