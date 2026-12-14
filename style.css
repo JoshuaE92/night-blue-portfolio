@@ -1200,3 +1200,11 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 /* row of small screenshots under a project's main shot */
 .shot-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0; }
 .shot-row img { width: 100%; aspect-ratio: 1000 / 611; object-fit: cover; border: 1px solid #fff; display: block; }
+
+/* recently watched: Letterboxd posters, 3 across, stars under each */
+.films { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.film { display: block; text-decoration: none; text-align: center; }
+.film img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border: 1px solid #fff; }
+.film:hover img { border-color: #ff0; }
+.film-stars { display: block; font-size: 10px; color: #8fd0ff; letter-spacing: 1px; text-shadow: none; min-height: 1.2em; }
+.films-more { text-align: right; margin: 4px 0 0; }

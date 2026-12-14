@@ -45,3 +45,9 @@
 
 ## Slay the Choir
 - `assets/projects/slaythechoir/*`: README art from the team's repo (https://github.com/GridGxly/SlayTheChoir, ShellHacks 2026, Joshua's team project), resized to jpg.
+
+## Recently watched
+- `assets/films/*`: film posters from Joshua's public Letterboxd feed (letterboxd.com/jooooshe), shown as a "recently watched" shelf linking back to Letterboxd. Refresh with `python3 tools/letterboxd.py`.
+
+## Recently watched
+- `assets/films/*`: film posters from Joshua's public Letterboxd feed (letterboxd.com/jooooshe), shown as a "recently watched" shelf linking back to Letterboxd. Refresh with `python3 tools/letterboxd.py`.
