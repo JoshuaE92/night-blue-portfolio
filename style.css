@@ -1229,14 +1229,16 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
    stuck on by hand. grid areas keep it tidy at any column width */
 .shelf {
   border: 0; padding: 4px 0 10px; display: grid; gap: 0;
-  grid-template-columns: 1fr 1fr; grid-template-areas: "sun squirtle" "cat cat";
+  grid-template-columns: 1fr 1fr; grid-template-areas: "sun squirtle" "cat link";
   align-items: center; justify-items: center;
 }
 .shelf img.shelf-sticker { max-height: none; width: 100%; height: auto; image-rendering: auto;
   filter: drop-shadow(2px 3px 0 rgba(0,0,0,.6)); transition: transform .15s; }
 .shelf .st-sun      { grid-area: sun;      max-width: 130px; transform: rotate(-8deg); }
 .shelf .st-squirtle { grid-area: squirtle; max-width: 115px; transform: rotate(6deg) translateY(10px); }
-.shelf .st-cat      { grid-area: cat;      max-width: 120px; transform: rotate(-3deg); margin-top: -18px; }
+.shelf .st-cat      { grid-area: cat;      max-width: 120px; transform: rotate(-3deg); margin-top: -14px; }
+.shelf .st-link     { grid-area: link;     max-width: 125px; transform: rotate(5deg); margin-top: -8px; }
+.shelf .st-link:hover { transform: rotate(0deg) scale(1.06); }
 .shelf .st-sun:hover      { transform: rotate(-2deg) scale(1.06); }
 .shelf .st-squirtle:hover { transform: rotate(0deg) translateY(10px) scale(1.06); }
 .shelf .st-cat:hover      { transform: rotate(3deg) scale(1.06); }
