@@ -31,3 +31,11 @@
 | song list | ListenBrainz API (user JoshuaEEE) | listens are public CC0 data |
 | album covers | Spotify oEmbed thumbnail; backup: Cover Art Archive | shown as-is, tinted in CSS |
 | 30s previews | Apple iTunes Search API | played as-is, never downloaded; "30s preview via Apple Music" link shown while available |
+
+## Evangelion tribute (home page, below the frame)
+
+| File | What | Source | License / credit |
+|---|---|---|---|
+| assets/eva/eoe-original.webp | The End of Evangelion ending artwork (as provided by Joshua) | The End of Evangelion (1997) | © khara / GAINAX. Fan use; credited on the page |
+| assets/eva/head.png | the giant head cut out of that artwork (Shinji + rocks painted out, bottom faded) | made from the file above | same as above |
+| assets/bg/eoe-sky.jpg | starfield generated to match that scene's sky colors | tools/make_eoe_sky.py | own work |

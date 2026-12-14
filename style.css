@@ -13,7 +13,7 @@
   color-scheme: dark;
   /* swappable pieces: picker.js changes these while we try assets */
   --font: 'Pixelify Sans';
-  --bg: url(assets/bg/picture-hubble-starfield.jpg);
+  --bg: url(assets/bg/eoe-sky.jpg);   /* generated to match the End of Evangelion ending sky (tools/make_eoe_sky.py) */
   --bg-size: cover;           /* 'cover' for big pictures, 'auto' for tiles */
   --bg-attach: fixed;        /* 'fixed' keeps big pictures still while scrolling */
   --bar-tex: none;   /* texture over the title-bar gradient */
@@ -22,7 +22,7 @@
   --blue-a: 0.2;               /* logo header + title bars */
   --panel-a: 0.7;              /* the black boxes */
   --panel-blur: 4px;          /* > 0 = "frosted glass" behind boxes */
-  --bg-dim: 0.4;               /* 0 = full brightness, 0.7 = very dark */
+  --bg-dim: 0;               /* 0 = full brightness, 0.7 = very dark */
   --panel: rgba(0, 0, 0, var(--panel-a));
   /* same gradient as before, written in rgba so --blue-a can fade it */
   --bar: linear-gradient(90deg,
@@ -77,7 +77,7 @@ img { image-rendering: pixelated; }
 }
 
 .cd {
-  position: fixed;   /* fixed, not absolute: a fixed element never makes the page wider, so the CD hanging off the right edge can't create a hidden sideways scroll */
+  position: absolute;   /* inside .cd-wrap, which clips it: so it can hang off the edge without making the page wider */
   top: 150px;
   left: 50%;
   margin-left: 375px;   /* frame is 1100 wide now: keep the same amount of CD peeking out */
@@ -638,4 +638,76 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
     gap: 20px;
   }
   .cd { margin-left: 470px; top: 170px; }   /* peeks out from behind the right column. keep it high: while it spins its corners swing ~90px past its box, and too low makes the page scroll */
+}
+
+/* ============================================================
+   EVA REVEAL (home page): past the footer, the giant head from
+   The End of Evangelion rises out of a faint red horizon.
+   The rise is a "scroll-driven animation": animation-timeline:
+   view() ties the animation's progress to how far the section
+   has scrolled into the window, instead of to time.
+   Browsers without it (older Safari/Firefox) just show it still.
+   ============================================================ */
+.scroll-hint {
+  text-align: center; font-size: 11px; color: #aab; text-shadow: none;
+  margin-top: 26px; letter-spacing: 2px;
+  animation: hint-bob 2.4s ease-in-out infinite;
+}
+@keyframes hint-bob { 50% { transform: translateY(4px); opacity: .5; } }
+
+.eva-reveal {
+  position: relative;
+  height: 85vh; min-height: 420px;
+  margin-top: 30vh;                 /* a stretch of empty sky first, so it feels found */
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  overflow: hidden;
+}
+/* the faint red: a soft horizon glow under the head (the lake, toned way down) */
+.eva-glow {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 45%;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 100%, rgba(255, 70, 40, .28), transparent 70%),
+    linear-gradient(to top, rgba(120, 20, 30, .30), transparent 80%);
+  pointer-events: none;
+}
+.eva-head {
+  position: relative;
+  width: min(900px, 92vw);
+  image-rendering: auto;
+  filter: drop-shadow(0 0 30px rgba(180, 200, 255, .25));
+  margin-bottom: 9vh;
+}
+.eva-cap {
+  position: relative; text-align: center; font-size: 12px; margin-bottom: 18px;
+}
+.eva-cap span { font-size: 9px; color: #889; text-shadow: none; }
+
+@supports (animation-timeline: view()) {
+  .eva-head {
+    animation: eva-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 55%;   /* starts as it enters, done by the middle of the screen */
+  }
+  .eva-glow {
+    animation: eva-glow-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+  }
+}
+@keyframes eva-rise {
+  from { transform: translateY(35%); opacity: 0; filter: blur(6px); }
+  to   { transform: translateY(0);   opacity: 1; filter: blur(0) drop-shadow(0 0 30px rgba(180, 200, 255, .25)); }
+}
+@keyframes eva-glow-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .eva-head, .eva-glow, .scroll-hint { animation: none; }
+}
+
+/* the CD's clipping box: covers the top screen of the page and hides
+   anything that sticks out (overflow: hidden), so the CD can hang off
+   the right edge without making the page wider, and it scrolls away
+   with the page instead of following you down to the eva reveal */
+.cd-wrap {
+  position: absolute; top: 0; left: 0; right: 0; height: 100vh;
+  overflow: hidden; pointer-events: none; z-index: -2;
 }
