@@ -69,8 +69,8 @@ const PET = {
              : last3 >= PET.mood.ok ? 'ok'
              : last3 >= PET.mood.hungry ? 'hungry' : 'asleep';
   box.dataset.mood = mood;
-  box.querySelector('.pet-status').textContent =
-    `fed by commits · ate ${last3} in 3 days`;
+  box.querySelector('.pet-status').innerHTML =
+    `fed by commits<br>ate <b>${last3}</b><br>in 3 days`;
   drawHeatmap();
 
   // ---------- frame buffer ----------

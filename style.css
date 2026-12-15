@@ -1309,23 +1309,33 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .pet-polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .pet-polaroid span { display: block; font-size: 11px; text-align: center; }
 .pet-polaroid[hidden] { display: none; }
+/* the egg's black base: a stand in the same amber plastic as the shell, tucked right under it */
+.pet-egg { z-index: 1; }
+.pet-base {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 7px;
+  width: 178px; max-width: 100%; margin: -24px auto 0; padding: 24px 7px 7px; text-shadow: none;
+  background: #0a0a0c; border: 2px solid #b4771a; border-top-width: 0;
+  border-radius: 4px 4px 16px 16px;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.06), inset 0 -2px 0 #6e4710, 0 3px 0 rgba(0,0,0,.55);
+}
 /* heat map = GitHub's contribution graph (dark theme): weeks are columns, Sun..Sat rows */
 .pet-heat {
-  display: grid; grid-template-rows: repeat(7, 10px); grid-auto-flow: column; grid-auto-columns: 10px;
-  gap: 3px; justify-content: center; margin: 4px auto 3px;
+  display: grid; grid-template-rows: repeat(7, 8px); grid-auto-flow: column; grid-auto-columns: 8px;
+  gap: 2px; margin: 0;
 }
 .pet-heat i, .pet-legend i { border-radius: 2px; background: #161b22; outline: 1px solid rgba(240,246,252,.06); outline-offset: -1px; }
 :is(.pet-heat, .pet-legend) i[data-l="1"] { background: #0e4429; }
 :is(.pet-heat, .pet-legend) i[data-l="2"] { background: #006d32; }
 :is(.pet-heat, .pet-legend) i[data-l="3"] { background: #26a641; }
 :is(.pet-heat, .pet-legend) i[data-l="4"] { background: #39d353; }
-.pet-legend { display: flex; align-items: center; justify-content: center; gap: 3px; font: 12px/1 "VT323", monospace; color: #7d8590; margin-bottom: 3px; }
-.pet-legend i { display: inline-block; width: 10px; height: 10px; }
-.pet-legend i:first-child { margin-left: 2px; } .pet-legend i:last-child { margin-right: 2px; }
+.pet-side { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; text-align: left; }
+.pet-status { font: 13px/1.05 "VT323", monospace; color: #c9d1d9; }
+.pet-status b { font-weight: normal; color: #39d353; }
+.pet-legend { display: flex; align-items: center; gap: 2px; font: 11px/1 "VT323", monospace; color: #7d8590; }
+.pet-legend i { display: inline-block; width: 6px; height: 6px; border-radius: 1px; }
 .pet-heat i.latest { outline: 1px solid #fff; outline-offset: 0; animation: pet-blink 1s steps(1) infinite; }
 .pet-heat.flash { animation: pet-flash .6s steps(2) 2; }
 @keyframes pet-blink { 50% { outline-color: transparent; } }
 @keyframes pet-flash { 50% { filter: brightness(2); } }
-.pet-status { font-size: 11px; color: #8fd0ff; }
 .pet-food { position: fixed; width: 5px; height: 5px; background: #39d353; z-index: 50; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .pet-heat i.latest { animation: none; } }
