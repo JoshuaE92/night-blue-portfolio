@@ -56,6 +56,24 @@ window.siteCheck = async function siteCheck() {
     }
   });
 
+  // 4b. nothing may spill out of its own box. (added 12-14 after the email icon in
+  //     "Find me" stuck out past the box's right edge and the check still said ok.)
+  //     every visible thing inside a .inner must sit fully inside that .inner;
+  //     stickers are the only things allowed to poke over an edge on purpose.
+  document.querySelectorAll('.box .inner').forEach(inner => {
+    if (!vis(inner)) return;
+    const q = inner.getBoundingClientRect();
+    if (inner.scrollWidth > inner.clientWidth + 1)
+      add('SPILL', `${label(inner)} content is ${inner.scrollWidth}px wide but the box only fits ${inner.clientWidth}px`);
+    inner.querySelectorAll('*').forEach(el => {
+      if (!vis(el) || el.closest('.sticker, .shelf-sticker, .sticker-cluster') || el.matches('.sticker, .shelf-sticker')) return;
+      if (el.closest('[class*="carousel"], [class*="track"], .album')) return;   // sliding strips are clipped on purpose
+      const r = el.getBoundingClientRect();
+      const out = Math.max(q.left - r.left, r.right - q.right);
+      if (out > 1) add('SPILL', `${label(el)} sticks out of its box by ${Math.round(out)}px`);
+    });
+  });
+
   // 5. scroll every scroll area top to bottom; at each stop, every link/button/input
   //    that is on screen must be the thing actually under its own centre (not covered)
   const scrollers = [document.scrollingElement, ...[...document.querySelectorAll('*')].filter(el =>

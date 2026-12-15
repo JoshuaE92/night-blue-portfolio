@@ -1248,3 +1248,23 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .now-seal { width: 54px; height: 54px; flex: none; border-radius: 50%; box-shadow: 0 0 0 1px #fff, 0 0 10px rgba(90,140,255,.5); }
 .now-job p { margin: 4px 0 0; }
 .now-wordmark { display: block; width: 62%; max-width: 180px; margin: 8px auto 2px; }
+
+/* ---------- side columns = loose widgets, not one panel ----------
+   each sidebar box floats on its own (like the iPod): a gap between them,
+   a drop shadow, and each is only as tall as its content (no stretching
+   to the bottom of the column like the middle screen does). */
+.cols > aside { gap: 18px; }
+.cols > aside > .box { margin: 0; box-shadow: 4px 5px 0 rgba(0, 0, 0, .55); }
+.cols > aside > :last-child { flex-grow: 0; }
+
+/* Find me: real app-style icons in their own colors (the clash with the blue UI is on purpose) */
+/* 4 equal columns that share whatever width the box has (never a fixed 4x40px,
+   which spilled out of the 180px column); the icons shrink to fit their column. */
+.contact-icons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px; justify-items: center; }
+.contact-icons img { width: 100%; max-width: 40px; height: auto; }
+.contact-icons a { display: block; line-height: 0; transition: transform .1s steps(2); }
+.contact-icons a:hover { transform: translateY(-2px); }
+.contact-icons a:active { transform: translateY(1px); }
+.contact-icons img { filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, .6)); }
+.also-building { margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .contact-icons a { transition: none; } }
