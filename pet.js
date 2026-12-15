@@ -56,13 +56,18 @@ const PET = {
   catch (e) { /* no data: Vivi just sleeps */ }
   // dates are GitHub's UTC days, so use the last 3 entries as they are
   const last3 = days.slice(-3).reduce((s, d) => s + d.count, 0);
-  const today = days.length ? days[days.length - 1].count : 0;
-  const mood = last3 >= PET.mood.happy ? 'happy'
+  // food dot hops from the most recent day that had commits (not the last entry: that one is a
+  // UTC day, which is already "tomorrow" and empty every evening in Orlando)
+  const fedIdx = days.slice(-56).map(d => d.count > 0).lastIndexOf(true);
+  // ?mood=asleep|hungry|ok|happy in the URL forces a mood, for testing
+  const forced = new URLSearchParams(location.search).get('mood');
+  const mood = ['asleep', 'hungry', 'ok', 'happy'].includes(forced) ? forced
+             : last3 >= PET.mood.happy ? 'happy'
              : last3 >= PET.mood.ok ? 'ok'
              : last3 >= PET.mood.hungry ? 'hungry' : 'asleep';
   box.dataset.mood = mood;
   box.querySelector('.pet-status').textContent =
-    `fed by commits · ate ${today} today · ${last3} in 3 days`;
+    `fed by commits · ate ${last3} in 3 days`;
   drawHeatmap();
 
   // ---------- frame buffer ----------
@@ -115,7 +120,6 @@ const PET = {
     if (view === 'stats') {
       // 3-day total, then a bar: full at the "happy" line
       number(last3, 1, 1);
-      number(today, 32 - 1 - String(today).length * 4 + 1, 1);
       const fill = Math.min(1, last3 / PET.mood.happy) * 28 | 0;
       for (let c = 0; c < 30; c++) { fb[9][1 + c] = fb[14][1 + c] = true; }
       for (let r = 9; r <= 14; r++) { fb[r][1] = fb[r][30] = true; }
@@ -188,9 +192,9 @@ const PET = {
   render();
   if (!still) setInterval(tick, PET.tickMs);
 
-  // food dot hops from today's square into the screen
-  if (today > 0 && !still) setTimeout(() => {
-    const sq = box.querySelector('.pet-heat .today'), lcd = cv.getBoundingClientRect();
+  // food dot hops from the last fed day's square into the screen (only if fed in the last 3 days)
+  if (fedIdx >= 0 && last3 > 0 && !still) setTimeout(() => {
+    const sq = box.querySelectorAll('.pet-heat i')[fedIdx], lcd = cv.getBoundingClientRect();
     if (!sq) return;
     const a = sq.getBoundingClientRect(), dot = document.createElement('i');
     dot.className = 'pet-food';
@@ -211,7 +215,7 @@ const PET = {
       const c = document.createElement('i');
       c.dataset.l = d.count >= PET.mood.happy ? 3 : d.count >= PET.mood.ok ? 2 : d.count >= PET.mood.hungry ? 1 : 0;
       c.title = `${d.date}: ${d.count} contribution${d.count === 1 ? '' : 's'}`;
-      if (i === arr.length - 1) c.className = 'today';
+      if (i === arr.length - 1) c.className = 'latest';
       grid.appendChild(c);
     });
   }

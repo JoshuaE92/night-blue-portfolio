@@ -1314,10 +1314,10 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .pet-heat i[data-l="1"] { background: #1f3fbf; }
 .pet-heat i[data-l="2"] { background: #5a8cff; }
 .pet-heat i[data-l="3"] { background: #8fd0ff; }
-.pet-heat i.today { outline: 1px solid #fff; animation: pet-blink 1s steps(1) infinite; }
+.pet-heat i.latest { outline: 1px solid #fff; animation: pet-blink 1s steps(1) infinite; }
 .pet-heat.flash { animation: pet-flash .6s steps(2) 2; }
 @keyframes pet-blink { 50% { outline-color: transparent; } }
 @keyframes pet-flash { 50% { filter: brightness(2); } }
 .pet-status { font-size: 11px; color: #8fd0ff; }
 .pet-food { position: fixed; width: 5px; height: 5px; background: #8fd0ff; z-index: 50; pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { .pet-heat i.today { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pet-heat i.latest { animation: none; } }
