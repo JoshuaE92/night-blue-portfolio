@@ -1309,24 +1309,27 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .pet-polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .pet-polaroid span { display: block; font-size: 11px; text-align: center; }
 .pet-polaroid[hidden] { display: none; }
-/* keychain: real ball chain (assets/pet/chain.png = one ball + link, repeated straight down).
-   Both ends tuck BEHIND the egg and the module, so it reads as threaded into them. */
-.pet-egg { z-index: 1; }
-.pet-chain {
-  position: relative; z-index: 0; width: 10px; height: 52px; margin: -16px auto -8px;
-  background: url("assets/pet/chain.png") center top / 10px auto repeat-y;
-  filter: drop-shadow(0 2px 0 rgba(0,0,0,.5));
+/* keychain: real ball chain from the egg's metal ring, draped down its left side to the module.
+   pet.js lays the balls (assets/pet/chain.png = one ball + link) along a curve; the chain sits
+   BEHIND the egg and the module, so its ends look threaded into them. */
+.pet-body { position: relative; }
+.pet-egg { z-index: 1; width: 166px; margin: 2px 0 0 auto; }
+.pet-chain { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.pet-chain i {
+  position: absolute; width: 9px; height: 11px; margin: -5.5px 0 0 -4.5px;
+  background: url("assets/pet/chain.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 0 rgba(0,0,0,.6));
 }
 /* the GitHub module: casing = pieces of the egg photo's rim (tools/pet_case.py), black screen sunk in */
 .pet-module {
-  position: relative; z-index: 1; width: 184px; height: 90px; max-width: 100%; margin: 0 auto;
+  position: relative; z-index: 1; width: 168px; height: 88px; max-width: 100%; margin: 10px auto 0 0;
   background: url("assets/pet/module.png") center / 100% 100% no-repeat;
   filter: drop-shadow(0 3px 0 rgba(0,0,0,.55)); text-shadow: none;
 }
 .pet-screen {
   position: absolute; inset: 9px; border-radius: 7px; background: #0a0a0c;
   box-shadow: inset 0 2px 3px rgba(0,0,0,.9), 0 0 0 1px rgba(60,35,0,.55);
-  display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 5px;
+  display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 2px;
 }
 /* heat map = GitHub's contribution graph (dark theme): weeks are columns, Sun..Sat rows */
 .pet-heat {

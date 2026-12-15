@@ -211,6 +211,44 @@ const PET = {
     ], { duration: 900, easing: 'steps(12)' }).onfinish = () => { dot.remove(); startAction('eat'); };
   }, 1200);
 
+  // ---------- keychain: lay real chain balls along a curve, ring -> module ----------
+  // A cubic Bezier: start at the egg's metal ring, bow out past the egg's left side,
+  // end at the module's top-left corner. Each ball is placed every `step` px along
+  // the curve and rotated to face along it, so the links line up like a real chain.
+  // (More charms later = more curves from the same ring.)
+  const chain = box.querySelector('.pet-chain');
+  function drawChain() {
+    if (!chain) return;
+    const body = chain.parentElement.getBoundingClientRect();
+    const egg = box.querySelector('.pet-shell').getBoundingClientRect();
+    const mod = box.querySelector('.pet-module').getBoundingClientRect();
+    const P = [
+      [egg.left + egg.width * 0.27 - body.left, egg.top + egg.height * 0.075 - body.top],  // the ring
+      [5, egg.top + egg.height * 0.25 - body.top],
+      [3, mod.top - 30 - body.top],
+      [mod.left + 20 - body.left, mod.top + 8 - body.top],                                // module corner
+    ];
+    const at = (t) => [0, 1].map(k => (1 - t) ** 3 * P[0][k] + 3 * (1 - t) ** 2 * t * P[1][k]
+                                     + 3 * (1 - t) * t * t * P[2][k] + t ** 3 * P[3][k]);
+    // walk the curve in tiny steps and drop a ball every `step` px of length
+    const step = 10;
+    let html = '', prev = at(0), run = step;
+    for (let t = 0.002; t <= 1; t += 0.002) {
+      const p = at(t);
+      run += Math.hypot(p[0] - prev[0], p[1] - prev[1]);
+      if (run >= step) {
+        const deg = Math.atan2(p[1] - prev[1], p[0] - prev[0]) * 180 / Math.PI - 90;
+        html += `<i style="left:${p[0].toFixed(1)}px;top:${p[1].toFixed(1)}px;transform:rotate(${deg.toFixed(0)}deg)"></i>`;
+        run = 0;
+      }
+      prev = p;
+    }
+    chain.innerHTML = html;
+  }
+  const shellImg = box.querySelector('.pet-shell');
+  if (shellImg.complete) drawChain(); else shellImg.onload = drawChain;
+  new ResizeObserver(drawChain).observe(chain ? chain.parentElement : box);
+
   // ---------- heat map: weeks as columns, Sun..Sat as rows, like GitHub's ----------
   // GitHub's 4 green levels are quarters of the busiest day in range (0 = the empty square)
   function drawHeatmap() {
