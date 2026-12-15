@@ -48,13 +48,21 @@
       <a href="mailto:josh.n.estime@gmail.com" title="email me"><img src="assets/icons/email.svg" alt="email me" width="40" height="40"></a>
     </div>
   </div>
-  <div class="box" id="moon-phase">
-    <div class="bar"><span class="jp" lang="ja">今夜の月</span>☾ Tonight's moon</div>
+  <!-- commit pet: a keychain v-pet fed by my GitHub contributions (pet.js, data: assets/pet.json) -->
+  <div class="box pet-box" id="pet">
+    <div class="bar"><span class="jp" lang="ja">ペット</span>✧ Vivi</div>
     <div class="inner small center">
-      <img class="mp-img" src="assets/decor/moon-pixel-full.png" alt="">
-      <div class="mp-name">...</div>
-      <div class="mp-lit"></div>
-      <div class="mp-next"></div>
+      <div class="pet-egg">
+        <div class="pet-face">
+          <div class="pet-icons"><img class="pet-icon" src="assets/pet/icon-stats.png" alt="stats" title="stats"><img class="pet-icon" src="assets/pet/icon-snack.png" alt="snack" title="snack"><img class="pet-icon" src="assets/pet/icon-pet.png" alt="pet" title="pet"><img class="pet-icon" src="assets/pet/icon-light.png" alt="lights" title="lights"></div>
+          <canvas class="pet-lcd" width="160" height="80" role="img" aria-label="Vivi, a pixel cat"></canvas>
+          <div class="pet-icons"><img class="pet-icon" src="assets/pet/icon-commit.png" alt="commits" title="my github"><img class="pet-icon" src="assets/pet/icon-heatmap.png" alt="heat map" title="heat map"><img class="pet-icon" src="assets/pet/icon-camera.png" alt="polaroid" title="polaroid"><img class="pet-icon" src="assets/pet/icon-call.png" alt="call" title="say hi"></div>
+        </div>
+        <div class="pet-btns"><button class="pet-a" title="A: menu">A</button><button class="pet-b" title="B: do it">B</button><button class="pet-c" title="C: back">C</button></div>
+        <a class="pet-polaroid" href="index.html#cats" hidden><img src="assets/cat/cat-now.jpg" alt="Vivi, my real cat"><span>vivi ♡</span></a>
+      </div>
+      <div class="pet-heat" aria-label="contributions, last 8 weeks"></div>
+      <div class="pet-status">fed by commits</div>
     </div>
   </div>
 </aside>
@@ -153,7 +161,7 @@
   <!-- ===== RIGHT column (starts lower = the stagger) ===== -->
   <div class="mcol mcol-r">
     <!-- cats: TV static skin + moon-cat sticker on the corner -->
-    <div class="box tab skin-static cat-box has-sticker">
+    <div class="box tab skin-static cat-box has-sticker" id="cats">
       <div class="bar"><span class="jp" lang="ja">猫</span>✧ My cats</div>
       <img class="sticker tr" src="assets/stickers/moon-cat.gif" alt="" width="52">
       <div class="inner">
@@ -306,6 +314,7 @@
 
 <script src="nowplaying.js"></script>
 <script src="widgets.js"></script>
+<script src="pet.js"></script>
 <!-- TEMPORARY: asset picker panel. delete this line once assets are chosen -->
 <script src="picker.js"></script>
 </body>
