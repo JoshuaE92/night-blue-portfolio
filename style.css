@@ -911,10 +911,9 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
 .pic-real { object-fit: cover; padding: 0; width: 100%; height: auto; aspect-ratio: 1; }
 .shelf .shelf-pic { max-height: 72px; image-rendering: auto; border: 1px solid #fff; transform: rotate(-4deg); }
 
-/* ---------- cat carousel: slides sideways forever, pauses on hover ---------- */
+/* ---------- cat carousel: slides sideways forever ---------- */
 .cat-reel { display: block; overflow: hidden; }
 .cat-reel .reel-track { display: flex; gap: 6px; width: max-content; animation: reel 40s linear infinite; }
-.cat-reel:hover .reel-track { animation-play-state: paused; }
 .mcol .cat-reel figure, .cat-reel figure { flex: none; width: 104px; }
 .mcol .cat-reel img, .cat-reel img { width: 104px; height: 104px; object-fit: cover; }
 @keyframes reel { to { transform: translateX(calc(-50% - 3px)); } }   /* -3px = half the gap, keeps the loop seamless */
@@ -1244,6 +1243,7 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .now-seal { width: 54px; height: 54px; flex: none; border-radius: 50%; box-shadow: 0 0 0 1px #fff, 0 0 10px rgba(90,140,255,.5); }
 .now-job p { margin: 4px 0 0; }
 .now-wordmark { display: block; width: 62%; max-width: 180px; margin: 8px auto 2px; }
+.now-wordmark + p { margin-top: 12px; }   /* gap between the QuickStart logo and the "full experience" link */
 
 /* ---------- side columns = loose widgets, not one panel ----------
    each sidebar box floats on its own (like the iPod): a gap between them,
@@ -1289,7 +1289,7 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 }
 .pet-lcd { display: block; width: 96px; height: 48px; max-width: 100%; margin: 0 auto; image-rendering: pixelated; }
 .pet-box.dim .pet-lcd { opacity: .45; }
-.pet-icons { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); justify-items: center; }  /* 4 on top, 2 below */
+.pet-icons { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); justify-items: center; }  /* 4 on top, 1 below */
 .pet-icon { width: 16px; height: 16px; image-rendering: pixelated; opacity: .28; cursor: pointer; display: block; }
 .pet-icon.on, .pet-icon:hover { opacity: 1; }
 .pet-btn {                             /* invisible, over the real buttons in the photo */
@@ -1355,3 +1355,24 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 @keyframes pet-blink { 50% { outline-color: transparent; } }
 .pet-food { position: fixed; width: 5px; height: 5px; background: #39d353; z-index: 50; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .pet-heat i.latest { animation: none; } }
+
+/* ---------- cat carousel: click a picture -> tilting 3D card (cat-card.js) ---------- */
+.cat-reel img { cursor: pointer; }
+.cc-overlay { position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 20, 0); perspective: 900px; transition: background .3s; }
+.cc-overlay.on { background: rgba(0, 0, 20, .72); }
+.cc-card { position: fixed; transform-style: preserve-3d; touch-action: none; cursor: grab;
+  border: 2px solid #fff; box-shadow: 0 0 28px #1a1aff, 0 12px 40px rgba(0, 0, 0, .6); overflow: hidden;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: left .3s ease, top .3s ease, width .3s ease, height .3s ease, transform .35s ease; }
+.cc-card.tilting { transition: left .3s ease, top .3s ease, width .3s ease, height .3s ease, transform .06s linear; }  /* follows the pointer tightly; eases back when it leaves */
+.cc-card img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.cc-shine { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(circle at var(--sx, 50%) var(--sy, 50%), rgba(255, 255, 255, .5), rgba(120, 140, 255, .18) 35%, transparent 62%); mix-blend-mode: soft-light; }
+.cc-card.tilting .cc-shine { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cc-card, .cc-overlay { transition: none; } }
+
+/* ---------- sticker blurbs on hover (sticker-tip.js) ---------- */
+.shelf-sticker[data-blurb] { cursor: help; }
+.sticker-tip { position: fixed; z-index: 9998; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s;
+  background: #00003a; color: #fff; border: 1px solid #fff; box-shadow: 0 0 10px #1a1aff; padding: 3px 7px; font-size: 11px; white-space: nowrap; }
+.sticker-tip.on { opacity: 1; transform: none; }

@@ -1,0 +1,36 @@
+# Keeps assets/updates.json (the home page's Update log) in step with git history.
+# Only commits whose message starts with "log:" show up. Runs on every push to main,
+# and by hand from the Actions tab. Runs tools/update_log.py, which you can also run yourself.
+name: Update log
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write             # lets the job push its commit
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0      # the default is only the newest commit; we need the history
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the log from commit messages
+        run: python3 tools/update_log.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "log-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/updates.json
+          if git diff --cached --quiet; then
+            echo "log unchanged"
+          else
+            git commit -m "Update log: refresh from git history"
+            git push
+          fi

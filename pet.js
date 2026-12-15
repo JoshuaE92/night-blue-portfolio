@@ -24,7 +24,6 @@ const PET = {
   tickMs: 500,                              // one step / frame swap
   W: 32, H: 16, scale: 3,              // x3 = 96x48, fits the photo shell's screen
   name: 'Vivi',
-  github: 'https://github.com/JoshuaE92',
 };
 
 (async function () {
@@ -299,13 +298,12 @@ const PET = {
   }
 
   // ---------- buttons ----------
-  // icon order: status, snack, pet, light | commits, call
+  // icon order: status, snack, pet, light | call
   const DO = [
     () => { if (view !== 'status') { view = 'status'; page = 0; hint('a'); } },
     () => { cheer(); startAction('eat'); },
     () => { cheer(); startAction('petted'); },   // the cat-photo polaroid stays in the HTML but no longer pops up (12-15)
     () => { lightsOff = !lightsOff; },
-    () => window.open(PET.github, '_blank', 'noopener'),
     () => startAction('hi'),
   ];
   function select(i) {
