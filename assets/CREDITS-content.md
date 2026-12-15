@@ -63,3 +63,7 @@
 
 ## Commit pet shell
 - `assets/pet/shell.png`: edited from "Gele tamagotchi, objectnr 78041.JPG" by Museum Rotterdam, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Gele_tamagotchi,_objectnr_78041.JPG. Changes: perspective-straightened, background removed, printed logo painted out, resized, metadata stripped. This edited image is shared under the same CC BY-SA 3.0 license. Only the plastic shell is used: the pet, icons and screen are my own. Credited in the footer on every page.
+- `assets/pet/module.png`: the GitHub module's casing, built by `tools/pet_case.py` from pieces of `shell.png` (the egg's rim band, unwrapped around a rounded rectangle). Same source and CC BY-SA 3.0 license as `shell.png`.
+
+## Commit pet chain
+- `assets/pet/chain.png`: one ball + link cut from "Stainless steel ball chain.jpg" by W.carter, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Stainless_steel_ball_chain.jpg. Changes: cropped to one ball, background removed, link re-centered, metadata stripped; repeated in CSS to make the chain. Shared under the same CC BY-SA 4.0 license. Credited in the footer on every page.

@@ -1309,18 +1309,28 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .pet-polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .pet-polaroid span { display: block; font-size: 11px; text-align: center; }
 .pet-polaroid[hidden] { display: none; }
-/* the egg's black base: a stand in the same amber plastic as the shell, tucked right under it */
+/* keychain: real ball chain (assets/pet/chain.png = one ball + link, repeated straight down).
+   Both ends tuck BEHIND the egg and the module, so it reads as threaded into them. */
 .pet-egg { z-index: 1; }
-.pet-base {
-  position: relative; display: flex; align-items: center; justify-content: center; gap: 7px;
-  width: 178px; max-width: 100%; margin: -24px auto 0; padding: 24px 7px 7px; text-shadow: none;
-  background: #0a0a0c; border: 2px solid #b4771a; border-top-width: 0;
-  border-radius: 4px 4px 16px 16px;
-  box-shadow: inset 0 2px 0 rgba(255,255,255,.06), inset 0 -2px 0 #6e4710, 0 3px 0 rgba(0,0,0,.55);
+.pet-chain {
+  position: relative; z-index: 0; width: 10px; height: 52px; margin: -16px auto -8px;
+  background: url("assets/pet/chain.png") center top / 10px auto repeat-y;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,.5));
+}
+/* the GitHub module: casing = pieces of the egg photo's rim (tools/pet_case.py), black screen sunk in */
+.pet-module {
+  position: relative; z-index: 1; width: 184px; height: 90px; max-width: 100%; margin: 0 auto;
+  background: url("assets/pet/module.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 3px 0 rgba(0,0,0,.55)); text-shadow: none;
+}
+.pet-screen {
+  position: absolute; inset: 9px; border-radius: 7px; background: #0a0a0c;
+  box-shadow: inset 0 2px 3px rgba(0,0,0,.9), 0 0 0 1px rgba(60,35,0,.55);
+  display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 5px;
 }
 /* heat map = GitHub's contribution graph (dark theme): weeks are columns, Sun..Sat rows */
 .pet-heat {
-  display: grid; grid-template-rows: repeat(7, 8px); grid-auto-flow: column; grid-auto-columns: 8px;
+  display: grid; grid-template-rows: repeat(7, 7px); grid-auto-flow: column; grid-auto-columns: 7px;
   gap: 2px; margin: 0;
 }
 .pet-heat i, .pet-legend i { border-radius: 2px; background: #161b22; outline: 1px solid rgba(240,246,252,.06); outline-offset: -1px; }
@@ -1328,11 +1338,11 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 :is(.pet-heat, .pet-legend) i[data-l="2"] { background: #006d32; }
 :is(.pet-heat, .pet-legend) i[data-l="3"] { background: #26a641; }
 :is(.pet-heat, .pet-legend) i[data-l="4"] { background: #39d353; }
-.pet-side { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; text-align: left; }
-.pet-status { font: 13px/1.05 "VT323", monospace; color: #c9d1d9; }
+.pet-side { display: flex; flex-direction: column; justify-content: space-between; height: 61px; text-align: left; }
+.pet-status { font: 12px/1.05 "VT323", monospace; color: #c9d1d9; }
 .pet-status b { font-weight: normal; color: #39d353; }
-.pet-legend { display: flex; align-items: center; gap: 2px; font: 11px/1 "VT323", monospace; color: #7d8590; }
-.pet-legend i { display: inline-block; width: 6px; height: 6px; border-radius: 1px; }
+.pet-legend { display: flex; align-items: center; gap: 1px; font: 11px/1 "VT323", monospace; color: #7d8590; }
+.pet-legend i { display: inline-block; width: 5px; height: 5px; border-radius: 1px; }
 .pet-heat i.latest { outline: 1px solid #fff; outline-offset: 0; animation: pet-blink 1s steps(1) infinite; }
 .pet-heat.flash { animation: pet-flash .6s steps(2) 2; }
 @keyframes pet-blink { 50% { outline-color: transparent; } }
