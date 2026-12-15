@@ -1265,40 +1265,41 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .also-building { margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) { .contact-icons a { transition: none; } }
 
-/* ---------- commit pet (Vivi): a see-through night-blue keychain egg ----------
-   the LCD is a canvas drawn by pet.js. 32x16 dots shown x5 = 160x80. */
+/* ---------- commit pet (Vivi): a real photo of a 90s keychain egg (like the iPod) ----------
+   assets/pet/shell.png = Museum Rotterdam photo (CC BY-SA 3.0), straightened to front-on,
+   cut out, brand logo painted out. The live LCD sits over its screen window and clear
+   buttons sit over its 3 real buttons. All positions are % of the photo, so it scales.
+   the LCD is a canvas drawn by pet.js: 32x16 dots shown x3 = 96x48 (the real screen is small). */
 [data-screen] .cols > aside .pet-box .inner, .pet-box .inner { margin: 4px 2px; padding: 4px 0 6px; border: 0; }
-.pet-egg {
-  position: relative; width: 180px; max-width: 100%; margin: 6px auto 8px; padding: 30px 0 22px;
-  border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%;
-  background:
-    radial-gradient(ellipse 40% 18% at 34% 12%, rgba(255,255,255,.45), transparent 70%),   /* glare */
-    radial-gradient(circle at 50% 40%, #2b4fd8, #0f1f86 62%, #060c45);
-  box-shadow: inset 0 -6px 12px rgba(0,0,0,.55), inset 0 4px 8px rgba(143,208,255,.35), 0 3px 0 #02041c;
+.pet-egg { position: relative; width: 184px; max-width: 100%; margin: 2px auto 6px; }
+.pet-shell { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; filter: drop-shadow(0 3px 0 rgba(0,0,0,.55)); }
+.pet-sticker {                         /* our own label over the spot where the brand logo was */
+  position: absolute; left: 50%; top: 16%; transform: translateX(-50%) rotate(-4deg);
+  padding: 1px 7px; white-space: nowrap; font-size: 11px; line-height: 14px; color: #fff;
+  background: #0a1a8c; border: 1px solid #8fd0ff; box-shadow: 1px 2px 0 rgba(0,0,0,.5); pointer-events: none;
 }
-.pet-egg::before {                     /* keychain loop on top */
-  content: ''; position: absolute; top: -9px; left: 50%; width: 16px; height: 14px; margin-left: -8px;
-  border: 3px solid #9aa3b8; border-radius: 50%; border-bottom-color: transparent;
+.pet-face {                            /* the grey-green LCD, laid over the photo's screen window */
+  position: absolute; left: 51.05%; top: 30.7%; width: max(55%, 100px); height: max(38.4%, 88px); box-sizing: border-box;
+  transform: translateX(-50%);           /* centred on the window; never narrower than the 96px LCD */
+  display: flex; flex-direction: column; justify-content: space-between; padding: 3px 2px;
+  background: #a3ad8f; border-radius: 4px;
+  box-shadow: inset 2px 2px 0 rgba(0,0,0,.25), inset -1px -1px 0 rgba(255,255,255,.2), 0 0 0 1px rgba(90,50,0,.5);
 }
-.pet-face {                            /* the grey-green LCD window */
-  width: 168px; max-width: calc(100% - 8px); margin: 0 auto; padding: 3px 4px; box-sizing: border-box;
-  background: #a3ad8f; border: 2px solid #050a2e; border-radius: 6px;
-  box-shadow: inset 2px 2px 0 rgba(0,0,0,.25);
-}
-.pet-lcd { display: block; width: 160px; height: 80px; max-width: 100%; margin: 2px auto; image-rendering: pixelated; }
+.pet-lcd { display: block; width: 96px; height: 48px; max-width: 100%; margin: 0 auto; image-rendering: pixelated; }
 .pet-box.dim .pet-lcd { opacity: .45; }
 .pet-icons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-items: center; }
 .pet-icon { width: 16px; height: 16px; image-rendering: pixelated; opacity: .28; cursor: pointer; display: block; }
 .pet-icon.on, .pet-icon:hover { opacity: 1; }
-.pet-btns { display: flex; justify-content: center; gap: 14px; margin-top: 10px; }
-.pet-btns button {
-  width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 1px solid #02041c; cursor: pointer;
-  font: 10px VT323, monospace; color: #0a1250;
-  background: radial-gradient(circle at 35% 30%, #fff, #c9d4ff 60%, #8a98d8);
-  box-shadow: 0 2px 0 #02041c;
+.pet-btn {                             /* invisible, over the real buttons in the photo */
+  position: absolute; width: 13%; aspect-ratio: 1; margin: -6.5% 0 0 -6.5%; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; cursor: pointer;
 }
-.pet-btns button:nth-child(2) { margin-top: 8px; }          /* middle button sits lower, like the real ones */
-.pet-btns button:active { transform: translateY(2px); box-shadow: none; }
+.pet-a { left: 36.45%; top: 82.4%; }
+.pet-b { left: 50.8%;  top: 85.3%; }
+.pet-c { left: 66.1%;  top: 83.3%; }
+.pet-btn:hover { background: rgba(255,255,255,.18); }
+.pet-btn:active { background: rgba(0,0,0,.18); }
+.pet-btn:focus-visible { outline: 2px dashed #2a6be0; outline-offset: 0; }
 .pet-polaroid {
   position: absolute; right: -2px; top: 40px; width: 70px; padding: 4px 4px 2px; background: #f4f1e8;
   transform: rotate(6deg); box-shadow: 2px 3px 0 rgba(0,0,0,.5); color: #222; text-decoration: none; z-index: 2;

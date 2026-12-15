@@ -60,3 +60,6 @@
 
 ## Current position
 - `assets/logos/metil-seal.png`, `assets/logos/quickstart.png`: METIL lab seal and QuickStart wordmark from metil.org (UCF Mixed Emerging Technology Integration Lab), used to identify Joshua's current internship.
+
+## Commit pet shell
+- `assets/pet/shell.png`: edited from "Gele tamagotchi, objectnr 78041.JPG" by Museum Rotterdam, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Gele_tamagotchi,_objectnr_78041.JPG. Changes: perspective-straightened, background removed, printed logo painted out, resized, metadata stripped. This edited image is shared under the same CC BY-SA 3.0 license. Only the plastic shell is used: the pet, icons and screen are my own. Credited in the footer on every page.

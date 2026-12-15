@@ -14,7 +14,7 @@ const PET = {
   // mood thresholds, on contributions over the last 3 days
   mood: { hungry: 1, ok: 3, happy: 6 },     // 0 = asleep
   tickMs: 500,                              // one step / frame swap
-  W: 32, H: 16, scale: 5,
+  W: 32, H: 16, scale: 3,              // x3 = 96x48, fits the photo shell's screen
   name: 'Vivi',
   github: 'https://github.com/JoshuaE92',
 };
