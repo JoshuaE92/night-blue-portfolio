@@ -657,7 +657,8 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
   height: 85vh; min-height: 420px;
   margin-top: 30vh;                 /* a stretch of empty sky first, so it feels found */
   display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  overflow: hidden;
+  overflow: clip;                   /* clip, not hidden: hidden makes this box a scroll container, which broke the head's scroll-driven rise */
+  z-index: 41;                      /* above the dim layer below, so the head stays bright */
 }
 /* the faint red: a soft horizon glow under the head (the lake, toned way down) */
 .eva-glow {
@@ -718,10 +719,13 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
   margin-top: 18vh;             /* a bit of empty sky before the head (was 30vh, then 4vh) */
   margin-bottom: -40px;         /* cancel the body's bottom padding: nothing below the head */
 }
-.eva-head { width: min(1300px, 100vw); margin-bottom: 0; display: block; }
+.eva-head { width: min(1300px, 100vw); display: block;
+  /* the bottom ~30% of the picture is a blurry smear, so the page ENDS before it: a negative margin pulls the
+     section's bottom edge up and the section clips the rest. (picture height = width x 0.378; 0.113 = 30% of that) */
+  margin-bottom: calc(min(1300px, 100vw) * -0.113); }
 .eva-cap { position: absolute; bottom: 10px; left: 0; right: 0; margin: 0; }   /* sits on the misty bottom */
 @supports (animation-timeline: view()) {
-  .eva-head { animation-range: entry 0% entry 100%; }
+  .eva-head { animation-range: entry 0% entry 70%; }   /* only the top 70% of the picture is ever on screen (the rest is cropped), so finish when that part is in */
   .eva-glow { animation-range: entry 0% entry 100%; }
 }
 
@@ -1376,3 +1380,17 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .sticker-tip { position: fixed; z-index: 9998; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s;
   background: #00003a; color: #fff; border: 1px solid #fff; box-shadow: 0 0 10px #1a1aff; padding: 3px 7px; font-size: 11px; white-space: nowrap; }
 .sticker-tip.on { opacity: 1; transform: none; }
+
+/* ---------- EVA DIM: as the head rises, the whole page fades darker (and back when you scroll up) ----------
+   A fixed see-through dark layer. Its opacity is tied to how far the head's section has scrolled into
+   view (a named view timeline), so it reverses by itself on the way back up. Needs the same browser
+   support as the rise; elsewhere it just stays invisible. */
+.eva-dim { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(50, 8, 18, .9), rgba(2, 2, 14, .94) 70%); }
+@supports (animation-timeline: view()) {
+  body { timeline-scope: --eva; }
+  .eva-reveal { view-timeline: --eva block; }
+  .eva-dim { animation: eva-dim linear both; animation-timeline: --eva; animation-range: entry 0% cover 24%; }   /* 24% of the section crossing = about where the page ends, so it reaches full dark at the bottom */
+}
+@keyframes eva-dim { to { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .eva-dim { animation: none; opacity: 0; } }
