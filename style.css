@@ -1289,7 +1289,7 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 }
 .pet-lcd { display: block; width: 96px; height: 48px; max-width: 100%; margin: 0 auto; image-rendering: pixelated; }
 .pet-box.dim .pet-lcd { opacity: .45; }
-.pet-icons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-items: center; }
+.pet-icons { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); justify-items: center; }  /* 4 on top, 2 below */
 .pet-icon { width: 16px; height: 16px; image-rendering: pixelated; opacity: .28; cursor: pointer; display: block; }
 .pet-icon.on, .pet-icon:hover { opacity: 1; }
 .pet-btn {                             /* invisible, over the real buttons in the photo */
@@ -1302,6 +1302,11 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .pet-btn:hover { background: rgba(255,255,255,.18); }
 .pet-btn:active { background: rgba(0,0,0,.18); }
 .pet-btn:focus-visible { outline: 2px dashed #2a6be0; outline-offset: 0; }
+.pet-box.status .pet-lcd { cursor: pointer; }   /* status view: tap left/right half to flip pages */
+/* hint blink ("bing bing"): hard on/off, 2 flashes, no easing. Only added by pet.js on the first few visits */
+.pet-btn.hint { animation: pet-hint .7s steps(1) 2; }
+@keyframes pet-hint { 0%, 50% { background: rgba(255,255,255,.75); box-shadow: 0 0 0 2px #fff; } 50.01%, 100% { background: transparent; box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .pet-btn.hint { animation: none; } }
 .pet-polaroid {
   position: absolute; right: -2px; top: 40px; width: 70px; padding: 4px 4px 2px; background: #f4f1e8;
   transform: rotate(6deg); box-shadow: 2px 3px 0 rgba(0,0,0,.5); color: #222; text-decoration: none; z-index: 2;
@@ -1347,8 +1352,6 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .pet-legend { display: flex; align-items: center; gap: 1px; font: 11px/1 "VT323", monospace; color: #7d8590; }
 .pet-legend i { display: inline-block; width: 5px; height: 5px; border-radius: 1px; }
 .pet-heat i.latest { outline: 1px solid #fff; outline-offset: 0; animation: pet-blink 1s steps(1) infinite; }
-.pet-heat.flash { animation: pet-flash .6s steps(2) 2; }
 @keyframes pet-blink { 50% { outline-color: transparent; } }
-@keyframes pet-flash { 50% { filter: brightness(2); } }
 .pet-food { position: fixed; width: 5px; height: 5px; background: #39d353; z-index: 50; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .pet-heat i.latest { animation: none; } }
