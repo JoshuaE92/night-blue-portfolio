@@ -1,0 +1,34 @@
+# Once a day: refresh Vivi's food (your GitHub contribution counts) and commit
+# assets/pet.json if it changed. Runs tools/pet_data.py, which you can also run by hand.
+name: Feed the commit pet
+
+on:
+  schedule:
+    - cron: '0 4 * * *'      # 04:00 UTC = 11pm/midnight Orlando, so the day's commits are in. GitHub may start it late.
+  workflow_dispatch:          # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write             # lets the job push its commit
+
+jobs:
+  pet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch contribution counts
+        run: python3 tools/pet_data.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "pet-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/pet.json
+          # "updated" changes every run, so compare only the days, or every run would commit.
+          if git diff --cached -U0 assets/pet.json | grep -q '"count"\|"date"'; then
+            git commit -m "Feed the pet: update contribution counts"
+            git push
+          else
+            echo "counts unchanged"
+          fi
