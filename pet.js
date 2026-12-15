@@ -58,7 +58,10 @@ const PET = {
   const last3 = days.slice(-3).reduce((s, d) => s + d.count, 0);
   // food dot hops from the most recent day that had commits (not the last entry: that one is a
   // UTC day, which is already "tomorrow" and empty every evening in Orlando)
-  const fedIdx = days.slice(-56).map(d => d.count > 0).lastIndexOf(true);
+  // heat map shows GitHub-style weeks: 7 full weeks + the current one, first column starts on a Sunday
+  const lastDay = days.length ? new Date(days[days.length - 1].date + 'T00:00Z').getUTCDay() : 6;
+  const shown = days.slice(-(49 + lastDay + 1));
+  const fedIdx = shown.map(d => d.count > 0).lastIndexOf(true);
   // ?mood=asleep|hungry|ok|happy in the URL forces a mood, for testing
   const forced = new URLSearchParams(location.search).get('mood');
   const mood = ['asleep', 'hungry', 'ok', 'happy'].includes(forced) ? forced
@@ -208,14 +211,16 @@ const PET = {
     ], { duration: 900, easing: 'steps(12)' }).onfinish = () => { dot.remove(); startAction('eat'); };
   }, 1200);
 
-  // ---------- heat map: 7 rows x 8 weeks, same levels as the moods ----------
+  // ---------- heat map: weeks as columns, Sun..Sat as rows, like GitHub's ----------
+  // GitHub's 4 green levels are quarters of the busiest day in range (0 = the empty square)
   function drawHeatmap() {
     const grid = box.querySelector('.pet-heat');
-    days.slice(-56).forEach((d, i, arr) => {
+    const max = Math.max(1, ...shown.map(d => d.count));
+    shown.forEach((d, i) => {
       const c = document.createElement('i');
-      c.dataset.l = d.count >= PET.mood.happy ? 3 : d.count >= PET.mood.ok ? 2 : d.count >= PET.mood.hungry ? 1 : 0;
+      c.dataset.l = d.count ? Math.min(4, Math.ceil(d.count / max * 4)) : 0;
       c.title = `${d.date}: ${d.count} contribution${d.count === 1 ? '' : 's'}`;
-      if (i === arr.length - 1) c.className = 'latest';
+      if (i === shown.length - 1) c.className = 'latest';
       grid.appendChild(c);
     });
   }
