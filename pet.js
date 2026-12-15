@@ -112,8 +112,6 @@ const PET = {
   let view = 'pet';                 // 'pet' | 'stats'
   let sel = -1;                     // selected icon (A cycles), -1 = none
   let lightsOff = false;
-  // cursor-follow: which way the eyes look (-1/0/1 each) and when the mouse last moved
-  let look = null, lastMove = -1e9;
 
   function startAction(a) {
     if (mood === 'asleep' && a !== 'eat') a = 'hi';   // a poke still gets a wiggle
@@ -152,7 +150,6 @@ const PET = {
       // that keeps her HEAD in the same spot when she turns, instead of jumping sideways
       const sx0 = dir < 0 ? x - 3 : x;
       stamp(sp, sx0, 0, dir < 0);
-      if (look) moveEyes(sp, sx0, 0, dir < 0, look[0], look[1]);
       if (mood === 'happy') {                          // sparkles on whichever side has room
         const sx = x > 8 ? x - 6 : x + 17;
         stamp(S.sparkle, sx, frame ? 2 : 8);
@@ -167,66 +164,13 @@ const PET = {
       if (++actionT > (action === 'eat' ? 8 : 5)) action = null;
     } else if (!(mood === 'asleep' || lightsOff) && view === 'pet') {
       // hungry Vivi is sluggish: only steps every other tick
-      // while the mouse is moving (last ~2s) she stops to watch it instead of walking
-      if (performance.now() - lastMove < 2000) { /* stand still, facing the cursor */ }
-      else if (mood !== 'hungry' || t % 2) {
+      if (mood !== 'hungry' || t % 2) {
         x += dir;
         if (x >= PET.W - 16 || x <= 3) dir = -dir;     // turn at the edges (3 = room for the mirrored tail)
       }
     }
     box.classList.toggle('dim', (mood === 'asleep' || lightsOff) && !action && view === 'pet');
     render();
-  }
-
-  // ---------- eyes follow the mouse ----------
-  // The eyes are the dots in sprite columns 4 and 8 (rows differ per mood: idle 5-6,
-  // happy 6-7, hungry 7). Her face is only ~7 dots wide, so a moved eye can land next to
-  // the nose or mouth and smudge into them. So:
-  //   left/right = slide the eye 1 dot, but ONLY if it then touches nothing else
-  //   up/down    = "eyelids": keep just the top dot (looking up) or bottom dot (looking down)
-  function moveEyes(sp, x, y, flip, dx, dy) {
-    const eyes = [];
-    for (const c of [4, 8]) {
-      const rows = [];
-      for (let r = 3; r <= 9; r++)   // an eye dot is lit with both side-neighbours dark (not the outline)
-        if (sp.bits[r][c] && !sp.bits[r][c - 1] && !sp.bits[r][c + 1]) rows.push(r);
-      if (rows.length) eyes.push({ X: x + (flip ? sp.w - 1 - c : c), rows });
-    }
-    for (const e of eyes) for (const r of e.rows) fb[y + r][e.X] = false;     // wipe the eyes
-    const lit = (X, Y) => Y >= 0 && Y < PET.H && X >= 0 && X < PET.W && fb[Y][X];
-    const touches = (X, Y) => [-1, 0, 1].some(a => [-1, 0, 1].some(b => (a || b) && lit(X + a, Y + b)));
-    for (const e of eyes) {
-      const rows = dy < 0 ? [e.rows[0]] : dy > 0 ? [e.rows[e.rows.length - 1]] : e.rows;
-      const free = (d) => rows.every(r => !touches(e.X + d, y + r));
-      const d = dx && free(dx) ? dx : 0;                                      // can't slide? stay put
-      for (const r of rows) fb[y + r][e.X + d] = true;
-    }
-  }
-  if (!still) {
-    let mx = 0, my = 0, queued = false, overModule = false;
-    // mousemove fires 100+ times a second: just remember the spot, and do the
-    // real work at most once per screen refresh (requestAnimationFrame)
-    addEventListener('mousemove', (e) => {
-      mx = e.clientX; my = e.clientY;
-      overModule = !!(e.target.closest && e.target.closest('.pet-module'));
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => {
-        queued = false;
-        if (mood === 'asleep' || lightsOff || action || view !== 'pet') { look = null; return; }  // eyes closed / busy
-        lastMove = performance.now();
-        // pointing at her GitHub module = she just looks straight at you
-        if (overModule) { look = [0, 0]; render(); return; }
-        const r = cv.getBoundingClientRect(), dot = r.width / PET.W;
-        const hx = r.left + (x + 6.5) * dot, hy = r.top + 6 * dot;            // middle of her face
-        const sx = mx - hx, sy = my - hy, dead = 3 * dot;                      // small dead zone = look straight
-        look = [Math.abs(sx) < dead ? 0 : Math.sign(sx), Math.abs(sy) < dead ? 0 : Math.sign(sy)];
-        if (look[0]) dir = look[0];                                            // turn to face it (sprite is mirrored)
-        render();
-      });
-    });
-    // mouse left the window: eyes go back to normal
-    document.addEventListener('mouseleave', () => { look = null; render(); });
   }
 
   // ---------- buttons ----------
