@@ -255,6 +255,91 @@ PROPS = {
 """,
 }
 
+# 8 menu icons, 8x8, 4 above the screen and 4 below (order = left to right).
+# Top: stats, snack, pet (paw), light (lights off = sleep). Bottom: commits, heat map, polaroid, call.
+ICONS = {
+    "icon-stats": """
+......#.
+......#.
+...#..#.
+...#..#.
+#..#..#.
+#..#..#.
+#..#..#.
+########
+""",
+    "icon-snack": """
+........
+........
+..####.#
+.#....##
+#.#....#
+.#....##
+..####.#
+........
+""",
+    "icon-pet": """
+..#..#..
+..#..#..
+#......#
+#.####.#
+..####..
+.######.
+.######.
+..####..
+""",
+    "icon-light": """
+..####..
+.#....#.
+#......#
+#......#
+.#....#.
+..#..#..
+..####..
+...##...
+""",
+    "icon-commit": """
+........
+..####..
+.#....#.
+##....##
+##....##
+.#....#.
+..####..
+........
+""",
+    "icon-heatmap": """
+##.##.##
+##.##.##
+........
+##.#..##
+##....##
+........
+#..##.#.
+...##...
+""",
+    "icon-camera": """
+........
+.##.....
+########
+#..##..#
+#.#..#.#
+#.#..#.#
+#..##..#
+########
+""",
+    "icon-call": """
+...##...
+..#..#..
+.#....#.
+.#....#.
+.#....#.
+#......#
+########
+...##...
+""",
+}
+
 
 def save(name, art):
     rows = art.split()
@@ -273,4 +358,7 @@ for name, art in FRAMES.items():
     assert len(art.split()) == 16 and len(art.split()[0]) == 16, f"{name} must be 16x16"
     save(name, art)
 for name, art in PROPS.items():
+    save(name, art)
+for name, art in ICONS.items():
+    assert len(art.split()) == 8 and len(art.split()[0]) == 8, f"{name} must be 8x8"
     save(name, art)
