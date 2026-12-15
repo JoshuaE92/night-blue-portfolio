@@ -112,6 +112,8 @@ const PET = {
   let view = 'pet';                 // 'pet' | 'stats'
   let sel = -1;                     // selected icon (A cycles), -1 = none
   let lightsOff = false;
+  // cursor-follow: which way the eyes look (-1/0/1 each) and when the mouse last moved
+  let look = null, lastMove = -1e9;
 
   function startAction(a) {
     if (mood === 'asleep' && a !== 'eat') a = 'hi';   // a poke still gets a wiggle
@@ -147,6 +149,7 @@ const PET = {
     } else {
       const sp = S[(mood === 'ok' ? 'idle' : mood) + '-' + f];
       stamp(sp, x, 0, dir < 0);
+      if (look) moveEyes(sp, x, 0, dir < 0, look[0], look[1]);
       if (mood === 'happy') {                          // sparkles on whichever side has room
         const sx = x > 8 ? x - 6 : x + 17;
         stamp(S.sparkle, sx, frame ? 2 : 8);
@@ -161,13 +164,52 @@ const PET = {
       if (++actionT > (action === 'eat' ? 8 : 5)) action = null;
     } else if (!(mood === 'asleep' || lightsOff) && view === 'pet') {
       // hungry Vivi is sluggish: only steps every other tick
-      if (mood !== 'hungry' || t % 2) {
+      // while the mouse is moving (last ~2s) she stops to watch it instead of walking
+      if (performance.now() - lastMove < 2000) { /* stand still, facing the cursor */ }
+      else if (mood !== 'hungry' || t % 2) {
         x += dir;
         if (x >= PET.W - 16 || x <= 0) dir = -dir;     // turn at the edges
       }
     }
     box.classList.toggle('dim', (mood === 'asleep' || lightsOff) && !action && view === 'pet');
     render();
+  }
+
+  // ---------- eyes follow the mouse ----------
+  // The eyes are the dots in sprite columns 4 and 8 (rows differ per mood: idle 5-6,
+  // happy 6-7, hungry 7). We find them in the frame being drawn, wipe them, and
+  // redraw them 1 dot toward the cursor: 8 directions on a 1-bit grid.
+  function moveEyes(sp, x, y, flip, dx, dy) {
+    const eyes = [];
+    for (let r = 3; r <= 9; r++) for (const c of [4, 8]) {
+      // an eye dot is lit with both side-neighbours dark (so it's not the head outline)
+      if (sp.bits[r][c] && !sp.bits[r][c - 1] && !sp.bits[r][c + 1]) eyes.push([x + (flip ? sp.w - 1 - c : c), y + r]);
+    }
+    for (const [X, Y] of eyes) fb[Y][X] = false;
+    for (const [X, Y] of eyes) fb[Y + dy][X + dx] = true;   // rows 4-10 / cols 3-12 stay inside the head
+  }
+  if (!still) {
+    let mx = 0, my = 0, queued = false;
+    // mousemove fires 100+ times a second: just remember the spot, and do the
+    // real work at most once per screen refresh (requestAnimationFrame)
+    addEventListener('mousemove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        if (mood === 'asleep' || lightsOff || action || view !== 'pet') { look = null; return; }  // eyes closed / busy
+        const r = cv.getBoundingClientRect(), dot = r.width / PET.W;
+        const hx = r.left + (x + 6.5) * dot, hy = r.top + 6 * dot;            // middle of her face
+        const sx = mx - hx, sy = my - hy, dead = 3 * dot;                      // small dead zone = look straight
+        look = [Math.abs(sx) < dead ? 0 : Math.sign(sx), Math.abs(sy) < dead ? 0 : Math.sign(sy)];
+        if (look[0]) dir = look[0];                                            // turn to face it (sprite is mirrored)
+        lastMove = performance.now();
+        render();
+      });
+    });
+    // mouse left the window: eyes go back to normal
+    document.addEventListener('mouseleave', () => { look = null; render(); });
   }
 
   // ---------- buttons ----------
