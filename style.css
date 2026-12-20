@@ -1347,6 +1347,12 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 .bslot.flipped { z-index: 5; }
 .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; padding: 36px 14px 12px; }   /* top 36px = the holder's tab with the slot */
 .face.back { transform: rotateY(180deg); }
+/* iPhone Safari ignores backface-visibility for bits with their own layer (the paper
+   texture's blend mode, the glare), so the front showed through the back, mirrored.
+   Fix that works everywhere: hide the side facing away with visibility, switched at
+   the moment the card is edge-on. With this easing that's ~0.2s into the 0.7s flip. */
+.face { transition: visibility 0s .2s; }
+.bslot.flipped .face.front, .bslot:not(.flipped) .face.back { visibility: hidden; }
 /* the hidden side must not catch the mouse (its z-indexed bits still win the hit test and blocked scrolling the text) */
 .bslot.flipped .face.front, .bslot:not(.flipped) .face.back { pointer-events: none; }
 
@@ -1425,6 +1431,7 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 @media (prefers-reduced-motion: reduce) {
   .flipper { transition: none; }
   .badge { transition: none; }
+  .face { transition: none; }   /* no flip animation, so swap sides instantly */
 }
 @media (max-width: 780px) { .badges { gap: 8px; } }
 
