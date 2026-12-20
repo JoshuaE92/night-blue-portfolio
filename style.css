@@ -1326,7 +1326,7 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 .hang { position: relative; transform-origin: 50% 0; }
 .lanyard {                                /* flat ribbon running up under the rail */
   position: absolute; left: 50%; top: calc(var(--lan) * -1); width: 26px; margin-left: -13px; height: calc(var(--lan) + 16px);
-  overflow: hidden; z-index: 0; box-shadow: inset 2px 0 3px rgba(255,255,255,.18), inset -2px 0 3px rgba(0,0,0,.5);
+  overflow: hidden; z-index: 1; box-shadow: inset 2px 0 3px rgba(255,255,255,.18), inset -2px 0 3px rgba(0,0,0,.5);
   display: flex; justify-content: center; align-items: flex-start;
 }
 .lanyard span { writing-mode: vertical-rl; font: 13px/26px "VT323", monospace; letter-spacing: 1px; white-space: nowrap; opacity: .85; }
@@ -1334,24 +1334,13 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 .lan-black { background: #0b0b0b; color: #ffc904; }
 .lan-blue  { background: #17297a; color: #f8d820; }
 .lan-yellow { background: #e6c200; color: #111; }
-.clip {                                   /* ribbon > crimp > swivel > rod. The rod comes down in front of the holder's tab and ends at the slot. */
-  position: relative; z-index: 4; width: 34px; height: 52px; margin: 0 auto -14px; pointer-events: none;
+.clip {                                   /* real photo of a swivel snap hook: the ribbon loops through its ring, the hook goes into the holder's slot.
+                                             the box stops 2px into the slot, so the rest of the hook is hidden "behind" the plastic */
+  position: relative; z-index: 4; width: 40px; height: 62px; margin: 0 auto -13px; pointer-events: none; overflow: hidden;
+  background: url(assets/badge/clip-hook.png) 50% 4px / auto 65px no-repeat;
+  filter: drop-shadow(0 3px 2px rgba(0,0,0,.55));
 }
-.clip::before {                           /* crimp: the ribbon feeds into this */
-  content: ""; position: absolute; left: 1px; right: 1px; top: 4px; height: 17px; border-radius: 4px 4px 6px 6px; border: 1px solid #2d3140;
-  background-image: url(assets/badge/brushed.png), linear-gradient(100deg, #6f7685, #f2f4f8 28%, #8b93a4 55%, #dfe3ec 82%, #5d6474); background-blend-mode: overlay, normal;
-  box-shadow: 0 2px 3px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.7);
-}
-.clip::after {                            /* swivel barrel under the crimp */
-  content: ""; position: absolute; left: 50%; top: 20px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 3px; border: 1px solid #2d3140;
-  background: linear-gradient(90deg, #5d6474, #f4f6fa 35%, #9aa2b4 60%, #4a5060);
-  box-shadow: 0 2px 3px rgba(0,0,0,.5), inset 0 5px 0 -3px rgba(0,0,0,.35);
-}
-.clip .bar {                              /* rod: front leg of the hook, ends where it enters the slot */
-  position: absolute; left: 50%; top: 32px; width: 6px; height: 20px; margin-left: -3px; border-radius: 0 0 3px 3px;
-  background: linear-gradient(90deg, #5d6474, #f4f6fa 40%, #9aa2b4 65%, #4a5060); border: 1px solid #2d3140; border-top: 0;
-  filter: drop-shadow(0 3px 2px rgba(0,0,0,.6));
-}
+.clip .hook-rod { display: none; }
 .badge { position: relative; z-index: 3; width: 232px; height: 394px; cursor: pointer; outline: none; transition: transform .25s ease, filter .25s ease; }
 .flipper { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,.1,.2,1); transform-origin: 50% 16px; }   /* scale/turn around the slot so the hook stays in it */
 .bslot.flipped .flipper { transform: rotateY(180deg) scale(1.1); }
@@ -1369,7 +1358,7 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 .holder-clear::before, .holder-clear::after { content: ""; position: absolute; top: 5px; width: 7px; height: 7px; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff, #8b93a4 60%, #444); box-shadow: 0 1px 1px #000; }
 .holder-clear::before { left: 6px; } .holder-clear::after { right: 6px; }
-.holder-metal { background: linear-gradient(135deg, #cfd5e0, #7d8598 45%, #b9c0cf 70%, #6a7184); border: 1px solid #e8ecf5; border-radius: 9px;
+.holder-metal { background: linear-gradient(135deg, rgba(255,255,255,.35), rgba(0,0,0,.15) 45%, rgba(255,255,255,.2) 70%, rgba(0,0,0,.3)), url(assets/badge/steel.jpg) center / 300px auto; border: 1px solid #e8ecf5; border-radius: 9px;
   box-shadow: 0 8px 18px rgba(0,0,0,.55), inset 0 0 0 4px rgba(0,0,0,.18), inset 0 2px 3px rgba(255,255,255,.6); }
 .holder-black { background: linear-gradient(145deg, #2b2b30, #0d0d10); border: 1px solid #444; border-radius: 10px;
   box-shadow: 0 8px 18px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.08), inset 0 2px 3px rgba(255,255,255,.12); }
@@ -1381,8 +1370,8 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
   background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.015) 0 1px, transparent 1px 3px); }
 .h-slot { position: absolute; top: 11px; left: 50%; width: 44px; height: 11px; margin-left: -22px; border-radius: 6px; z-index: 2; overflow: hidden;
   background: #05060c; box-shadow: inset 0 2px 3px #000, 0 1px 0 rgba(255,255,255,.35); }
-.h-slot::after { content: ""; position: absolute; left: 50%; top: 0; width: 6px; height: 100%; margin-left: -3px;      /* the hook bending away behind the plastic */
-  background: linear-gradient(#8a93a6, #2a2f3d 60%, #10121a); }
+.h-slot::after { content: ""; position: absolute; left: 50%; top: -4px; width: 20px; height: 12px; margin-left: -10px; box-sizing: border-box;   /* bottom of the hook's oval, passing behind the plastic */
+  border: 3px solid #5d6474; border-top: 0; border-radius: 0 0 11px 11px; filter: brightness(.6); }
 .c-top { position: absolute; left: 0; right: 0; top: 0; height: 62px; padding: 8px 10px 0; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
 .c-top.asa { background: #0b0b24; }
 .c-top.metil img { height: 34px; }
@@ -1425,7 +1414,7 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 .holder-metal   { --scratch: url(assets/badge/scratch-a.png); }
 /* worn paper under the plastic, ribbon weave, brushed metal */
 .card::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: url(assets/badge/paper-wear.png) center / 100% 100%; mix-blend-mode: multiply; }
-.lanyard::after { content: ""; position: absolute; inset: 0; background: url(assets/badge/weave.png); background-size: 6px auto; pointer-events: none; }
+.lanyard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent calc(100% - 9px), rgba(0,0,0,.45) calc(100% - 3px), rgba(0,0,0,.2)), url(assets/badge/weave.png); background-size: auto, 6px auto; pointer-events: none; }
 
 /* hover + focus: lit blue outline, the others dim */
 .badge:hover .face, .badge:focus-visible .face { box-shadow: 0 0 0 2px #8fd0ff, 0 0 18px 4px rgba(143,208,255,.55), 0 10px 20px rgba(0,0,0,.6); }
