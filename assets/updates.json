@@ -1,6 +1,26 @@
 [
  {
   "date": "12.19.26",
+  "text": "badges hang from a real photographed swivel snap hook (public-domain museum photo); real brushed steel on the METIL holder"
+ },
+ {
+  "date": "12.19.26",
+  "text": "badge clips rebuilt: holder tab with a real slot, metal rod enters it, swivel + crimp chain"
+ },
+ {
+  "date": "12.19.26",
+  "text": "each experience badge now wears its institution's colours (BNY navy/teal, UCF black/gold, ASA blue/yellow, METIL black/yellow)"
+ },
+ {
+  "date": "12.19.26",
+  "text": "METIL badge added to the experience page (brushed-silver holder, yellow lanyard), four badges now fit in one row"
+ },
+ {
+  "date": "12.19.26",
+  "text": "experience page is now three hanging employee badges that drop in, swing, glow on hover and flip for the details"
+ },
+ {
+  "date": "12.19.26",
   "text": "asset picker, corner moon and tagline strip removed; picks baked in; projects title box removed"
  },
  {
@@ -10,17 +30,5 @@
  {
   "date": "12.19.26",
   "text": "Slay the Choir card plays a short demo clip on hover"
- },
- {
-  "date": "12.19.26",
-  "text": "projects page is now a grid of cards with a view-details pop-up (Scan to Plan, portfolio added)"
- },
- {
-  "date": "12.15.26",
-  "text": "page fades dark and the EVA head rises as you scroll to the bottom"
- },
- {
-  "date": "12.15.26",
-  "text": "cat photos pop out as tilting cards, sticker blurbs, update log now builds from git history"
  }
 ]
