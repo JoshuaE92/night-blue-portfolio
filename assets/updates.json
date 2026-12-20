@@ -1,5 +1,9 @@
 [
  {
+  "date": "12.20.26",
+  "text": "the site works on phones now: one stacked column, a 2x2 nav panel, thumb-sized buttons, no sideways scroll"
+ },
+ {
   "date": "12.19.26",
   "text": "badges hang from a real photographed swivel snap hook (public-domain museum photo); real brushed steel on the METIL holder"
  },
@@ -26,9 +30,5 @@
  {
   "date": "12.19.26",
   "text": "Pay Pals card gets its home-screen picture and a hover clip; Projects title box is a half-width light box"
- },
- {
-  "date": "12.19.26",
-  "text": "Slay the Choir card plays a short demo clip on hover"
  }
 ]
