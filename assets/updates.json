@@ -1,6 +1,10 @@
 [
  {
   "date": "12.19.26",
+  "text": "Slay the Choir card plays a short demo clip on hover"
+ },
+ {
+  "date": "12.19.26",
   "text": "projects page is now a grid of cards with a view-details pop-up (Scan to Plan, portfolio added)"
  },
  {
