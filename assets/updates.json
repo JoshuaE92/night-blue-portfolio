@@ -1,6 +1,10 @@
 [
  {
   "date": "12.19.26",
+  "text": "asset picker, corner moon and tagline strip removed; picks baked in; projects title box removed"
+ },
+ {
+  "date": "12.19.26",
   "text": "Pay Pals card gets its home-screen picture and a hover clip; Projects title box is a half-width light box"
  },
  {
