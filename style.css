@@ -4,10 +4,10 @@
    ============================================================ */
 
 /* local pixel fonts (all SIL Open Font License, see assets/fonts/) */
-@font-face { font-family: 'Pixelify Sans'; src: url(assets/fonts/pixelifysans-variable.ttf); font-weight: 400 700; }
-@font-face { font-family: 'Silkscreen';    src: url(assets/fonts/silkscreen-regular.ttf); }
-@font-face { font-family: 'Press Start 2P'; src: url(assets/fonts/pressstart2p-regular.ttf); }
-@font-face { font-family: 'VT323';         src: url(assets/fonts/vt323-regular.ttf); }
+@font-face  { font-family: 'Pixelify Sans'; src: url(assets/fonts/pixelifysans-variable.ttf); font-weight: 400 700; }
+@font-face  { font-family: 'Silkscreen';    src: url(assets/fonts/silkscreen-regular.ttf); }
+@font-face  { font-family: 'Press Start 2P'; src: url(assets/fonts/pressstart2p-regular.ttf); }
+@font-face  { font-family: 'VT323';         src: url(assets/fonts/vt323-regular.ttf); }
 
 :root {
   color-scheme: dark;
@@ -66,15 +66,6 @@ img { image-rendering: pixelated; }
 
 /* ---------- screen decorations: moon + spinning cd ---------- */
 
-.moon {
-  position: fixed;
-  top: 8px;
-  left: 10px;
-  width: auto;
-  max-width: 200px;
-  z-index: -1;
-  pointer-events: none;
-}
 
 .cd {
   position: absolute;   /* inside .cd-wrap, which clips it: so it can hang off the edge without making the page wider */
@@ -88,7 +79,7 @@ img { image-rendering: pixelated; }
   image-rendering: auto;
 }
 
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin  { to { transform: rotate(360deg); } }
 
 
 /* ---------- outer frame ---------- */
@@ -122,15 +113,6 @@ img { image-rendering: pixelated; }
 }
 .logo p { font-size: 12px; font-style: italic; margin-top: 6px; }
 
-.strip {
-  border: 1px solid #fff;
-  border-top: 0;
-  background: var(--panel);
-  padding: 4px 10px;
-  font-size: 12px;
-  display: flex;
-  justify-content: space-between;
-}
 
 /* grey "this is a placeholder" notes; delete once real content is in */
 .ph { font-size: 11px; color: #aab; text-shadow: none; }
@@ -407,7 +389,9 @@ img { image-rendering: pixelated; }
 .buttons img { display: block; }
 
 /* frosted option: blur whatever is behind the black boxes */
-.box, .strip, .buttons, .foot {
+.box,
+.buttons,
+.foot {
   backdrop-filter: blur(var(--panel-blur));
   -webkit-backdrop-filter: blur(var(--panel-blur));
 }
@@ -416,51 +400,29 @@ img { image-rendering: pixelated; }
 /* ---------- frame "base plate" styles (picker: frame) ----------
    default .frame above = clear smoked glass. these swap it for grey.
    the plate shows in the gaps between boxes, so give it a bit more padding. */
-body[data-frame] .frame { padding: 9px; }
-body[data-frame] .cols { gap: 8px; }
+
 
 /* dark steel: near-black grey with a light grey edge */
-body[data-frame="steel"] .frame {
-  background: #1d1d22;
-  border: 1px solid #a3a3ae;
-  box-shadow: 0 0 60px rgba(140, 140, 160, .35);
-}
+
 /* graphite: mid-dark grey, double border like papiermachelover */
-body[data-frame="graphite"] .frame {
-  background: #3a3a41;
-  border: 4px double #d6d6de;
-  box-shadow: 0 0 60px #04047d;
-}
+
 /* silver: light grey plate, black boxes sit on top of it */
-body[data-frame="silver"] .frame {
-  background: #9d9da8;
-  border: 4px double #eeeef4;
-  box-shadow: 0 0 60px rgba(180, 180, 200, .35);
-}
+
 /* scanline plate: silver with faint horizontal lines (papiermachelover's trick) */
-body[data-frame="scanline"] .frame {
-  background: repeating-linear-gradient(rgba(255, 255, 255, .10) 0 1px, transparent 1px 3px), #85858f;
-  border: 4px double #e2e2ea;
-  box-shadow: 0 0 60px rgba(160, 160, 190, .35);
-}
+
 /* win98: the classic grey OS window with a raised bevel, square corners */
-body[data-frame="win98"] .frame {
-  background: #c0c0c0;
-  border: 3px outset #dfdfdf;
-  border-radius: 0;
-  box-shadow: none;
-}
+
 
 /* ---------- moon spots (picker: moon spot) ---------- */
 /* perched: sits on the frame's top-left corner, overlapping the border */
-.moon.perch { position: absolute; top: -38px; left: -34px; z-index: 5; max-width: 110px; }
+
 /* in-box: tucked into the open space of the welcome box */
-.moon.inbox { position: static; float: right; max-width: 90px; margin: 0 0 6px 10px; z-index: auto; }
+
 /* tonight: inside the "tonight's moon" widget */
-.moon.tonight { position: static; display: block; margin: 0 auto 4px; max-width: 90px; z-index: auto; }
-.moon-box .inner { text-align: center; }
+
+
 /* bottom: below the footer, you find it when you scroll down */
-.moon.bottom { position: static; display: block; margin: 40px auto 0; max-width: 160px; z-index: auto; }
+
 
 /* about page: my cat (two photos side by side) */
 .cat-pics { display: flex; gap: 8px; justify-content: center; }
@@ -650,7 +612,7 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
   margin-top: 26px; letter-spacing: 2px;
   animation: hint-bob 2.4s ease-in-out infinite;
 }
-@keyframes hint-bob { 50% { transform: translateY(4px); opacity: .5; } }
+@keyframes hint-bob  { 50% { transform: translateY(4px); opacity: .5; } }
 
 .eva-reveal {
   position: relative;
@@ -692,11 +654,11 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
     animation-range: entry 0% cover 50%;
   }
 }
-@keyframes eva-rise {
+@keyframes eva-rise  {
   from { transform: translateY(35%); opacity: 0; filter: blur(6px); }
   to   { transform: translateY(0);   opacity: 1; filter: blur(0) drop-shadow(0 0 30px rgba(180, 200, 255, .25)); }
 }
-@keyframes eva-glow-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes eva-glow-in  { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .eva-head, .eva-glow, .scroll-hint { animation: none; }
 }
@@ -744,91 +706,27 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
 .cols > aside.side { grid-column: 3; grid-row: 1; }
 
 /* ---------- 1. MONITOR: bezel + screen glass on the middle panel ---------- */
-[data-screen] .main {
-  border: 3px solid #0a0f2a;
-  outline: 2px solid #4a6aff;            /* thin lit edge outside the bezel */
-  border-radius: 10px;
-  box-shadow: 0 0 0 6px #050818, 0 0 22px 4px rgba(40, 90, 255, .45);
-  background: radial-gradient(ellipse at center, rgba(0, 20, 80, .35), rgba(0, 0, 0, .85));
-  padding-top: 26px;                      /* room for the screen's status line */
-}
-[data-screen] .cols::after,
-[data-screen] .cols::before {
-  grid-column: 2; grid-row: 1;            /* same cell as .main = drawn on top of it */
-  pointer-events: none; z-index: 6;
-  border-radius: 10px;
-}
+
+
 /* glass: scanlines + darker corners. doesn't scroll, like a real screen */
-[data-screen] .cols::after {
-  content: '';
-  margin: 3px;
-  background:
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, .28) 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 20, .55) 100%);
-  mix-blend-mode: multiply;
-}
+
 /* status line across the top of the screen */
-[data-screen] .cols::before {
-  content: 'MAGI-01 :: JOSHUA.SYS          SYNC 98.2%          ● LIVE';
-  align-self: start; margin: 3px;
-  padding: 4px 12px; height: 22px;
-  font: 13px/14px 'VT323', monospace; letter-spacing: 2px; white-space: pre;
-  color: #9fd0ff; text-shadow: 0 0 6px #4a8aff;
-  background: linear-gradient(#001a55, #000a26);
-  border-bottom: 1px solid #4a6aff;
-  border-radius: 8px 8px 0 0;
-  overflow: hidden;
-  animation: screen-flicker 6s infinite steps(1);
-}
-@keyframes screen-flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .6; } 98% { opacity: 1; } 99% { opacity: .75; } }
+
+@keyframes screen-flicker  { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .6; } 98% { opacity: 1; } 99% { opacity: .75; } }
 
 /* ---------- 2. NERV: boxes become thin-line terminal panels ---------- */
-[data-screen="nerv"] .main .box {
-  --hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48' viewBox='0 0 28 48'%3E%3Cpath d='M14 0l14 8v16l-14 8L0 24V8zM14 32v16' fill='none' stroke='%233a6aff' stroke-opacity='.18'/%3E%3C/svg%3E");
-  position: relative;
-  border: 1px solid #4a8aff;
-  border-radius: 0;
-  background: var(--hex), linear-gradient(rgba(0, 8, 40, .82), rgba(0, 4, 20, .9));
-  box-shadow: inset 0 0 18px rgba(40, 100, 255, .18);
-}
-/* corner brackets: two pseudo-elements, each draws 2 corners with partial borders */
-[data-screen="nerv"] .main .box::before,
-[data-screen="nerv"] .main .box::after {
-  content: ''; position: absolute; width: 12px; height: 12px; pointer-events: none;
-  border-color: #cfe4ff; border-style: solid; z-index: 3;
-}
-[data-screen="nerv"] .main .box::before { top: -3px; left: -3px; border-width: 2px 0 0 2px; }
-[data-screen="nerv"] .main .box::after  { bottom: -3px; right: -3px; border-width: 0 2px 2px 0; }
-/* headers: terminal labels with a hazard-stripe tab */
-[data-screen="nerv"] .main .bar {
-  font: 15px 'VT323', monospace; letter-spacing: 2px; text-transform: uppercase;
-  color: #cfe4ff; text-shadow: 0 0 6px #4a8aff;
-  background: #000a26; border: 1px solid #4a8aff; border-radius: 0;
-  padding-left: 22px; position: absolute;
-}
-[data-screen="nerv"] .main .bar::before {
-  content: ''; position: absolute; left: 4px; top: 4px; bottom: 4px; width: 12px;
-  background: repeating-linear-gradient(45deg, #ffb000 0 3px, #000 3px 6px);
-}
-[data-screen="nerv"] .main .inner { border: 1px dashed rgba(120, 170, 255, .35); }
-/* the white intro box becomes an alert screen */
-[data-screen="nerv"] .main .skin-invert {
-  background: var(--hex), linear-gradient(rgba(0, 30, 110, .9), rgba(0, 10, 50, .95));
-  color: #fff;
-}
-[data-screen="nerv"] .main .skin-invert h2 { color: #fff; text-shadow: 0 0 8px #4a8aff; }
-[data-screen="nerv"] .main .skin-invert h2::after { content: '_'; animation: blink 1s steps(1) infinite; margin-left: 4px; }
-[data-screen="nerv"] .main .skin-invert a { color: #9fd0ff; }
-[data-screen="nerv"] .main .skin-invert .inner { border-color: rgba(120, 170, 255, .5); }
-@keyframes blink { 50% { opacity: 0; } }
 
-@media (max-width: 760px) {           /* phones: no overlay, it's a normal page there */
-  [data-screen] .cols::after, [data-screen] .cols::before { display: none; }
-  [data-screen] .main { padding-top: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-screen] .cols::before, [data-screen="nerv"] .main .skin-invert h2::after { animation: none; }
-}
+/* corner brackets: two pseudo-elements, each draws 2 corners with partial borders */
+
+
+/* headers: terminal labels with a hazard-stripe tab */
+
+
+/* the white intro box becomes an alert screen */
+
+
+@keyframes blink  { 50% { opacity: 0; } }
+
 
 /* ============================================================
    NERV v2: rules, not pictures.
@@ -837,53 +735,21 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
      white  = labels      #8fc1ff = numbers/data
      #5a8cff = lines      #ffb000 = warnings only
    ============================================================ */
-[data-screen="nerv"] { --line: #5a8cff; --data: #8fc1ff; --warn: #ffb000; }
+
 
 /* 1. sharp hairline panels on EVERY box, sides included */
-[data-screen="nerv"] .frame,
-[data-screen="nerv"] .logo,
-[data-screen="nerv"] .main,
-[data-screen="nerv"] .player,
-[data-screen="nerv"] .topnav a { border-radius: 0; }
-[data-screen="nerv"] .cols::before, [data-screen="nerv"] .cols::after { border-radius: 0; }
-[data-screen="nerv"] .main { outline-color: var(--line); }
-[data-screen="nerv"] .cols > aside .box {
-  border: 1px solid var(--line); border-radius: 0;
-  background: rgba(0, 0, 0, .82);
-}
-[data-screen="nerv"] .cols > aside .bar {
-  font: 15px 'VT323', monospace; letter-spacing: 2px; text-transform: uppercase;
-  background: #000a26; border-bottom: 1px solid var(--line); text-shadow: 0 0 6px #4a8aff;
-}
-[data-screen="nerv"] .cols > aside .inner { border: 1px dashed rgba(120, 170, 255, .35); }
-[data-screen="nerv"] .when, [data-screen="nerv"] .np-meta { color: var(--data); font-family: 'VT323', monospace; font-size: 13px; }
+
 
 /* 2. bilingual labels: 「経歴 / EXPERIENCE」. hidden unless nerv mode */
 .bar .jp { display: none; }
-[data-screen="nerv"] .bar .jp {
-  display: inline;
-  font: 700 12px 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif;
-  letter-spacing: 1px; color: #fff; margin-right: 6px;
-}
-[data-screen="nerv"] .bar .jp::after { content: ' /'; color: var(--line); }
+
 
 /* 3. EVA title card: heavy serif, squeezed sideways (scaleX), stacked, flush left */
 .titlecard { display: none; }
-[data-screen="nerv"] .main .skin-invert h2 { display: none; }
-[data-screen="nerv"] .titlecard {
-  display: block; padding: 4px 0 10px; margin-bottom: 8px;
-  border-bottom: 1px solid var(--line);
-  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Times New Roman', serif;
-  color: #fff; text-shadow: none;
-}
-[data-screen="nerv"] .titlecard span { display: block; transform-origin: left; }
-[data-screen="nerv"] .tc-ep  { font-size: 15px; font-weight: 700; letter-spacing: 1px; transform: scaleX(.85); }
-[data-screen="nerv"] .tc-big { font-size: 46px; font-weight: 900; line-height: .95; letter-spacing: -1px; transform: scaleX(.78); }
-[data-screen="nerv"] .tc-sub { font: 15px 'VT323', monospace; letter-spacing: 3px; color: var(--data); margin-top: 6px; }
-[data-screen="nerv"] .tc-sub::after { content: '_'; animation: blink 1s steps(1) infinite; }
+
+
 /* the system serif is lighter than EVA's Matisse EB: a stroke fakes the extra weight */
-[data-screen="nerv"] .tc-big { -webkit-text-stroke: 1.6px #fff; }
-[data-screen="nerv"] .tc-ep  { -webkit-text-stroke: .5px #fff; }
+
 
 /* raw photos inside the boxes: real colors, no blue tint */
 .me-photo { object-fit: cover; border: 1px solid #fff; display: block; padding: 0; }
@@ -907,7 +773,7 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
 }
 .v-bar button:active { border-style: inset; }
 .v-next { animation-delay: 1.2s !important; }
-@keyframes nudge { 0%, 80%, 100% { transform: none; } 90% { transform: scale(1.15); } }   /* "click me" */
+@keyframes nudge  { 0%, 80%, 100% { transform: none; } 90% { transform: scale(1.15); } }   /* "click me" */
 .v-cap { flex: 1; margin: 0; font-size: 11px; line-height: 1.3; }
 .v-count { font: 14px 'VT323', monospace; color: #9fd0ff; }
 @media (prefers-reduced-motion: reduce) { .v-slide { transition: none; } .v-bar button { animation: none; } }
@@ -920,7 +786,7 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
 .cat-reel .reel-track { display: flex; gap: 6px; width: max-content; animation: reel 40s linear infinite; }
 .mcol .cat-reel figure, .cat-reel figure { flex: none; width: 104px; }
 .mcol .cat-reel img, .cat-reel img { width: 104px; height: 104px; object-fit: cover; }
-@keyframes reel { to { transform: translateX(calc(-50% - 3px)); } }   /* -3px = half the gap, keeps the loop seamless */
+@keyframes reel  { to { transform: translateX(calc(-50% - 3px)); } }   /* -3px = half the gap, keeps the loop seamless */
 @media (prefers-reduced-motion: reduce) { .cat-reel { overflow-x: auto; } .cat-reel .reel-track { animation: none; } }
 
 /* ============================================================
@@ -929,109 +795,42 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
    the sunken screen (your content), the bottom "chin" holds the
    88x31 buttons + footer. picker row "casing": steel / plastic.
    ============================================================ */
-body[data-casing] .frame { background: none; border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+
 
 /* shared casing material, used by the name panel AND the machine */
-body[data-casing] .logo,
-body[data-casing] .machine {
-  position: relative;
-  border-radius: 14px;
-  --case: linear-gradient(170deg, #5d6890 0%, #2c3456 45%, #161b30 100%);
-  --case-edge: #a3b0d8;
-  --case-ink: #dfe8ff;           /* text printed on the casing */
-  --case-ink-shadow: 0 1px 0 #000;
-  --screw: #d3dbf0 0 2px, #1b2240 2.6px, transparent 3.4px;
-  background: var(--case);
-  border: 1px solid var(--case-edge);
-  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .28), inset -2px -3px 0 rgba(0, 0, 0, .55), 0 6px 0 rgba(0, 0, 0, .5), 0 0 50px rgba(20, 40, 160, .45);
-}
-body[data-casing="plastic"] .logo,
-body[data-casing="plastic"] .machine {
-  --case: linear-gradient(170deg, #f4f7fd 0%, #d3dcee 50%, #aebbd8 100%);
-  --case-edge: #ffffff;
-  --case-ink: #1b2a5c;
-  --case-ink-shadow: 0 1px 0 #fff;
-  --screw: #8d9cbd 0 2px, #5d6d92 2.6px, transparent 3.4px;
-  box-shadow: inset 2px 2px 0 #fff, inset -2px -3px 0 #8494b8, 0 6px 0 rgba(0, 0, 0, .45), 0 0 50px rgba(160, 180, 255, .35);
-}
+
+
 /* four screws in the corners */
-body[data-casing] .logo::after,
-body[data-casing] .machine::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-  background:
-    radial-gradient(circle at 9px 9px, var(--screw)),
-    radial-gradient(circle at calc(100% - 9px) 9px, var(--screw)),
-    radial-gradient(circle at 9px calc(100% - 9px), var(--screw)),
-    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), var(--screw));
-}
+
 
 /* ---- 1. name banner: its own small terminal ---- */
-body[data-casing] .logo { padding: 12px 14px; margin-bottom: 16px; text-align: center; }
-body[data-casing] .name-screen {
-  border-radius: 6px; padding: 14px 10px 10px;
-  background: url(assets/img/logo-stars.png) #00063a;
-  border: 2px solid #01030a;
-  box-shadow: inset 0 0 0 1px rgba(120, 160, 255, .3), inset 0 10px 22px rgba(0, 0, 0, .8);
-}
+
 
 /* ---- 2. the machine ---- */
-body[data-casing] .machine { --mp: 16px; padding: 8px var(--mp) 10px; }
+
 
 /* top bezel: nav buttons */
-body[data-casing] .topnav { border: 0; background: none; backdrop-filter: none; padding: 4px 0 10px; }
-body[data-casing] .topnav-deco { display: none; }
-body[data-casing] .topnav .tabs { gap: 10px; }
-body[data-casing] .topnav a {
-  border: 0; border-radius: 4px;
-  padding: 5px 16px 5px 11px;
-  font: 600 15px var(--font), monospace; color: #fff; text-shadow: 1px 1px 0 #000;
-  background: linear-gradient(#5a78ff, #1d33c4 55%, #12208a);
-  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .55), inset -1px -2px 0 rgba(0, 0, 0, .45), 0 3px 0 #070c33, 0 4px 4px rgba(0, 0, 0, .4);
-  transition: transform .05s;
-}
-body[data-casing] .topnav a:hover { color: #fff; background: linear-gradient(#7d95ff, #2c45e0 55%, #182aa8); }
-body[data-casing] .topnav a:active { transform: translateY(3px); box-shadow: inset 1px 2px 3px rgba(0, 0, 0, .6), 0 0 0 #070c33; }
-body[data-casing] .topnav a.on {          /* the page you're on: lit up, pressed in */
-  color: #001a4a; text-shadow: none;
-  background: linear-gradient(#e6f4ff, #8fd0ff 60%, #4aa8ff);
-  box-shadow: inset 1px 2px 2px rgba(0, 0, 0, .35), 0 1px 0 #070c33, 0 0 12px rgba(120, 200, 255, .8);
-  transform: translateY(2px);
-}
+
 
 /* engraved label under the buttons */
-body[data-casing] .strip {
-  border: 0; background: none; backdrop-filter: none; padding: 0 4px 6px;
-  color: var(--case-ink); text-shadow: var(--case-ink-shadow); font-size: 11px;
-}
+
 
 /* the screen: middle column sunk into the casing */
-body[data-casing] .cols > .main {
-  border: 3px solid #01030a; outline: 0; border-radius: 6px;
-  box-shadow: inset 0 0 0 1px rgba(120, 160, 255, .25), inset 0 12px 26px rgba(0, 0, 0, .85), 0 1px 0 rgba(255, 255, 255, .25);
-}
+
 
 /* bottom chin: 88x31 buttons + footer sit right on the casing */
-body[data-casing] .buttons,
-body[data-casing] .foot { border: 0; background: none; backdrop-filter: none; border-radius: 0; }
-body[data-casing] .buttons { padding: 10px 0 4px; }
-body[data-casing] .foot { color: var(--case-ink); text-shadow: var(--case-ink-shadow); padding: 2px 0 4px; }
+
+
 /* power LED on the chin */
-body[data-casing] .foot::after {
-  content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 10px; vertical-align: 0;
-  border-radius: 50%; background: #8fd0ff; box-shadow: 0 0 6px #4aa8ff;
-}
+
 
 /* wide screens: sidebars float OUTSIDE the casing.
    middle column must equal the machine's inside width, so the negative
    margin = side column (180) + gap (36). the 36px gap clears the casing edge. */
-@media (min-width: 1290px) {
-  body[data-casing] .cols { margin: 0 -216px; gap: 36px; }
-}
-@media (max-width: 760px) {
-  body[data-casing] .machine { --mp: 8px; }
-}
+
+
 /* the name banner gap + casing padding take ~20px more height: shorten the columns so it still fits one screen */
-body[data-casing] .cols { height: max(400px, calc(100vh - 336px)); }
+
 
 /* ---------- casing OFF: same layout (name banner on top, one machine
    below, sides outside), just the old look: thin white lines + smoked glass ---------- */
@@ -1059,7 +858,7 @@ body:not([data-casing]) .topnav {
   margin: -6px calc(-1 * var(--mp)) 0;
   border: 0; border-bottom: 1px solid #fff; border-radius: 14px 14px 0 0;
 }
-body:not([data-casing]) .strip { margin: 0 calc(-1 * var(--mp)) 6px; border-left: 0; border-right: 0; }
+
 /* off mode: no black slab behind the nav, let the frame's smoked glass show */
 body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 
@@ -1138,10 +937,10 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 }
 .ipw:active { background: radial-gradient(circle, rgba(0, 0, 0, .18), transparent 70%); }
 .ipw:focus-visible { outline: 2px dashed #2a6be0; outline-offset: 0; }
-.ipw-menu   { left: 50%;   top: 57.2%; }
-.ipw-prev   { left: 26.8%; top: 70.8%; }
-.ipw-next   { left: 73.3%; top: 70.8%; }
-.ipw-play   { left: 50%;   top: 84.4%; }
+.ipw-menu { left: 50%;   top: 57.2%; }
+.ipw-prev { left: 26.8%; top: 70.8%; }
+.ipw-next { left: 73.3%; top: 70.8%; }
+.ipw-play { left: 50%;   top: 84.4%; }
 .ipw-center { left: 50%;   top: 70.8%; width: 22.5%; }
 
 /* below the iPod: volume, Apple credit, photo credit */
@@ -1186,10 +985,10 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .ipod-side #np-label { white-space: nowrap; }
 .ipod-side .ipw { width: 11.2%; }
 /* the wheel itself was turned back upright, so MENU is on top again */
-.ipod-side .ipw-menu   { left: 70.8%; top: 26.8%; }
-.ipod-side .ipw-prev   { left: 57.2%; top: 50%; }
-.ipod-side .ipw-next   { left: 84.4%; top: 50%; }
-.ipod-side .ipw-play   { left: 70.8%; top: 73.2%; }
+.ipod-side .ipw-menu { left: 70.8%; top: 26.8%; }
+.ipod-side .ipw-prev { left: 57.2%; top: 50%; }
+.ipod-side .ipw-next { left: 84.4%; top: 50%; }
+.ipod-side .ipw-play { left: 70.8%; top: 73.2%; }
 .ipod-side .ipw-center { left: 70.8%; top: 50%; width: 13.2%; }
 .ipod-widget .ip-extras { margin: 2px 0 0; }
 @media (min-width: 1290px) { .ipod-widget { top: 2px; } }
@@ -1233,14 +1032,14 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 }
 .shelf img.shelf-sticker { max-height: none; width: 100%; height: auto; image-rendering: auto;
   filter: drop-shadow(2px 3px 0 rgba(0,0,0,.6)); transition: transform .15s; }
-.shelf .st-sun      { grid-area: sun;      max-width: 130px; transform: rotate(-8deg); }
+.shelf .st-sun { grid-area: sun;      max-width: 130px; transform: rotate(-8deg); }
 .shelf .st-squirtle { grid-area: squirtle; max-width: 115px; transform: rotate(6deg) translateY(10px); }
-.shelf .st-cat      { grid-area: cat;      max-width: 120px; transform: rotate(-3deg); margin-top: -14px; }
-.shelf .st-link     { grid-area: link;     max-width: 125px; transform: rotate(5deg); margin-top: -8px; }
+.shelf .st-cat { grid-area: cat;      max-width: 120px; transform: rotate(-3deg); margin-top: -14px; }
+.shelf .st-link { grid-area: link;     max-width: 125px; transform: rotate(5deg); margin-top: -8px; }
 .shelf .st-link:hover { transform: rotate(0deg) scale(1.06); }
-.shelf .st-sun:hover      { transform: rotate(-2deg) scale(1.06); }
+.shelf .st-sun:hover { transform: rotate(-2deg) scale(1.06); }
 .shelf .st-squirtle:hover { transform: rotate(0deg) translateY(10px) scale(1.06); }
-.shelf .st-cat:hover      { transform: rotate(3deg) scale(1.06); }
+.shelf .st-cat:hover { transform: rotate(3deg) scale(1.06); }
 
 /* current position card: lab seal on the left, program blurb on the right */
 .now-job { display: flex; gap: 10px; align-items: flex-start; }
@@ -1309,7 +1108,7 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .pet-box.status .pet-lcd { cursor: pointer; }   /* status view: tap left/right half to flip pages */
 /* hint blink ("bing bing"): hard on/off, 2 flashes, no easing. Only added by pet.js on the first few visits */
 .pet-btn.hint { animation: pet-hint .7s steps(1) 2; }
-@keyframes pet-hint { 0%, 50% { background: rgba(255,255,255,.75); box-shadow: 0 0 0 2px #fff; } 50.01%, 100% { background: transparent; box-shadow: none; } }
+@keyframes pet-hint  { 0%, 50% { background: rgba(255,255,255,.75); box-shadow: 0 0 0 2px #fff; } 50.01%, 100% { background: transparent; box-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { .pet-btn.hint { animation: none; } }
 .pet-polaroid {
   position: absolute; right: -2px; top: 40px; width: 70px; padding: 4px 4px 2px; background: #f4f1e8;
@@ -1356,7 +1155,7 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .pet-legend { display: flex; align-items: center; gap: 1px; font: 11px/1 "VT323", monospace; color: #7d8590; }
 .pet-legend i { display: inline-block; width: 5px; height: 5px; border-radius: 1px; }
 .pet-heat i.latest { outline: 1px solid #fff; outline-offset: 0; animation: pet-blink 1s steps(1) infinite; }
-@keyframes pet-blink { 50% { outline-color: transparent; } }
+@keyframes pet-blink  { 50% { outline-color: transparent; } }
 .pet-food { position: fixed; width: 5px; height: 5px; background: #39d353; z-index: 50; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .pet-heat i.latest { animation: none; } }
 
@@ -1392,7 +1191,7 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
   .eva-reveal { view-timeline: --eva block; }
   .eva-dim { animation: eva-dim linear both; animation-timeline: --eva; animation-range: entry 0% cover 24%; }   /* 24% of the section crossing = about where the page ends, so it reaches full dark at the bottom */
 }
-@keyframes eva-dim { to { opacity: .8; } }
+@keyframes eva-dim  { to { opacity: .8; } }
 @media (prefers-reduced-motion: reduce) { .eva-dim { animation: none; opacity: 0; } }
 
 
@@ -1421,7 +1220,7 @@ h3.proj-name {
 }
 .proj-win i { font-style: normal; animation: proj-star 1s steps(2) infinite; }
 .proj-win.wip { background: #000; color: #8fd0ff; border-color: #8fd0ff; }
-@keyframes proj-star { 50% { opacity: .25; } }
+@keyframes proj-star  { 50% { opacity: .25; } }
 
 p.proj-meta { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 2px; text-transform: uppercase; color: #8fd0ff; text-shadow: none; }
 .proj-meta::before { content: '▣ '; }
@@ -1454,7 +1253,7 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 }
 .proj-dialog::backdrop { background: rgba(0, 0, 0, .7); }
 .proj-dialog[open] { animation: proj-pop .2s steps(2); }
-@keyframes proj-pop { from { opacity: 0; transform: scale(.96); } }
+@keyframes proj-pop  { from { opacity: 0; transform: scale(.96); } }
 .proj-dialog > .box { display: flex; flex-direction: column; max-height: 85vh; margin: 0; background: #02040f; }
 .proj-dialog .bar { display: flex; align-items: center; gap: 4px; flex: none; font: 15px 'VT323', monospace; letter-spacing: 2px; text-transform: uppercase; }
 .pd-x {
@@ -1483,7 +1282,7 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 
 
 /* always side by side: when the screen is narrow the cards just shrink (container queries on .proj-card) */
-@container (max-width: 300px) {
+@container (max-width: 300px)  {
   h3.proj-name { font-size: 15px; left: 5px; bottom: 5px; padding: 1px 5px; }
   .proj-win { font-size: 14px; line-height: 16px; top: 5px; right: 5px; padding: 0 5px; letter-spacing: 1px; }
   p.proj-meta { font-size: 13px; letter-spacing: 1px; }
@@ -1491,7 +1290,7 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
   .proj-foot { flex-direction: column; gap: 5px; }
   .pbtn { font-size: 12px; padding: 3px 4px; }
 }
-@container (max-width: 170px) {
+@container (max-width: 170px)  {
   p.proj-tech-h { display: none; }
   h3.proj-name { font-size: 12px; }
   .proj-tags .tag { font-size: 10px; }
@@ -1504,17 +1303,3 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 .proj-media > video.proj-clip.on { opacity: 1; }
 .proj-media > h3.proj-name, .proj-media > .proj-win { z-index: 2; }
 @media (prefers-reduced-motion: reduce) { .proj-media > video.proj-clip { display: none; } }
-
-
-/* "Projects" title box: the light lavender intro-box look (same as the old "Welcome to my site" box),
-   and only as wide as the first card column, so it stops where the Pay Pals card ends */
-[data-screen] .main .box.proj-head {
-  width: calc(50% - 7px); background: rgba(235, 238, 255, .94); color: #000088; text-shadow: none;
-}
-[data-screen] .main .box.proj-head::before, [data-screen] .main .box.proj-head::after { display: none; }
-[data-screen] .main .box.proj-head .inner { border: 1px dotted #000088; }
-[data-screen] .main .box.proj-head h2 { color: #000088; text-shadow: 2px 2px #aab; border-bottom: 2px dotted #0000ff; }
-[data-screen] .main .box.proj-head h2::after { content: none; }
-[data-screen] .main .box.proj-head p { color: #000088; text-shadow: none; margin-bottom: 2px; }
-[data-screen] .main .box.proj-head { container-type: inline-size; }
-[data-screen] .main .box.proj-head h2 { font-size: min(24px, calc((100cqw - 30px) / 7.4)); white-space: nowrap; }
