@@ -1445,3 +1445,90 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 .bslot[data-org=ucf]   .lanyard { background: #0b0b0b url(assets/badge/lanyard-ucf.png)   center top / 26px auto repeat-y; }
 .bslot[data-org=asa]   .lanyard { background: #17297a url(assets/badge/lanyard-asa.png)   center top / 26px auto repeat-y; }
 .bslot[data-org=metil] .lanyard { background: #f2c400 url(assets/badge/lanyard-metil.png) center top / 26px auto repeat-y; }
+
+/* ============================================================
+   PHONES (max-width: 760px)
+   Same machine, just stacked: one column, and the page scrolls
+   normally instead of each column scrolling inside itself.
+   These rules sit at the END of the file on purpose: when two
+   rules are equally specific, the later one wins.
+   ============================================================ */
+@media (max-width: 760px) {
+  /* the grid placements above (grid-column: 2 etc.) would force 3 columns even
+     here, squeezing the screen to ~56px. "auto" lets each column take a full row. */
+  .cols > .main, .cols > aside:first-child, .cols > aside.side { grid-column: auto; grid-row: auto; }
+  /* casing-off mode sets a fixed height with a more specific selector, so match it */
+  body:not([data-casing]) .cols { height: auto; }
+  /* the name is one long unbreakable word: at 46px it's ~440px wide, wider than a phone.
+     vw = 1% of the window width, so the name shrinks with the screen (min() caps it at 46px) */
+  .logo h1 { font-size: min(46px, 8vw); letter-spacing: 1px; text-shadow: 2px 2px #000088, 0 0 1px #fff; }
+}
+
+/* ---------- narrow boxes: stack rows that only work side by side ----------
+   These ask how wide the BOX is (container query), not the window. The middle
+   screen is narrow on phones (one column, small window) AND on tablets (three
+   columns squeeze it), so one rule covers both. container-type tells the
+   browser "children may ask how wide I am". */
+#about .inner, #work .inner { container-type: inline-size; }
+@container (max-width: 340px) {           /* desktop is 354px+, so it never fires there */
+  .feat { flex-direction: column; }        /* picture on top, text under it */
+  .feat img { width: 100%; }
+  /* the headshot has a fixed 150x180 portrait shape: keep that shape (a bit bigger)
+     instead of stretching it into a wide strip that crops the head */
+  .feat .me-photo { width: 200px; height: 240px; align-self: center; }
+}
+/* projects page: two cards side by side need ~420px of screen */
+.main:has(> .proj-grid) { container-type: inline-size; }
+@container (max-width: 420px) {
+  .proj-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- phones: content first, thumb-sized taps, readable small print ---------- */
+@media (max-width: 760px) {
+  /* order changes where a flex/grid child is drawn without moving it in the HTML.
+     everything defaults to 0, so -1 puts the page content before the side columns. */
+  .cols > .main { order: -1; }
+
+  /* nav: a 2x2 panel of equal buttons instead of a ragged 3 + 1 row */
+  .topnav .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .topnav a { display: flex; padding: 0 8px; }
+  .contact-icons img { max-width: 48px; }
+  .main h2 { font-size: 21px; }   /* so the title card's closing bracket doesn't wrap alone */
+
+  /* the iPod is a bit bigger on phones, which makes its wheel buttons bigger too */
+  .ipod-widget { width: min(340px, 100% - 20px); }
+  .ipw-top .ip-vol input { height: 28px; }   /* taller slider = easier to grab */
+
+  /* small print: nothing under 11px on a phone */
+  .foot-credit, .np-credit, .ip-photo-credit, .currently span, .film-stars, .eva-cap span { font-size: 11px; }
+}
+
+/* ---------- touch screens: thumb-sized taps ----------
+   (pointer: coarse) = the main pointer is a finger, not a mouse. So this covers
+   phones AND tablets (which are wider than 760px but still touch), while a laptop
+   with a mouse never sees it. The comma means "or": narrow windows get it too. */
+@media (max-width: 760px), (pointer: coarse) {
+  /* a fingertip is ~44px: anything you tap should be at least that tall */
+  .topnav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+  .v-bar button { min-width: 44px; min-height: 44px; }
+  .pd-x { min-width: 44px; min-height: 44px; }
+  .pbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+
+  /* small text links: invisible padding makes the tap area bigger, and the
+     equal negative margin cancels it out so the text doesn't move at all */
+  .main p a, .eva-cap a {
+    display: inline-block; padding: 14px 4px; margin: -14px -4px;
+  }
+  /* footer credits are stacked lines of small text: spread the lines out, and
+     only pad as much as the gap so one link's tap area doesn't cover the next */
+  .foot { line-height: 2.4; }
+  .foot a { display: inline-block; padding: 6px 4px; margin: -6px -4px; }
+  /* Find me icons are only ~35px in a tablet's narrow sidebar: grow each tap area
+     into half of the 6px gap around it (3px a side), so neighbours never overlap */
+  .contact-icons a { padding: 3px; margin: -3px; }
+
+  /* buttons laid over a photo (the pet's A/B/C) can't get bigger without
+     moving off the photo's real buttons, so give them an invisible ::after
+     that sticks out above and below (not sideways: the neighbours are close) */
+  .pet-btn::after { content: ""; position: absolute; left: -1px; right: -1px; top: -11px; bottom: -11px; }
+}
