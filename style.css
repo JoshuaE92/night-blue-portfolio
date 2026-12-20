@@ -1322,7 +1322,8 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 .badges-hint { text-align: center; font: 14px var(--font-term, "VT323"), monospace; color: #8fd0ff; margin: 6px 0 0; }
 
 .bslot { position: relative; width: 232px; padding-top: var(--lan); perspective: 900px; zoom: .86; }
-.swing { position: relative; transform-origin: 50% -2px; will-change: transform; }
+.swing { position: relative; transform-origin: 50% calc(var(--lan) * -1 - 2px); will-change: transform; }   /* pivot = where the ribbon meets the rail */
+.hang { position: relative; transform-origin: 50% 0; }
 .lanyard {                                /* flat ribbon running up under the rail */
   position: absolute; left: 50%; top: calc(var(--lan) * -1); width: 26px; margin-left: -13px; height: calc(var(--lan) + 16px);
   overflow: hidden; z-index: 1; box-shadow: inset 2px 0 3px rgba(255,255,255,.18), inset -2px 0 3px rgba(0,0,0,.5);
