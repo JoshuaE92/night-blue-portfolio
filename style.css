@@ -1497,3 +1497,10 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
   .proj-tags .tag { font-size: 10px; }
   p.proj-blurb { font-size: 11px; min-height: calc(6 * 1.45em + 12px); -webkit-line-clamp: 6; }
 }
+
+
+/* hover clip: a short silent video fades in over the picture while the mouse is on it (project-details.js) */
+.proj-media > video.proj-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.proj-media > video.proj-clip.on { opacity: 1; }
+.proj-media > h3.proj-name, .proj-media > .proj-win { z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .proj-media > video.proj-clip { display: none; } }

@@ -38,3 +38,20 @@
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', function () { if (opener) opener.focus(); });
 })();
+
+/* hover clip: a card picture with a <video class="proj-clip"> plays it (muted, looping) while the mouse is over it.
+   touch screens have no hover, and reduced-motion users never get it (the css hides it, this skips it). */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.proj-media.has-clip').forEach(function (box) {
+    var v = box.querySelector('video.proj-clip');
+    box.addEventListener('mouseenter', function () {
+      var p = v.play();
+      if (p && p.then) p.then(function () { v.classList.add('on'); }, function () {});
+    });
+    box.addEventListener('mouseleave', function () {
+      v.classList.remove('on');
+      setTimeout(function () { if (!v.classList.contains('on')) { v.pause(); v.currentTime = 0; } }, 300);
+    });
+  });
+})();
