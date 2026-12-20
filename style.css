@@ -1394,3 +1394,106 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 }
 @keyframes eva-dim { to { opacity: .8; } }
 @media (prefers-reduced-motion: reduce) { .eva-dim { animation: none; opacity: 0; } }
+
+
+/* ---------- projects page: card grid + details pop-up ----------
+   layout idea from azizu.dev/projects: identical cards, one sentence, 3 tags, 2 buttons,
+   details in a pop-up. the look stays ours: square hairline panels, pixel fonts, light-blue lit bits. */
+.proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; margin-top: 2px; }
+.proj-grid > .box { margin-bottom: 0; }
+.proj-card { display: flex; flex-direction: column; min-width: 0; container-type: inline-size; }
+.proj-card > .proj-body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+.proj-media { position: relative; aspect-ratio: 16 / 10; border: 1px solid #fff; box-shadow: inset 0 0 0 2px #000; background: #000; overflow: hidden; }
+.proj-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: auto; }
+.proj-media.fig { background: #fff; }
+.proj-media.fig > img { object-fit: contain; padding: 4px; }
+h3.proj-name {
+  position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); margin: 0;
+  background: #000; border: 1px solid #fff; padding: 2px 8px;
+  font: 600 20px/1.2 var(--font), monospace; color: #fff; text-shadow: none;
+  box-shadow: 2px 2px 0 #0000ff;
+}
+.proj-win {
+  position: absolute; top: 8px; right: 8px; padding: 0 8px;
+  background: #8fd0ff; color: #001a4a; border: 1px solid #fff; text-shadow: none;
+  font: 16px/20px 'VT323', monospace; letter-spacing: 2px; text-transform: uppercase;
+}
+.proj-win i { font-style: normal; animation: proj-star 1s steps(2) infinite; }
+.proj-win.wip { background: #000; color: #8fd0ff; border-color: #8fd0ff; }
+@keyframes proj-star { 50% { opacity: .25; } }
+
+p.proj-meta { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 2px; text-transform: uppercase; color: #8fd0ff; text-shadow: none; }
+.proj-meta::before { content: '▣ '; }
+p.proj-blurb {
+  margin: 6px 0 0; padding: 6px 0; border-top: 1px dotted #fff; border-bottom: 1px dotted #fff;
+  min-height: calc(3 * 1.45em + 12px); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 1px; color: #8fd0ff; text-shadow: none; }
+.proj-tags { line-height: 1.2; }
+.tag.more { border-style: solid; color: #8fd0ff; }
+.proj-foot { margin-top: auto; padding-top: 10px; display: flex; gap: 8px; }
+.proj-foot .pbtn { flex: 1 1 0; min-width: 0; text-align: center; }
+
+.pbtn {
+  display: inline-block; cursor: pointer; padding: 4px 8px;
+  font: 600 14px var(--font), monospace; color: #fff; text-shadow: 1px 1px 0 #000;
+  background: #0a1450; border: 1px solid #fff; border-radius: 0;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .5), inset -1px -1px 0 rgba(0, 0, 0, .7);
+}
+.pbtn:hover { color: #ff0; }
+.pbtn:active { box-shadow: inset 1px 1px 0 rgba(0, 0, 0, .7), inset -1px -1px 0 rgba(255, 255, 255, .3); transform: translate(1px, 1px); }
+.pbtn.lit { background: #8fd0ff; color: #001a4a; text-shadow: none; }
+.pbtn.lit:hover { color: #000; background: #ff0; }
+.pbtn:focus-visible { outline: 2px solid #ff0; outline-offset: 2px; }
+
+/* pop-up: an old OS window */
+.proj-dialog {
+  padding: 0; border: 0; background: transparent; color: #fff; overflow: visible;
+  width: calc(100% - 32px); max-width: 760px; max-height: 85vh; margin: auto;
+}
+.proj-dialog::backdrop { background: rgba(0, 0, 0, .7); }
+.proj-dialog[open] { animation: proj-pop .2s steps(2); }
+@keyframes proj-pop { from { opacity: 0; transform: scale(.96); } }
+.proj-dialog > .box { display: flex; flex-direction: column; max-height: 85vh; margin: 0; background: #02040f; }
+.proj-dialog .bar { display: flex; align-items: center; gap: 4px; flex: none; font: 15px 'VT323', monospace; letter-spacing: 2px; text-transform: uppercase; }
+.pd-x {
+  margin-left: auto; cursor: pointer; padding: 0 8px; font: 600 14px var(--font), monospace; color: #fff;
+  background: #0a1450; border: 1px solid #fff; border-radius: 0; text-shadow: none;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .5), inset -1px -1px 0 rgba(0, 0, 0, .7);
+}
+.pd-x:hover { color: #ff0; }
+.pd-x:focus-visible { outline: 2px solid #ff0; outline-offset: 2px; }
+.pd-body { overflow-y: auto; min-height: 0; padding: 10px; scrollbar-color: #0000ff #000; scrollbar-width: thin; }
+.pd-head .proj-media { aspect-ratio: 16 / 9; }
+.pd-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 8px; }
+@media (max-width: 600px) { .pd-cols { grid-template-columns: minmax(0, 1fr); } }
+.pd-more h4 { margin: 10px 0 4px; font: 16px 'VT323', monospace; letter-spacing: 2px; text-transform: uppercase; color: #8fd0ff; text-shadow: none; }
+.pd-more p { margin-bottom: 6px; }
+.pd-more ul { padding-left: 16px; margin: 0; font-size: 13px; }
+.pd-more li { margin-bottom: 4px; }
+.pd-more .shot-row { margin-top: 10px; }
+.pd-more .shot-row.fig img { aspect-ratio: 1 / 1; object-fit: contain; background: #fff; }
+.pd-cap { color: #8fd0ff; }
+.pd-links a { margin-right: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .proj-win i, .proj-dialog[open] { animation: none; }
+}
+
+
+/* always side by side: when the screen is narrow the cards just shrink (container queries on .proj-card) */
+@container (max-width: 300px) {
+  h3.proj-name { font-size: 15px; left: 5px; bottom: 5px; padding: 1px 5px; }
+  .proj-win { font-size: 14px; line-height: 16px; top: 5px; right: 5px; padding: 0 5px; letter-spacing: 1px; }
+  p.proj-meta { font-size: 13px; letter-spacing: 1px; }
+  p.proj-blurb { font-size: 12px; min-height: calc(4 * 1.45em + 12px); -webkit-line-clamp: 4; }
+  .proj-foot { flex-direction: column; gap: 5px; }
+  .pbtn { font-size: 12px; padding: 3px 4px; }
+}
+@container (max-width: 170px) {
+  p.proj-tech-h { display: none; }
+  h3.proj-name { font-size: 12px; }
+  .proj-tags .tag { font-size: 10px; }
+  p.proj-blurb { font-size: 11px; min-height: calc(6 * 1.45em + 12px); -webkit-line-clamp: 6; }
+}
