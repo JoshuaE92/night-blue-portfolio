@@ -1504,3 +1504,17 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 .proj-media > video.proj-clip.on { opacity: 1; }
 .proj-media > h3.proj-name, .proj-media > .proj-win { z-index: 2; }
 @media (prefers-reduced-motion: reduce) { .proj-media > video.proj-clip { display: none; } }
+
+
+/* "Projects" title box: the light lavender intro-box look (same as the old "Welcome to my site" box),
+   and only as wide as the first card column, so it stops where the Pay Pals card ends */
+[data-screen] .main .box.proj-head {
+  width: calc(50% - 7px); background: rgba(235, 238, 255, .94); color: #000088; text-shadow: none;
+}
+[data-screen] .main .box.proj-head::before, [data-screen] .main .box.proj-head::after { display: none; }
+[data-screen] .main .box.proj-head .inner { border: 1px dotted #000088; }
+[data-screen] .main .box.proj-head h2 { color: #000088; text-shadow: 2px 2px #aab; border-bottom: 2px dotted #0000ff; }
+[data-screen] .main .box.proj-head h2::after { content: none; }
+[data-screen] .main .box.proj-head p { color: #000088; text-shadow: none; margin-bottom: 2px; }
+[data-screen] .main .box.proj-head { container-type: inline-size; }
+[data-screen] .main .box.proj-head h2 { font-size: min(24px, calc((100cqw - 30px) / 7.4)); white-space: nowrap; }
