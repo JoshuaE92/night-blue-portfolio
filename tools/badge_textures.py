@@ -66,3 +66,24 @@ def brushed(name, W=64, H=64):
 
 scratches('scratch-a.png', 1); scratches('scratch-b.png', 2); scratches('scratch-c.png', 3, n=45)
 weave('weave.png'); paper('paper-wear.png'); brushed('brushed.png')
+
+
+def lanyard(name, logo, base, W=78, fit=54, gap=70, edge=(0, 0, 0)):
+    """ribbon strip, tiles vertically: the institution's logo turned sideways (reads top to bottom), stitched edges"""
+    im = Image.open(logo).convert('RGBA')
+    im = im.rotate(-90, expand=True)                          # clockwise: reads downward
+    s = fit / im.width
+    im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
+    H = im.height + gap
+    img = Image.new('RGBA', (W, H), base)
+    img.alpha_composite(im, ((W - im.width) // 2, gap // 2))
+    d = ImageDraw.Draw(img)
+    for x in (6, W - 7):                                       # stitched edge lines
+        for y in range(0, H, 8):
+            d.line([x, y, x, y + 4], fill=edge + (70,), width=1)
+    img.save(OUT + name)
+
+lanyard('lanyard-bny.png',   'assets/experience/bny-logo.png',           (233, 238, 241, 255), edge=(0, 32, 56))
+lanyard('lanyard-ucf.png',   'assets/experience/ucf-knights-logo.png',   (11, 11, 11, 255),    edge=(255, 201, 4))
+lanyard('lanyard-asa.png',   'assets/experience/asa-amstatucf-logo.png', (23, 41, 122, 255),   edge=(248, 216, 32))
+lanyard('lanyard-metil.png', 'assets/logos/metil-seal.png',              (242, 196, 0, 255),   edge=(0, 0, 0), fit=60)
