@@ -1303,3 +1303,118 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 .proj-media > video.proj-clip.on { opacity: 1; }
 .proj-media > h3.proj-name, .proj-media > .proj-win { z-index: 2; }
 @media (prefers-reduced-motion: reduce) { .proj-media > video.proj-clip { display: none; } }
+
+/* ===== Experience: hanging employee badges (badges.js drives the drop + swing) =====
+   .bslot (one hanging spot) > .swing (pivots from the top) > lanyard + clip + .badge > .flipper > front/back faces.
+   Each badge has its own holder: frosted / clear acrylic / black frame. Hardware is CSS for now (swap for cut-out photos later). */
+.badges-box { background: transparent; border: 0; }
+.badges {
+  position: relative; display: flex; justify-content: center; gap: 22px; flex-wrap: wrap;
+  padding: 0 10px 12px; overflow: hidden;
+  border: 1px solid #fff; background: var(--panel);
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 6px);
+}
+.badges::before {                      /* the rail the lanyards hang from */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; z-index: 3;
+  background: linear-gradient(#9aa7c4, #4a5675 55%, #262d44); border-bottom: 1px solid #000;
+  box-shadow: 0 4px 8px rgba(0,0,0,.6);
+}
+.badges-hint { text-align: center; font: 14px var(--font-term, "VT323"), monospace; color: #8fd0ff; margin: 6px 0 0; }
+
+.bslot { position: relative; width: 232px; padding-top: var(--lan); perspective: 900px; zoom: .86; }
+.swing { position: relative; transform-origin: 50% -2px; will-change: transform; }
+.lanyard {                                /* flat ribbon running up under the rail */
+  position: absolute; left: 50%; top: calc(var(--lan) * -1); width: 26px; margin-left: -13px; height: calc(var(--lan) + 16px);
+  overflow: hidden; z-index: 1; box-shadow: inset 2px 0 3px rgba(255,255,255,.18), inset -2px 0 3px rgba(0,0,0,.5);
+  display: flex; justify-content: center; align-items: flex-start;
+}
+.lanyard span { writing-mode: vertical-rl; font: 13px/26px "VT323", monospace; letter-spacing: 1px; white-space: nowrap; opacity: .85; }
+.lan-navy  { background: #0a1f3a; color: #fff; }
+.lan-black { background: #111; color: #d9b44a; }
+.lan-blue  { background: #1010d8; color: #fff; }
+.clip {                                   /* metal swivel clip */
+  position: relative; z-index: 2; width: 34px; height: 30px; margin: 0 auto -10px;
+  border-radius: 6px 6px 14px 14px; border: 1px solid #333;
+  background: linear-gradient(100deg, #6f7685, #f2f4f8 30%, #8b93a4 55%, #dfe3ec 80%, #5d6474);
+  box-shadow: 0 2px 3px rgba(0,0,0,.5);
+}
+.clip::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 12px; height: 8px; margin-left: -6px; border-radius: 6px; background: #1a1d28; box-shadow: inset 0 1px 2px #000; }
+
+.badge { position: relative; z-index: 3; width: 232px; height: 372px; cursor: pointer; outline: none; transition: transform .25s ease, filter .25s ease; }
+.flipper { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,.1,.2,1); }
+.bslot.flipped .flipper { transform: rotateY(180deg) scale(1.1); }
+.bslot.flipped { z-index: 5; }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; padding: 14px 14px 12px; }
+.face.back { transform: rotateY(180deg); }
+
+/* holders */
+.holder-frosted { background: linear-gradient(135deg, rgba(235,238,245,.55), rgba(200,206,220,.35)); border: 1px solid rgba(255,255,255,.7);
+  box-shadow: 0 8px 18px rgba(0,0,0,.55), inset 0 0 0 3px rgba(255,255,255,.18), inset 0 0 14px rgba(255,255,255,.25); backdrop-filter: blur(1px); }
+.holder-clear { background: rgba(255,255,255,.07); border: 2px solid rgba(255,255,255,.75); border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.55), inset 0 0 0 5px rgba(255,255,255,.12); }
+.holder-clear::before, .holder-clear::after { content: ""; position: absolute; top: 5px; width: 7px; height: 7px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #8b93a4 60%, #444); box-shadow: 0 1px 1px #000; }
+.holder-clear::before { left: 6px; } .holder-clear::after { right: 6px; }
+.holder-black { background: linear-gradient(145deg, #2b2b30, #0d0d10); border: 1px solid #444; border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.08), inset 0 2px 3px rgba(255,255,255,.12); }
+
+/* card (paper) */
+.card, .card * { text-shadow: none !important; }
+.card { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 6px; background: #f3f1ea; color: #111;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.18), inset 0 0 26px rgba(120,100,60,.12);
+  background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.015) 0 1px, transparent 1px 3px); }
+.c-slot { position: absolute; top: 7px; left: 50%; width: 38px; height: 8px; margin-left: -19px; border-radius: 5px; z-index: 4;
+  background: #0b0b14; box-shadow: inset 0 1px 3px #000, 0 1px 0 rgba(255,255,255,.4); }
+.c-top { position: absolute; left: 0; right: 0; top: 0; height: 62px; padding: 24px 10px 0; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+.c-top.asa { background: #0b0b24; }
+.c-top img { height: 30px; width: auto; max-width: 96px; object-fit: contain; }
+.c-loc { font: 12px "VT323", monospace; color: #555; text-transform: lowercase; }
+.c-top.asa .c-loc { color: #a8a8d8; }
+.c-band { position: absolute; left: 0; right: 0; top: 62px; height: 96px; background: var(--blue); z-index: 1;
+  background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.2px); background-size: 4px 4px; box-shadow: inset 0 -3px 6px rgba(0,0,40,.4); }
+.c-photo { position: absolute; left: 14px; top: 98px; width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: 50% 20%;
+  border: 4px solid #f3f1ea; z-index: 3; box-shadow: 0 2px 4px rgba(0,0,0,.4); }
+.c-name { position: absolute; left: 14px; top: 192px; line-height: 1; z-index: 3; }
+.c-name b { display: block; font: 700 34px/1 var(--font), monospace; letter-spacing: -.5px; }
+.c-name span { display: block; font: 500 20px/1.1 var(--font), monospace; color: #333; margin-top: 2px; }
+.c-role { position: absolute; left: 14px; right: 30px; top: 252px; font: 500 14px/1.2 var(--font), monospace; color: #1b1b8a; z-index: 3; }
+.c-org { position: absolute; left: 14px; bottom: 12px; font: 600 15px var(--font), monospace; text-transform: uppercase; letter-spacing: 1px; z-index: 3; }
+.c-id { position: absolute; right: 8px; top: 176px; writing-mode: vertical-rl; font: 14px "VT323", monospace; color: #555; letter-spacing: 1px; z-index: 3; }
+
+/* back */
+.c-mag { position: absolute; left: 0; right: 0; top: 24px; height: 36px; background: linear-gradient(#222, #050505 50%, #1a1a1a); box-shadow: 0 1px 0 rgba(255,255,255,.3); }
+.c-back { position: absolute; left: 10px; right: 10px; top: 68px; bottom: 74px; overflow-y: auto; scrollbar-width: thin; font: 11.5px/1.25 var(--font), monospace; padding-right: 2px; }
+.c-back h3 { font: 600 12.5px/1.2 var(--font), monospace; color: #1b1b8a; margin: 4px 0 2px; }
+.c-back h3 em { display: block; font-style: normal; font-weight: 400; color: #555; font-size: 11px; }
+.c-back ul { margin: 0 0 4px 12px; padding: 0; list-style: square; }
+.c-back li { margin-bottom: 3px; }
+.c-back .tag { border-color: #333; font-size: 10px; margin-top: 3px; }
+.c-tags { margin: 2px 0 0 !important; }
+.c-barcode { position: absolute; left: 14px; right: 14px; bottom: 28px; height: 30px;
+  background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 4px, #111 4px 5px, transparent 5px 8px, #111 8px 11px, transparent 11px 13px); }
+.c-fine { position: absolute; left: 10px; right: 10px; bottom: 5px; font: 11px/1.1 "VT323", monospace; color: #666; text-align: center; }
+
+/* plastic glare: slides with the swing angle (--ang is set by badges.js) */
+.glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 6; mix-blend-mode: screen; opacity: .55;
+  background: linear-gradient(115deg, transparent calc(30% + var(--ang, 0) * 3%), rgba(255,255,255,.55) calc(38% + var(--ang, 0) * 3%), transparent calc(46% + var(--ang, 0) * 3%),
+                              transparent calc(55% + var(--ang, 0) * 3%), rgba(255,255,255,.25) calc(60% + var(--ang, 0) * 3%), transparent calc(66% + var(--ang, 0) * 3%)),
+    var(--scratch) center / 100% 100%; }
+.holder-frosted { --scratch: url(assets/badge/scratch-a.png); }
+.holder-clear   { --scratch: url(assets/badge/scratch-b.png); }
+.holder-black   { --scratch: url(assets/badge/scratch-c.png); }
+/* worn paper under the plastic, ribbon weave, brushed metal */
+.card::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: url(assets/badge/paper-wear.png) center / 100% 100%; mix-blend-mode: multiply; }
+.lanyard::after { content: ""; position: absolute; inset: 0; background: url(assets/badge/weave.png); background-size: 6px auto; pointer-events: none; }
+.clip { background-image: url(assets/badge/brushed.png), linear-gradient(100deg, #6f7685, #f2f4f8 30%, #8b93a4 55%, #dfe3ec 80%, #5d6474); background-blend-mode: overlay, normal; }
+
+/* hover + focus: lit blue outline, the others dim */
+.badge:hover .face, .badge:focus-visible .face { box-shadow: 0 0 0 2px #8fd0ff, 0 0 18px 4px rgba(143,208,255,.55), 0 10px 20px rgba(0,0,0,.6); }
+.badges:has(.badge:hover) .bslot:not(:hover):not(.flipped), .badges:has(.badge:focus-visible) .bslot:not(:focus-within):not(.flipped) { filter: brightness(.7); }
+.bslot { transition: filter .25s ease; }
+.badge:hover { transform: translateY(-5px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .flipper { transition: none; }
+  .badge { transition: none; }
+}
+@media (max-width: 780px) { .badges { gap: 8px; } }
