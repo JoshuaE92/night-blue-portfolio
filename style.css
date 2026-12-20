@@ -1346,6 +1346,8 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 .bslot.flipped { z-index: 5; }
 .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; padding: 14px 14px 12px; }
 .face.back { transform: rotateY(180deg); }
+/* the hidden side must not catch the mouse (its z-indexed bits still win the hit test and blocked scrolling the text) */
+.bslot.flipped .face.front, .bslot:not(.flipped) .face.back { pointer-events: none; }
 
 /* holders */
 .holder-frosted { background: linear-gradient(135deg, rgba(235,238,245,.55), rgba(200,206,220,.35)); border: 1px solid rgba(255,255,255,.7);

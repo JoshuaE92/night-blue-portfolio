@@ -11,7 +11,6 @@
     slot.classList.toggle('flipped', on);
     const b = slot.querySelector('.badge');
     b.setAttribute('aria-pressed', on);
-    if (on) nudge(slot, 70);
   };
   slots.forEach(slot => {
     const b = slot.querySelector('.badge');
