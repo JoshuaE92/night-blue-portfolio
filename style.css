@@ -1332,6 +1332,7 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 .lan-navy  { background: #0a1f3a; color: #fff; }
 .lan-black { background: #111; color: #d9b44a; }
 .lan-blue  { background: #1010d8; color: #fff; }
+.lan-yellow { background: #e6c200; color: #111; }
 .clip {                                   /* metal swivel clip */
   position: relative; z-index: 2; width: 34px; height: 30px; margin: 0 auto -10px;
   border-radius: 6px 6px 14px 14px; border: 1px solid #333;
@@ -1357,6 +1358,8 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 .holder-clear::before, .holder-clear::after { content: ""; position: absolute; top: 5px; width: 7px; height: 7px; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff, #8b93a4 60%, #444); box-shadow: 0 1px 1px #000; }
 .holder-clear::before { left: 6px; } .holder-clear::after { right: 6px; }
+.holder-metal { background: linear-gradient(135deg, #cfd5e0, #7d8598 45%, #b9c0cf 70%, #6a7184); border: 1px solid #e8ecf5; border-radius: 9px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.55), inset 0 0 0 4px rgba(0,0,0,.18), inset 0 2px 3px rgba(255,255,255,.6); }
 .holder-black { background: linear-gradient(145deg, #2b2b30, #0d0d10); border: 1px solid #444; border-radius: 10px;
   box-shadow: 0 8px 18px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.08), inset 0 2px 3px rgba(255,255,255,.12); }
 
@@ -1369,6 +1372,7 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
   background: #0b0b14; box-shadow: inset 0 1px 3px #000, 0 1px 0 rgba(255,255,255,.4); }
 .c-top { position: absolute; left: 0; right: 0; top: 0; height: 62px; padding: 24px 10px 0; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
 .c-top.asa { background: #0b0b24; }
+.c-top.metil img { height: 34px; }
 .c-top img { height: 30px; width: auto; max-width: 96px; object-fit: contain; }
 .c-loc { font: 12px "VT323", monospace; color: #555; text-transform: lowercase; }
 .c-top.asa .c-loc { color: #a8a8d8; }
@@ -1404,6 +1408,7 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 .holder-frosted { --scratch: url(assets/badge/scratch-a.png); }
 .holder-clear   { --scratch: url(assets/badge/scratch-b.png); }
 .holder-black   { --scratch: url(assets/badge/scratch-c.png); }
+.holder-metal   { --scratch: url(assets/badge/scratch-a.png); }
 /* worn paper under the plastic, ribbon weave, brushed metal */
 .card::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: url(assets/badge/paper-wear.png) center / 100% 100%; mix-blend-mode: multiply; }
 .lanyard::after { content: ""; position: absolute; inset: 0; background: url(assets/badge/weave.png); background-size: 6px auto; pointer-events: none; }
@@ -1420,3 +1425,7 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
   .badge { transition: none; }
 }
 @media (max-width: 780px) { .badges { gap: 8px; } }
+
+/* four badges: smaller on wide screens so all four hang in one row; narrower = 2 + 2 */
+@media (min-width: 1500px) { .bslot { zoom: .78; } }
+@media (max-width: 1499px) { .badges { max-width: 520px; margin: 0 auto; } }
