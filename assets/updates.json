@@ -1,6 +1,10 @@
 [
  {
   "date": "12.22.26",
+  "text": "skills tank is an exhibit now: fish take turns, little creatures live in the back, and a sign calls anyone over"
+ },
+ {
+  "date": "12.22.26",
   "text": "skills tank: 7 new fish, plus seahorses, crabs, shrimp and an octopus hiding under a rock you can lift"
  },
  {
@@ -26,9 +30,5 @@
  {
   "date": "12.19.26",
   "text": "METIL badge added to the experience page (brushed-silver holder, yellow lanyard), four badges now fit in one row"
- },
- {
-  "date": "12.19.26",
-  "text": "experience page is now three hanging employee badges that drop in, swing, glow on hover and flip for the details"
  }
 ]
