@@ -1,5 +1,9 @@
 [
  {
+  "date": "12.22.26",
+  "text": "skills page: an aquarium where every fish is a skill, wearing its real colors and logo"
+ },
+ {
   "date": "12.20.26",
   "text": "the site works on phones now: one stacked column, a 2x2 nav panel, thumb-sized buttons, no sideways scroll"
  },
@@ -26,9 +30,5 @@
  {
   "date": "12.19.26",
   "text": "asset picker, corner moon and tagline strip removed; picks baked in; projects title box removed"
- },
- {
-  "date": "12.19.26",
-  "text": "Pay Pals card gets its home-screen picture and a hover clip; Projects title box is a half-width light box"
  }
 ]
