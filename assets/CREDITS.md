@@ -112,6 +112,13 @@ Badge hardware metal: assets/badge/steel.jpg (METIL holder frame) comes from the
 
 Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange keycord ("Sleutelkoord, oranje", Dutch Olympic Committee / NOC*NSF collection, via Europeana: https://www.europeana.eu/item/2021648/resource_document_collectiegelderland_ON34WZZHEMBWSU2EJ7VUQANCWW2KSOJWM5BMYL5EC7AW), Public Domain Mark 1.0. Only the metal swivel hook was kept, hand-masked, turned silver, rotated, re-saved without metadata.
 
+## Experience wall (assets/wall/, fonts)
+- wall.webp: "Painted Plaster Wall", Poly Haven, CC0, recoloured
+- tape-1..7.webp: "Tape 005", ambientCG, CC0, cut apart and recoloured to masking tape
+- paper.webp: "Paper 001", ambientCG, CC0
+- Reenie Beanie (James Grieshaber / Typeco), SIL Open Font License
+- Rock Salt (Font Diner), Apache License 2.0
+
 ## Wackintosh console (assets/mac/, built by tools/mac_shell.py)
 - shell.webp: Apple monitor photo, Tekniska museet (Swedish National Museum of Science and Technology), CC BY 4.0, https://ems.dimu.org/image/032wZWNdWMAw . Edited: straightened, widened, recoloured, logo replaced, screen emptied.
 - stand.webp: foot of a CRT monitor, Tekniska museet, CC BY 4.0, https://ems.dimu.org/image/019EBvkRwArUk . Edited: cut out, recoloured.
