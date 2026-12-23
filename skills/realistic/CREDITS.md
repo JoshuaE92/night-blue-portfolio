@@ -30,3 +30,15 @@ All pictures were edited (cut out, resized, recoloured, sharpened) and saved wit
 The skill logos (`../logos.js`) come from [Simple Icons](https://simpleicons.org) (CC0) and stay trademarks of their owners. `dress.js` recolours the fish photos and paints the logos on in the browser.
 
 The CC BY-SA cutouts (`typescript`, `swift`, `crab`, `hermit`) and the paw stay under their share-alike licences.
+
+## Around the tank (the rest of the skills page)
+
+| Used for | Source | Author | Licence | Edits |
+|---|---|---|---|---|
+| computer case, `assets/mac/shell.webp` | [monitor photo](https://ems.dimu.org/image/032wZWNdWMAw) | Tekniska museet | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | straightened, widened, recoloured, logo replaced, screen emptied |
+| computer foot, `assets/mac/stand.webp` | [monitor photo](https://ems.dimu.org/image/019EBvkRwArUk) | Tekniska museet | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | cut out, recoloured |
+| iPod, `assets/ipod/` | [IPod Classic 6th Generation 120 GB - front.jpg](https://commons.wikimedia.org/wiki/File:IPod_Classic_6th_Generation_120_GB_-_front.jpg) | Michał Sulik | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | cropped, background removed, resized |
+| pet shell, `assets/pet/shell.png` | [Gele tamagotchi, objectnr 78041.JPG](https://commons.wikimedia.org/wiki/File:Gele_tamagotchi,_objectnr_78041.JPG) | Museum Rotterdam | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | straightened, background removed, logo painted out, resized |
+| pet chain, `assets/pet/chain.png` | [Stainless steel ball chain.jpg](https://commons.wikimedia.org/wiki/File:Stainless_steel_ball_chain.jpg) | W.carter | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | cropped to one ball, background removed |
+
+The edited pet shell and chain stay under their share-alike licences. Everything else on the site: [assets/CREDITS.md](../../assets/CREDITS.md) and [assets/CREDITS-content.md](../../assets/CREDITS-content.md).

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skill Aquarium (realistic)</title>
+<script>if (self !== top) document.documentElement.classList.add('framed');</script>
 <style>
 @font-face { font-family: 'Pixelify Sans'; src: url(/assets/fonts/pixelifysans-variable.ttf); font-weight: 400 700; }
 * { box-sizing: border-box; margin: 0; }
@@ -76,6 +77,10 @@ button:focus-visible { outline: 3px solid #ffe45c; outline-offset: -2px; }
 #play { width: calc(20 * var(--u)); height: calc(17 * var(--u)); font-size: calc(4.8 * var(--u)); padding-bottom: calc(2.4 * var(--u)); background-image: url(img/btn-teal.webp); }
 .foot { font-size: 10px; color: #6d74a8; text-align: center; line-height: 1.2; }
 .foot a { color: #8f97d8; }
+/* inside skills.html the page around the tank already has the credits link, so the tank gets the whole height */
+.framed body { padding: 0; }
+.framed #stage { width: min(100%, 250vh); }
+.framed .foot { display: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: reduce) { #card, #sticker.tapped { animation: none; } }
 @media (max-width: 620px) and (orientation: portrait) {
@@ -115,7 +120,7 @@ button:focus-visible { outline: 3px solid #ffe45c; outline-offset: -2px; }
   </div>
 </div>
 <nav class="sr" id="list" aria-label="Tank extras"></nav>
-<p class="foot">fish: Patrick Farrelly, H. Zell (CC BY-SA 3.0), ivabalk, Vlad Butsky (CC BY 2.0) · creatures: NOAA, Katie Ahlfeld, Hans Hillewaert (CC BY-SA 4.0), Holger Krisp (CC BY 4.0) · grass: Ewen Cameron (CC BY 4.0) · paw: Bobjgalindo (CC BY-SA 4.0) · edited · <a href="CREDITS.md">credits</a></p>
+<p class="foot"><a href="CREDITS.md">credits</a></p>
 <script src="../fish.js"></script>
 <script src="../logos.js"></script>
 <script src="dress.js"></script>
