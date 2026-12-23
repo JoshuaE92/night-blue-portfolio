@@ -123,3 +123,8 @@ Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange
 - shell.webp: Apple monitor photo, Tekniska museet (Swedish National Museum of Science and Technology), CC BY 4.0, https://ems.dimu.org/image/032wZWNdWMAw . Edited: straightened, widened, recoloured, logo replaced, screen emptied.
 - stand.webp: foot of a CRT monitor, Tekniska museet, CC BY 4.0, https://ems.dimu.org/image/019EBvkRwArUk . Edited: cut out, recoloured.
 - badge lettering: EB Garamond (OFL).
+
+## Side widgets (iPod, pet)
+- iPod, `assets/ipod/`: [IPod Classic 6th Generation 120 GB - front.jpg](https://commons.wikimedia.org/wiki/File:IPod_Classic_6th_Generation_120_GB_-_front.jpg) by Michał Sulik, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0). Changes: cropped, background removed, resized
+- pet shell, `assets/pet/shell.png`: [Gele tamagotchi, objectnr 78041.JPG](https://commons.wikimedia.org/wiki/File:Gele_tamagotchi,_objectnr_78041.JPG) by Museum Rotterdam, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0). Changes: straightened, background removed, logo painted out, resized
+- pet chain, `assets/pet/chain.png`: [Stainless steel ball chain.jpg](https://commons.wikimedia.org/wiki/File:Stainless_steel_ball_chain.jpg) by W.carter, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0). Changes: cropped to one ball, background removed

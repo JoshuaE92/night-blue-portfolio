@@ -37,10 +37,10 @@
 
   body:not([data-casing]) .cols { height: max(330px, calc(100vh - 440px)); }
 
-  /* skills page: a one-line footer and no title bar, and every px that saves goes to the tank.
+  /* skills + experience: a one-line footer and no title bar, and every px that saves goes to the tank / the wall.
      footer 61 -> 18px, so the middle is 43px taller and the computer keeps its size */
-  .skills-page .foot { height: 18px; padding: 0 6px; line-height: 17px; }
-  body.skills-page:not([data-casing]) .cols { height: max(373px, calc(100vh - 397px)); }
+  .skills-page .foot, .exp-page .foot { height: 18px; padding: 0 6px; line-height: 17px; }
+  body.skills-page:not([data-casing]) .cols, body.exp-page:not([data-casing]) .cols { height: max(373px, calc(100vh - 397px)); }
   .skills-page #tank { min-height: 340px; }
 }
 /* side columns float outside the case. first/last column = 180px widget + 36px gap + the plastic they must clear */
