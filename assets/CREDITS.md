@@ -128,3 +128,9 @@ Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange
 - iPod, `assets/ipod/`: [IPod Classic 6th Generation 120 GB - front.jpg](https://commons.wikimedia.org/wiki/File:IPod_Classic_6th_Generation_120_GB_-_front.jpg) by Michał Sulik, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0). Changes: cropped, background removed, resized
 - pet shell, `assets/pet/shell.png`: [Gele tamagotchi, objectnr 78041.JPG](https://commons.wikimedia.org/wiki/File:Gele_tamagotchi,_objectnr_78041.JPG) by Museum Rotterdam, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0). Changes: straightened, background removed, logo painted out, resized
 - pet chain, `assets/pet/chain.png`: [Stainless steel ball chain.jpg](https://commons.wikimedia.org/wiki/File:Stainless_steel_ball_chain.jpg) by W.carter, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0). Changes: cropped to one ball, background removed
+
+## Menu dock (assets/dock/)
+- home, projects and the photo frame of about: [Oxygen icons](https://github.com/KDE/oxygen-icons) (user-home, folder-games, preferences-desktop-personal) by the KDE Oxygen team, [LGPL-3.0-or-later](https://www.gnu.org/licenses/lgpl-3.0.html). Edited: less colour, photo added to the frame, small shadow.
+- skills: Male Betta photo, CC0, see `skills/realistic/CREDITS.md`
+- wallpaper.webp: `assets/bg/picture-hubble-starfield.jpg` (credited above), darker and softer
+- experience (his own badge) and the glass: made for this site

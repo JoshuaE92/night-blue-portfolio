@@ -5,6 +5,8 @@
    picture into 9 pieces: the corners keep their shape, only the
    plain sides stretch, so it fits any window height.
    ============================================================ */
+/* phones keep the small star, wider screens get the dock picture (the <picture> tag picks) */
+.topnav picture { display: contents; }
 @media (min-width: 761px) {
   body:not([data-casing]) .machine {
     --mp: 0px;
@@ -29,30 +31,41 @@
     background: url(assets/mac/stand.webp) center / 100% 100% no-repeat;
   }
 
-  /* nav = the strip along the top of the glass */
-  body:not([data-casing]) .topnav { margin: 0; border-radius: 0; }
+  /* the menu = a small glass dock, like Mac OS X around 2004: stuck to the top edge of the screen, in the middle.
+     The glass and the icons are pictures (assets/dock). The page stops below it, so only the wallpaper is ever behind the glass:
+     the nav and the page show the same picture, the page 52px further down (= the height of the dock) */
+  body:not([data-casing]) .topnav { box-sizing: border-box; height: 52px; margin: 0; padding: 0; border: 0; border-radius: 0; justify-content: center; background: url(assets/dock/wallpaper.webp) 0 0 / 1000px 900px; }
+  body:not([data-casing]) .cols { margin-top: 0; background: url(assets/dock/wallpaper.webp) 0 -52px / 1000px 900px; }
+  body:not([data-casing]) .topnav-deco { display: none; }
+  body:not([data-casing]) .topnav .tabs { flex: none; flex-wrap: nowrap; gap: 0; align-self: stretch; box-sizing: border-box; width: 380px; background: url(assets/dock/glass.webp) 0 0 / 100% 100% no-repeat; }
+  body:not([data-casing]) .topnav a { position: relative; box-sizing: border-box; width: 74px; padding: 37px 0 0; border: 0; border-radius: 0; background: none; text-align: center; font-size: 13px; line-height: 11px; color: #fff; text-shadow: 0 1px 2px #000, 0 0 3px #000a; }
+  body:not([data-casing]) .topnav a.on { background: url(assets/dock/here.webp) 50% 100% / 8px 4px no-repeat; }      /* the little triangle = the page you're on */
+  body:not([data-casing]) .topnav .ico-bullet { position: absolute; left: 50%; top: 1px; width: 36px; height: auto; max-width: none; margin: 0 0 0 -18px; image-rendering: auto; transform-origin: 50% 100%; transition: transform .16s ease-out; }
+  body:not([data-casing]) .topnav a:hover .ico-bullet { transform: scale(1.1); }
 
   /* the 88x31 buttons are stickers on the chin, between the badge and the power light */
   .machine > .buttons { position: absolute; right: 14px; bottom: -49px; margin: 0; padding: 0; border: 0; background: none; }
 
-  body:not([data-casing]) .cols { height: max(330px, calc(100vh - 440px)); }
+  body:not([data-casing]) .cols { height: max(312px, calc(100vh - 458px)); }
 
   /* skills + experience: a one-line footer and no title bar, and every px that saves goes to the tank / the wall.
      footer 61 -> 18px, so the middle is 43px taller and the computer keeps its size */
   .skills-page .foot, .exp-page .foot { height: 18px; padding: 0 6px; line-height: 17px; }
-  body.skills-page:not([data-casing]) .cols, body.exp-page:not([data-casing]) .cols { height: max(373px, calc(100vh - 397px)); }
+  body.skills-page:not([data-casing]) .cols, body.exp-page:not([data-casing]) .cols { height: max(355px, calc(100vh - 415px)); }
   .skills-page #tank { min-height: 340px; }
 }
 /* side columns float outside the case. first/last column = 180px widget + 36px gap + the plastic they must clear */
 @media (min-width: 1290px) {
   .frame { width: clamp(836px, calc(100vw - 632px), 930px); }
   body:not([data-casing]) .cols {
-    margin: 0 -265px; gap: 0;
+    margin: 0 -265px; gap: 0; background: none;
     grid-template-columns: 265px minmax(0, 1fr) 265px;
     grid-template-rows: minmax(0, 1fr);        /* row = the glass height, never the taller side columns */
   }
-  body:not([data-casing]) .cols > aside { width: 180px; margin-top: -80px; height: calc(100vh - 336px); }
-  body:not([data-casing]) .cols > aside.side { justify-self: end; margin-top: -40px; }   /* below the iPod */
+  body:not([data-casing]) .cols > .main { background: url(assets/dock/wallpaper.webp) 0 -52px / 1000px 900px; }
+  body:not([data-casing]) .cols > aside { width: 180px; margin-top: -98px; height: calc(100vh - 336px); }
+  body:not([data-casing]) .cols > aside.side { justify-self: end; margin-top: -58px; }   /* below the iPod */
 }
 /* small laptops: a slightly narrower case, so the iPod doesn't touch the name banner */
 @media (min-width: 1290px) and (max-width: 1500px) { .frame { width: 836px; } }
+@media (prefers-reduced-motion: reduce) { body:not([data-casing]) .topnav .ico-bullet { transition: none; } }
