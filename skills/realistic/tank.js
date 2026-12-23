@@ -33,12 +33,13 @@
   const TOP = 30, SIDE = 52;                                   // waterline, and how far in the back corners of the tank are
   const LEN = { 1: 104, 2: 138, 3: 186, 4: 256 };            // fish length by number of uses
   const FAT = { language: 1, framework: 1.06, tool: 1.16 };   // loaches are thin, so give them some length
+  const BACK = .3;                                             // depth: 1 = right behind the glass, BACK = far, smaller and bluer
   const fish = FISH.map((d, i) => ({
     ...d, i, img: PAIR[d.name][0], back: PAIR[d.name][1], x: 0, y: 0, vx: 0, vy: 0, dir: i % 2 ? 1 : -1, face: i % 2 ? 1 : -1,
-    z: [1, .6, .75, .55, .5, .7, .8, .5, .45, .65][i % 10], pop: 0, phase: rnd(0, 6), pace: rnd(.8, 1.2), fed: rnd(.3, .6),
+    z: BACK, front: false, at: 'off', free: false, age: rnd(0, 40), layAge: 0, pop: 0, phase: rnd(0, 6), pace: rnd(.8, 1.2), fed: rnd(.3, .6),
     tx: 0, ty: 0, wait: 0, fear: 0, tilt: 0, bite: 0, tagY: null,
   }));
-  const len = f => LEN[f.uses.length] * FAT[f.type] * k * (.86 + .14 * f.z) * (1 + .22 * f.pop);
+  const len = f => LEN[f.uses.length] * FAT[f.type] * k * (.6 + .4 * f.z) * (1 + .22 * f.pop);
   const tall = f => len(f) * f.img.height / f.img.width;
 
   const tiny = makeCritters({ get W() { return W; }, get H() { return H; }, get px() { return S * dpr; }, ctx, shadow: (...a) => shadow(...a) }, IMG, PAIR);
@@ -47,7 +48,7 @@
     const r = cv.getBoundingClientRect(); if (!r.width) return;
     const oldW = W, oldH = H;
     dpr = Math.min(devicePixelRatio || 1, 2);
-    W = matchMedia('(max-width: 620px)').matches ? 560 : 960; /* same breakpoint as the css */ S = r.width / W; H = r.height / S; k = W < 900 ? .74 : clamp(H / 690, .66, .9);   /* 17 fish need room, so a short tank gets smaller ones */ floor = H - 88;
+    W = matchMedia('(max-width: 620px)').matches ? 560 : 960; /* same breakpoint as the css */ S = r.width / W; H = r.height / S; k = W < 900 ? .84 : clamp(H / 560, .74, 1.05);   /* a short tank gets smaller fish */ floor = H - 88;
     cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
     for (const f of fish) { f.x *= W / oldW; f.y *= H / oldH; aim(f); }
     buildScene(); buildGlass(); tiny.place(); seatCard();
@@ -152,16 +153,45 @@
     let best = -1;                                             // try a few spots, keep the emptiest one
     for (let n = 0; n < 9; n++) {
       const x = rnd(mx, W - mx), y = rnd(Math.min(top, bot), bot); let room = Math.min(1.1, Math.abs(x - f.x) / 160);
-      for (const o of fish) if (o !== f) room = Math.min(room, Math.hypot((x - o.tx) / (len(f) + len(o)), (y - o.ty) / (tall(f) + tall(o))) * 1.8, Math.hypot((x - o.x) / (len(f) + len(o)), (y - o.y) / (tall(f) + tall(o))) * 2.2);
+      for (const o of fish) if (o !== f && o.at === 'in') room = Math.min(room, Math.hypot((x - o.tx) / (len(f) + len(o)), (y - o.ty) / (tall(f) + tall(o))) * 1.8, Math.hypot((x - o.x) / (len(f) + len(o)), (y - o.y) / (tall(f) + tall(o))) * 2.2);
+      if (W > 900 && x > W * .64 && y < H * .38) room *= .1;     // don't park behind the sticker
       if (room > best) { best = room; f.tx = x; f.ty = y; }
     }
     f.wait = rnd(5, 11);
   }
   function scatterStart() {
-    const spots = W > 900 ? [[.50, .36], [.27, .24], [.74, .24], [.16, .56], [.40, .76], [.86, .52], [.62, .84], [.33, .9], [.66, .56], [.84, .85]]
+    const spots = W > 900 ? [[.50, .36], [.27, .24], [.80, .54], [.16, .56], [.40, .76], [.63, .22], [.62, .84], [.33, .9], [.66, .56], [.84, .85]]
       : [[.46, .40], [.28, .15], [.72, .25], [.18, .62], [.76, .55], [.24, .38], [.42, .78], [.70, .87], [.80, .37], [.26, .9]];
     spots.push(...(W > 900 ? [[.56, .70], [.30, .42], [.88, .33], [.13, .38], [.62, .22], [.42, .56], [.76, .70]] : [[.60, .66], [.20, .27], [.82, .13], [.52, .28], [.50, .56], [.80, .46], [.22, .5]]));
-    fish.forEach((f, i) => { const m = len(f) / 2 + 16; f.x = clamp(spots[i % 17][0] * W, m, W - m); f.y = clamp(spots[i % 17][1] * H, tall(f) / 2 + 10, H - tall(f) / 2 - 24); aim(f); });
+    cast().forEach((f, i) => { f.at = 'in'; f.front = i < crowd()[1]; f.z = f.front ? 1 : BACK; const m = len(f) / 2 + 16; f.x = clamp(spots[i % 17][0] * W, m, W - m); f.y = clamp(spots[i % 17][1] * H, tall(f) / 2 + 10, H - tall(f) / 2 - 24); aim(f); });
+  }
+
+  // ---------- taking turns: only a few fish are out at once. used more = stays longer ----------
+  // at: 'in' = in the tank, 'go' = swimming off, 'off' = waiting its turn. free = may be past the edge of the glass
+  const crowd = () => W < 900 ? [5, 3] : [7, 4];               // [fish out at once, how many of those are up front]
+  const cast = () => { const mix = [...fish].sort(() => Math.random() - .5), big = mix.filter(f => f.uses.length > 2).sort((a, b) => b.uses.length - a.uses.length).slice(0, 3); return [...big, ...mix.filter(f => !big.includes(f))].slice(0, crowd()[0]); };
+  const most = (list, score) => list.reduce((a, b) => !a || score(b) > score(a) ? b : a, null);
+  let beat = 0, nextBeat = 7;
+  function bring(f) {
+    if (f.at === 'off') { const s = Math.random() < .5 ? -1 : 1; f.z = BACK; f.front = false; f.layAge = 0; f.x = s < 0 ? -len(f) / 2 - 8 : W + len(f) / 2 + 8; f.y = rnd(H * .3, H * .7); f.dir = f.face = -s; f.vx = -s * 60; f.vy = f.fear = f.tilt = 0; f.tagY = null; }
+    f.at = 'in'; f.free = true; f.age = 0; aim(f);
+    if (calm.matches) { f.x = W / 2; f.free = false; }
+  }
+  function takeTurns(dt) {
+    for (const f of fish) { f.age += dt; f.layAge += dt; }
+    if (picked || paw) return;
+    const [max, up] = crowd(), here = () => fish.filter(f => f.at === 'in'), idle = f => f !== watcher;
+    const layer = (f, front) => { if (f) { f.front = front; f.layAge = 0; } };
+    const send = () => { const f = most(here().filter(idle), f => f.age / f.uses.length ** 1.6); if (f) { f.at = calm.matches ? 'off' : 'go'; f.free = true; f.age = 0; } };
+    if (calm.matches) { if (here().length > max) send(); }     // reduced motion: nobody comes and goes, the sign still calls them
+    else if ((nextBeat -= dt) < 0) {
+      nextBeat = 7;
+      if (beat++ % 2) layer(most(here().filter(f => f.front && idle(f)), f => f.layAge / f.uses.length), false);   // someone drops back
+      else { if (here().length >= max) send(); while (here().length < max) bring(most(fish.filter(f => f.at === 'off'), f => f.age * f.uses.length ** .5)); }
+    }
+    const front = here().filter(f => f.front);
+    if (front.length < up) layer(most(here().filter(f => !f.front), f => f.layAge), true);
+    if (front.length > up) layer(most(front.filter(idle), f => f.layAge / f.uses.length), false);
   }
 
   // The last fish you clicked watches the mouse. While its card is open it stays put; once you click off, it drifts after you.
@@ -174,7 +204,7 @@
 
   const chasing = f => f === watcher && f !== picked && mouse && !calm.matches;
   function step(dt) {
-    now += dt; const slow = calm.matches ? .22 : 1; tiny.step(dt, now, held, calm.matches);
+    now += dt; const slow = calm.matches ? .22 : 1; tiny.step(dt, now, held, calm.matches); takeTurns(dt);
     // food drifts down; each flake is meant for one fish so the big one can't eat everything
     for (const m of food) {
       if (m.y < H - m.rest) { m.y += m.v * dt; m.x += Math.sin(now * 2 + m.p) * 9 * dt; } else m.old += dt;
@@ -183,7 +213,9 @@
     }
     food = food.filter(m => !m.gone && m.old < 8);
 
-    for (const f of fish) {
+    const live = fish.filter(f => f.at !== 'off');
+    for (const f of live) {
+      f.z += ((f === picked || f.front ? 1 : BACK) - f.z) * Math.min(1, dt * (f === picked ? 4 : .7));
       const L = len(f), hh = tall(f) / 2, meal = f.fear <= 0 && f !== picked && food.filter(m => m.f === f && m.y > TOP).sort((a, b) => b.y - a.y)[0];
       f.fear = Math.max(0, f.fear - dt); f.bite = Math.max(0, f.bite - dt); f.wait -= dt; f.fed = Math.max(.08, f.fed - dt * .002);
       f.stare = clamp((f.stare || 0) + (f === watcher && mouse && f.fear <= 0 && !meal ? dt : -dt) * 4, 0, 1);
@@ -193,18 +225,17 @@
       if (f === picked) { [tx, ty] = f.seat; top = 280; }
       else if (meal) { const d = Math.sign(meal.x - f.x) || 1; const side = Math.abs(meal.x - f.x) < L * .3 ? f.dir : d; if (side !== f.dir && Math.abs(f.face) > .95) f.dir = side; tx = meal.x - side * L * .46; ty = meal.y - (f.type === 'language' ? hh * .2 : 0); top = 175; }
       else if (f.fear > 0) top = 330;
+      else if (f.at === 'go') { tx = f.x < W / 2 ? -L : W + L; ty = f.y; top = 62; }
+      else if (f.free) top = 62;
       else if (chasing(f)) { const s = Math.sign(mouse[0] - f.x) || 1; tx = clamp(mouse[0] - s * (L / 2 + 30), L / 2 + 14, W - L / 2 - 14); ty = clamp(mouse[1], hh + TOP + 4, H - hh - 22); top = FOLLOW + 2200 / L; }   // stop just short, so it never sits under the cursor
       else if (f.wait < 0 || Math.hypot(tx - f.x, ty - f.y) < 20) aim(f);
       let dx = tx - f.x, dy = ty - f.y; const d = Math.hypot(dx, dy) || 1;
       if (f.fear > 0 && paw) { dx = f.x < paw.x ? -1 : 1; dy = (f.y - H * .5) / H; const q = Math.hypot(dx, dy); dx /= q; dy /= q; } else { dx /= d; dy /= d; }
       const chase = chasing(f) && !meal && f.fear <= 0, ease = (f === picked || meal || chase) ? Math.min(1, d / 45) : 1, glide = f === picked || meal || f.fear || chase ? 1 : .72 + .28 * Math.sin(now * .7 * f.pace + f.i * 2);
       let wx = dx * top * ease * glide, wy = dy * top * ease * glide * (chase ? 1 : .7);
-      if (f !== picked) for (const o of fish) if (o !== f) {   // personal space
+      if (f !== picked) for (const o of live) if (o !== f && f.at === 'in' && (o === picked || Math.abs(o.z - f.z) < .4)) {   // personal space, only from fish at the same depth
         const ox = f.x - o.x, oy = f.y - o.y, rx = (L + len(o)) * .55, ry = (tall(f) + tall(o)) * .5 + 24, q = (ox / rx) ** 2 + (oy / ry) ** 2;
         if (q < 1) { const p = (1 - q) * (o === picked ? 330 : meal || chase ? 14 : 60); wx += Math.sign(ox || f.i - o.i) * p * .55; wy += Math.sign(oy || f.i - o.i) * p; }
-      }
-      if (f !== picked) for (const c of tiny.all) if (c.kind === 'seahorse') {   // swim round the seahorses
-        const ox = f.x - c.x, oy = f.y - c.y, q = (ox / (L * .55 + 30)) ** 2 + (oy / (hh + 62)) ** 2; if (q < 1) { wx += Math.sign(ox || 1) * (1 - q) * 60; wy += Math.sign(oy || 1) * (1 - q) * 25; }
       }
       const grip = Math.min(1, dt * (f.fear > 0 ? 9 : meal || f === picked ? 5 : 1.4));
       f.vx += (wx * slow - f.vx) * grip; f.vy += (wy * slow - f.vy) * grip;
@@ -217,7 +248,10 @@
       f.face = Math.abs(df) < rate ? f.dir : f.face + Math.sign(df) * rate;
       const hold = .25 + .75 * Math.abs(f.face);               // slow down in the middle of a turn
       f.x += f.vx * hold * dt; f.y += (f.vy + (calm.matches ? 0 : Math.sin(now * 1.3 + f.i * 1.9) * 3.5)) * dt;
-      const mx = L / 2 + 14; f.x = clamp(f.x, mx, W - mx); f.y = clamp(f.y, hh + TOP + 4, H - hh - 22);
+      const mx = L / 2 + 14, past = f.x < -L / 2 - 6 || f.x > W + L / 2 + 6;
+      if (f.at === 'go' && past) { f.at = 'off'; f.age = 0; f.tag = null; continue; }
+      if (f.at === 'in' && f.x >= mx && f.x <= W - mx) f.free = false;
+      f.x = f.free ? clamp(f.x, -L, W + L) : clamp(f.x, mx, W - mx); f.y = clamp(f.y, hh + TOP + 4, H - hh - 22);
       const lean = clamp(f.vy / (Math.abs(f.vx) + 60), -.32, .32); f.tilt += (lean - f.tilt) * Math.min(1, dt * 4);
       f.phase += dt * (calm.matches ? .8 : 2.4 + Math.hypot(f.vx, f.vy) * .055) * (120 / (70 + L * .5));
     }
@@ -234,7 +268,9 @@
   // ---------- drawing ----------
   function tags() {
     const size = Math.max(15, 13 / S), boxes = []; ctx.font = `600 ${size}px "Pixelify Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.fontVariantLigatures = 'none';
-    for (const f of [...fish].sort((a, b) => a.y - b.y)) {
+    for (const f of fish) f.tag = null;
+    for (const f of fish.filter(f => f.at !== 'off' && (f.z > .6 || f === over)).sort((a, b) => a.y - b.y)) {   // only the front fish wear their names, the rest show theirs when you point at them
+      ctx.globalAlpha = f === over ? 1 : clamp((f.z - .6) * 4, 0, 1);
       const w = ctx.measureText(f.name).width + 8, x = clamp(f.x, w / 2 + 4, W - w / 2 - 4);
       let y = Math.min(f.y + tall(f) * (f.type === 'tool' ? .52 : .47) + size * .55, H - size * .7);
       const clash = v => v > H - size * .6 || boxes.some(b => Math.abs(b.x - x) < (b.w + w) / 2 && Math.abs(b.y - v) < size * 1.1);
@@ -243,8 +279,8 @@
       boxes.push({ x, y, w }); f.tag = { x, y, w, h: size * 1.3 };
       ctx.lineWidth = size * .34; ctx.strokeStyle = '#071038'; ctx.strokeText(f.name, x, y); ctx.fillStyle = f === picked ? '#ffd23c' : '#fff'; ctx.fillText(f.name, x, y);
     }
-    const s2 = Math.max(12, 11 / S); ctx.font = `500 ${s2}px "Pixelify Sans", sans-serif`;   // smaller names for the little ones
-    for (const c of tiny.all) if (tiny.out(c)) {
+    ctx.globalAlpha = 1; const s2 = Math.max(13, 12 / S); ctx.font = `500 ${s2}px "Pixelify Sans", sans-serif`;   // smaller names for the little ones
+    for (const c of tiny.all) if (tiny.out(c) && (c.under || c === over || c === held)) {
       const w = ctx.measureText(c.name).width + 6, x = clamp(c.x, w / 2 + 16, W - w / 2 - 16); let y = Math.min(c.y + tiny.h(c) / 2 + s2 * .5, H - s2 * .6);
       const clash = v => v > H - s2 * .5 || boxes.some(b => Math.abs(b.x - x) < (b.w + w) / 2 && Math.abs(b.y - v) < s2 * 1.15);
       for (const n of [0, -1, 1, -2, 2, -3, -4, -5]) if (!clash(y + n * s2 * .6)) { y += n * s2 * .6; break; }
@@ -266,8 +302,9 @@
       for (let i = 0; i < 6; i++) { const x = W * (i + .5) / 6 + Math.sin(now * .25 + i * 2) * 40, a = .035 + .03 * Math.sin(now * .6 + i * 1.7); const g = ctx.createLinearGradient(0, 0, 0, H * .8); g.addColorStop(0, `rgba(190,240,255,${a * 2})`); g.addColorStop(1, 'rgba(190,240,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x - 18, 0); ctx.lineTo(x + 26, 0); ctx.lineTo(x + 90, H * .8); ctx.lineTo(x - 80, H * .8); ctx.fill(); }
       ctx.restore();
     }
-    const order = fish.filter(f => f !== picked && f.pop < .3).sort((a, b) => a.z - b.z), put = f => drawFish(ctx, f, f.x, f.y, len(f), px);
+    const order = fish.filter(f => f.at !== 'off' && f !== picked && f.pop < .3).sort((a, b) => a.z - b.z), put = f => drawFish(ctx, f, f.x, f.y, len(f), px);
     for (const p of plants) if (p.layer === 0) plant(p, now);
+    tiny.paint('back', now, calm.matches);
     for (const f of order) if (f.z < .4) put(f);
     const n = W < 900, ww = n ? 400 : 520, wh = ww * IMG.wood.height / IMG.wood.width, rk = IMG.rocks, rw = n ? 130 : 170;
     for (const p of plants) if (p.layer === 1) { shadow(p.x, p.y - 2, p.w * .42, 13, .5); plant(p, now); }
@@ -275,14 +312,15 @@
     ctx.drawImage(IMG.wood, W * .51 - ww / 2, floor + 44 - wh, ww, wh);
     shadow(W * .36, H - 21, 46, 9, .5); ctx.drawImage(IMG.shell, W * .36 - 38, H - 62, 76, 76 * IMG.shell.height / IMG.shell.width);
     tiny.paint('floor', now, calm.matches);
-    for (const f of fish) if (f.type === 'tool') shadow(f.x, Math.max(floor + 30, Math.min(H - 10, f.y + 60)), len(f) * .4, 8, .3 * clamp(1 - (floor - f.y) / 160, 0, 1));
+    for (const f of order) if (f.type === 'tool') shadow(f.x, Math.max(floor + 30, Math.min(H - 10, f.y + 60)), len(f) * .4, 8, .3 * clamp(1 - (floor - f.y) / 160, 0, 1));
     for (const f of order) if (f.z >= .4) put(f);
     for (const p of plants) if (p.layer === 2) plant(p, now);
     for (const m of food) { ctx.globalAlpha = clamp(8 - m.old, 0, 1); ctx.fillStyle = m.c; ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.p + now); ctx.fillRect(-m.r, -m.r * .6, m.r * 2, m.r * 1.2); ctx.restore(); ctx.globalAlpha = 1; }
     for (const b of bubbles) { const g = ctx.createRadialGradient(b.x - b.r * .3, b.y - b.r * .3, 0, b.x, b.y, b.r); g.addColorStop(0, '#ffffffcc'); g.addColorStop(.35, '#d8f4ff33'); g.addColorStop(.85, '#d8f4ff55'); g.addColorStop(1, '#ffffffbb'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill(); }
-    tiny.paint('walk', now, calm.matches); tiny.paint('swim', now, calm.matches); tiny.paint('glass', now, calm.matches);
+    tiny.paint('walk', now, calm.matches);
     if (picked) { ctx.fillStyle = `rgba(3,8,44,${.42 * picked.pop})`; ctx.fillRect(0, 0, W, H); }   // dim the rest while a card is open
-    for (const f of fish) if (f === picked || f.pop >= .3) put(f);
+    for (const f of fish) if (f.at !== 'off' && (f === picked || f.pop >= .3)) put(f);
+    tiny.paint('near', now, calm.matches);
     ctx.drawImage(glass, 0, 0, W, H);
     ctx.beginPath(); for (let x = 12; x <= W - 12; x += 12) ctx.lineTo(x, TOP + (calm.matches ? 0 : Math.sin(x * .03 + now * 1.6) * 1.3 + Math.sin(x * .011 - now) * 1.2)); ctx.lineWidth = 2.6; ctx.strokeStyle = '#f4fdff'; ctx.stroke();
     if (paw) drawPaw();
@@ -295,25 +333,27 @@
   // Park the fish and its card side by side in the middle of the tank (stacked on a phone).
   function seatCard() {
     if (held) {                                               // a little one stays where it is, the card pops up over it
-      const cw = card.offsetWidth / S, ch = card.offsetHeight / S, up = held.y - tiny.h(held) / 2 - ch - 10;
-      card.style.left = clamp(held.x - cw / 2, 16, W - cw - 16) * S + 'px'; card.style.top = (up > TOP ? up : Math.min(held.y + tiny.h(held) / 2 + 22, H - ch - 8)) * S + 'px';
+      const cw = card.offsetWidth / S, ch = card.offsetHeight / S, hh = tiny.h({ ...held, near: 1 }) / 2, up = held.y - hh - ch - 10;
+      card.style.left = clamp(held.x - cw / 2, 16, W - cw - 16) * S + 'px'; card.style.top = (up > TOP ? up : Math.min(held.y + hh + 22, H - ch - 8)) * S + 'px';
     }
     if (!picked) return;
-    const f = picked, cw = card.offsetWidth / S, ch = card.offsetHeight / S, L = len({ ...f, pop: 1 }), T = L * f.img.height / f.img.width, gap = 18; let x, y;
+    const f = picked, cw = card.offsetWidth / S, ch = card.offsetHeight / S, L = len({ ...f, pop: 1, z: 1 }), T = L * f.img.height / f.img.width, gap = 18; let x, y;
     if (W < 900) { const y0 = Math.max(TOP + 14, (H - T - gap - ch) / 2); f.seat = [W / 2, y0 + T / 2]; x = (W - cw) / 2; y = y0 + T + gap; }
     else { const s = f.side, x0 = (W - L - gap - cw) / 2; y = clamp(H * .5 - ch / 2, TOP + 6, H - ch - 10); f.seat = [s > 0 ? x0 + L / 2 : W - x0 - L / 2, clamp(H * .5, T / 2 + TOP + 6, H - T / 2 - 24)]; x = s > 0 ? x0 + L + gap : x0; }
     card.style.left = x * S + 'px'; card.style.top = Math.max(0, Math.min(y, H - ch - 8)) * S + 'px';
   }
   const pop = () => { card.style.animation = 'none'; card.offsetWidth; card.style.animation = ''; };
   function poke(c) {                                           // open the card of a little one
-    pick(null); held = c; card.hidden = false;
+    pick(null); held = c; tiny.show(c); card.hidden = false;
     for (const [tag, text] of [['h2', c.name], ['p', `${{ hermit: 'hermit crab' }[c.kind] || c.kind} · sidekick skill`], ...(c.under ? [['p', 'lives under the rock']] : [])]) { const e = document.createElement(tag); e.textContent = text; card.append(e); }
     pop(); seatCard();
   }
+  let calling = 0;                                            // timer: the ones under the rock need a moment to come out
   function pick(f) {
-    held = null;
+    held = null; clearTimeout(calling);
     if (picked && picked !== f) aim(picked);
     if (f) { if (watcher && watcher !== f) aim(watcher); watcher = f; }
+    if (f && f.at !== 'in') bring(f);
     picked = f; card.hidden = !f; card.textContent = ''; if (!f) return;
     const add = (tag, text, to = card) => { const e = document.createElement(tag); e.textContent = text; to.append(e); return e; };
     add('h2', f.name); add('p', `${f.type} · used in ${f.uses.length} place${f.uses.length > 1 ? 's' : ''}`);
@@ -323,7 +363,7 @@
   }
   function feed() {
     const colours = ['#c2452d', '#e08a2e', '#6d9a35', '#d8b04a'], x0 = W / 2;
-    fish.forEach(f => { for (let i = 0; i < 2; i++) food.push({ f, x: clamp(f.x * .75 + x0 * .25 + rnd(-110, 110), 40, W - 40), y: rnd(-70, -4), v: rnd(26, 40), r: rnd(2.6, 4), p: rnd(0, 6), c: colours[Math.random() * 4 | 0], old: 0, rest: rnd(34, 84) }); });
+    fish.filter(f => f.at === 'in').forEach(f => { for (let i = 0; i < 2; i++) food.push({ f, x: clamp(f.x * .75 + x0 * .25 + rnd(-110, 110), 40, W - 40), y: rnd(-70, -4), v: rnd(26, 40), r: rnd(2.6, 4), p: rnd(0, 6), c: colours[Math.random() * 4 | 0], old: 0, rest: rnd(34, 84) }); });
   }
   const strike = x => { if (!paw) paw = { x: clamp(x, W * .16, W * .84), t: 0 }; };
 
@@ -332,13 +372,15 @@
   const onShell = (x, y) => { const h = 76 * IMG.shell.height / IMG.shell.width; return Math.hypot((x - W * .36) / 42, (y - (H - 62 + h / 2)) / (h / 2 + 5)) < 1; };
   function fishAt(x, y) {
     const near = f => Math.min(((x - f.x) / (len(f) * .5)) ** 2 + ((y - f.y) / (tall(f) * .5)) ** 2, f.tag && Math.abs(x - f.tag.x) < f.tag.w / 2 && Math.abs(y - f.tag.y) < f.tag.h / 2 ? .2 : 9);
-    return fish.filter(f => near(f) < 1.1).sort((a, b) => (b === picked) - (a === picked) || near(a) - near(b))[0];
+    return fish.filter(f => f.at !== 'off' && near(f) < 1.1).sort((a, b) => (b === picked) - (a === picked) || b.front - a.front || near(a) - near(b))[0];
   }
+  let over = null;                                            // what the mouse is pointing at
+  const tinyAt = (x, y, f) => { const c = tiny.at(x, y); return c && (c.under || c === held || !f) ? c : null; };   // fish swim in front of the little ones
   cv.addEventListener('pointerdown', e => {
     const [x, y] = mouse = spot(e), f = fishAt(x, y);
     if (picked) return pick(f && f !== picked ? f : null);     // a card is open: another fish switches, anything else closes it
     if (onShell(x, y)) return strike(x);
-    const c = tiny.at(x, y);
+    const c = tinyAt(x, y, f);
     if (held) return c && c !== held ? poke(c) : pick(null);
     if (c) return poke(c);
     if (!f && tiny.onRock(x, y)) return tiny.lift();
@@ -347,7 +389,8 @@
   });
   addEventListener('pointermove', e => { mouse = spot(e); });
   document.documentElement.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { mouse = null; if (watcher) aim(watcher); } });
-  cv.addEventListener('pointermove', e => { const [x, y] = spot(e); cv.style.cursor = onShell(x, y) || tiny.at(x, y) || tiny.onRock(x, y) || fishAt(x, y) ? 'pointer' : 'default'; });
+  cv.addEventListener('pointermove', e => { const [x, y] = spot(e), f = fishAt(x, y); over = tiny.over = tinyAt(x, y, f) || f || null; cv.style.cursor = over || onShell(x, y) || tiny.onRock(x, y) ? 'pointer' : 'default'; });
+  cv.addEventListener('pointerleave', () => { over = tiny.over = null; });
   addEventListener('keydown', e => { if (e.key === 'Escape') pick(null); });
   // The sticker on the glass does exactly what it warns you about.
   const sticker = $('sticker');
@@ -358,13 +401,15 @@
   $('feed').onclick = feed;
   $('menu').onclick = () => { pick(null); title.hidden = false; $('game').inert = true; $('play').focus(); };
   $('play').onclick = () => { title.hidden = true; $('game').inert = false; $('feed').focus({ focusVisible: false }); };
-  for (const f of fish) { const b = document.createElement('button'); b.textContent = `${f.name}, ${f.uses.length} use${f.uses.length > 1 ? 's' : ''}`; b.onclick = () => pick(f); $('list').append(b); }
-
-  for (const c of tiny.all) { const b = document.createElement('button'); b.textContent = `${c.name}, ${c.kind}`; b.onclick = () => { if (c.under && !tiny.rock.open) tiny.lift(); setTimeout(() => poke(c), c.under ? 1800 : 0); }; $('list').append(b); }
+  // The exhibit sign: every creature in the tank. Lit = out right now. A click calls it to the front.
+  const plate = (o, label, go) => { const b = document.createElement('button'); b.textContent = o.name; b.setAttribute('aria-label', `${o.name}, ${label}`); b.onclick = go; $('sign').append(b); return b; };
+  const plates = [...fish].sort((a, b) => b.uses.length - a.uses.length).map(f => [f, plate(f, `fish, ${f.uses.length} use${f.uses.length > 1 ? 's' : ''}`, () => pick(f))]);
+  const lights = () => { for (const [o, b] of plates) { b.classList.toggle('on', o.kind ? tiny.out(o) : o.at === 'in'); b.classList.toggle('sel', o === picked || o === held); } };
+  for (const c of tiny.all) plates.push([c, plate(c, c.kind, () => { pick(null); if (!c.under || tiny.rock.open) return poke(c); tiny.lift(); calling = setTimeout(() => poke(c), 1800); })]);
   { const b = document.createElement('button'); b.textContent = 'lift the rock'; b.onclick = () => tiny.lift(); $('list').append(b); }
   { const b = document.createElement('button'); b.textContent = 'poke the seashell'; b.onclick = () => strike(W * .36); $('list').append(b); }
 
-  resize(); scatterStart(); pick(null);
+  resize(); scatterStart(); pick(null); setInterval(lights, 200); lights();
   new ResizeObserver(resize).observe(cv);
   $('game').inert = true;
   if (qs.has('play') || qs.has('paw')) { title.hidden = true; $('game').inert = false; }

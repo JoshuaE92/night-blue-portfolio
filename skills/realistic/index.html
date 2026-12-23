@@ -18,7 +18,7 @@ body {
   flex: 1; min-height: 0; width: min(100%, calc((100vh - 20px) * 2.5));
   border: 2px solid; border-color: #9a92e8 #15102e #15102e #9a92e8;
 }
-#game { position: absolute; inset: 0; display: grid; grid-template-rows: var(--bar) 1fr; padding: 0 10px 12px; background: url(img/stone.webp) 0 0 / 256px; }
+#game { position: absolute; inset: 0; display: grid; grid-template-rows: var(--bar) 1fr auto; padding: 0 10px 12px; background: url(img/stone.webp) 0 0 / 256px; }
 .stone { background: url(img/stone.webp) 0 0 / 256px; position: relative; display: flex; align-items: center; }
 .stone::after { content: ''; position: absolute; inset: 0; pointer-events: none;
   box-shadow: inset 2px 2px 0 #a9a0f5aa, inset -2px -2px 0 #0d0826cc, inset 0 0 18px #0d082699; }
@@ -55,6 +55,14 @@ button:focus-visible { outline: 3px solid #ffe45c; outline-offset: -2px; }
 #fed { display: flex; align-items: center; gap: 8px; font-size: .85em; color: #cfc8ff; }
 #fed span { flex: 1; height: 8px; background: #fff; border: 1px solid #0a0618; border-radius: 6px; overflow: hidden; }
 #fed i { display: block; height: 100%; width: 0; background: linear-gradient(#ffe98a, #c79110); transition: width .4s; }
+/* the exhibit sign: every creature in the tank. lit = out right now */
+#sign { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2px; margin: 4px 0 -8px; padding: 2px 6px 3px; background: linear-gradient(#0d0826cc, #0d0826cc), url(img/stone.webp) 0 0 / 256px; border: 2px solid; border-color: #a9a0f5 #15102e #15102e #a9a0f5; font-size: clamp(13px, 1.5cqw, 17px); line-height: 1.15; }
+#sign h2 { padding: 1px 6px; font-size: 1em; font-weight: 600; color: #ffd84a; }
+#sign h2 small { font-size: .85em; font-weight: 400; color: #b9b1f2; }
+#sign button { padding: 1px 6px; color: #a199dd; white-space: nowrap; }
+#sign button.on { color: #fff; }
+#sign button:hover, #sign button.sel { color: #ffd84a; }
+@media (min-width: 621px) { #sign small { display: none; } }
 /* title screen: --u keeps it in proportion in both wide and tall windows */
 #title { --u: min(1cqw, 1.9cqh); position: absolute; inset: 0; display: grid; place-items: center; background: #02061e66; z-index: 5; }
 #title > img { position: absolute; width: calc(27 * var(--u)); z-index: 1; left: 5cqw; bottom: 8cqh; transform: rotate(-9deg); filter: drop-shadow(4px 7px 5px #0008); pointer-events: none; }
@@ -74,6 +82,7 @@ button:focus-visible { outline: 3px solid #ffe45c; outline-offset: -2px; }
   #stage { --bar: 56px; } #sticker { top: 7.5%; }
   #game { padding: 0 6px 8px; } #top { margin: 0 -6px; padding: 0 9px; gap: 8px; }
   #top h1 { font-size: 21px; } #top p { display: none; } .shell { font-size: 16px; }
+  #sign { flex-flow: column wrap; align-content: flex-start; justify-content: flex-start; height: 128px; overflow-x: auto; position: relative; margin-bottom: -2px; padding-top: 28px; font-size: 15px; } #sign h2 { position: absolute; left: 10px; top: 5px; flex: none; } #sign button { height: 30px; text-align: left; }
   .plaque { width: 88%; padding: 26px 14px 18px; } .plaque h2 { font-size: 46px; } .plaque p { font-size: 16px; max-width: 220px; }
   #title > img { bottom: 7%; left: 2%; width: 45cqw; } #title > img + img { top: 9%; right: 3%; width: 36cqw; }
   #play { width: 128px; height: 110px; font-size: 28px; padding-bottom: 15px; }
@@ -94,6 +103,7 @@ button:focus-visible { outline: 3px solid #ffe45c; outline-offset: -2px; }
       <button id="sticker"><img src="img/sticker.webp" width="987" height="318" alt="Worn sticker: please do not tap the glass, tapping scares the fish"></button>
       <div id="card" role="status" hidden></div>
     </div>
+    <nav id="sign" aria-label="Every skill in the tank"><h2>In this tank: <small>tap a name, swipe for more</small></h2></nav>
   </div>
   <div id="title">
     <img src="img/python.webp" alt=""><img src="img/swift.webp" alt="">
@@ -104,7 +114,7 @@ button:focus-visible { outline: 3px solid #ffe45c; outline-offset: -2px; }
     </div>
   </div>
 </div>
-<nav class="sr" id="list" aria-label="Skills"></nav>
+<nav class="sr" id="list" aria-label="Tank extras"></nav>
 <p class="foot">fish: Patrick Farrelly, H. Zell (CC BY-SA 3.0), ivabalk, Vlad Butsky (CC BY 2.0) · creatures: NOAA, Katie Ahlfeld, Hans Hillewaert (CC BY-SA 4.0), Holger Krisp (CC BY 4.0) · grass: Ewen Cameron (CC BY 4.0) · paw: Bobjgalindo (CC BY-SA 4.0) · edited · <a href="CREDITS.md">credits</a></p>
 <script src="../fish.js"></script>
 <script src="../logos.js"></script>
