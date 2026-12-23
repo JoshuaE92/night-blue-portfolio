@@ -1,6 +1,10 @@
 [
  {
   "date": "12.22.26",
+  "text": "skills tank: 7 new fish, plus seahorses, crabs, shrimp and an octopus hiding under a rock you can lift"
+ },
+ {
+  "date": "12.22.26",
   "text": "skills page: an aquarium where every fish is a skill, wearing its real colors and logo"
  },
  {
@@ -26,9 +30,5 @@
  {
   "date": "12.19.26",
   "text": "experience page is now three hanging employee badges that drop in, swing, glow on hover and flip for the details"
- },
- {
-  "date": "12.19.26",
-  "text": "asset picker, corner moon and tagline strip removed; picks baked in; projects title box removed"
  }
 ]
