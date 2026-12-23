@@ -8,6 +8,13 @@ All pictures were edited (cut out, resized, recoloured, sharpened) and saved wit
 | `typescript`, `swift` | [Symphysodon aequifasciatus - Karlsruhe Zoo 04.jpg](https://commons.wikimedia.org/wiki/File:Symphysodon_aequifasciatus_-_Karlsruhe_Zoo_04.jpg) | H. Zell | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | hand-traced cutout; typescript recoloured blue |
 | `react`, `fastapi`, `next-js`, `three-js` | [Male Betta -34245661920.jpg](https://commons.wikimedia.org/wiki/File:Male_Betta_-34245661920.jpg) | ivabalk (Pixabay) | CC0 | hand-traced cutout, recoloured |
 | `postgresql`, `mongodb`, `sqlalchemy` | [Chromobotia macracanthus.jpg](https://commons.wikimedia.org/wiki/File:Chromobotia_macracanthus.jpg) | Vlad Butsky | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | hand-traced cutout, recoloured |
+| `seahorse` | [Fish4280 - Flickr - NOAA Photo Library.jpg](https://commons.wikimedia.org/wiki/File:Fish4280_-_Flickr_-_NOAA_Photo_Library.jpg) | SEFSC Pascagoula Laboratory; Collection of Brandi Noble, NOAA/NMFS/SEFSC | Public domain | cut out, mirrored, recoloured |
+| `starfish` | [Asterias rubens (USNM E39586) 002.jpeg](https://commons.wikimedia.org/wiki/File:Asterias_rubens_(USNM_E39586)_002.jpeg) | Katie Ahlfeld, Smithsonian NMNH | CC0 | cut out, recoloured |
+| `shrimp` | [Heterocarpus ensifer.jpg](https://commons.wikimedia.org/wiki/File:Heterocarpus_ensifer.jpg) | NOAA | Public domain | cut out, recoloured |
+| `crab` | [Liocarcinus holsatus.jpg](https://commons.wikimedia.org/wiki/File:Liocarcinus_holsatus.jpg) | Hans Hillewaert | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | cut out, recoloured |
+| `hermit` | [Pagurus bernhardus.jpg](https://commons.wikimedia.org/wiki/File:Pagurus_bernhardus.jpg) | Hans Hillewaert | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | cut out, shell recoloured |
+| `octopus` | [Gewöhnlicher Krake Octopus vulgaris 2.jpg](https://commons.wikimedia.org/wiki/File:Gew%C3%B6hnlicher_Krake_Octopus_vulgaris_2.jpg) | Holger Krisp | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | cut out, recoloured |
+| `lift-rock` | Poly Haven [namaqualand_boulder_05](https://polyhaven.com/a/namaqualand_boulder_05) | Poly Haven | CC0 | resized |
 | `plant-vallis` | [Vallisneria australis (AM AK353346-3).jpg](https://commons.wikimedia.org/wiki/File:Vallisneria_._australis_S.W.L.Jacobs_and_Les_(AM_AK353346-3).jpg) | Ewen Cameron, Auckland Museum | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | cut out, brightened |
 | `plant-red` | Poly Haven [shrub_04](https://polyhaven.com/a/shrub_04) | Poly Haven | CC0 | arranged, recoloured red |
 | `plant-green` | Poly Haven [fir_sapling](https://polyhaven.com/a/fir_sapling), [searsia_lucida](https://polyhaven.com/a/searsia_lucida), [shrub_01](https://polyhaven.com/a/shrub_01) | Poly Haven | CC0 | arranged, recoloured |
@@ -22,4 +29,4 @@ All pictures were edited (cut out, resized, recoloured, sharpened) and saved wit
 
 The skill logos (`../logos.js`) come from [Simple Icons](https://simpleicons.org) (CC0) and stay trademarks of their owners. `dress.js` recolours the fish photos and paints the logos on in the browser.
 
-The two CC BY-SA cutouts (`typescript`, `swift`) and the paw stay under their share-alike licences.
+The CC BY-SA cutouts (`typescript`, `swift`, `crab`, `hermit`) and the paw stay under their share-alike licences.

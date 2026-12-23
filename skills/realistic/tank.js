@@ -11,17 +11,20 @@
   // ---------- pictures ----------
   const load = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => { console.error('missing picture', src); res(canvas(1, 1)); }; i.src = src; });
   const slug = n => n.replace(/\W+/g, '-');
-  const names = ['plant-red', 'plant-green', 'plant-fern', 'plant-vallis', 'wood', 'rocks', 'shell', 'gravel'];
+  const names = ['plant-red', 'plant-green', 'plant-fern', 'plant-vallis', 'wood', 'rocks', 'shell', 'gravel', 'lift-rock'];
+  const kinds = [...new Set(CRITTERS.map(c => c.kind))];
   const IMG = {};
   await Promise.all([
     ...names.map(async n => IMG[n] = await load(`img/${n}.webp`)),
-    ...FISH.map(async f => IMG[f.name] = await load(`img/${slug(f.name)}.webp`)),
+    ...FISH.map(async f => IMG[f.name] = await load(`img/${f.photo || slug(f.name)}.webp`)),
+    ...kinds.map(async n => IMG[n] = await load(`img/${n}.webp`)),
     load('../paw.png').then(i => IMG.paw = i),
     document.fonts.load('600 16px "Pixelify Sans"'),
   ]);
 
   // each fish wears its skill's colors and logo (dress.js). two copies, because a flipped photo would mirror the logo. ?plain = the original photos
   const PAIR = {}; for (const { name: n } of FISH) PAIR[n] = qs.has('plain') ? [IMG[n], IMG[n]] : [dressFish(IMG[n], n), dressFish(IMG[n], n, true)];
+  for (const { name: n, kind } of CRITTERS) PAIR[n] = qs.has('plain') ? [IMG[kind], IMG[kind]] : [dressFish(IMG[kind], n), dressFish(IMG[kind], n, true)];
 
   document.querySelectorAll('#title > img').forEach((el, i) => el.src = PAIR[['python', 'swift'][i]][i].toDataURL?.() || el.src);   // the title fish are dressed too
 
@@ -38,14 +41,16 @@
   const len = f => LEN[f.uses.length] * FAT[f.type] * k * (.86 + .14 * f.z) * (1 + .22 * f.pop);
   const tall = f => len(f) * f.img.height / f.img.width;
 
+  const tiny = makeCritters({ get W() { return W; }, get H() { return H; }, get px() { return S * dpr; }, ctx, shadow: (...a) => shadow(...a) }, IMG, PAIR);
+
   function resize() {
     const r = cv.getBoundingClientRect(); if (!r.width) return;
     const oldW = W, oldH = H;
     dpr = Math.min(devicePixelRatio || 1, 2);
-    W = matchMedia('(max-width: 620px)').matches ? 560 : 960; /* same breakpoint as the css */ S = r.width / W; H = r.height / S; k = W < 900 ? .84 : 1; floor = H - 88;
+    W = matchMedia('(max-width: 620px)').matches ? 560 : 960; /* same breakpoint as the css */ S = r.width / W; H = r.height / S; k = W < 900 ? .74 : clamp(H / 690, .66, .9);   /* 17 fish need room, so a short tank gets smaller ones */ floor = H - 88;
     cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
     for (const f of fish) { f.x *= W / oldW; f.y *= H / oldH; aim(f); }
-    buildScene(); buildGlass(); seatCard();
+    buildScene(); buildGlass(); tiny.place(); seatCard();
   }
 
   // ---------- scenery ----------
@@ -143,7 +148,7 @@
 
   function aim(f) {                                            // pick somewhere new to swim to
     const mx = Math.max(len(f) / 2 + 22, f.z < .4 ? W * .27 : 0), my = tall(f) / 2 + TOP + 12, low = f.type === 'tool';
-    const top = low ? H * .52 : my, bot = low ? H - tall(f) / 2 - 30 : H - my - 48;
+    const top = low ? H * .52 : my, bot = low ? H - tall(f) / 2 - 66 : H - my - 48;
     let best = -1;                                             // try a few spots, keep the emptiest one
     for (let n = 0; n < 9; n++) {
       const x = rnd(mx, W - mx), y = rnd(Math.min(top, bot), bot); let room = Math.min(1.1, Math.abs(x - f.x) / 160);
@@ -155,19 +160,21 @@
   function scatterStart() {
     const spots = W > 900 ? [[.50, .36], [.27, .24], [.74, .24], [.16, .56], [.40, .76], [.86, .52], [.62, .84], [.33, .9], [.66, .56], [.84, .85]]
       : [[.46, .40], [.28, .15], [.72, .25], [.18, .62], [.76, .55], [.24, .38], [.42, .78], [.70, .87], [.80, .37], [.26, .9]];
-    fish.forEach((f, i) => { const m = len(f) / 2 + 16; f.x = clamp(spots[i % 10][0] * W, m, W - m); f.y = clamp(spots[i % 10][1] * H, tall(f) / 2 + 10, H - tall(f) / 2 - 24); aim(f); });
+    spots.push(...(W > 900 ? [[.56, .70], [.30, .42], [.88, .33], [.13, .38], [.62, .22], [.42, .56], [.76, .70]] : [[.60, .66], [.20, .27], [.82, .13], [.52, .28], [.50, .56], [.80, .46], [.22, .5]]));
+    fish.forEach((f, i) => { const m = len(f) / 2 + 16; f.x = clamp(spots[i % 17][0] * W, m, W - m); f.y = clamp(spots[i % 17][1] * H, tall(f) / 2 + 10, H - tall(f) / 2 - 24); aim(f); });
   }
 
   // The last fish you clicked watches the mouse. While its card is open it stays put; once you click off, it drifts after you.
   const FOLLOW = 38;                                           // how fast it follows, in tank units a second (small fish go a bit quicker)
   const EYE_REACH = .2, EYE_SPEED = 1.8;                       // how far the pupil slides (share of the eye), and how quickly it catches up with the mouse
   let watcher = null, mouse = null;
+  let held = null;                                            // the little one whose card is open
   let picked = null, food = [], bubbles = [], paw = null, now = 0;
   const mouth = f => [f.x + f.dir * len(f) * .46, f.y + tall(f) * (f.type === 'language' ? .1 : -.02)];
 
   const chasing = f => f === watcher && f !== picked && mouse && !calm.matches;
   function step(dt) {
-    now += dt; const slow = calm.matches ? .22 : 1;
+    now += dt; const slow = calm.matches ? .22 : 1; tiny.step(dt, now, held, calm.matches);
     // food drifts down; each flake is meant for one fish so the big one can't eat everything
     for (const m of food) {
       if (m.y < H - m.rest) { m.y += m.v * dt; m.x += Math.sin(now * 2 + m.p) * 9 * dt; } else m.old += dt;
@@ -196,6 +203,9 @@
         const ox = f.x - o.x, oy = f.y - o.y, rx = (L + len(o)) * .55, ry = (tall(f) + tall(o)) * .5 + 24, q = (ox / rx) ** 2 + (oy / ry) ** 2;
         if (q < 1) { const p = (1 - q) * (o === picked ? 330 : meal || chase ? 14 : 60); wx += Math.sign(ox || f.i - o.i) * p * .55; wy += Math.sign(oy || f.i - o.i) * p; }
       }
+      if (f !== picked) for (const c of tiny.all) if (c.kind === 'seahorse') {   // swim round the seahorses
+        const ox = f.x - c.x, oy = f.y - c.y, q = (ox / (L * .55 + 30)) ** 2 + (oy / (hh + 62)) ** 2; if (q < 1) { wx += Math.sign(ox || 1) * (1 - q) * 60; wy += Math.sign(oy || 1) * (1 - q) * 25; }
+      }
       const grip = Math.min(1, dt * (f.fear > 0 ? 9 : meal || f === picked ? 5 : 1.4));
       f.vx += (wx * slow - f.vx) * grip; f.vy += (wy * slow - f.vy) * grip;
       if (!calm.matches || f === picked || meal || Math.abs(f.vx) > 1) {
@@ -216,7 +226,7 @@
     for (const b of bubbles) { b.y -= (34 + b.r * 9) * dt; b.x += Math.sin(now * 4 + b.p) * 10 * dt; } bubbles = bubbles.filter(b => b.y > TOP + 2);
     if (paw) {
       paw.t += dt;
-      if (!paw.hit && paw.t > .12) { paw.hit = true; pick(null); for (const f of fish) f.fear = calm.matches ? 0 : rnd(1.5, 2.3); if (!calm.matches) for (let i = 0; i < 34; i++) bubbles.push({ x: paw.x + rnd(-70, 70), y: rnd(20, H * .7), r: rnd(1.5, 6), p: rnd(0, 6) }); }
+      if (!paw.hit && paw.t > .12) { paw.hit = true; pick(null); if (!calm.matches) tiny.scare(paw.x); for (const f of fish) f.fear = calm.matches ? 0 : rnd(1.5, 2.3); if (!calm.matches) for (let i = 0; i < 34; i++) bubbles.push({ x: paw.x + rnd(-70, 70), y: rnd(20, H * .7), r: rnd(1.5, 6), p: rnd(0, 6) }); }
       if (paw.t > 2.5) { paw = null; for (const f of fish) aim(f); }
     }
   }
@@ -232,6 +242,14 @@
       f.tagY = f.tagY == null || Math.abs(f.tagY - y) > 60 ? y : f.tagY + (y - f.tagY) * .35; if (clash(f.tagY)) f.tagY = y; y = f.tagY;
       boxes.push({ x, y, w }); f.tag = { x, y, w, h: size * 1.3 };
       ctx.lineWidth = size * .34; ctx.strokeStyle = '#071038'; ctx.strokeText(f.name, x, y); ctx.fillStyle = f === picked ? '#ffd23c' : '#fff'; ctx.fillText(f.name, x, y);
+    }
+    const s2 = Math.max(12, 11 / S); ctx.font = `500 ${s2}px "Pixelify Sans", sans-serif`;   // smaller names for the little ones
+    for (const c of tiny.all) if (tiny.out(c)) {
+      const w = ctx.measureText(c.name).width + 6, x = clamp(c.x, w / 2 + 16, W - w / 2 - 16); let y = Math.min(c.y + tiny.h(c) / 2 + s2 * .5, H - s2 * .6);
+      const clash = v => v > H - s2 * .5 || boxes.some(b => Math.abs(b.x - x) < (b.w + w) / 2 && Math.abs(b.y - v) < s2 * 1.15);
+      for (const n of [0, -1, 1, -2, 2, -3, -4, -5]) if (!clash(y + n * s2 * .6)) { y += n * s2 * .6; break; }
+      c.tagY = c.tagY == null || Math.abs(c.tagY - y) > 40 ? y : c.tagY + (y - c.tagY) * .35; if (clash(c.tagY)) c.tagY = y; y = c.tagY; boxes.push({ x, y, w });
+      ctx.lineWidth = s2 * .34; ctx.strokeStyle = '#071038'; ctx.strokeText(c.name, x, y); ctx.fillStyle = c === held ? '#ffd23c' : '#d5ecff'; ctx.fillText(c.name, x, y);
     }
   }
   function drawPaw() {
@@ -256,11 +274,13 @@
     shadow(W * .52, floor + 36, ww * .52, 24, .6); ctx.drawImage(rk, W * .68, floor + 40 - rw * rk.height / rk.width, rw, rw * rk.height / rk.width);
     ctx.drawImage(IMG.wood, W * .51 - ww / 2, floor + 44 - wh, ww, wh);
     shadow(W * .36, H - 21, 46, 9, .5); ctx.drawImage(IMG.shell, W * .36 - 38, H - 62, 76, 76 * IMG.shell.height / IMG.shell.width);
+    tiny.paint('floor', now, calm.matches);
     for (const f of fish) if (f.type === 'tool') shadow(f.x, Math.max(floor + 30, Math.min(H - 10, f.y + 60)), len(f) * .4, 8, .3 * clamp(1 - (floor - f.y) / 160, 0, 1));
     for (const f of order) if (f.z >= .4) put(f);
     for (const p of plants) if (p.layer === 2) plant(p, now);
     for (const m of food) { ctx.globalAlpha = clamp(8 - m.old, 0, 1); ctx.fillStyle = m.c; ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.p + now); ctx.fillRect(-m.r, -m.r * .6, m.r * 2, m.r * 1.2); ctx.restore(); ctx.globalAlpha = 1; }
     for (const b of bubbles) { const g = ctx.createRadialGradient(b.x - b.r * .3, b.y - b.r * .3, 0, b.x, b.y, b.r); g.addColorStop(0, '#ffffffcc'); g.addColorStop(.35, '#d8f4ff33'); g.addColorStop(.85, '#d8f4ff55'); g.addColorStop(1, '#ffffffbb'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill(); }
+    tiny.paint('walk', now, calm.matches); tiny.paint('swim', now, calm.matches); tiny.paint('glass', now, calm.matches);
     if (picked) { ctx.fillStyle = `rgba(3,8,44,${.42 * picked.pop})`; ctx.fillRect(0, 0, W, H); }   // dim the rest while a card is open
     for (const f of fish) if (f === picked || f.pop >= .3) put(f);
     ctx.drawImage(glass, 0, 0, W, H);
@@ -274,13 +294,24 @@
   const fedBar = () => { const b = card.querySelector('i'); if (b) b.style.width = picked.fed * 100 + '%'; };
   // Park the fish and its card side by side in the middle of the tank (stacked on a phone).
   function seatCard() {
+    if (held) {                                               // a little one stays where it is, the card pops up over it
+      const cw = card.offsetWidth / S, ch = card.offsetHeight / S, up = held.y - tiny.h(held) / 2 - ch - 10;
+      card.style.left = clamp(held.x - cw / 2, 16, W - cw - 16) * S + 'px'; card.style.top = (up > TOP ? up : Math.min(held.y + tiny.h(held) / 2 + 22, H - ch - 8)) * S + 'px';
+    }
     if (!picked) return;
     const f = picked, cw = card.offsetWidth / S, ch = card.offsetHeight / S, L = len({ ...f, pop: 1 }), T = L * f.img.height / f.img.width, gap = 18; let x, y;
     if (W < 900) { const y0 = Math.max(TOP + 14, (H - T - gap - ch) / 2); f.seat = [W / 2, y0 + T / 2]; x = (W - cw) / 2; y = y0 + T + gap; }
     else { const s = f.side, x0 = (W - L - gap - cw) / 2; y = clamp(H * .5 - ch / 2, TOP + 6, H - ch - 10); f.seat = [s > 0 ? x0 + L / 2 : W - x0 - L / 2, clamp(H * .5, T / 2 + TOP + 6, H - T / 2 - 24)]; x = s > 0 ? x0 + L + gap : x0; }
     card.style.left = x * S + 'px'; card.style.top = Math.max(0, Math.min(y, H - ch - 8)) * S + 'px';
   }
+  const pop = () => { card.style.animation = 'none'; card.offsetWidth; card.style.animation = ''; };
+  function poke(c) {                                           // open the card of a little one
+    pick(null); held = c; card.hidden = false;
+    for (const [tag, text] of [['h2', c.name], ['p', `${{ hermit: 'hermit crab' }[c.kind] || c.kind} · sidekick skill`], ...(c.under ? [['p', 'lives under the rock']] : [])]) { const e = document.createElement(tag); e.textContent = text; card.append(e); }
+    pop(); seatCard();
+  }
   function pick(f) {
+    held = null;
     if (picked && picked !== f) aim(picked);
     if (f) { if (watcher && watcher !== f) aim(watcher); watcher = f; }
     picked = f; card.hidden = !f; card.textContent = ''; if (!f) return;
@@ -288,7 +319,7 @@
     add('h2', f.name); add('p', `${f.type} · used in ${f.uses.length} place${f.uses.length > 1 ? 's' : ''}`);
     add('p', 'spotted in').className = 'lead'; const ul = add('ul', ''); for (const u of f.uses) add('li', u, ul);
     const fed = add('div', 'fed'); fed.id = 'fed'; add('i', '', add('span', '', fed));
-    f.side = f.x < W / 2 ? 1 : -1; card.style.animation = 'none'; card.offsetWidth; card.style.animation = ''; seatCard(); fedBar();
+    f.side = f.x < W / 2 ? 1 : -1; pop(); seatCard(); fedBar();
   }
   function feed() {
     const colours = ['#c2452d', '#e08a2e', '#6d9a35', '#d8b04a'], x0 = W / 2;
@@ -307,12 +338,16 @@
     const [x, y] = mouse = spot(e), f = fishAt(x, y);
     if (picked) return pick(f && f !== picked ? f : null);     // a card is open: another fish switches, anything else closes it
     if (onShell(x, y)) return strike(x);
+    const c = tiny.at(x, y);
+    if (held) return c && c !== held ? poke(c) : pick(null);
+    if (c) return poke(c);
+    if (!f && tiny.onRock(x, y)) return tiny.lift();
     if (f && f === watcher) { watcher = null; aim(f); return; } // clicking your follower lets it go
     pick(f || null);
   });
   addEventListener('pointermove', e => { mouse = spot(e); });
   document.documentElement.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { mouse = null; if (watcher) aim(watcher); } });
-  cv.addEventListener('pointermove', e => { const [x, y] = spot(e); cv.style.cursor = onShell(x, y) || fishAt(x, y) ? 'pointer' : 'default'; });
+  cv.addEventListener('pointermove', e => { const [x, y] = spot(e); cv.style.cursor = onShell(x, y) || tiny.at(x, y) || tiny.onRock(x, y) || fishAt(x, y) ? 'pointer' : 'default'; });
   addEventListener('keydown', e => { if (e.key === 'Escape') pick(null); });
   // The sticker on the glass does exactly what it warns you about.
   const sticker = $('sticker');
@@ -323,8 +358,10 @@
   $('feed').onclick = feed;
   $('menu').onclick = () => { pick(null); title.hidden = false; $('game').inert = true; $('play').focus(); };
   $('play').onclick = () => { title.hidden = true; $('game').inert = false; $('feed').focus({ focusVisible: false }); };
-  for (const f of fish) { const b = document.createElement('button'); b.textContent = `${f.name}, ${f.uses.length} uses`; b.onclick = () => pick(f); $('list').append(b); }
+  for (const f of fish) { const b = document.createElement('button'); b.textContent = `${f.name}, ${f.uses.length} use${f.uses.length > 1 ? 's' : ''}`; b.onclick = () => pick(f); $('list').append(b); }
 
+  for (const c of tiny.all) { const b = document.createElement('button'); b.textContent = `${c.name}, ${c.kind}`; b.onclick = () => { if (c.under && !tiny.rock.open) tiny.lift(); setTimeout(() => poke(c), c.under ? 1800 : 0); }; $('list').append(b); }
+  { const b = document.createElement('button'); b.textContent = 'lift the rock'; b.onclick = () => tiny.lift(); $('list').append(b); }
   { const b = document.createElement('button'); b.textContent = 'poke the seashell'; b.onclick = () => strike(W * .36); $('list').append(b); }
 
   resize(); scatterStart(); pick(null);
@@ -334,7 +371,7 @@
   if (qs.has('paw')) setTimeout(() => strike(W / 2), 1000);
 
   let last = performance.now();
-  const loop = t => { const dt = Math.min(.05, (t - last) / 1000); last = t; step(dt); draw(); requestAnimationFrame(loop); };
+  const loop = t => { const dt = Math.max(0, Math.min(.05, (t - last) / 1000)); last = t; step(dt); draw(); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
-  window.TANK = { get watcher() { return watcher?.name; }, fish, step, draw, feed, pick, strike, get W() { return W; }, get H() { return H; }, run(s) { for (let i = 0; i < s * 60; i++) step(1 / 60); draw(); } };
+  window.TANK = { tiny, poke, get watcher() { return watcher?.name; }, fish, step, draw, feed, pick, strike, get W() { return W; }, get H() { return H; }, run(s) { for (let i = 0; i < s * 60; i++) step(1 / 60); draw(); } };
 })();
