@@ -5,7 +5,7 @@ window.makeCritters = (T, IMG, pair) => {
   const SIZE = { seahorse: 52, starfish: 68, shrimp: 84, crab: 86, hermit: 88, octopus: 138 };   // width in tank units
   const WALK = { shrimp: 15, crab: 20, hermit: 7, octopus: 60 };
   const ROCK = { x: .185, w: 178 }, rock = { open: false, up: 0, t: 0, wobble: 0 };
-  const all = CRITTERS.map((d, i) => ({ ...d, i, img: pair[d.name][0], back: pair[d.name][1], x: 0, y: 0, vx: 0, dir: i % 2 ? 1 : -1, face: i % 2 ? 1 : -1, p: rnd(0, 6), wait: rnd(0, 4), on: !!d.under, show: d.under ? 1 : 0, near: 0, sharp: d.under ? 1 : 0, fear: 0, run: 1, tx: null, tagY: null, step: 0 }));
+  const all = CRITTERS.map((d, i) => ({ ...d, i, img: pair[d.name][0], back: pair[d.name][1], x: 0, y: 0, vx: 0, dir: i % 2 ? 1 : -1, face: i % 2 ? 1 : -1, p: rnd(0, 6), wait: rnd(0, 4), on: !!d.under, show: d.under ? 1 : 0, near: 0, sharp: d.under ? 1 : 0, fear: 0, run: 1, tx: null, step: 0 }));
   const small = () => T.W < 900, fit = () => small() ? .92 : clamp(T.H / 560, .76, 1), w = c => SIZE[c.kind] * fit() * (c.under ? 1 : .86) * (1 + (c.under ? .25 : .9) * c.near), h = c => w(c) * c.img.height / c.img.width * (c.kind === 'crab' ? .66 : 1);
   const rx = () => T.W * (small() ? .24 : ROCK.x), foot = () => T.H - 27, out = c => c.under ? rock.up > .25 : c.show > .4;
   const lane = c => T.H - (c.under ? 34 : 52 + (c.i * 7) % 16);           // each walker keeps to its own strip of gravel

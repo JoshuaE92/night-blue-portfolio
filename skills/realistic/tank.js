@@ -279,14 +279,7 @@
       boxes.push({ x, y, w }); f.tag = { x, y, w, h: size * 1.3 };
       ctx.lineWidth = size * .34; ctx.strokeStyle = '#071038'; ctx.strokeText(f.name, x, y); ctx.fillStyle = f === picked ? '#ffd23c' : '#fff'; ctx.fillText(f.name, x, y);
     }
-    ctx.globalAlpha = 1; const s2 = Math.max(13, 12 / S); ctx.font = `500 ${s2}px "Pixelify Sans", sans-serif`;   // smaller names for the little ones
-    for (const c of tiny.all) if (tiny.out(c) && (c.under || c === over || c === held)) {
-      const w = ctx.measureText(c.name).width + 6, x = clamp(c.x, w / 2 + 16, W - w / 2 - 16); let y = Math.min(c.y + tiny.h(c) / 2 + s2 * .5, H - s2 * .6);
-      const clash = v => v > H - s2 * .5 || boxes.some(b => Math.abs(b.x - x) < (b.w + w) / 2 && Math.abs(b.y - v) < s2 * 1.15);
-      for (const n of [0, -1, 1, -2, 2, -3, -4, -5]) if (!clash(y + n * s2 * .6)) { y += n * s2 * .6; break; }
-      c.tagY = c.tagY == null || Math.abs(c.tagY - y) > 40 ? y : c.tagY + (y - c.tagY) * .35; if (clash(c.tagY)) c.tagY = y; y = c.tagY; boxes.push({ x, y, w });
-      ctx.lineWidth = s2 * .34; ctx.strokeStyle = '#071038'; ctx.strokeText(c.name, x, y); ctx.fillStyle = c === held ? '#ffd23c' : '#d5ecff'; ctx.fillText(c.name, x, y);
-    }
+    ctx.globalAlpha = 1;                                       // the little ones have no projects, so they get no tag
   }
   function drawPaw() {
     const img = IMG.paw, h = H * 1.02, w = h * img.width / img.height, t = paw.t; let out, a = 1, swipe = 0;
