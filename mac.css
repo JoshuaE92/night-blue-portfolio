@@ -39,7 +39,7 @@
 }
 /* side columns float outside the case. first/last column = 180px widget + 36px gap + the plastic they must clear */
 @media (min-width: 1290px) {
-  .frame { width: clamp(860px, calc(100vw - 632px), 930px); }
+  .frame { width: clamp(836px, calc(100vw - 632px), 930px); }
   body:not([data-casing]) .cols {
     margin: 0 -265px; gap: 0;
     grid-template-columns: 265px minmax(0, 1fr) 265px;
@@ -48,3 +48,5 @@
   body:not([data-casing]) .cols > aside { width: 180px; margin-top: -80px; height: calc(100vh - 336px); }
   body:not([data-casing]) .cols > aside.side { justify-self: end; margin-top: -40px; }   /* below the iPod */
 }
+/* small laptops: a slightly narrower case, so the iPod doesn't touch the name banner */
+@media (min-width: 1290px) and (max-width: 1500px) { .frame { width: 836px; } }
