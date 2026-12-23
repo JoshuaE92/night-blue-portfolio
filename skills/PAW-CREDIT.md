@@ -1,0 +1,1 @@
+paw.png: "A white paw, Polydactyl cat" by Bobjgalindo, https://commons.wikimedia.org/wiki/File:A_white_paw,_Polydactyl_cat.jpg , CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Edited: cut out, cropped, colour warmed. Needs visible credit if used on the site.

@@ -1539,3 +1539,12 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
      that sticks out above and below (not sideways: the neighbours are close) */
   .pet-btn::after { content: ""; position: absolute; left: -1px; right: -1px; top: -11px; bottom: -11px; }
 }
+
+/* ============ SKILLS PAGE: the aquarium (skills.html, skills/) ============ */
+.tank-box { display: flex; flex-direction: column; }
+.tank-box .bar a { float: right; font-size: 12px; }
+#tank { flex: 1; display: block; width: 100%; min-height: 360px; border: 0; background: #02040c; }
+@media (max-width: 760px) {
+  #tank { flex: none; height: 80vh; min-height: 520px; }
+  .topnav .tabs a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
