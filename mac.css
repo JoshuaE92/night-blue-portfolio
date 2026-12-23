@@ -1,0 +1,50 @@
+/* ============================================================
+   THE WACKINTOSH (every page, screens wider than a phone)
+   The console is a real photo of an old monitor, turned to face us
+   and widened by tools/mac_shell.py. border-image cuts that one
+   picture into 9 pieces: the corners keep their shape, only the
+   plain sides stretch, so it fits any window height.
+   ============================================================ */
+@media (min-width: 761px) {
+  body:not([data-casing]) .machine {
+    --mp: 0px;
+    position: relative;
+    margin-bottom: 72px;               /* room for the foot */
+    padding: 0;
+    border: 0 solid transparent;
+    border-width: 65px 49px 58px;
+    border-radius: 0;
+    border-image: url(assets/mac/shell.webp) 127 98 116 98 / 65px 49px 58px 49px stretch;
+    /* black glass, then a grey patch under the case so no hairline shows between the 9 pieces */
+    background:
+      linear-gradient(#000, #000) padding-box,
+      linear-gradient(#a5a5a4, #a5a5a4) 10px 16px / calc(100% - 20px) calc(100% - 50px) no-repeat border-box;
+    box-shadow: none;
+  }
+  /* the swivel foot, tucked behind the case (z-index -1 = under its parent) */
+  body:not([data-casing]) .frame { position: relative; z-index: 0; }
+  .machine::after {
+    content: ""; position: absolute; z-index: -1;
+    left: 50%; bottom: -128px; width: 340px; height: 81px; margin-left: -170px;
+    background: url(assets/mac/stand.webp) center / 100% 100% no-repeat;
+  }
+
+  /* nav = the strip along the top of the glass */
+  body:not([data-casing]) .topnav { margin: 0; border-radius: 0; }
+
+  /* the 88x31 buttons are stickers on the chin, between the badge and the power light */
+  .machine > .buttons { position: absolute; right: 14px; bottom: -49px; margin: 0; padding: 0; border: 0; background: none; }
+
+  body:not([data-casing]) .cols { height: max(330px, calc(100vh - 440px)); }
+}
+/* side columns float outside the case. first/last column = 180px widget + 36px gap + the plastic they must clear */
+@media (min-width: 1290px) {
+  .frame { width: clamp(860px, calc(100vw - 632px), 930px); }
+  body:not([data-casing]) .cols {
+    margin: 0 -265px; gap: 0;
+    grid-template-columns: 265px minmax(0, 1fr) 265px;
+    grid-template-rows: minmax(0, 1fr);        /* row = the glass height, never the taller side columns */
+  }
+  body:not([data-casing]) .cols > aside { width: 180px; margin-top: -80px; height: calc(100vh - 336px); }
+  body:not([data-casing]) .cols > aside.side { justify-self: end; margin-top: -40px; }   /* below the iPod */
+}

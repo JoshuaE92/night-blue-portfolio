@@ -111,3 +111,8 @@ Wear textures (scratches, paper wear, ribbon weave, brushed metal) in assets/bad
 Badge hardware metal: assets/badge/steel.jpg (METIL holder frame) comes from the ambientCG "Metal009" material (CC0, public domain, no credit required, https://ambientcg.com/a/Metal009), resized and re-saved without metadata.
 
 Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange keycord ("Sleutelkoord, oranje", Dutch Olympic Committee / NOC*NSF collection, via Europeana: https://www.europeana.eu/item/2021648/resource_document_collectiegelderland_ON34WZZHEMBWSU2EJ7VUQANCWW2KSOJWM5BMYL5EC7AW), Public Domain Mark 1.0. Only the metal swivel hook was kept, hand-masked, turned silver, rotated, re-saved without metadata.
+
+## Wackintosh console (assets/mac/, built by tools/mac_shell.py)
+- shell.webp: Apple monitor photo, Tekniska museet (Swedish National Museum of Science and Technology), CC BY 4.0, https://ems.dimu.org/image/032wZWNdWMAw . Edited: straightened, widened, recoloured, logo replaced, screen emptied.
+- stand.webp: foot of a CRT monitor, Tekniska museet, CC BY 4.0, https://ems.dimu.org/image/019EBvkRwArUk . Edited: cut out, recoloured.
+- badge lettering: EB Garamond (OFL).

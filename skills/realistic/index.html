@@ -62,7 +62,7 @@ button:focus-visible { outline: 3px solid #ffe45c; outline-offset: -2px; }
 #sign button { padding: 1px 6px; color: #a199dd; white-space: nowrap; }
 #sign button.on { color: #fff; }
 #sign button:hover, #sign button.sel { color: #ffd84a; }
-@media (min-width: 621px) { #sign small { display: none; } }
+@media (min-width: 621px), (orientation: landscape) { #sign small { display: none; } }
 /* title screen: --u keeps it in proportion in both wide and tall windows */
 #title { --u: min(1cqw, 1.9cqh); position: absolute; inset: 0; display: grid; place-items: center; background: #02061e66; z-index: 5; }
 #title > img { position: absolute; width: calc(27 * var(--u)); z-index: 1; left: 5cqw; bottom: 8cqh; transform: rotate(-9deg); filter: drop-shadow(4px 7px 5px #0008); pointer-events: none; }
@@ -78,7 +78,7 @@ button:focus-visible { outline: 3px solid #ffe45c; outline-offset: -2px; }
 .foot a { color: #8f97d8; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: reduce) { #card, #sticker.tapped { animation: none; } }
-@media (max-width: 620px) {
+@media (max-width: 620px) and (orientation: portrait) {
   #stage { --bar: 56px; } #sticker { top: 7.5%; }
   #game { padding: 0 6px 8px; } #top { margin: 0 -6px; padding: 0 9px; gap: 8px; }
   #top h1 { font-size: 21px; } #top p { display: none; } .shell { font-size: 16px; }

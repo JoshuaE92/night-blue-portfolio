@@ -48,7 +48,7 @@
     const r = cv.getBoundingClientRect(); if (!r.width) return;
     const oldW = W, oldH = H;
     dpr = Math.min(devicePixelRatio || 1, 2);
-    W = matchMedia('(max-width: 620px)').matches ? 560 : 960; /* same breakpoint as the css */ S = r.width / W; H = r.height / S; k = W < 900 ? .84 : clamp(H / 560, .74, 1.05);   /* a short tank gets smaller fish */ floor = H - 88;
+    W = matchMedia('(max-width: 620px) and (orientation: portrait)').matches ? 560 : 960; /* same breakpoint as the css */ S = r.width / W; H = r.height / S; k = W < 900 ? .84 : clamp(H / 560, .74, 1.05);   /* a short tank gets smaller fish */ floor = H - 88;
     cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
     for (const f of fish) { f.x *= W / oldW; f.y *= H / oldH; aim(f); }
     buildScene(); buildGlass(); tiny.place(); seatCard();
