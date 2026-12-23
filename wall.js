@@ -1,5 +1,5 @@
 /* The experience wall: a small point and click game.
-   It is one big wall and this file is the camera. Far away you see all 4 jobs. Click one = glide to that part of the wall
+   It is one big wall and this file is the camera. Far away you see all 5 jobs. Click one = glide to that part of the wall
    (data-at on .wall says which). Up close: arrows glide to the next job or step back, a click on a paper lifts it up to read. */
 (() => {
   const wall = document.querySelector('.wall');
@@ -12,7 +12,7 @@
      20px at the bottom belong to the text line ---- */
   function aim(glide) {
     const s = spots[at()], num = k => +s.style.getPropertyValue(k);
-    const part = s ? [num('--sx'), num('--sy'), 800, 390] : [6, 4, 1590, 782];      // x, y, width, height on the wall
+    const part = s ? [num('--sx'), num('--sy'), 800, 390] : [6, 4, 2200, 782];      // x, y, width, height on the wall
     const w = wall.clientWidth, h = wall.clientHeight - 20;
     const size = Math.min(w / part[2], h / part[3]);
     const x = w / 2 - (part[0] + part[2] / 2) * size, y = h / 2 - (part[1] + part[3] / 2) * size;
