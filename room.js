@@ -55,7 +55,7 @@
       spot && spot !== here ? 'go to: ' + spot.dataset.name :
       paper ? 'look at: ' + (paper.dataset.cap || 'a note') :
       badge ? 'turn over the badge' :
-      here ? `${here.dataset.name} (${at() + 1} of ${spots.length}): click anything to look at it, arrows for the next job` : 'click a part of the wall to look closer';
+      here ? `${here.dataset.name} (${at() + 1} of ${spots.length}): click anything to look at it, arrows for the next job` : 'click a part of the board to look closer';
   }
   wall.addEventListener('pointerover', e => tell(e.target));
   wall.addEventListener('focusin', e => tell(e.target));

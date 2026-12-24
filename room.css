@@ -2,7 +2,7 @@
    Stage units: about 1 unit = 1 mm in the photo, so things can be given their real size.
    A spot: --sx --sy where it hangs, --k its size, --sw --sh the part the camera frames when you walk up. */
 .wall { background: #14161c; }
-.stage::before { inset: auto; left: -620px; top: -30px; width: 2900px; height: 1630px; background: url(assets/room/room.webp) center / 100% 100%; }
+.stage::before { inset: auto; left: -620px; top: -30px; width: 2900px; height: 1630px; background: url(assets/room/room-board.webp) center / 100% 100%; }
 .wall::after { background: url(assets/room/grain.webp); mix-blend-mode: overlay; opacity: .13; }   /* the same camera speckle over everything */
 .wall .spot { width: calc(var(--sw) * 1px); height: calc((var(--sh) + 70) * 1px); scale: var(--k); transform-origin: 0 0; filter: brightness(.82) saturate(.8); transition: filter .9s; }
 .wall .spot.here { filter: brightness(.96) saturate(.92); }
@@ -20,3 +20,19 @@
 .wall .spot:not(.here) :is(.sheet > :not(.tape), .note > .hand, .lined > .hand) { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .wall .spot, .wall .pap *, .wall .pap::before { transition: none; } }
 .wall .locked .label { font-size: 34px; }
+
+/* the pinboard is painted into the room picture (board = x 50-1546, y 14-956 in stage units). Pins instead of tape */
+.tape, .tape[style*="--t"], .note::after, .wall .label::after, .wall .bslot::before { background: url(assets/room/pin-navy.webp) center / 100% 100%; }
+.tape { width: calc(var(--u) * 34); height: calc(var(--u) * 34); margin-left: calc(var(--u) * -14); top: calc(var(--u) * -11); transform: none; }
+.tape[style*="--t:3"] { background-image: url(assets/room/pin-maroon.webp); }
+.tape[style*="--t:4"], .tape[style*="--t:6"] { background-image: url(assets/room/pin-grey.webp); }
+.tape[style*="--t:5"] { background-image: url(assets/room/pin-cream.webp); }
+.note::after { content: ""; position: absolute; z-index: 2; left: 50%; top: calc(var(--u) * -9); width: calc(var(--u) * 34); height: calc(var(--u) * 34); margin-left: calc(var(--u) * -14); background-image: url(assets/room/pin-grey.webp); }
+.note.yellow::after { background-image: url(assets/room/pin-navy.webp); }
+.note.pink::after { background-image: url(assets/room/pin-maroon.webp); }
+.wall .bslot::before { width: 54px; height: 54px; top: -24px; margin-left: -23px; border-radius: 0; box-shadow: none; background-image: url(assets/room/pin-grey.webp); }
+.wall .label { background: #ece7d8 url(assets/wall/paper.webp) center / cover; padding: 0 22px 0 34px; line-height: 1.45; filter: drop-shadow(2px 4px 3px rgba(4,6,20,.55)); }
+.wall .label::after { content: ""; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; background-image: url(assets/room/pin-maroon.webp); }
+.go::before { background: #cfd6e6; }                          /* pale arrows, the board is dark */
+.go:hover::before, .go:focus-visible::before { background: #fff; }
+.go:focus-visible { outline-color: #cfd6e6; }
