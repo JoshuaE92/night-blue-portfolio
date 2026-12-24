@@ -1,38 +1,20 @@
-/* TEMPORARY: flip the projects page between the two menus while I decide.
+/* TEMPORARY: a corner switch for the last choices on the projects page (cover flow: which room, which case).
    Remove by deleting the <script src="projects-picker.js"> line in projects.html.
    The pick is saved in localStorage, so it is still there after a refresh or a trip to another page.
-   Has to load BEFORE projects-select.js, which reads data-view once and builds that menu. */
+   Has to load BEFORE projects-select.js, which builds the menu from the data-* on .proj-grid.
+   Out of the running, but still working: data-view="list" (song list), data-room="blue" and "white". */
 (function () {
-  var KEY = 'proj-view', views = { list: 'song list', flow: 'cover flow' };
   var grid = document.querySelector('.proj-grid[data-view]');
   if (!grid || !matchMedia('(min-width: 761px)').matches) return;
-  var saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) { /* blocked: just use the default */ }
-  if (views[saved]) grid.dataset.view = saved;
 
   var box = document.createElement('div');
   box.setAttribute('role', 'group');
-  box.setAttribute('aria-label', 'try a projects menu');
+  box.setAttribute('aria-label', 'try a projects look');
   box.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:50;display:flex;gap:4px;padding:5px;background:#0b0b0d;border:1px solid #6e7885;font:14px/1 VT323,monospace';
-  Object.keys(views).forEach(function (v) {
-    var on = v === grid.dataset.view, b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = views[v];
-    b.setAttribute('aria-pressed', on);
-    b.style.cssText = 'padding:6px 9px;border:0;font:inherit;cursor:pointer;text-shadow:none;' + (on ? 'background:#c9d0d8;color:#0b0b0d' : 'background:#242933;color:#c9d0d8');
-    b.addEventListener('click', function () {
-      if (on) return;
-      try { localStorage.setItem(KEY, v); } catch (e) { return; }
-      location.reload();               /* build the page again with the other menu */
-    });
-    box.appendChild(b);
-  });
-  /* each menu has its own two looks. no reload needed, the css does it */
-  var looks = {
-    list: [{ key: 'proj-way', data: 'way', label: 'opens like:', of: { record: '1 record', zoom: '2 zoom' } }],
-    flow: [{ key: 'proj-room', data: 'room', label: 'room:', of: { world: '1 its own world', blue: '2 select game', white: '3 light', psp: '4 psp' } },
-      { key: 'proj-case', data: 'case', label: 'made of:', of: { cd: 'cd cases', box: 'game boxes' } }]
-  }[grid.dataset.view];
+  var looks = [
+    { key: 'proj-room', data: 'room', label: 'room:', of: { world: 'its own world', psp: 'psp' } },
+    { key: 'proj-case', data: 'case', label: 'made of:', of: { cd: 'cd cases', box: 'game boxes' } }
+  ];
   looks.forEach(function (look) {
     var was = null;
     try { was = localStorage.getItem(look.key); } catch (e) { /* default */ }
