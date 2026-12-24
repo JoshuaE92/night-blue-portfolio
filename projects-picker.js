@@ -1,8 +1,8 @@
-/* TEMPORARY: a corner switch for the last choice on the projects page (cd cases or game boxes).
+/* TEMPORARY: a corner switch for the last choices on the projects page (cover flow: which room, which case).
    Remove by deleting the <script src="projects-picker.js"> line in projects.html.
    The pick is saved in localStorage, so it is still there after a refresh or a trip to another page.
    Has to load BEFORE projects-select.js, which builds the menu from the data-* on .proj-grid.
-   Out of the running, but still working: data-view="list" (song list), data-room="blue", "white" and "psp". */
+   Out of the running, but still working: data-view="list" (song list), data-room="blue" and "white". */
 (function () {
   var grid = document.querySelector('.proj-grid[data-view]');
   if (!grid || !matchMedia('(min-width: 761px)').matches) return;
@@ -12,6 +12,7 @@
   box.setAttribute('aria-label', 'try a projects look');
   box.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:50;display:flex;gap:4px;padding:5px;background:#0b0b0d;border:1px solid #6e7885;font:14px/1 VT323,monospace';
   var looks = [
+    { key: 'proj-room', data: 'room', label: 'room:', of: { world: 'its own world', psp: 'psp' } },
     { key: 'proj-case', data: 'case', label: 'made of:', of: { cd: 'cd cases', box: 'game boxes' } }
   ];
   looks.forEach(function (look) {
