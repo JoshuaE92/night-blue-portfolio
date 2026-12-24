@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>experience ~ Joshua Estime ~ night blue</title>
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="mac.css?v=1">
+<link rel="stylesheet" href="panels.css?v=1">
+<link rel="stylesheet" href="room.css">
+<!-- the big pictures every page needs: ask for them first -->
+<link rel="preload" as="image" href="assets/bg/picture-hubble-starfield.webp">
+<link rel="preload" as="image" href="assets/mac/shell.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="assets/dock/clouds.webp" media="(min-width: 761px)">
+<!-- point at a menu icon and Chrome quietly builds that page, so the click just shows it. other browsers skip this -->
+</head>
+<body class="exp-page">
+
+<div class="cd-wrap"><img class="cd" src="assets/cd/cd-silver-rainbow-01.webp" alt=""></div>
+
+<div class="frame">
+
+<header class="logo">
+  <div class="name-screen">
+    <h1>~JOSHUA✧ESTIME~</h1>
+    <p>stand-in logo · the real one will be an image</p>
+  </div>
+</header>
+
+<!-- ========== THE MACHINE: one casing around nav + screen + footer ========== -->
+<div class="machine">
+<!-- ========== TOP NAV (same on every page; class="on" = the page you're on) ========== -->
+<nav class="topnav">
+  <span class="topnav-deco">— — — — ✧</span>
+  <div class="tabs">
+    <a href="index.html"><picture><source media="(min-width: 761px)" srcset="assets/dock/home.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>home</a>
+    <a href="index.html#about"><picture><source media="(min-width: 761px)" srcset="assets/dock/about.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>about</a>
+    <a href="projects.html"><picture><source media="(min-width: 761px)" srcset="assets/dock/projects.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>projects</a>
+    <a href="skills.html"><picture><source media="(min-width: 761px)" srcset="assets/dock/skills.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>skills</a>
+    <a href="experience.html" class="on" aria-current="page"><picture><source media="(min-width: 761px)" srcset="assets/dock/experience.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>experience</a>
+  </div>
+  <span class="topnav-deco">✧ — — — —</span>
+</nav>
+
+<div class="cols">
+
+<!-- ========== LEFT column (same on every page) ========== -->
+<aside class="left">
+  <div class="box find-me">
+    <div class="bar"><span class="jp" lang="ja">連絡先</span>✧ Find me</div>
+    <div class="inner contact-icons">
+      <a href="resume.html" title="resume"><img src="assets/icons/resume.svg" alt="resume" width="40" height="40"></a>
+      <a href="https://github.com/JoshuaE92" title="github"><img src="assets/icons/github.svg" alt="github" width="40" height="40"></a>
+      <a href="https://linkedin.com/in/joshua-estime" title="linkedin"><img src="assets/icons/linkedin.svg" alt="linkedin" width="40" height="40"></a>
+      <a href="mailto:josh.n.estime@gmail.com" title="email me"><img src="assets/icons/email.svg" alt="email me" width="40" height="40"></a>
+    </div>
+  </div>
+  <!-- commit pet: a keychain v-pet fed by my GitHub contributions (pet.js, data: assets/pet.json) -->
+  <div class="pet-box" id="pet">
+    <div class="pet-body">
+      <!-- keychain: a real ball chain from the egg's ring down to the GitHub module (drawn by pet.js) -->
+      <div class="pet-chain" aria-hidden="true"></div>
+      <div class="pet-egg">
+        <img class="pet-shell" src="assets/pet/shell.png" alt="">
+        <span class="pet-sticker" aria-hidden="true">♡ vivi ♡</span>
+        <div class="pet-face">
+          <div class="pet-icons"><img class="pet-icon" src="assets/pet/icon-status.png" alt="status" title="status"><img class="pet-icon" src="assets/pet/icon-snack.png" alt="snack" title="snack"><img class="pet-icon" src="assets/pet/icon-pet.png" alt="pet" title="pet"><img class="pet-icon" src="assets/pet/icon-light.png" alt="lights" title="lights"></div>
+          <canvas class="pet-lcd" width="96" height="48" role="img" aria-label="Vivi, a pixel cat"></canvas>
+          <div class="pet-icons"><img class="pet-icon" src="assets/pet/icon-call.png" alt="call" title="say hi"></div>
+        </div>
+        <!-- clear buttons over the photo's 3 real buttons -->
+        <button type="button" class="pet-btn pet-a" aria-label="A: next icon / page" title="A: next icon / page"></button><button type="button" class="pet-btn pet-b" aria-label="B: do it" title="B: do it"></button><button type="button" class="pet-btn pet-c" aria-label="C: back" title="C: back"></button>
+        <a class="pet-polaroid" href="index.html#cats" hidden><img src="assets/cat/cat-now.jpg" alt="Vivi, my real cat"><span>vivi ♡</span></a>
+      </div>
+      <!-- the GitHub module: casing cut from the egg photo (tools/pet_case.py), black screen inside -->
+      <div class="pet-module">
+        <div class="pet-screen">
+          <div class="pet-heat" role="img" aria-label="contributions, last 8 weeks"></div>
+          <div class="pet-side">
+            <div class="pet-status">fed by commits</div>
+            <div class="pet-legend" aria-hidden="true">less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> more</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ========== MIDDLE: the only part that changes per page ========== -->
+<main class="main">
+  <!-- One big wall with 5 spots on it. wall.js is the camera: far = the whole wall, click = glide to that spot (.wall gets data-at="bny").
+       --sx --sy = where a spot is on the wall. To move a paper inside its spot, change --x --y --w --r (a spot is 800 x 390). -->
+  <section class="badges wall" aria-label="experience: click a badge to look closer">
+    <h2 class="unseen">Experience</h2>
+    <div class="stage">
+    <div class="spot" data-org="metil" data-name="METIL" style="--sx:0;--sy:0;--bx:34;--tilt:-2.5deg">
+    <div class="bslot" data-org="metil" style="--lan:44px">
+      <div class="swing">
+        <div class="lanyard lan-yellow" aria-hidden="true"></div>
+        <div class="clip" aria-hidden="true"><i class="hook-rod"></i></div>
+        <div class="badge" role="button" tabindex="0" aria-pressed="false" aria-label="METIL badge: look closer">
+          <div class="flipper">
+            <div class="face front holder-metal">
+              <i class="h-slot" aria-hidden="true"></i>
+              <div class="card">
+                
+                <div class="c-top metil"><img src="assets/logos/metil-seal.png" alt="METIL seal"><span class="c-loc">orlando, fl</span></div>
+                <div class="c-band"></div>
+                <img class="c-photo" src="assets/me/headshot.jpg" alt="Joshua">
+                <div class="c-name"><b>joshua</b><span>estime</span></div>
+                <div class="c-role">quickstart intern</div>
+                <div class="c-org">metil @ ucf</div>
+                <span class="c-id" aria-hidden="true">NB-2026-0004</span>
+              </div>
+              <i class="glare" aria-hidden="true"></i>
+            </div>
+            <div class="face back holder-metal">
+              <i class="h-slot" aria-hidden="true"></i>
+              <div class="card">
+                
+                <div class="c-mag" aria-hidden="true"></div>
+                <div class="c-back"><b class="c-used">built with</b>
+                  <p class="c-tags"><span class="tag">swift</span><span class="tag">swiftui</span><span class="tag">realitykit</span><span class="tag">arkit</span></p>
+                </div>
+                <div class="c-barcode" aria-hidden="true"></div>
+                <div class="c-fine">property of joshua estime · if found, please return to ~night blue~</div>
+              </div>
+              <i class="glare" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+      <h3 class="label" style="--x:222;--y:292;--r:-3deg">METIL <small>now</small></h3>
+      <div class="pap sheet" style="--x:212;--y:24;--w:290;--r:-1.6deg;--z:2" data-cap="METIL: what i did"><i class="tape" style="--t:3;--tx:50%;--ty:-7;--tw:64;--tr:-2deg"></i>
+        <h3>quickstart winternship <em>dec 2026 – now</em></h3>
+                  <ul><li>solo project "scan to plan" for the DOE/NNSA problem statements: scan a room with an iPhone (RoomPlan), then plan and review the route together in AR.</li>
+                  <li>Workspace (AR planning) + Walkthrough (life-size, joystick walking with collision).</li>
+                  <li>simulated radiation heat map, route line with an objective flag, and a dosimeter.</li></ul>
+      </div>
+      <button type="button" class="pap photo" style="--x:522;--y:22;--w:150;--r:2deg;--z:2" data-cap="scan to plan: the route, planned on a scan of the room"><i class="tape" style="--t:3;--tx:50%;--ty:-7;--tw:60;--tr:-4deg"></i><img src="assets/projects/scantoplan/fig_route.png" alt="Scan to Plan: a planned route through a scanned room"></button>
+      <button type="button" class="pap note yellow" style="--x:668;--y:34;--w:104;--r:4deg;--z:3"><span class="hand">scan the room with an iPhone, plan the route, then walk it in AR</span></button>
+      <button type="button" class="pap photo" style="--x:632;--y:182;--w:136;--r:-3deg;--z:3" data-cap="the radiation heat map. simulated!"><i class="tape" style="--t:5;--tx:50%;--ty:-6;--tw:38;--tr:-3deg"></i><img src="assets/projects/scantoplan/heatmap_check.png" alt="simulated radiation heat map"></button>
+      <button type="button" class="pap note blue" style="--x:520;--y:226;--w:104;--r:-4deg;--z:4"><span class="hand">radiation is SIMULATED (heat map + dosimeter)</span></button>
+      <button type="button" class="pap sticker" style="--x:566;--y:344;--w:120;--r:-2deg;--z:2" data-cap="QuickStart, the DOE-funded program i am in"><img src="assets/logos/quickstart.png" alt="QuickStart program logo"></button>
+    </div>
+    <div class="spot" data-org="bny" data-name="BNY" style="--sx:820;--sy:0;--bx:604;--tilt:3deg">
+    <div class="bslot" data-org="bny" style="--lan:64px">
+      <div class="swing">
+        <div class="lanyard lan-navy" aria-hidden="true"></div>
+        <div class="clip" aria-hidden="true"><i class="hook-rod"></i></div>
+        <div class="badge" role="button" tabindex="0" aria-pressed="false" aria-label="bny badge: look closer">
+          <div class="flipper">
+            <div class="face front holder-frosted">
+              <i class="h-slot" aria-hidden="true"></i>
+              <div class="card">
+                
+                <div class="c-top bny"><img src="assets/experience/bny-logo.png" alt="bny logo"><span class="c-loc">new york</span></div>
+                <div class="c-band"></div>
+                <img class="c-photo" src="assets/me/headshot.jpg" alt="Joshua">
+                <div class="c-name"><b>joshua</b><span>estime</span></div>
+                <div class="c-role">applied technology intern</div>
+                <div class="c-org">bny</div>
+                <span class="c-id" aria-hidden="true">NB-2026-0001</span>
+              </div>
+              <i class="glare" aria-hidden="true"></i>
+            </div>
+            <div class="face back holder-frosted">
+              <i class="h-slot" aria-hidden="true"></i>
+              <div class="card">
+                
+                <div class="c-mag" aria-hidden="true"></div>
+                <div class="c-back"><b class="c-used">built with</b>
+                  <p class="c-tags"><span class="tag">gemini</span><span class="tag">python</span><span class="tag">postgresql</span><span class="tag">cloud</span></p>
+                </div>
+                <div class="c-barcode" aria-hidden="true"></div>
+                <div class="c-fine">property of joshua estime · if found, please return to ~night blue~</div>
+              </div>
+              <i class="glare" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+      <h3 class="label" style="--x:34;--y:342;--r:2deg">BNY <small>new york</small></h3>
+      <div class="pap sheet" style="--x:298;--y:24;--w:290;--r:1.4deg;--z:2" data-cap="BNY: what i did"><i class="tape" style="--t:3;--tx:50%;--ty:-7;--tw:64;--tr:-2deg"></i>
+        <h3>cloud architecture <em>aug 2026 – now</em></h3>
+                  <ul><li>co-designed a 3-region cloud architecture (europe, north america, india): geo DNS, WAF + DDoS, autoscaling, cross-region db replication.</li>
+                  <li>own the public subnet tier: regional load balancers that only take HTTPS from the WAF.</li></ul>
+                  <h3>AI ops agents <em>jan – may 2026</em></h3>
+                  <ul><li>Gemini agent that ties Isolation Forest anomalies to live Prometheus + AppDynamics data to diagnose services and suggest CLI fixes.</li>
+                  <li>second agent with Git tools to dig through code changes and commits.</li></ul>
+      </div>
+      <button type="button" class="pap photo" style="--x:54;--y:20;--w:216;--r:2deg;--z:2" data-cap="BNY"><i class="tape" style="--t:2;--tx:18%;--ty:-7;--tw:48;--tr:-38deg"></i><i class="tape" style="--t:6;--tx:86%;--ty:-6;--tw:40;--tr:34deg"></i><img src="assets/experience/bny-building-sign.jpg" alt="BNY sign on the building"></button>
+      <button type="button" class="pap graph" style="--x:134;--y:180;--w:158;--r:-3deg;--z:3" data-cap="3 regions, one cloud (i co-designed it)"><i class="tape" style="--t:4;--tx:50%;--ty:-7;--tw:52;--tr:3deg"></i><svg viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="#1d2f8f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M76 9 q24 -4 49 1 q2 9 -1 17 q-25 3 -48 -1 q-2 -9 0 -17z"/><path d="M99 28 l1 14 m-4 -5 l4 6 l4 -6"/><path d="M64 45 q36 -4 73 1 q2 9 -1 17 q-36 3 -71 -1 q-3 -9 -1 -17z"/><path d="M78 64 L36 90 m8 -1 l-9 2 l3 -8 M100 65 l0 25 m-4 -5 l4 6 l4 -6 M122 64 L164 90 m-2 -8 l3 9 l-9 -2"/><path d="M8 92 q26 -3 54 1 q2 17 -1 33 q-26 3 -52 -1 q-3 -17 -1 -33z M73 92 q26 -3 54 1 q2 17 -1 33 q-26 3 -52 -1 q-3 -17 -1 -33z M138 92 q26 -3 54 1 q2 17 -1 33 q-26 3 -52 -1 q-3 -17 -1 -33z"/></g><g font-family="Reenie Beanie" font-size="16" fill="#1d2f8f" text-anchor="middle"><text x="100" y="23">geo DNS</text><text x="100" y="59">WAF + DDoS</text><text x="35" y="113">europe</text><text x="100" y="107">north</text><text x="100" y="120">america</text><text x="165" y="113">india</text><text x="100" y="148">db copies itself across regions</text></g></svg></button>
+      <button type="button" class="pap note pink" style="--x:32;--y:236;--w:98;--r:4deg;--z:4"><span class="hand">load balancers ONLY take HTTPS from the WAF</span></button>
+    </div>
+    <div class="spot" data-org="ucf" data-name="UCF research" style="--sx:0;--sy:400;--bx:604;--tilt:2.2deg">
+    <div class="bslot" data-org="ucf" style="--lan:36px">
+      <div class="swing">
+        <div class="lanyard lan-black" aria-hidden="true"></div>
+        <div class="clip" aria-hidden="true"><i class="hook-rod"></i></div>
+        <div class="badge" role="button" tabindex="0" aria-pressed="false" aria-label="ucf badge: look closer">
+          <div class="flipper">
+            <div class="face front holder-clear">
+              <i class="h-slot" aria-hidden="true"></i>
+              <div class="card">
+                
+                <div class="c-top ucf"><img src="assets/experience/ucf-knights-logo.png" alt="ucf logo"><span class="c-loc">orlando, fl</span></div>
+                <div class="c-band"></div>
+                <img class="c-photo" src="assets/me/headshot.jpg" alt="Joshua">
+                <div class="c-name"><b>joshua</b><span>estime</span></div>
+                <div class="c-role">undergraduate research assistant</div>
+                <div class="c-org">ucf</div>
+                <span class="c-id" aria-hidden="true">NB-2026-0002</span>
+              </div>
+              <i class="glare" aria-hidden="true"></i>
+            </div>
+            <div class="face back holder-clear">
+              <i class="h-slot" aria-hidden="true"></i>
+              <div class="card">
+                
+                <div class="c-mag" aria-hidden="true"></div>
+                <div class="c-back"><b class="c-used">built with</b>
+                  <p class="c-tags"><span class="tag">llms</span><span class="tag">topology</span><span class="tag">python</span><span class="tag">research</span></p>
+                </div>
+                <div class="c-barcode" aria-hidden="true"></div>
+                <div class="c-fine">property of joshua estime · if found, please return to ~night blue~</div>
+              </div>
+              <i class="glare" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+      <h3 class="label" style="--x:292;--y:322;--r:-2deg">UCF <small>research</small></h3>
+      <div class="pap sheet" style="--x:298;--y:24;--w:290;--r:1.8deg;--z:2" data-cap="UCF research: what i did"><i class="tape" style="--t:3;--tx:50%;--ty:-7;--tw:64;--tr:-2deg"></i>
+        <h3>research assistant <em>may 2026 – now</em></h3>
+                  <ul><li>data-efficiency visualizations for a topological layer-profiling method on Llama 3.1 8B (1–99% training data, Kendall’s τ for layer-ordering stability).</li>
+                  <li>topological visuals of transformer Q/K/V attention matrices (persistence diagrams, heatmaps) to interpret continual fine-tuning.</li>
+                  <li>screened continual-learning papers to build the baseline shortlist + eval protocol.</li></ul>
+      </div>
+      <button type="button" class="pap photo" style="--x:48;--y:20;--w:226;--r:-2deg;--z:2" data-cap="UCF at night"><i class="tape" style="--t:3;--tx:50%;--ty:-7;--tw:60;--tr:3deg"></i><img src="assets/experience/ucf-campus-night.jpg" alt="UCF campus at night"></button>
+      <button type="button" class="pap graph" style="--x:136;--y:180;--w:156;--r:3deg;--z:3" data-cap="a sketch of a persistence diagram, the kind of picture i read attention matrices with"><i class="tape" style="--t:5;--tx:50%;--ty:-7;--tw:40;--tr:-4deg"></i><svg viewBox="0 0 160 150" aria-hidden="true"><g fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round"><path d="M22 10 Q20 70 22 128 Q80 130 150 127"/><path d="M22 128 L142 14" stroke-dasharray="5 4"/></g><g fill="#c5282f"><circle cx="38" cy="104" r="3"/><circle cx="48" cy="96" r="3"/><circle cx="55" cy="84" r="3"/><circle cx="44" cy="52" r="4"/><circle cx="66" cy="76" r="3"/></g><g fill="#1d2f8f"><circle cx="72" cy="38" r="4"/><circle cx="88" cy="54" r="3"/><circle cx="101" cy="44" r="3"/></g><g font-family="Reenie Beanie" font-size="17" fill="#222"><text x="68" y="145">birth</text><text x="6" y="80" transform="rotate(-90 12 80)">death</text><text x="78" y="92">far from line</text><text x="78" y="105">= it matters</text></g></svg></button>
+      <button type="button" class="pap note yellow" style="--x:32;--y:226;--w:98;--r:-4deg;--z:4"><span class="hand">does the layer order hold with only 1% of the data?</span></button>
+    </div>
+    <div class="spot" data-org="asa" data-name="AmStat @ UCF" style="--sx:820;--sy:400;--bx:34;--tilt:-3deg">
+    <div class="bslot" data-org="asa" style="--lan:56px">
+      <div class="swing">
+        <div class="lanyard lan-blue" aria-hidden="true"></div>
+        <div class="clip" aria-hidden="true"><i class="hook-rod"></i></div>
+        <div class="badge" role="button" tabindex="0" aria-pressed="false" aria-label="asa @ ucf badge: look closer">
+          <div class="flipper">
+            <div class="face front holder-black">
+              <i class="h-slot" aria-hidden="true"></i>
+              <div class="card">
+                
+                <div class="c-top asa"><img src="assets/experience/asa-amstatucf-logo.png" alt="asa @ ucf logo"><span class="c-loc">orlando, fl</span></div>
+                <div class="c-band"></div>
+                <img class="c-photo" src="assets/me/headshot.jpg" alt="Joshua">
+                <div class="c-name"><b>joshua</b><span>estime</span></div>
+                <div class="c-role">datathon director</div>
+                <div class="c-org">asa @ ucf</div>
+                <span class="c-id" aria-hidden="true">NB-2026-0003</span>
+              </div>
+              <i class="glare" aria-hidden="true"></i>
+            </div>
+            <div class="face back holder-black">
+              <i class="h-slot" aria-hidden="true"></i>
+              <div class="card">
+                
+                <div class="c-mag" aria-hidden="true"></div>
+                <div class="c-back"><b class="c-used">built with</b>
+                  <p class="c-tags"><span class="tag">next.js</span><span class="tag">react</span><span class="tag">typescript</span><span class="tag">leadership</span></p>
+                </div>
+                <div class="c-barcode" aria-hidden="true"></div>
+                <div class="c-fine">property of joshua estime · if found, please return to ~night blue~</div>
+              </div>
+              <i class="glare" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+      <h3 class="label" style="--x:220;--y:300;--r:3deg">AmStat <small>@ ucf</small></h3>
+      <div class="pap sheet" style="--x:212;--y:24;--w:290;--r:-1.2deg;--z:2" data-cap="AmStat @ UCF: what i did"><i class="tape" style="--t:3;--tx:50%;--ty:-7;--tw:64;--tr:-2deg"></i>
+        <h3>datathon director <em>aug 2026 – now</em></h3>
+                  <ul><li>building the Next.js + React/TypeScript site for Knightlytics, UCF’s first datathon: sign-up and onboarding for participants, mentors, judges, volunteers (100+ projected).</li>
+                  <li>leading planning for UCF’s first university-wide data science competition: logistics, outreach, sponsors, prizes.</li></ul>
+      </div>
+      <button type="button" class="pap photo" style="--x:524;--y:24;--w:236;--r:2deg;--z:2" data-cap="the Knightlytics site, UCF&#39;s first datathon"><i class="tape" style="--t:4;--tx:50%;--ty:-8;--tw:56;--tr:-3deg"></i><img src="assets/experience/asa-knightlytics-site.png" alt="the Knightlytics datathon website"></button>
+      <button type="button" class="pap lined" style="--x:526;--y:158;--w:140;--r:-3deg;--z:3" data-cap="running UCF&#39;s first datathon"><i class="tape" style="--t:6;--tx:50%;--ty:-6;--tw:42;--tr:4deg"></i><span class="hand"><b>KNIGHTLYTICS</b><br>- sign-up site<br>- mentors + judges<br>- sponsors<br>- prizes<br>- outreach<br>- 100+ people!!</span></button>
+      <button type="button" class="pap note blue" style="--x:662;--y:196;--w:104;--r:5deg;--z:4"><span class="hand">next.js + react + typescript</span></button>
+    </div>
+    <!-- LOCKED: not started yet, like a level you can't pick. To unlock: copy a spot above, fill it in, delete this one -->
+    <div class="spot locked" data-org="blackrock" data-name="BlackRock (incoming)" style="--sx:0;--sy:800;--bx:440;--tilt:2deg">
+    <div class="bslot" data-org="blackrock" style="--lan:44px">
+      <div class="swing">
+        <div class="lanyard" aria-hidden="true"></div>
+        <div class="clip" aria-hidden="true"><i class="hook-rod"></i></div>
+        <div class="badge" role="button" tabindex="0" aria-pressed="false" aria-label="BlackRock (incoming) badge: look closer">
+          <div class="flipper">
+            <div class="face front holder-black">
+              <i class="h-slot" aria-hidden="true"></i>
+              <div class="card">
+                <div class="c-top"><b>BlackRock</b><span class="c-loc">incoming</span></div>
+                <div class="c-band"></div>
+                <span class="c-photo" aria-hidden="true">?</span>
+                <div class="c-name" aria-hidden="true"><b>???</b><span>player locked</span></div>
+                <div class="c-role">software engineering intern</div>
+                <div class="c-org">summer 2027</div>
+                <span class="c-id" aria-hidden="true">NB-2027-????</span>
+              </div>
+            </div>
+            <div class="face back holder-black">
+              <i class="h-slot" aria-hidden="true"></i>
+              <div class="card">
+                <div class="c-mag" aria-hidden="true"></div>
+                <div class="c-back"><b class="c-used">built with</b>
+                  <p class="c-tags"><span class="tag">???</span><span class="tag">???</span><span class="tag">???</span></p>
+                  <p>unlocks summer 2027</p>
+                </div>
+                <div class="c-barcode" aria-hidden="true"></div>
+                <div class="c-fine">property of joshua estime · if found, please return to ~night blue~</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+      <h3 class="label" style="--x:134;--y:226;--r:-3deg">BlackRock <small>next</small></h3>
+      <div class="pap sheet" style="--x:196;--y:62;--w:220;--r:-1.6deg;--z:2" data-cap="BlackRock: incoming, summer 2027"><i class="tape" style="--t:3;--tx:50%;--ty:-7;--tw:64;--tr:-2deg"></i>
+        <h3>software engineering intern <em>incoming · summer 2027</em></h3>
+        <ul><li>level locked. it opens when i start!</li></ul>
+      </div>
+    </div>
+    </div>
+    <button type="button" class="go prev" aria-label="previous job"></button>
+    <button type="button" class="go next" aria-label="next job"></button>
+    <button type="button" class="go back" aria-label="step back"></button>
+    <p class="say" aria-hidden="true"></p>
+  </section>
+</main>
+
+<!-- ========== RIGHT: widgets (same on every page) ========== -->
+<aside class="side">
+  <div class="box">
+    <div class="bar"><span class="jp" lang="ja">更新履歴</span>✧ Update log</div>
+    <div class="inner log">
+      <div>12.14.26 ~ cleaner sidebars, contact icons</div>
+      <div>12.13.26 ~ eva ending sky + something at the bottom...</div>
+      <div>12.13.26 ~ home split into two columns, box textures + stickers</div>
+      <div>12.13.26 ~ home + about merged, music player added</div>
+      <div>12.12.26 ~ real projects + experience added</div>
+      <div>12.12.26 ~ site preview up</div>
+    </div>
+  </div>
+</aside>
+
+</div>
+
+<div class="buttons">
+  <img src="assets/img/my-button.png" alt="Joshua Estime" width="88" height="31">
+  <img src="assets/buttons/best-viewed-with-eyes-animated.gif" alt="best viewed with eyes" width="88" height="31">
+  <img src="assets/buttons/up-all-night.gif" alt="up all night" width="88" height="31">
+  <img src="assets/buttons/made-with-css.gif" alt="made with css" width="88" height="31">
+  <img src="assets/buttons/viewable-with-any-browser.gif" alt="viewable with any browser" width="88" height="31">
+  <img src="assets/buttons/made-with-neocities.gif" alt="made with neocities" width="88" height="31">
+</div>
+<footer class="foot">✧ ---------- joshua estime · night blue · since 2026 ---------- ✧ <a href="assets/CREDITS.md" target="_blank" rel="noopener">credits</a></footer>
+</div><!-- /machine -->
+
+</div>
+
+  <!-- ========== iPOD WIDGET: floats on its own (not in a column), drag it by the grip.
+     a real iPod photo turned sideways, live player over its screen, clear buttons over the wheel.
+     filled in by nowplaying.js, dragging in widgets.js ========== -->
+<div class="ipod-widget" id="ipod-widget">
+  <div class="ipw-top">
+    <div class="ipw-grip" title="drag me around">⠿ now playing ~ drag</div>
+    <label class="ip-vol"><span aria-hidden="true">◂)</span><input type="range" id="np-vol" min="0" max="1" step="0.05" value="0.5" aria-label="volume"></label>
+  </div>
+  <div class="player ipod ipod-side" id="now-playing">
+    <img class="ipod-shell" src="assets/ipod/ipod-classic-silver-side.webp" alt="">
+    <div class="ipod-screen">
+      <div class="ip-head"><span class="ip-state" aria-hidden="true"></span><span>Now Playing</span><i class="ip-batt" aria-hidden="true"></i></div>
+      <div class="ip-body">
+        <div class="cover">
+          <img id="np-cover" alt="album cover" hidden>
+          <img id="np-cd" src="assets/cd/cd-silver-rainbow-01.webp" alt="">
+        </div>
+        <div class="player-info">
+          <a id="np-track" target="_blank" rel="noopener">song title</a>
+          <p id="np-artist">artist</p>
+          <p id="np-label">♫ loading...</p>
+        </div>
+      </div>
+      <input type="range" id="np-seek" min="0" max="30" step="0.1" value="0" aria-label="song position" disabled>
+      <div class="ip-foot"><span id="np-time">-:--</span><span id="np-count">1/1</span></div>
+    </div>
+    <!-- click wheel: invisible buttons over the photo's printed labels -->
+    <p class="np-credit" id="np-credit" hidden>30s preview via <a id="np-apple" target="_blank" rel="noopener">Apple Music</a></p>
+    <button type="button" class="ipw ipw-menu" aria-label="my Spotify profile" title="my spotify"></button>
+    <button type="button" class="ipw ipw-prev" data-step="-1" aria-label="previous song"></button>
+    <button type="button" class="ipw ipw-next" data-step="1" aria-label="next song"></button>
+    <button type="button" class="ipw ipw-play" id="np-play" aria-label="play a 30 second preview" aria-pressed="false">▶</button>
+    <button type="button" class="ipw ipw-center" aria-label="play or pause"></button>
+  </div>
+</div>
+<!-- ========== BELOW THE FRAME: the head rises as you scroll down (same as the home page) ========== -->
+<div class="eva-dim" aria-hidden="true"></div>   <!-- the page darkens as the head rises (see style.css, EVA DIM) -->
+<p class="scroll-hint">↓ keep scrolling ↓</p>
+<section class="eva-reveal" aria-label="end of evangelion tribute">
+  <div class="eva-glow"></div>
+  <img class="eva-head" src="assets/eva/head.png" alt="the giant head from the final scene of The End of Evangelion">
+  <p class="eva-cap">「 i mustn't run away 」<br><span>art: The End of Evangelion (1997) · © khara / GAINAX</span></p>
+</section>
+
+<script src="nowplaying.js"></script>
+<script src="widgets.js?v=1"></script>
+<script src="pet.js"></script>
+<script src="badges.js?v=wall4"></script>
+<script src="room.js"></script>
+</body>
+</html>

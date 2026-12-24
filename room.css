@@ -1,0 +1,9 @@
+/* TEST: the experience wall inside a bedroom photo (room-test.html + room.js).
+   Stage units: 0,0 = top left of the empty wall. The photo is 2900 wide, so the wall lands behind the jobs. */
+.wall { background: #14161c; }
+.stage::before { inset: auto; left: -620px; top: -30px; width: 2900px; height: 1630px; background: url(assets/room/room.webp) center / 100% 100%; }
+.wall::after { background: url(assets/room/grain.webp); mix-blend-mode: overlay; opacity: .13; }   /* the same camera speckle over everything */
+.wall .spot { filter: brightness(.8) saturate(.8); transition: filter .9s; }                       /* the flash barely reaches the wall */
+.wall .spot.here { filter: brightness(.96) saturate(.92); }
+.wall .label { transition: transform .9s; transform-origin: 30% 50%; }
+.wall:not([data-at]) .label { z-index: 9; transform: rotate(var(--r)) scale(1.8); }                /* far away the names must still read */
