@@ -71,3 +71,33 @@ document.querySelector('.ipw-menu')?.addEventListener('click', () => {
   wide.addEventListener('change', restore);
   restore();
 })();
+
+/* address bar on the home page: back, forward, reload, and click the address to copy it */
+(() => {
+  const bar = document.querySelector('.webbar');
+  if (!bar) return;
+  const back = bar.querySelector('.w-back'), fwd = bar.querySelector('.w-fwd'), addr = bar.querySelector('.addr'), note = addr.querySelector('i');
+  // grey out an arrow when there is nowhere to go. pageshow also runs when you come back to a page the browser kept
+  const sync = () => { if (window.navigation) { back.disabled = !navigation.canGoBack; fwd.disabled = !navigation.canGoForward; } };
+  addEventListener('pageshow', sync); sync();
+  back.onclick = () => history.back();
+  fwd.onclick = () => history.forward();
+  bar.querySelector('.w-load').onclick = () => location.reload();
+  addr.onclick = async () => {
+    try { await navigator.clipboard.writeText('https://jestime.dev/'); note.textContent = 'link copied'; }
+    catch { note.textContent = 'could not copy'; }
+    setTimeout(() => note.textContent = '', 1600);
+  };
+})();
+
+/* quick page switches: once this page is done and the browser has nothing to do, fetch the big pictures
+   the other pages open with. they wait in the browser's saved files, so a click finds them already here */
+(() => {
+  if (!matchMedia('(min-width: 761px)').matches || navigator.connection?.saveData) return;   // not on phones, not when the visitor saves data
+  const T = 'skills/realistic/img/';
+  const files = [T + 'stone.webp', T + 'btn-teal.webp', T + 'btn-green.webp', T + 'btn-purple.webp', T + 'python.webp', T + 'swift.webp',
+    T + 'plant-green.webp', T + 'plant-red.webp', T + 'gravel.webp', T + 'wood.webp', 'assets/wall/wall.webp', 'assets/wall/paper.webp', 'assets/panels/bar.png'];
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 300));
+  const start = () => idle(() => files.forEach(href => document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', as: 'image', href }))));
+  if (document.readyState === 'complete') start(); else addEventListener('load', start);
+})();

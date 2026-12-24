@@ -1,10 +1,11 @@
-"""Local dev server that tells the browser NEVER to cache.
+"""Local dev server: the browser may keep files, but must ask "is mine still the newest?" every time.
 
 Why: python's plain `http.server` sends no caching rules, so browsers
 guess and reuse old copies of style.css / picker.js for a while. While
 we're editing files every few minutes that means "I changed it but I
-don't see it". This adds `Cache-Control: no-store` to every response,
-so a normal refresh always gets the newest files.
+don't see it". This adds `Cache-Control: no-cache` to every response:
+an unchanged file gets a tiny "304, keep yours" answer, a changed one is
+sent again. So pages are always the newest AND still switch quickly.
 
 (Neocities sets its own caching when the site is live; this is only for
 working locally.)
@@ -20,11 +21,11 @@ PORT = 8765
 
 class NoCacheHandler(SimpleHTTPRequestHandler):
     def end_headers(self):
-        self.send_header('Cache-Control', 'no-store')
+        self.send_header('Cache-Control', 'no-cache')
         super().end_headers()
 
 
 if __name__ == '__main__':
     os.chdir(Path(__file__).resolve().parent.parent)   # serve the site folder
-    print(f'serving http://localhost:{PORT} (no caching)')
+    print(f'serving http://localhost:{PORT} (always the newest files)')
     ThreadingHTTPServer(('', PORT), NoCacheHandler).serve_forever()

@@ -13,7 +13,7 @@
   color-scheme: dark;
   /* swappable pieces: picker.js changes these while we try assets */
   --font: 'Pixelify Sans';
-  --bg: url(assets/bg/picture-hubble-starfield.jpg);
+  --bg: url(assets/bg/picture-hubble-starfield.webp);
   --bg-size: cover;           /* 'cover' for big pictures, 'auto' for tiles */
   --bg-attach: fixed;        /* 'fixed' keeps big pictures still while scrolling */
   --bar-tex: none;   /* texture over the title-bar gradient */
@@ -37,7 +37,7 @@
 }
 
 body {
-  background-color: #00000a;
+  background-color: #2a3050;   /* the starfield's own dark blue, for the moment before the photo is there */
   background-image: linear-gradient(rgba(0, 0, 0, var(--bg-dim)), rgba(0, 0, 0, var(--bg-dim))), var(--bg);
   background-size: var(--bg-size);
   background-attachment: var(--bg-attach);
@@ -1525,7 +1525,9 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 /* ============ SKILLS PAGE: the aquarium (skills.html, skills/) ============ */
 .tank-box { display: flex; flex-direction: column; }
 .tank-box .bar a { float: right; font-size: 12px; }
-#tank { flex: 1; display: block; width: 100%; min-height: 360px; border: 0; background: #02040c; }
+#tank { flex: 1; display: block; width: 100%; min-height: 360px; border: 0; opacity: 0; transition: opacity .15s; }
+#tank.ready { opacity: 1; }   /* hidden until it has loaded: you see the box's stone texture meanwhile, not a black screen */
+.main > .tank-box { background: #2a2160 url(skills/realistic/img/stone.webp) 0 0 / 256px; }
 @media (max-width: 760px) {
   #tank { flex: none; height: 80vh; min-height: 520px; }
   .topnav .tabs a:last-child:nth-child(odd) { grid-column: 1 / -1; }

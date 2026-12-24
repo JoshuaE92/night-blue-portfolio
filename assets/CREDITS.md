@@ -13,7 +13,7 @@ Notes:
 | file | source page | direct file | creator | license / terms |
 |---|---|---|---|---|
 | bg/picture-full-moon-night.png | https://opengameart.org/content/background-night | https://opengameart.org/sites/default/files/Full%20Moon%20-%20background.png | Alekei (OpenGameArt) | CC-BY 3.0: credit 'Alekei' required |
-| bg/picture-hubble-starfield.jpg | https://commons.wikimedia.org/wiki/File:Starsinthesky.jpg | https://upload.wikimedia.org/wikipedia/commons/6/62/Starsinthesky.jpg | ESA/Hubble (via Wikimedia Commons) | CC BY 4.0: credit 'ESA/Hubble' required. Downscaled to 1920px wide. |
+| bg/picture-hubble-starfield.jpg (the site uses the smaller .webp copy) | https://commons.wikimedia.org/wiki/File:Starsinthesky.jpg | https://upload.wikimedia.org/wikipedia/commons/6/62/Starsinthesky.jpg | ESA/Hubble (via Wikimedia Commons) | CC BY 4.0: credit 'ESA/Hubble' required. Downscaled to 1920px wide. |
 | bg/picture-nebula-starfield-large.png | https://opengameart.org/content/perfectly-seamless-night-sky | https://opengameart.org/sites/default/files/Starbasesnow.png | LuminousDragonGames (OpenGameArt) | CC0 (public domain dedication) |
 | bg/starfield-dense-tile-07.gif | https://web.archive.org/web/20091027082022/http://hk.geocities.com/robbert_lo/Rumba_25.htm | https://web.archive.org/web/20091020084447id_/http://hk.geocities.com/robbert_lo/BGsparkle.gif | unknown / GeoCities archive | GeoCities archive via Internet Archive GifCities (https://gifcities.org), original creator unknown |
 | bg/starfield-teal-800x600.png | https://opengameart.org/content/starfield-background | https://opengameart.org/sites/default/files/bg_1_1.png | Sauer2 (OpenGameArt) | CC0 (public domain dedication) |
@@ -92,7 +92,7 @@ Notes:
 |---|---|---|---|---|
 | cd/cd-blue-02.png | https://commons.wikimedia.org/wiki/File:Compact_Disc.png | https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Compact_Disc.png/1280px-Compact_Disc.png | liamz2r (Wikimedia Commons) | Public domain; 1280px thumbnail of original |
 | cd/cd-grayscale-flat-03.png | https://commons.wikimedia.org/wiki/File:Compact_Disc_grayscale.png | https://upload.wikimedia.org/wikipedia/commons/9/90/Compact_Disc_grayscale.png | Department4 (Wikimedia Commons) | CC BY-SA 4.0 (share-alike: modified versions must stay CC BY-SA 4.0; credit Department4) |
-| cd/cd-silver-rainbow-01.png | https://commons.wikimedia.org/wiki/File:Audio_Compact_Disc.png | https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Audio_Compact_Disc.png/1280px-Audio_Compact_Disc.png | Liamz2r (Wikimedia Commons) | Public domain; 1280px thumbnail of original |
+| cd/cd-silver-rainbow-01.png (the site uses the smaller .webp copy) | https://commons.wikimedia.org/wiki/File:Audio_Compact_Disc.png | https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Audio_Compact_Disc.png/1280px-Audio_Compact_Disc.png | Liamz2r (Wikimedia Commons) | Public domain; 1280px thumbnail of original |
 | cd/dvd-blue-04.png | https://commons.wikimedia.org/wiki/File:DVD%2BR_with_Data.png | https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/DVD%2BR_with_Data.png/1280px-DVD%2BR_with_Data.png | Zi7ar21 (Wikimedia Commons) | CC0; 1280px thumbnail of original |
 | cd/dvd-dark-gold-05.png | https://commons.wikimedia.org/wiki/File:Data_side_of_a_DVD-RAM_disc.png | https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Data_side_of_a_DVD-RAM_disc.png/1280px-Data_side_of_a_DVD-RAM_disc.png | Hp0tt012 (Wikimedia Commons) | CC0; 1280px thumbnail of original |
 

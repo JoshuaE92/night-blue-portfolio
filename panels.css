@@ -1,0 +1,62 @@
+/* ============================================================
+   PANELS: the boxes inside the computer look like an old website
+   Solid blue boxes, a ridge frame, a glossy strip on top of each.
+   Every look is a small picture in assets/panels, drawn pixel by pixel:
+   - border-image cuts frame.png into 9 pieces: the corners stay as
+     they are, the edges repeat, so one picture fits any box size
+   - a, b, c, w.png are the fills. they just repeat
+   Rules start at .cols > .main, so the widgets outside the computer
+   stay as they were. Phones keep the old boxes for now.
+   ============================================================ */
+@media (min-width: 761px) {
+  .cols > .main {
+    --ink: #eef2ff; --soft: #b4c3ea; --link: #cbd8fa; --line: #8da2da; --shade: 1px 1px #1a2450;
+    --fill: url(assets/panels/a.png); --dash: url(assets/panels/dash.png);
+  }
+  .cols > .main .box {
+    border: 5px solid transparent; border-image: url(assets/panels/frame.png) 8 / 8px round; border-radius: 7px;
+    background: var(--fill) 0 0 / auto padding-box; image-rendering: pixelated;
+    color: var(--ink); text-shadow: var(--shade);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .cols > .main :is(.skin-static, .skin-glow) { --fill: url(assets/panels/b.png); }
+  .cols > .main .tank-box { background: #2a2160 url(skills/realistic/img/stone.webp) 0 0 / 256px padding-box; }   /* skills: the tank's own stone */
+  .cols > .main .skin-double { --fill: url(assets/panels/c.png); }
+  .cols > .main .skin-invert {       /* the welcome box: the light one */
+    --fill: url(assets/panels/w.png); --dash: url(assets/panels/dashw.png);
+    --ink: #1d2858; --link: #2f4796; --line: #6a7cb8; --shade: none;
+  }
+  .cols > .main .skin-invert h2 { color: #1d2858; text-shadow: 1px 1px #aab8e2; }
+
+  /* the strip on top of each box */
+  .cols > .main .box > .bar {
+    position: static; height: 25px; padding: 0 8px; border: 0; border-radius: 0;
+    background: url(assets/panels/head.png) 0 0 / auto repeat-x;
+    font-size: 14px; line-height: 23px; color: #fff; text-shadow: 1px 1px #26336a;
+  }
+  .cols > .main .box.tab > .inner { margin-top: 6px; }
+
+  /* dashed lines */
+  .cols > .main .box .inner { border: 1px solid transparent; border-image: var(--dash) 1 round; }
+  .cols > .main .box hr.dots { height: 1px; border: 0; background: var(--dash) 0 0 / auto repeat-x; }
+
+  /* things inside the boxes */
+  .cols > .main .box a:not(:hover, .pbtn) { color: var(--link); }
+  .cols > .main .box :is(.links a, .small > a) { text-decoration: underline; text-underline-offset: 2px; }
+  .cols > .main .box :is(.ph, .when, .film-stars, .proj-meta, .proj-tech-h) { color: var(--soft); }
+  .cols > .main .box .tag { border-color: var(--line); background: #26336a; color: var(--ink); text-shadow: none; }
+  .cols > .main .box .tag.more { color: var(--soft); }
+  .cols > .main .box :is(.feat img, .cat-pics img, .film img, .viewer, .proj-blurb) { border-color: var(--line); }
+  .cols > .main .box .film:hover img { border-color: #fff; }
+  .cols > .main .box .v-bar { border-top-color: var(--line); background: #26336a; color: var(--ink); text-shadow: none; }
+  .cols > .main .box .v-bar button { border-color: var(--line); background: #46599a; }
+
+  /* credits at the end of the page */
+  .cols > .main > .foot {
+    border: 5px solid transparent; border-image: url(assets/panels/frame.png) 8 / 8px round; border-radius: 7px;
+    background: var(--fill) 0 0 / auto padding-box; image-rendering: pixelated;
+    color: var(--ink); text-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .cols > .main > .foot a { color: var(--link); }
+  .cols > .main > .foot .foot-credit { opacity: 1; }
+}

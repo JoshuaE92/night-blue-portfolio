@@ -4,12 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joshua Estime ~ night blue</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="mac.css">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="mac.css?v=1">
+<link rel="stylesheet" href="panels.css?v=1">
+<!-- the big pictures every page needs: ask for them first -->
+<link rel="preload" as="image" href="assets/bg/picture-hubble-starfield.webp">
+<link rel="preload" as="image" href="assets/mac/shell.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="assets/dock/clouds.webp" media="(min-width: 761px)">
+<!-- point at a menu icon and Chrome quietly builds that page, so the click just shows it. other browsers skip this -->
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html*"},{"selector_matches":".tabs a, .main a, .find-me a"},{"not":{"selector_matches":"[target], .on"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 
-<div class="cd-wrap"><img class="cd" src="assets/cd/cd-silver-rainbow-01.png" alt=""></div>
+<div class="cd-wrap"><img class="cd" src="assets/cd/cd-silver-rainbow-01.webp" alt=""></div>
 
 <div class="frame">
 
@@ -24,6 +31,12 @@
 <div class="machine">
 <!-- ========== TOP NAV (same on every page; class="on" = the page you're on) ========== -->
 <nav class="topnav">
+  <!-- address bar: home only. the buttons work like the real browser's (widgets.js) -->
+  <div class="webbar">
+    <button type="button" class="w-back" aria-label="back" title="back"></button><button type="button" class="w-fwd" aria-label="forward" title="forward"></button><button type="button" class="w-load" aria-label="reload" title="reload"></button>
+    <span>Address</span>
+    <button type="button" class="addr" title="copy the link to my site">http://jestime.dev/<i aria-live="polite"></i></button>
+  </div>
   <span class="topnav-deco">— — — — ✧</span>
   <div class="tabs">
     <a href="index.html" class="on" aria-current="page"><picture><source media="(min-width: 761px)" srcset="assets/dock/home.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>home</a>
@@ -288,13 +301,13 @@
     <label class="ip-vol"><span aria-hidden="true">◂)</span><input type="range" id="np-vol" min="0" max="1" step="0.05" value="0.5" aria-label="volume"></label>
   </div>
   <div class="player ipod ipod-side" id="now-playing">
-    <img class="ipod-shell" src="assets/ipod/ipod-classic-silver-side.png" alt="">
+    <img class="ipod-shell" src="assets/ipod/ipod-classic-silver-side.webp" alt="">
     <div class="ipod-screen">
       <div class="ip-head"><span class="ip-state" aria-hidden="true"></span><span>Now Playing</span><i class="ip-batt" aria-hidden="true"></i></div>
       <div class="ip-body">
         <div class="cover">
           <img id="np-cover" alt="album cover" hidden>
-          <img id="np-cd" src="assets/cd/cd-silver-rainbow-01.png" alt="">
+          <img id="np-cd" src="assets/cd/cd-silver-rainbow-01.webp" alt="">
         </div>
         <div class="player-info">
           <a id="np-track" target="_blank" rel="noopener">song title</a>
@@ -325,7 +338,7 @@
 </section>
 
 <script src="nowplaying.js"></script>
-<script src="widgets.js"></script>
+<script src="widgets.js?v=1"></script>
 <script src="pet.js"></script>
 <script src="cat-card.js"></script>
 <script src="sticker-tip.js"></script>

@@ -71,3 +71,76 @@
 /* small laptops: a slightly narrower case, so the iPod doesn't touch the name banner */
 @media (min-width: 1290px) and (max-width: 1500px) { .frame { width: 836px; } }
 @media (prefers-reduced-motion: reduce) { body:not([data-casing]) .topnav .ico-bullet { transition: none; } }
+
+/* ============================================================
+   THE MENU HIDES (every page, only where there is a mouse)
+   The dock waits behind the top edge of the screen. Point at the top and
+   it slides down, and the icons jump one after another like on a Mac.
+   No mouse (tablets) = nothing to point with, so the menu above just stays.
+   Home also has an address bar up there. .topnav:has(.webbar) = "this page has one".
+   --top = how much of the screen the bar takes, so the page below fills the rest.
+   ============================================================ */
+.webbar { display: none; }
+@media (min-width: 761px) and (hover: hover) {
+  body:not([data-casing]) .machine { --top: 0px; }
+  body:not([data-casing]) .machine:has(.webbar) { --top: 24px; }
+
+  body:not([data-casing]) .topnav { position: absolute; z-index: 7; top: 0; left: 0; right: 0; height: max(var(--top), 14px); background: none; }
+  /* 406, 345 and 363 = everything on the page that is not the screen (name banner, plastic, foot) */
+  body:not([data-casing]) .cols { margin-top: var(--top); height: calc(max(364px, 100vh - 406px) - var(--top)); background-position: 0 calc(-1 * var(--top)); }
+  body:not([data-casing]) .cols:has(.main > .foot) { height: calc(max(425px, 100vh - 345px) - var(--top)); }
+  body:is(.skills-page, .exp-page):not([data-casing]) .cols { height: max(407px, calc(100vh - 363px)); }
+
+  body:not([data-casing]) .topnav .tabs {
+    position: absolute; z-index: 3; top: 0; left: 50%; width: 330px; height: 43px; margin-left: -165px;
+    background: url(assets/dock/glass.webp) 0 0 / 100% 100% no-repeat, url(assets/dock/clouds.webp);
+    box-shadow: 0 0 0 1px #1d2858, 0 3px 5px #0a1026aa;
+    /* clip-path hides the part that is still above the edge. the .35s wait stops it snapping shut when the mouse slips off */
+    transform: translateY(-47px); clip-path: inset(47px -8px -8px); transition: transform .2s ease-in .35s, clip-path .2s ease-in .35s;
+  }
+  body:not([data-casing]) .topnav:is(:hover, :has(:focus-visible)) .tabs { transform: none; clip-path: inset(0 -8px -8px); transition: transform .22s ease-out, clip-path .22s ease-out; }
+  body:not([data-casing]) .topnav .tabs a { width: 65px; padding-top: 30px; font-size: 12px; }
+  body:not([data-casing]) .topnav .tabs .ico-bullet { top: 6px; width: 25px; margin-left: -12.5px; transition: none; }
+  body:not([data-casing]) .topnav a:hover .ico-bullet { transform: none; }
+
+  /* the address bar (home only) */
+  .webbar {
+    position: absolute; z-index: 2; inset: 0; box-sizing: border-box; display: flex; align-items: center; gap: 4px; padding: 0 6px 1px;
+    background: url(assets/panels/bar.png) repeat-x; image-rendering: pixelated;
+    font: 11px/18px Verdana, Geneva, sans-serif; color: #1d2858; text-shadow: none;
+  }
+  .webbar button { flex: none; width: 19px; height: 19px; padding: 0; border: 0; background: 0 0 no-repeat; cursor: pointer; }
+  .webbar .w-back { background-image: url(assets/panels/back.png); } .webbar .w-fwd { background-image: url(assets/panels/fwd.png); } .webbar .w-load { background-image: url(assets/panels/load.png); }
+  .webbar button:hover { background-position: 0 -19px; } .webbar button:disabled { background-position: 0 -38px; cursor: default; }
+  .webbar button:focus-visible { outline: 2px solid #1d2858; outline-offset: 1px; }
+  .webbar > span { margin-left: 4px; }
+  .webbar .addr { flex: 1; min-width: 0; width: auto; height: 18px; padding: 0 6px; display: flex; align-items: center; box-sizing: border-box; border: 2px solid transparent; border-image: url(assets/panels/field.png) 2 fill round; font: inherit; line-height: 14px; color: #1d2858; }
+  .webbar .addr i { margin-left: auto; font-style: normal; color: #5a6ba8; }
+}
+@media (min-width: 1290px) and (hover: hover) {
+  body:not([data-casing]) .cols { background: none; }
+  body:not([data-casing]) .cols > .main { background-position: 0 calc(-1 * var(--top)); }
+  body:not([data-casing]) .cols > aside { margin-top: calc(-46px - var(--top)); }
+  body:not([data-casing]) .cols > aside.side { margin-top: calc(-6px - var(--top)); }
+}
+/* the jump: up fast, down fast, one small second hop. --n makes each icon start a little after the one before it */
+.tabs a:nth-child(1) { --n: 0; } .tabs a:nth-child(2) { --n: 1; } .tabs a:nth-child(3) { --n: 2; } .tabs a:nth-child(4) { --n: 3; } .tabs a:nth-child(5) { --n: 4; }
+@media (min-width: 761px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .topnav:is(:hover, :has(:focus-visible)) .tabs .ico-bullet { animation: hop .62s calc(.16s + var(--n) * .11s) both; }
+  /* the first hop stays listed, so it doesn't replay when you leave an icon */
+  .topnav .tabs a:is(:hover, :focus-visible) .ico-bullet { animation: hop .62s calc(.16s + var(--n) * .11s) both, hop2 .62s; }
+}
+@media (prefers-reduced-motion: reduce) { body:not([data-casing]) .topnav .tabs { transition: none !important; } }
+@keyframes hop { 0%, 62%, 100% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); } 30% { transform: translateY(-6px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); } 80% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); } }
+@keyframes hop2 { 0%, 62%, 100% { translate: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); } 30% { translate: 0 -6px; animation-timing-function: cubic-bezier(.6, 0, .8, .3); } 80% { translate: 0 -2px; animation-timing-function: cubic-bezier(.6, 0, .8, .3); } }
+
+/* ---------- going from page to page ----------
+   normally the browser throws the old page away and shows an empty one until the new one is ready (the black flash).
+   this line tells it to keep a picture of the old page up and fade to the new one instead */
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: .16s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* "about" should only scroll the page inside the computer. without this the browser also scrolls the whole window, and the top of the screen goes out of view */
+@media (min-width: 761px) { html { scroll-padding-top: 60vh; } }
