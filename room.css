@@ -68,14 +68,32 @@
 .real .flipper { transform-origin: 50% 11px; }
 .wall .bslot.real::before { width: 26px; height: 26px; top: -10px; margin-left: -11px; filter: brightness(.62) saturate(.6); }
 
-/* WHAT CAN I CLICK: a light passes over the jobs one after another, then over the things in the job you are at.
-   Under the mouse a thing lights up with a thin pale edge, like in the old point and click games. */
-.wall .spot, .wall .pap, .wall .badge { cursor: pointer; }
-@keyframes lure { 0%, 9%, 100% { filter: brightness(1); } 4% { filter: brightness(1.4); } }
-.wall:not([data-at]) .spot { animation: lure 7s ease-in-out infinite; animation-delay: calc(1.2s + var(--n, 0) * .55s); }
-.wall .spot.here :is(.pap.worn, .badge) { animation: lure 7s ease-in-out infinite; animation-delay: calc(1.6s + var(--n, 0) * .4s); }
+/* WHAT CAN I CLICK, like in the old point and click games (Nancy Drew, Dora):
+   1. your pointer is a magnifying glass, and it lights up over anything you can click
+   2. until your first click ONE job breathes, slowly. The rest you find yourself
+   3. the thing under the glass gets a thin pale edge */
+.wall { --glass: image-set(url(assets/room/glass.png) 1x, url(assets/room/glass@2x.png) 2x) 18 17; --lit: image-set(url(assets/room/glass-lit.png) 1x, url(assets/room/glass-lit@2x.png) 2x) 18 17; }
+.wall, .wall .spot.here { cursor: var(--glass), default; }
+.wall .spot, .wall .pap, .wall .badge, .wall .here .badge, .wall .go { cursor: var(--lit), pointer; }
+@keyframes breathe { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.28); } }
+.wall:not(.knows) .spot:first-child { animation: breathe 6s ease-in-out 3s infinite; }
 .wall:not([data-at]) .spot:is(:hover, :focus-within:has(:focus-visible)),
 .wall .spot.here :is(.pap.worn, .badge):is(:hover, :focus-visible) {
-  animation: none; filter: brightness(1.25) drop-shadow(0 0 1px #dfe8ff) drop-shadow(0 0 2px rgba(190,210,255,.75));
+  animation: none; filter: brightness(1.2) drop-shadow(0 0 1px #dfe8ff) drop-shadow(0 0 2px rgba(190,210,255,.6));
 }
-@media (prefers-reduced-motion: reduce) { .wall .spot, .wall .spot.here :is(.pap.worn, .badge) { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .wall .spot { animation: none !important; } }
+
+/* TALKING: the black bar at the bottom */
+.talk.say, .look .talk { box-sizing: border-box; display: flex; align-items: center; gap: 10px; height: 52px; margin: 0; padding: 0 14px 0 4px; background: #000; border-top: 1px solid #39415c; color: #eef3ff; font: 22px/24px "VT323", monospace; text-align: left; }
+.talk img { width: 44px; height: 44px; image-rendering: pixelated; border: 1px solid #39415c; flex: none; }
+.talk .who { color: #8fb4f0; flex: none; }
+.talk .who::after { content: ":"; }
+.talk .words { flex: 1; min-width: 0; }
+.talk.done .words::after { content: " \25BE"; color: #8fb4f0; animation: tick 1.6s steps(2, jump-none) infinite; }
+@keyframes tick { from { opacity: 1; } to { opacity: 0; } }
+.talk .all { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.look .talk { position: absolute; left: 50%; bottom: 18px; width: min(760px, 92vw); translate: -50% 0; border: 1px solid #39415c; }
+.what { position: absolute; z-index: 25; left: 0; bottom: 52px; margin: 0; padding: 1px 10px; background: #000c; color: #cfe6ff; font: 18px/20px "VT323", monospace; pointer-events: none; }
+.what:empty { display: none; }
+.wall .go.back { bottom: 56px; }
+@media (prefers-reduced-motion: reduce) { .talk.done .words::after { animation: none; } }

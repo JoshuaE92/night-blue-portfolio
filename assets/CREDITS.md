@@ -157,3 +157,4 @@ Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange
 - badge holder and lanyard: Pexels photo 7319158, Pexels License, cut out, dyed, card added
 - lined paper with tape: Pexels photo 18851417, Pexels License, handwriting added
 - sticky notes: Pexels photo 6991809, Pexels License, recoloured, handwriting added
+- magnifying glass pointer: Pexels photo 17311366, Pexels License, cut out, recoloured
