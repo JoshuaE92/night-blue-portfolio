@@ -2,9 +2,9 @@
    Stage units: about 1 unit = 1 mm in the photo, so things can be given their real size.
    A spot: --sx --sy where it hangs, --k its size, --sw --sh the part the camera frames when you walk up. */
 .wall { background: #14161c; }
-.stage::before { inset: auto; left: -620px; top: -30px; width: 2900px; height: 1630px; background: url(assets/room/room-cork.webp) center / 100% 100%; }
+.stage::before { inset: auto; left: -620px; top: -30px; width: 2900px; height: 1630px; background: url(assets/room/room-small.webp) center / 100% 100%; }
 .wall::after { background: url(assets/room/grain.webp); mix-blend-mode: overlay; opacity: .13; }   /* the same camera speckle over everything */
-.wall .spot { width: calc(var(--sw) * 1px); height: calc((var(--sh) + 70) * 1px); scale: var(--k); transform-origin: 0 0; filter: brightness(.82) saturate(.8); transition: filter .9s; }
+.wall .spot { width: calc(var(--sw) * 1px); height: calc((var(--sh) + 70) * 1px); scale: var(--k); transform-origin: 0 0; filter: brightness(.88) saturate(.8); transition: filter .9s; }
 .wall .spot.here { filter: brightness(.96) saturate(.92); }
 .wall .bslot { zoom: .52; left: calc(var(--bx) * 1px / .52); }
 .wall .pap { scale: .62; transform-origin: 0 0; }              /* papers shrink as a whole, so the words still wrap the same */
@@ -21,7 +21,7 @@
 @media (prefers-reduced-motion: reduce) { .wall .spot, .wall .pap *, .wall .pap::before { transition: none; } }
 .wall .locked .label { font-size: 34px; }
 
-/* the corkboard is part of the room picture (its cork = x 80-1516, y 42-916 in stage units). Everything hangs on pins */
+/* the corkboard is part of the room picture (its cork = about x 90-1020, y 75-625 in stage units). METIL and BNY hang on it, the rest around it. Everything hangs on pins */
 .tape, .tape[style*="--t"], .note::after, .wall .label::after, .wall .bslot::before { background: url(assets/room/pin-navy.webp) center / 100% 100%; }
 .tape { width: calc(var(--u) * 34); height: calc(var(--u) * 34); margin-left: calc(var(--u) * -14); top: calc(var(--u) * -11); transform: none; }
 .tape[style*="--t:3"] { background-image: url(assets/room/pin-maroon.webp); }
@@ -34,7 +34,17 @@
 .wall .label { background: #ece7d8 url(assets/wall/paper.webp) center / cover; padding: 0 22px 0 34px; line-height: 1.45; filter: drop-shadow(2px 4px 3px rgba(4,6,20,.55)); }
 .wall .label::after { content: ""; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; background-image: url(assets/room/pin-maroon.webp); }
 /* TEST switch: the same things pinned straight to the wall, no board (room-test.html?hang=wall) */
-.wall.bare .stage::before { background-image: url(assets/room/room.webp); }
+.wall.bare .stage::before { background-image: url(assets/room/room-bare.webp); }
 .hang { position: absolute; z-index: 26; right: 6px; top: 6px; padding: 1px 8px; border: 1px solid #aab4cc; background: #05060f; color: #cfe6ff; font: 16px/18px "VT323", monospace; cursor: pointer; }
 .hang:hover, .hang:focus-visible { background: #1b2440; outline: none; }
 .wall[data-at] .hang { display: none; }
+
+/* from far away a job is only its badge, one photo and one paper. The small stuff shows up when you walk over */
+.wall :is(.note, .graph, .lined, .sticker, .photo ~ .photo) { transition: opacity .6s .25s, transform .2s, filter .2s; }
+.wall .spot:not(.here) :is(.note, .graph, .lined, .sticker, .photo ~ .photo) { opacity: 0; pointer-events: none; }
+/* things stand off the wall: a hard flash shadow close by, a soft one further out */
+.wall .pap { filter: drop-shadow(calc(var(--u) * 3) calc(var(--u) * 5) calc(var(--u) * 2) rgba(3,5,18,.6)) drop-shadow(calc(var(--u) * 6) calc(var(--u) * 12) calc(var(--u) * 10) rgba(3,5,18,.45)); }
+.go::before { background: #dfe5f2; }
+.go { filter: drop-shadow(0 0 2px #05060f) drop-shadow(0 0 3px #05060f); }
+.go:hover::before, .go:focus-visible::before { background: #fff; }
+.go:focus-visible { outline-color: #dfe5f2; }
