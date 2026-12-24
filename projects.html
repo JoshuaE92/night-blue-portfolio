@@ -7,6 +7,9 @@
 <link rel="stylesheet" href="style.css?v=1">
 <link rel="stylesheet" href="mac.css?v=1">
 <link rel="stylesheet" href="panels.css?v=1">
+<link rel="stylesheet" href="projects-select.css">
+<link rel="stylesheet" href="projects-machine.css">
+<link rel="stylesheet" href="projects-cases.css">
 <!-- the big pictures every page needs: ask for them first -->
 <link rel="preload" as="image" href="assets/bg/picture-hubble-starfield.webp">
 <link rel="preload" as="image" href="assets/mac/shell.webp" media="(min-width: 761px)">
@@ -88,8 +91,8 @@
 
 <!-- ========== MIDDLE: the only part that changes per page ========== -->
 <main class="main">
-  <div class="proj-grid">
-    <article class="box tab proj-card">
+  <div class="proj-grid" data-view="list" data-way="zoom" data-case="box" data-room="world">
+    <article class="box tab proj-card" data-cover="assets/select/covers/paypals.webp">
       <div class="bar"><span class="jp" lang="ja">制作</span>✧ 01</div>
       <div class="inner proj-body">
         <div class="proj-media has-clip"><img src="assets/projects/paypals/paypals-01.jpg" alt="Pay Pals home screen: start the game"><video class="proj-clip" src="assets/projects/paypals/clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="proj-win" title="Capital One Best Financial Hack"><i aria-hidden="true">★</i> winner</span><h3 class="proj-name">Pay Pals</h3></div>
@@ -114,7 +117,7 @@
         <p class="pd-links"><a href="https://pay-pals.up.railway.app/" target="_blank" rel="noopener">» play it live</a><a href="https://devpost.com/software/project-c1nomzfei7a0" target="_blank" rel="noopener">» devpost</a><a href="https://github.com/GridGxly/PayPals" target="_blank" rel="noopener">» github</a></p>
       </template>
     </article>
-    <article class="box tab proj-card">
+    <article class="box tab proj-card" data-cover="assets/select/covers/slaythechoir.webp">
       <div class="bar"><span class="jp" lang="ja">制作</span>✧ 02</div>
       <div class="inner proj-body">
         <div class="proj-media has-clip"><img src="assets/projects/slaythechoir/key-art.jpg" alt="Slay the Choir key art: Riff blasting the Choir with notes"><video class="proj-clip" src="assets/projects/slaythechoir/clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><h3 class="proj-name">Slay the Choir</h3></div>
@@ -143,7 +146,7 @@
         <p class="pd-links"><a href="https://slaythechoir.club/" target="_blank" rel="noopener">» play it live</a><a href="https://devpost.com/software/slaythechoir" target="_blank" rel="noopener">» devpost</a><a href="https://github.com/GridGxly/SlayTheChoir" target="_blank" rel="noopener">» github</a><a href="https://www.youtube.com/watch?v=rBND0AHqjGE&amp;t=1s" target="_blank" rel="noopener">» demo video</a></p>
       </template>
     </article>
-    <article class="box tab proj-card">
+    <article class="box tab proj-card" data-cover="assets/select/covers/troygpt.webp">
       <div class="bar"><span class="jp" lang="ja">制作</span>✧ 03</div>
       <div class="inner proj-body">
         <div class="proj-media"><img src="assets/projects/troygpt/troygpt-02-briefing.jpg" alt="TroyGPT briefing scene"><h3 class="proj-name">TroyGPT</h3></div>
@@ -168,7 +171,7 @@
         <p class="pd-links"><a href="https://troygpt.onrender.com" target="_blank" rel="noopener">» play it live</a><a href="https://github.com/JoshuaE92/TroyGPT" target="_blank" rel="noopener">» github</a></p>
       </template>
     </article>
-    <article class="box tab proj-card">
+    <article class="box tab proj-card" data-cover="assets/select/covers/scantoplan.webp">
       <div class="bar"><span class="jp" lang="ja">制作</span>✧ 04</div>
       <div class="inner proj-body">
         <div class="proj-media fig"><img src="assets/projects/scantoplan/fig_route.png" alt="floor plan of a scanned room with a simulated radiation heat map and a planned route"><span class="proj-win wip">in progress</span><h3 class="proj-name">Scan to Plan</h3></div>
@@ -198,7 +201,7 @@
         <p class="pd-links"><a href="https://github.com/JoshuaE92/scan-to-plan-" target="_blank" rel="noopener">» github</a></p>
       </template>
     </article>
-    <article class="box tab proj-card">
+    <article class="box tab proj-card" data-cover="assets/select/covers/portfolio.webp">
       <div class="bar"><span class="jp" lang="ja">制作</span>✧ 05</div>
       <div class="inner proj-body">
         <div class="proj-media"><img src="assets/projects/portfolio/home.jpg" alt="the home page of this portfolio"><h3 class="proj-name">This portfolio</h3></div>
@@ -313,5 +316,7 @@
 <script src="widgets.js?v=1"></script>
 <script src="pet.js"></script>
 <script src="project-details.js"></script>
+<script src="projects-picker.js"></script>
+<script src="projects-select.js"></script>
 </body>
 </html>
