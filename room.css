@@ -54,5 +54,11 @@
 .pap.worn, .wall .pap.worn { background: none; filter: none; }
 .wall .pap.worn:hover, .wall .pap.worn:focus-visible { filter: brightness(1.14); }
 .look .pap.worn { filter: brightness(1.18); }
-.old .badge .face { filter: brightness(.68) saturate(.6) contrast(.86) sepia(.14) blur(.35px); }
-.old .lanyard, .old .clip, .wall .old .bslot::before { filter: brightness(.62) saturate(.6); }
+/* the badge is a photo of a real holder: strap, front and back are three pictures (14 = the empty edge baked around each) */
+.wall .bslot.real { zoom: 1; width: 115px; left: calc(var(--bx) * 1px); }
+.real .strap { position: absolute; z-index: 4; left: 30.6px; top: calc(var(--lan) * -1 - 14px); width: 65.75px; pointer-events: none; }
+.real .badge { width: 115px; height: 174px; }
+.real .face { padding: 0; }
+.real .face img { position: absolute; left: -14px; top: -14px; width: 142.75px; max-width: none; }
+.real .flipper { transform-origin: 50% 11px; }
+.wall .bslot.real::before { width: 26px; height: 26px; top: -10px; margin-left: -11px; filter: brightness(.62) saturate(.6); }
