@@ -10,12 +10,12 @@
   const at = () => spots.findIndex(s => s.dataset.org === wall.dataset.at);   // -1 = far away
 
   /* ---- the camera: pick the part of the wall to show, scale it to fit the glass, slide its middle to the middle.
-     the bottom belongs to the talking bar ---- */
-  const BAR = 52;
+     up close the bottom is kept free for the words, so they never sit on a paper ---- */
+  const WORDS = 114;
   function aim(glide) {
     const s = spots[at()], num = k => +s.style.getPropertyValue(k);
     const part = s ? [num('--sx') - 8, num('--sy') - 8, num('--sw') * num('--k') + 16, num('--sh') * num('--k') + 16] : [-620, -30, 2900, 1630];      // x, y, width, height on the wall
-    const w = wall.clientWidth, h = wall.clientHeight - BAR;
+    const w = wall.clientWidth, h = wall.clientHeight - (s ? WORDS : 0);
     const size = (s ? Math.min : Math.max)(w / part[2], h / part[3]);   // far = the room fills the glass
     const x = w / 2 - (part[0] + part[2] / 2) * size, y = h / 2 - (part[1] + part[3] / 2) * size;
     stage.classList.toggle('glide', !!glide);
@@ -24,25 +24,22 @@
   new ResizeObserver(() => aim()).observe(wall);
   aim();
 
-  /* ---- talking: a black bar like in the old point and click games. My face (the shirt follows the job) and the words
-     typed out one letter at a time. Two places need one: the room, and the paper you are holding ---- */
+  /* ---- talking: white words over the picture, like a boss fight in Dark Souls, typed out one letter at a time.
+     The letters that are not typed yet are there but see-through, so the line stays centered and never jumps. Two places need one: the room, and the paper you are holding ---- */
   const LINES = window.ROOM_LINES || {}, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function talker(el) {
     el.classList.add('talk');
-    el.innerHTML = '<img alt=""><span class="who">joshua</span><span class="words" aria-hidden="true"></span><span class="all" role="status"></span>';
-    const [face, , words, all] = el.children;
+    el.innerHTML = '<span class="words" aria-hidden="true"><span></span><span class="later"></span></span><span class="all" role="status"></span>';
+    const [words, all] = el.children, [now, later] = words.children;
     let timer, line = '';
-    const finish = () => { clearInterval(timer); words.textContent = line; el.classList.add('done'); };
-    el.addEventListener('click', e => { e.stopPropagation(); finish(); });      // impatient? click the bar
-    return (text, org) => {
+    const show = n => { now.textContent = line.slice(0, n); later.textContent = line.slice(n); };
+    return text => {
       if (!text) return;
       line = text; clearInterval(timer);
-      face.src = `assets/room/face-${LINES[org] && !/room|blackrock/.test(org) ? org : 'room'}.png`;
       all.textContent = text;                                                    // screen readers get the whole line at once
-      el.classList.remove('done');
-      if (calm) return finish();
-      let n = 0; words.textContent = '';
-      timer = setInterval(() => { words.textContent = line.slice(0, ++n); if (n >= line.length) finish(); }, 32);
+      if (calm) return show(line.length);
+      let n = 0; show(0);
+      timer = setInterval(() => { show(++n); if (n >= line.length) clearInterval(timer); }, 32);
     };
   }
   const talk = talker(say);
@@ -67,7 +64,7 @@
     tell();
     clearTimeout(nudge); wall.classList.add('knows');         // you got it: the hint light can stop
     const org = i < 0 ? 'room' : spots[i].dataset.org, l = LINES[org] || {};
-    talk(i < 0 ? (been.size === spots.length ? l.done : l.back) : been.has(org) ? l.again : l.go, org);
+    talk(i < 0 ? (been.size === spots.length ? l.done : l.back) : been.has(org) ? l.again : l.go);
     if (i >= 0) been.add(org);
   }
   const step = d => go((at() + d + spots.length) % spots.length);
@@ -75,7 +72,7 @@
   wall.querySelector('.go.next').addEventListener('click', () => step(1));
   wall.querySelector('.go.back').addEventListener('click', () => go(-1));
 
-  /* ---- the name of the thing under the magnifying glass, on a small tag above the bar ---- */
+  /* ---- the name of the thing under the magnifying glass, small, in the bottom corner ---- */
   const what = document.createElement('p');
   what.className = 'what'; what.setAttribute('aria-hidden', 'true');
   wall.append(what);
@@ -113,13 +110,13 @@
     look.setAttribute('aria-label', paper.dataset.cap || paper.textContent.trim());
     look.showModal();
     const org = paper.closest('.spot').dataset.org, line = (LINES[org] || {})[key(paper)];
-    talkHeld(line, org); talk(line, org);
+    talkHeld(line); talk(line);
   }
   look.addEventListener('click', e => { if (!e.target.closest('.pap')) look.close(); });   // click anywhere else = put it back
 
   function flipped(spot) {
     const l = LINES[spot.dataset.org] || {};
-    talk(spot.querySelector('.bslot').classList.contains('flipped') ? l.back : l.badge, spot.dataset.org);
+    talk(spot.querySelector('.bslot').classList.contains('flipped') ? l.back : l.badge);
   }
   wall.addEventListener('click', e => {
     const spot = e.target.closest('.spot'), paper = e.target.closest('.pap');
@@ -141,8 +138,8 @@
     if (e.key === 'ArrowRight') step(1);
   });
   tell();
-  talk((LINES.room || {}).start, 'room');
-  const nudge = setTimeout(() => { if (!been.size) talk((LINES.room || {}).nudge, 'room'); }, 12000);   // still standing there? say it plainly
+  talk((LINES.room || {}).start);
+  const nudge = setTimeout(() => { if (!been.size) talk((LINES.room || {}).nudge); }, 12000);   // still standing there? say it plainly
 
   /* ---- TEST switch: corkboard or straight on the wall ---- */
   const hang = document.createElement('button');
