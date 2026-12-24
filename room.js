@@ -10,12 +10,12 @@
   const at = () => spots.findIndex(s => s.dataset.org === wall.dataset.at);   // -1 = far away
 
   /* ---- the camera: pick the part of the wall to show, scale it to fit the glass, slide its middle to the middle.
-     up close the bottom is kept free for the words, so they never sit on a paper ---- */
-  const WORDS = 114;
+     the bottom belongs to the talking bar ---- */
+  const BAR = 52;
   function aim(glide) {
     const s = spots[at()], num = k => +s.style.getPropertyValue(k);
     const part = s ? [num('--sx') - 8, num('--sy') - 8, num('--sw') * num('--k') + 16, num('--sh') * num('--k') + 16] : [-620, -30, 2900, 1630];      // x, y, width, height on the wall
-    const w = wall.clientWidth, h = wall.clientHeight - (s ? WORDS : 0);
+    const w = wall.clientWidth, h = wall.clientHeight - BAR;
     const size = (s ? Math.min : Math.max)(w / part[2], h / part[3]);   // far = the room fills the glass
     const x = w / 2 - (part[0] + part[2] / 2) * size, y = h / 2 - (part[1] + part[3] / 2) * size;
     stage.classList.toggle('glide', !!glide);
@@ -24,7 +24,7 @@
   new ResizeObserver(() => aim()).observe(wall);
   aim();
 
-  /* ---- talking: white words over the picture, like a boss fight in Dark Souls, typed out one letter at a time.
+  /* ---- talking: a black bar with white words, like a boss fight in Dark Souls, typed out one letter at a time.
      The letters that are not typed yet are there but see-through, so the line stays centered and never jumps. Two places need one: the room, and the paper you are holding ---- */
   const LINES = window.ROOM_LINES || {}, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function talker(el) {
@@ -33,6 +33,7 @@
     const [words, all] = el.children, [now, later] = words.children;
     let timer, line = '';
     const show = n => { now.textContent = line.slice(0, n); later.textContent = line.slice(n); };
+    el.addEventListener('click', e => { e.stopPropagation(); clearInterval(timer); show(line.length); });      // impatient? click the bar
     return text => {
       if (!text) return;
       line = text; clearInterval(timer);
@@ -72,7 +73,7 @@
   wall.querySelector('.go.next').addEventListener('click', () => step(1));
   wall.querySelector('.go.back').addEventListener('click', () => go(-1));
 
-  /* ---- the name of the thing under the magnifying glass, small, in the bottom corner ---- */
+  /* ---- the name of the thing under the magnifying glass, on a small tag above the bar ---- */
   const what = document.createElement('p');
   what.className = 'what'; what.setAttribute('aria-hidden', 'true');
   wall.append(what);
