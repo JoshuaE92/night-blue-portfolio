@@ -1,0 +1,12 @@
+/* projects as a select screen: two looks for the same loop (see projects-select.js) */
+@media (min-width: 761px) {
+  .cols > .main .sel { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; margin: 0 0 6px; }
+  .sel > .bar { flex: none; }
+  .sel-count { float: right; }
+  .sel-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+  .sel-item { position: absolute; margin: 0; cursor: pointer; font-family: var(--font), monospace; transition: transform .38s cubic-bezier(.2, .7, .3, 1), filter .38s; }
+  .sel-item.jump { transition: none; animation: sel-in .38s; }
+  .sel-item:focus-visible { outline: 2px solid #cbd8fa; outline-offset: 3px; }
+  @keyframes sel-in { from { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .sel-item { transition: none; } .sel-item.jump { animation: none; } }

@@ -134,3 +134,21 @@ Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange
 - skills: Male Betta photo, CC0, see `skills/realistic/CREDITS.md`
 - clouds.webp: clouds cut from [Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) by Poly Haven, CC0. Edited: placed on one blue, recoloured, made to repeat
 - experience (his own badge) and the glass: made for this site
+
+## Project select machine (assets/select/)
+- metal, paint, plastic and dirt surfaces: [ambientCG](https://ambientcg.com) (Metal009, Metal032, Metal046B, PaintedMetal006, Plastic013A, SurfaceImperfections013), CC0. Edited: recoloured, cut into parts, lit
+- light on the metal: "Studio Small 09", [Poly Haven](https://polyhaven.com/a/studio_small_09), CC0
+- Goldman and Chakra Petch fonts, and the DSEG7 number font: SIL Open Font License, licences in `assets/fonts/`
+- the shapes, the record and the background: made for this site
+- covers (assets/select/covers/), all recoloured and cut out:
+  - paypals: ["Gold stater"](https://www.metmuseum.org/art/collection/search/330140), The Metropolitan Museum of Art, CC0
+  - slaythechoir: ["Circular Trumpet"](https://www.metmuseum.org/art/collection/search/824266), The Metropolitan Museum of Art, CC0
+  - troygpt: ["Statuette of a Horse"](https://www.clevelandart.org/art/1991.49), Cleveland Museum of Art, CC0
+  - scantoplan: his own floor plan figure. portfolio: the Wackintosh from above (Tekniska museet, CC BY 4.0)
+- stereo under the cover (built into assets/select/deck.webp): painted over from ["Philips DC480 car stereo"](https://commons.wikimedia.org/wiki/File:Philips_DC480_car_stereo.jpg) by Vogler, CC BY-SA 4.0. changed: labels removed, recoloured, outlined, cut out. this picture is shared under CC BY-SA 4.0 too
+- cd cases and game boxes (assets/select/cases/), all recoloured, cut out and painted over:
+  - the art on them: his own projects (screenshots and game art), the hubble starfield and the Wackintosh from above
+  - clear hinge strip of the cd case: from ["SPARS codes on 1980s Decca CDs (i)"](https://commons.wikimedia.org/wiki/File:SPARS_codes_on_1980s_Decca_CDs_(i).jpg) by Attosaur, CC BY-SA 4.0. changed: only the plastic strip, straightened and recoloured. the pictures it is in (cd-*, open-cd-lid, edge-cd) are shared under CC BY-SA 4.0 too
+  - open game case: ["Wii-optical-case"](https://commons.wikimedia.org/wiki/File:Wii-optical-case.png) by Evan-Amos, public domain
+  - disc tray: ["DVD Jewel Box"](https://commons.wikimedia.org/wiki/File:DVD_Jewel_Box.jpg) by Gnnwikifikator, CC0
+  - Varela Round font: SIL Open Font License, licence in `assets/fonts/`
