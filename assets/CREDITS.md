@@ -132,5 +132,5 @@ Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange
 ## Menu dock (assets/dock/)
 - home, projects and the photo frame of about: [Oxygen icons](https://github.com/KDE/oxygen-icons) (user-home, folder-games, preferences-desktop-personal) by the KDE Oxygen team, [LGPL-3.0-or-later](https://www.gnu.org/licenses/lgpl-3.0.html). Edited: less colour, photo added to the frame, small shadow.
 - skills: Male Betta photo, CC0, see `skills/realistic/CREDITS.md`
-- wallpaper.webp: `assets/bg/picture-hubble-starfield.jpg` (credited above), darker and softer
+- clouds.webp: clouds cut from [Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) by Poly Haven, CC0. Edited: placed on one blue, recoloured, made to repeat
 - experience (his own badge) and the glass: made for this site

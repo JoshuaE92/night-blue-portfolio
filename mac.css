@@ -34,8 +34,8 @@
   /* the menu = a small glass dock, like Mac OS X around 2004: stuck to the top edge of the screen, in the middle.
      The glass and the icons are pictures (assets/dock). The page stops below it, so only the wallpaper is ever behind the glass:
      the nav and the page show the same picture, the page 52px further down (= the height of the dock) */
-  body:not([data-casing]) .topnav { box-sizing: border-box; height: 52px; margin: 0; padding: 0; border: 0; border-radius: 0; justify-content: center; background: url(assets/dock/wallpaper.webp) 0 0 / 1000px 900px; }
-  body:not([data-casing]) .cols { margin-top: 0; background: url(assets/dock/wallpaper.webp) 0 -52px / 1000px 900px; }
+  body:not([data-casing]) .topnav { box-sizing: border-box; height: 52px; margin: 0; padding: 0; border: 0; border-radius: 0; justify-content: center; background: url(assets/dock/clouds.webp); }
+  body:not([data-casing]) .cols { margin-top: 0; background: url(assets/dock/clouds.webp) 0 -52px; }
   body:not([data-casing]) .topnav-deco { display: none; }
   body:not([data-casing]) .topnav .tabs { flex: none; flex-wrap: nowrap; gap: 0; align-self: stretch; box-sizing: border-box; width: 380px; background: url(assets/dock/glass.webp) 0 0 / 100% 100% no-repeat; }
   body:not([data-casing]) .topnav a { position: relative; box-sizing: border-box; width: 74px; padding: 37px 0 0; border: 0; border-radius: 0; background: none; text-align: center; font-size: 13px; line-height: 11px; color: #fff; text-shadow: 0 1px 2px #000, 0 0 3px #000a; }
@@ -47,6 +47,8 @@
   .machine > .buttons { position: absolute; right: 14px; bottom: -49px; margin: 0; padding: 0; border: 0; background: none; }
 
   body:not([data-casing]) .cols { height: max(312px, calc(100vh - 458px)); }
+  /* pages whose credits sit at the end of the page (no bar under the screen): the page gets the bar's 61px */
+  body:not([data-casing]) .cols:has(.main > .foot) { height: max(373px, calc(100vh - 397px)); }
 
   /* skills + experience: a one-line footer and no title bar, and every px that saves goes to the tank / the wall.
      footer 61 -> 18px, so the middle is 43px taller and the computer keeps its size */
@@ -62,7 +64,7 @@
     grid-template-columns: 265px minmax(0, 1fr) 265px;
     grid-template-rows: minmax(0, 1fr);        /* row = the glass height, never the taller side columns */
   }
-  body:not([data-casing]) .cols > .main { background: url(assets/dock/wallpaper.webp) 0 -52px / 1000px 900px; }
+  body:not([data-casing]) .cols > .main { background: url(assets/dock/clouds.webp) 0 -52px; }
   body:not([data-casing]) .cols > aside { width: 180px; margin-top: -98px; height: calc(100vh - 336px); }
   body:not([data-casing]) .cols > aside.side { justify-self: end; margin-top: -58px; }   /* below the iPod */
 }
