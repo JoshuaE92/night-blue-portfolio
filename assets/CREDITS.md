@@ -152,3 +152,8 @@ Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange
   - open game case: ["Wii-optical-case"](https://commons.wikimedia.org/wiki/File:Wii-optical-case.png) by Evan-Amos, public domain
   - disc tray: ["DVD Jewel Box"](https://commons.wikimedia.org/wiki/File:DVD_Jewel_Box.jpg) by Gnnwikifikator, CC0
   - Varela Round font: SIL Open Font License, licence in `assets/fonts/`
+
+## Experience room test (assets/room/worn)
+- badge holder and lanyard: Pexels photo 7319158, Pexels License, cut out, dyed, card added
+- lined paper with tape: Pexels photo 18851417, Pexels License, handwriting added
+- sticky notes: Pexels photo 6991809, Pexels License, recoloured, handwriting added

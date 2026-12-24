@@ -49,16 +49,33 @@
 .go:hover::before, .go:focus-visible::before { background: #fff; }
 .go:focus-visible { outline-color: #dfe5f2; }
 
-/* SAMPLE (UCF): worn things, baked as pictures by docs worn.py with wrinkles, ink, light and shadow already in them */
-.wall .spot.old, .wall .spot.old.here { filter: none; }
+/* THE LOOK: every thing on the wall is a photo of a real one, with the room's light, wrinkles and shadow already in it */
+.wall .spot, .wall .spot.here { filter: none; }
 .pap.worn, .wall .pap.worn { background: none; filter: none; }
-.wall .pap.worn:hover, .wall .pap.worn:focus-visible { filter: brightness(1.14); }
-.look .pap.worn { filter: brightness(1.18); }
+.look .pap.worn { filter: brightness(1.25); }
+.stage::before { filter: brightness(.84); }                    /* the room goes darker than the papers, so your eye goes to what you can click */
 /* the badge is a photo of a real holder: strap, front and back are three pictures (14 = the empty edge baked around each) */
 .wall .bslot.real { zoom: 1; width: 115px; left: calc(var(--bx) * 1px); }
 .real .strap { position: absolute; z-index: 4; left: 30.6px; top: calc(var(--lan) * -1 - 14px); width: 65.75px; pointer-events: none; }
+.real .loop { position: absolute; z-index: 1; top: calc(var(--lan) * -1 - 16px); width: 138px; pointer-events: none; }   /* the rest of the lanyard, falling behind the badge */
+.real .loop.left { left: -56.5px; }
+.real .loop.right { left: 33.5px; }
 .real .badge { width: 115px; height: 174px; }
-.real .face { padding: 0; }
+.wall .real .face, .wall .real .badge:is(:hover, :focus-visible) .face { padding: 0; box-shadow: none; }   /* the picture has its own shadow */
+.real .swing { will-change: auto; }                             /* keeps it sharp when the camera moves in */
+.real .face img { filter: brightness(1.12); }
 .real .face img { position: absolute; left: -14px; top: -14px; width: 142.75px; max-width: none; }
 .real .flipper { transform-origin: 50% 11px; }
 .wall .bslot.real::before { width: 26px; height: 26px; top: -10px; margin-left: -11px; filter: brightness(.62) saturate(.6); }
+
+/* WHAT CAN I CLICK: a light passes over the jobs one after another, then over the things in the job you are at.
+   Under the mouse a thing lights up with a thin pale edge, like in the old point and click games. */
+.wall .spot, .wall .pap, .wall .badge { cursor: pointer; }
+@keyframes lure { 0%, 9%, 100% { filter: brightness(1); } 4% { filter: brightness(1.4); } }
+.wall:not([data-at]) .spot { animation: lure 7s ease-in-out infinite; animation-delay: calc(1.2s + var(--n, 0) * .55s); }
+.wall .spot.here :is(.pap.worn, .badge) { animation: lure 7s ease-in-out infinite; animation-delay: calc(1.6s + var(--n, 0) * .4s); }
+.wall:not([data-at]) .spot:is(:hover, :focus-within:has(:focus-visible)),
+.wall .spot.here :is(.pap.worn, .badge):is(:hover, :focus-visible) {
+  animation: none; filter: brightness(1.25) drop-shadow(0 0 1px #dfe8ff) drop-shadow(0 0 2px rgba(190,210,255,.75));
+}
+@media (prefers-reduced-motion: reduce) { .wall .spot, .wall .spot.here :is(.pap.worn, .badge) { animation: none !important; } }

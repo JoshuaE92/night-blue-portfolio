@@ -23,6 +23,12 @@
   new ResizeObserver(() => aim()).observe(wall);
   aim();
 
+  /* ---- whose turn it is when the light passes (room.css: lure) ---- */
+  spots.forEach((s, n) => {
+    s.style.setProperty('--n', n);
+    s.querySelectorAll('.badge, .pap').forEach((e, m) => e.style.setProperty('--n', m));
+  });
+
   /* ---- moving around ---- */
   let start;                                                 // the opening's timer, see the end of this file
   function go(i, opening) {
