@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cover flow test ~ Joshua Estime ~ night blue</title>
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="mac.css?v=1">
+<link rel="stylesheet" href="panels.css?v=1">
+<link rel="stylesheet" href="projects-select.css">
+<link rel="stylesheet" href="projects-machine.css">
+<link rel="stylesheet" href="projects-cases.css">
+<!-- the big pictures every page needs: ask for them first -->
+<link rel="preload" as="image" href="assets/bg/picture-hubble-starfield.webp">
+<link rel="preload" as="image" href="assets/mac/shell.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="assets/dock/clouds.webp" media="(min-width: 761px)">
+<!-- point at a menu icon and Chrome quietly builds that page, so the click just shows it. other browsers skip this -->
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html*"},{"selector_matches":".tabs a, .main a, .find-me a"},{"not":{"selector_matches":"[target], .on"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+
+<div class="cd-wrap"><img class="cd" src="assets/cd/cd-silver-rainbow-01.webp" alt=""></div>
+
+<div class="frame">
+
+<header class="logo">
+  <div class="name-screen">
+    <h1>~JOSHUA✧ESTIME~</h1>
+    <p>stand-in logo · the real one will be an image</p>
+  </div>
+</header>
+
+<!-- ========== THE MACHINE: one casing around nav + screen + footer ========== -->
+<div class="machine">
+<!-- ========== TOP NAV (same on every page; class="on" = the page you're on) ========== -->
+<nav class="topnav">
+  <span class="topnav-deco">— — — — ✧</span>
+  <div class="tabs">
+    <a href="index.html"><picture><source media="(min-width: 761px)" srcset="assets/dock/home.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>home</a>
+    <a href="index.html#about"><picture><source media="(min-width: 761px)" srcset="assets/dock/about.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>about</a>
+    <a href="projects.html" class="on" aria-current="page"><picture><source media="(min-width: 761px)" srcset="assets/dock/projects.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>projects</a>
+    <a href="skills.html"><picture><source media="(min-width: 761px)" srcset="assets/dock/skills.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>skills</a>
+    <a href="experience.html"><picture><source media="(min-width: 761px)" srcset="assets/dock/experience.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>experience</a>
+  </div>
+  <span class="topnav-deco">✧ — — — —</span>
+</nav>
+
+<div class="cols">
+
+<!-- ========== LEFT column (same on every page) ========== -->
+<aside class="left">
+  <div class="box find-me">
+    <div class="bar"><span class="jp" lang="ja">連絡先</span>✧ Find me</div>
+    <div class="inner contact-icons">
+      <a href="resume.html" title="resume"><img src="assets/icons/resume.svg" alt="resume" width="40" height="40"></a>
+      <a href="https://github.com/JoshuaE92" title="github"><img src="assets/icons/github.svg" alt="github" width="40" height="40"></a>
+      <a href="https://linkedin.com/in/joshua-estime" title="linkedin"><img src="assets/icons/linkedin.svg" alt="linkedin" width="40" height="40"></a>
+      <a href="mailto:josh.n.estime@gmail.com" title="email me"><img src="assets/icons/email.svg" alt="email me" width="40" height="40"></a>
+    </div>
+  </div>
+  <!-- commit pet: a keychain v-pet fed by my GitHub contributions (pet.js, data: assets/pet.json) -->
+  <div class="pet-box" id="pet">
+    <div class="pet-body">
+      <!-- keychain: a real ball chain from the egg's ring down to the GitHub module (drawn by pet.js) -->
+      <div class="pet-chain" aria-hidden="true"></div>
+      <div class="pet-egg">
+        <img class="pet-shell" src="assets/pet/shell.png" alt="">
+        <span class="pet-sticker" aria-hidden="true">♡ vivi ♡</span>
+        <div class="pet-face">
+          <div class="pet-icons"><img class="pet-icon" src="assets/pet/icon-status.png" alt="status" title="status"><img class="pet-icon" src="assets/pet/icon-snack.png" alt="snack" title="snack"><img class="pet-icon" src="assets/pet/icon-pet.png" alt="pet" title="pet"><img class="pet-icon" src="assets/pet/icon-light.png" alt="lights" title="lights"></div>
+          <canvas class="pet-lcd" width="96" height="48" role="img" aria-label="Vivi, a pixel cat"></canvas>
+          <div class="pet-icons"><img class="pet-icon" src="assets/pet/icon-call.png" alt="call" title="say hi"></div>
+        </div>
+        <!-- clear buttons over the photo's 3 real buttons -->
+        <button type="button" class="pet-btn pet-a" aria-label="A: next icon / page" title="A: next icon / page"></button><button type="button" class="pet-btn pet-b" aria-label="B: do it" title="B: do it"></button><button type="button" class="pet-btn pet-c" aria-label="C: back" title="C: back"></button>
+        <a class="pet-polaroid" href="index.html#cats" hidden><img src="assets/cat/cat-now.jpg" alt="Vivi, my real cat"><span>vivi ♡</span></a>
+      </div>
+      <!-- the GitHub module: casing cut from the egg photo (tools/pet_case.py), black screen inside -->
+      <div class="pet-module">
+        <div class="pet-screen">
+          <div class="pet-heat" role="img" aria-label="contributions, last 8 weeks"></div>
+          <div class="pet-side">
+            <div class="pet-status">fed by commits</div>
+            <div class="pet-legend" aria-hidden="true">less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> more</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ========== MIDDLE: the only part that changes per page ========== -->
+<main class="main">
+  <div class="proj-grid" data-view="flow">
+    <article class="box tab proj-card">
+      <div class="bar"><span class="jp" lang="ja">制作</span>✧ 01</div>
+      <div class="inner proj-body">
+        <div class="proj-media has-clip"><img src="assets/projects/paypals/paypals-01.jpg" alt="Pay Pals home screen: start the game"><video class="proj-clip" src="assets/projects/paypals/clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="proj-win" title="Capital One Best Financial Hack"><i aria-hidden="true">★</i> winner</span><h3 class="proj-name">Pay Pals</h3></div>
+        <p class="proj-meta">SwampHacks 2026</p>
+        <p class="proj-blurb">a prediction game where friends bet on each other's ai-generated money goals.</p>
+        <p class="proj-tech-h">&lt;/&gt; tech</p>
+        <div class="proj-tags"><span class="tag">typescript</span><span class="tag">react</span><span class="tag">three.js</span><span class="tag more">+2</span></div>
+        <div class="proj-foot">
+          <button type="button" class="pbtn proj-open" aria-haspopup="dialog">view details</button>
+          <a class="pbtn lit" href="https://pay-pals.up.railway.app/" target="_blank" rel="noopener">» play it live</a>
+        </div>
+      </div>
+      <template class="proj-more">
+        <div class="pd-cols">
+          <section><h4>◆ summary</h4><p>won <b>Capital One Best Financial Hack</b> at SwampHacks 2026. a gamified financial prediction market where friends track and wager on each other's AI-generated financial goals.</p><p>i engineered the frontend-to-backend architecture, from the React screens down to the database.</p></section>
+          <section><h4>◆ key features</h4><ul><li>frontend-to-backend architecture: React UI, FastAPI backend, MongoDB schemas turning Nessie API transaction data into financial metrics.</li><li>Three.js 3D visualizations embedded in a type-safe React + TypeScript app.</li></ul></section>
+        </div>
+        <h4>◆ tech &amp; skills</h4>
+        <div class="proj-tags"><span class="tag">typescript</span><span class="tag">react</span><span class="tag">three.js</span><span class="tag">fastapi</span><span class="tag">mongodb</span></div>
+        
+        <h4>◆ links</h4>
+        <p class="pd-links"><a href="https://pay-pals.up.railway.app/" target="_blank" rel="noopener">» play it live</a><a href="https://devpost.com/software/project-c1nomzfei7a0" target="_blank" rel="noopener">» devpost</a><a href="https://github.com/GridGxly/PayPals" target="_blank" rel="noopener">» github</a></p>
+      </template>
+    </article>
+    <article class="box tab proj-card">
+      <div class="bar"><span class="jp" lang="ja">制作</span>✧ 02</div>
+      <div class="inner proj-body">
+        <div class="proj-media has-clip"><img src="assets/projects/slaythechoir/key-art.jpg" alt="Slay the Choir key art: Riff blasting the Choir with notes"><video class="proj-clip" src="assets/projects/slaythechoir/clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><h3 class="proj-name">Slay the Choir</h3></div>
+        <p class="proj-meta">ShellHacks 2026</p>
+        <p class="proj-blurb">a roguelike card game you play on your real instrument: hit the notes and the card lands.</p>
+        <p class="proj-tech-h">&lt;/&gt; tech</p>
+        <div class="proj-tags"><span class="tag">typescript</span><span class="tag">next.js</span><span class="tag">react</span><span class="tag more">+4</span></div>
+        <div class="proj-foot">
+          <button type="button" class="pbtn proj-open" aria-haspopup="dialog">view details</button>
+          <a class="pbtn lit" href="https://slaythechoir.club/" target="_blank" rel="noopener">» play it live</a>
+        </div>
+      </div>
+      <template class="proj-more">
+        <div class="pd-cols">
+          <section><h4>◆ summary</h4><p>a slay the spire style roguelike where <b>every card is a sight-reading exercise</b>. you play it on your real instrument into the mic: hit the notes and the card lands, miss them and the choir sings back.</p><p>i worked on the backend, with Tarun, Ralph and Vepaul.</p></section>
+          <section><h4>◆ key features</h4><ul><li>pick trumpet, clarinet, sax, flute or french horn; every card is transposed to your instrument's key.</li><li>chords, rhythms and scales graded live note by note with pitch detection + the Web Audio API. clear 80% and the card hits.</li><li>6 acts, 18 villains with ElevenLabs voices that taunt you.</li><li>Gemini coaching, saves + leaderboard on MongoDB Atlas.</li></ul></section>
+        </div>
+        <h4>◆ tech &amp; skills</h4>
+        <div class="proj-tags"><span class="tag">typescript</span><span class="tag">next.js</span><span class="tag">react</span><span class="tag">web audio</span><span class="tag">mongodb</span><span class="tag">elevenlabs</span><span class="tag">gemini</span></div>
+        <div class="shot-row">
+          <img src="assets/projects/slaythechoir/tile-instrument.jpg" alt="picking an instrument in the showroom">
+          <img src="assets/projects/slaythechoir/tile-climb.jpg" alt="the spire map with its villains">
+          <img src="assets/projects/slaythechoir/tile-play.jpg" alt="a chord card graded live on the staff, 86% accuracy">
+        </div>
+        <h4>◆ links</h4>
+        <p class="pd-links"><a href="https://slaythechoir.club/" target="_blank" rel="noopener">» play it live</a><a href="https://devpost.com/software/slaythechoir" target="_blank" rel="noopener">» devpost</a><a href="https://github.com/GridGxly/SlayTheChoir" target="_blank" rel="noopener">» github</a><a href="https://www.youtube.com/watch?v=rBND0AHqjGE&amp;t=1s" target="_blank" rel="noopener">» demo video</a></p>
+      </template>
+    </article>
+    <article class="box tab proj-card">
+      <div class="bar"><span class="jp" lang="ja">制作</span>✧ 03</div>
+      <div class="inner proj-body">
+        <div class="proj-media"><img src="assets/projects/troygpt/troygpt-02-briefing.jpg" alt="TroyGPT briefing scene"><h3 class="proj-name">TroyGPT</h3></div>
+        <p class="proj-meta">my first personal project</p>
+        <p class="proj-blurb">sneak a giant wooden horse past the guards of troy. lie if you want, but they'll remember.</p>
+        <p class="proj-tech-h">&lt;/&gt; tech</p>
+        <div class="proj-tags"><span class="tag">python</span><span class="tag">fastapi</span><span class="tag">postgresql</span><span class="tag more">+2</span></div>
+        <div class="proj-foot">
+          <button type="button" class="pbtn proj-open" aria-haspopup="dialog">view details</button>
+          <a class="pbtn lit" href="https://troygpt.onrender.com" target="_blank" rel="noopener">» play it live</a>
+        </div>
+      </div>
+      <template class="proj-more">
+        <div class="pd-cols">
+          <section><h4>◆ summary</h4><p>talk your way past the guards of Troy. convince three guards your giant wooden horse is a harmless gift, while a hidden conviction meter tracks how much they trust you.</p><p>my first personal project, and the fun part is the memory: lie to a guard today and he still remembers it tomorrow.</p></section>
+          <section><h4>◆ key features</h4><ul><li>every guard remembers you across days, and grows more suspicious each time you try something.</li><li>a hidden conviction meter decides whether the horse gets in.</li><li>you just talk to them: the guards answer in character and the game reads their mood.</li><li>under the hood: FastAPI + Groq, NPC memory in PostgreSQL/SQLAlchemy, deployed on Render + Neon with per-IP rate limiting.</li></ul></section>
+        </div>
+        <h4>◆ tech &amp; skills</h4>
+        <div class="proj-tags"><span class="tag">python</span><span class="tag">fastapi</span><span class="tag">postgresql</span><span class="tag">sqlalchemy</span><span class="tag">groq</span></div>
+        
+        <h4>◆ links</h4>
+        <p class="pd-links"><a href="https://troygpt.onrender.com" target="_blank" rel="noopener">» play it live</a><a href="https://github.com/JoshuaE92/TroyGPT" target="_blank" rel="noopener">» github</a></p>
+      </template>
+    </article>
+    <article class="box tab proj-card">
+      <div class="bar"><span class="jp" lang="ja">制作</span>✧ 04</div>
+      <div class="inner proj-body">
+        <div class="proj-media fig"><img src="assets/projects/scantoplan/fig_route.png" alt="floor plan of a scanned room with a simulated radiation heat map and a planned route"><span class="proj-win wip">in progress</span><h3 class="proj-name">Scan to Plan</h3></div>
+        <p class="proj-meta">Dec 2026 – present · METIL Winternship</p>
+        <p class="proj-blurb">the doe needs safer ways into hazardous spaces. scan the room with an iphone, then plan the way through it together in ar.</p>
+        <p class="proj-tech-h">&lt;/&gt; tech</p>
+        <div class="proj-tags"><span class="tag">swift</span><span class="tag">swiftui</span><span class="tag">realitykit</span><span class="tag more">+2</span></div>
+        <div class="proj-foot">
+          <button type="button" class="pbtn proj-open" aria-haspopup="dialog">view details</button>
+          <a class="pbtn lit" href="https://github.com/JoshuaE92/scan-to-plan-" target="_blank" rel="noopener">» github</a>
+        </div>
+      </div>
+      <template class="proj-more">
+        <div class="pd-cols">
+          <section><h4>◆ summary</h4><p>the DOE has a problem: people need to plan how to move through hazardous environments before anyone walks in. scan to plan lets you scan a room with an iPhone, then plan and review the route together, collaborating on the same room in AR.</p><p>solo project for the METIL Quickstart Winternship (DOE/NNSA problem statements). radiation is simulated.</p></section>
+          <section><h4>◆ key features</h4><ul><li>in-app room scan with RoomPlan.</li><li>Workspace (AR planning) and Walkthrough (life-size, joystick walking with collision).</li><li>heat map, route line with an objective flag, and a simulated dosimeter.</li><li>equipment fit at life size, with collision and door fit, plus tap-to-measure.</li></ul></section>
+        </div>
+        <h4>◆ tech &amp; skills</h4>
+        <div class="proj-tags"><span class="tag">swift</span><span class="tag">swiftui</span><span class="tag">realitykit</span><span class="tag">arkit</span><span class="tag">roomplan</span></div>
+        <div class="shot-row fig">
+          <img src="assets/projects/scantoplan/fig_model.png" alt="floor plan of the scanned room model">
+          <img src="assets/projects/scantoplan/fig_layers.png" alt="the same floor plan with tag pins">
+          <img src="assets/projects/scantoplan/heatmap_check.png" alt="a house test scan with the walking path and objects">
+        </div>
+        <p class="small pd-cap">early figures from the scan + planner. app screenshots soon.</p>
+        <h4>◆ links</h4>
+        <p class="pd-links"><a href="https://github.com/JoshuaE92/scan-to-plan-" target="_blank" rel="noopener">» github</a></p>
+      </template>
+    </article>
+    <article class="box tab proj-card">
+      <div class="bar"><span class="jp" lang="ja">制作</span>✧ 05</div>
+      <div class="inner proj-body">
+        <div class="proj-media"><img src="assets/projects/portfolio/home.jpg" alt="the home page of this portfolio"><h3 class="proj-name">This portfolio</h3></div>
+        <p class="proj-meta">Dec 2026 – present</p>
+        <p class="proj-blurb">the site you're on: an early-internet style portfolio with a working ipod, a commit pet and live widgets.</p>
+        <p class="proj-tech-h">&lt;/&gt; tech</p>
+        <div class="proj-tags"><span class="tag">html</span><span class="tag">css</span><span class="tag">javascript</span><span class="tag more">+2</span></div>
+        <div class="proj-foot">
+          <button type="button" class="pbtn proj-open" aria-haspopup="dialog">view details</button>
+          <a class="pbtn lit" href="https://github.com/JoshuaE92/night-blue-portfolio" target="_blank" rel="noopener">» github</a>
+        </div>
+      </div>
+      <template class="proj-more">
+        <div class="pd-cols">
+          <section><h4>◆ summary</h4><p>the site you're looking at. a hand-built early-internet portfolio: night-blue palette, pixel fonts, and a machine-style frame with an old-computer screen inside.</p><p>plain HTML, CSS and vanilla JS. no framework, no build step.</p></section>
+          <section><h4>◆ key features</h4><ul><li>a working iPod widget showing what i'm listening to (ListenBrainz).</li><li>a commit pet that gets fed by my GitHub contributions, updated by a GitHub Action.</li><li>an update log built from this repo's git history.</li><li>an Evangelion-style reveal when you scroll to the bottom.</li></ul></section>
+        </div>
+        <h4>◆ tech &amp; skills</h4>
+        <div class="proj-tags"><span class="tag">html</span><span class="tag">css</span><span class="tag">javascript</span><span class="tag">python</span><span class="tag">github actions</span></div>
+        
+        <h4>◆ links</h4>
+        <p class="pd-links"><a href="https://github.com/JoshuaE92/night-blue-portfolio" target="_blank" rel="noopener">» github</a></p>
+      </template>
+    </article>
+  </div>
+
+<!-- end of the page: photo credits (their licences ask for them) -->
+<footer class="foot">✧ ---------- joshua estime · night blue · since 2026 ---------- ✧<br><span class="foot-credit">monitor photos: Tekniska museet, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited · ipod photo: Michał Sulik, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a> · pet shell photo: Museum Rotterdam, edited, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a> · pet chain photo: W.carter, edited, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></footer>
+</main>
+
+<!-- ========== RIGHT: widgets (same on every page) ========== -->
+<aside class="side">
+  <div class="box">
+    <div class="bar"><span class="jp" lang="ja">更新履歴</span>✧ Update log</div>
+    <div class="inner log">
+      <div>12.14.26 ~ cleaner sidebars, contact icons</div>
+      <div>12.13.26 ~ eva ending sky + something at the bottom...</div>
+      <div>12.13.26 ~ home split into two columns, box textures + stickers</div>
+      <div>12.13.26 ~ home + about merged, music player added</div>
+      <div>12.12.26 ~ real projects + experience added</div>
+      <div>12.12.26 ~ site preview up</div>
+    </div>
+  </div>
+</aside>
+
+</div>
+
+<div class="buttons">
+  <img src="assets/img/my-button.png" alt="Joshua Estime" width="88" height="31">
+  <img src="assets/buttons/best-viewed-with-eyes-animated.gif" alt="best viewed with eyes" width="88" height="31">
+  <img src="assets/buttons/up-all-night.gif" alt="up all night" width="88" height="31">
+  <img src="assets/buttons/made-with-css.gif" alt="made with css" width="88" height="31">
+  <img src="assets/buttons/viewable-with-any-browser.gif" alt="viewable with any browser" width="88" height="31">
+  <img src="assets/buttons/made-with-neocities.gif" alt="made with neocities" width="88" height="31">
+</div>
+</div><!-- /machine -->
+
+</div>
+
+  <!-- ========== iPOD WIDGET: floats on its own (not in a column), drag it by the grip.
+     a real iPod photo turned sideways, live player over its screen, clear buttons over the wheel.
+     filled in by nowplaying.js, dragging in widgets.js ========== -->
+<div class="ipod-widget" id="ipod-widget">
+  <div class="ipw-top">
+    <div class="ipw-grip" title="drag me around">⠿ now playing ~ drag</div>
+    <label class="ip-vol"><span aria-hidden="true">◂)</span><input type="range" id="np-vol" min="0" max="1" step="0.05" value="0.5" aria-label="volume"></label>
+  </div>
+  <div class="player ipod ipod-side" id="now-playing">
+    <img class="ipod-shell" src="assets/ipod/ipod-classic-silver-side.webp" alt="">
+    <div class="ipod-screen">
+      <div class="ip-head"><span class="ip-state" aria-hidden="true"></span><span>Now Playing</span><i class="ip-batt" aria-hidden="true"></i></div>
+      <div class="ip-body">
+        <div class="cover">
+          <img id="np-cover" alt="album cover" hidden>
+          <img id="np-cd" src="assets/cd/cd-silver-rainbow-01.webp" alt="">
+        </div>
+        <div class="player-info">
+          <a id="np-track" target="_blank" rel="noopener">song title</a>
+          <p id="np-artist">artist</p>
+          <p id="np-label">♫ loading...</p>
+        </div>
+      </div>
+      <input type="range" id="np-seek" min="0" max="30" step="0.1" value="0" aria-label="song position" disabled>
+      <div class="ip-foot"><span id="np-time">-:--</span><span id="np-count">1/1</span></div>
+    </div>
+    <!-- click wheel: invisible buttons over the photo's printed labels -->
+    <p class="np-credit" id="np-credit" hidden>30s preview via <a id="np-apple" target="_blank" rel="noopener">Apple Music</a></p>
+    <button type="button" class="ipw ipw-menu" aria-label="my Spotify profile" title="my spotify"></button>
+    <button type="button" class="ipw ipw-prev" data-step="-1" aria-label="previous song"></button>
+    <button type="button" class="ipw ipw-next" data-step="1" aria-label="next song"></button>
+    <button type="button" class="ipw ipw-play" id="np-play" aria-label="play a 30 second preview" aria-pressed="false">▶</button>
+    <button type="button" class="ipw ipw-center" aria-label="play or pause"></button>
+  </div>
+</div>
+<!-- project details pop-up: filled in by project-details.js from each card's <template> -->
+<dialog class="proj-dialog" id="proj-dialog" aria-labelledby="pd-title">
+  <div class="box">
+    <div class="bar"><span class="jp" lang="ja">詳細</span>✧ <span id="pd-title">project</span><button type="button" class="pd-x" aria-label="close project details">✕</button></div>
+    <div class="pd-body"></div>
+  </div>
+</dialog>
+<!-- ========== BELOW THE FRAME: the head rises as you scroll down (same as the home page) ========== -->
+<div class="eva-dim" aria-hidden="true"></div>   <!-- the page darkens as the head rises (see style.css, EVA DIM) -->
+<p class="scroll-hint">↓ keep scrolling ↓</p>
+<section class="eva-reveal" aria-label="end of evangelion tribute">
+  <div class="eva-glow"></div>
+  <img class="eva-head" src="assets/eva/head.png" alt="the giant head from the final scene of The End of Evangelion">
+  <p class="eva-cap">「 i mustn't run away 」<br><span>art: The End of Evangelion (1997) · © khara / GAINAX</span></p>
+</section>
+
+<script src="nowplaying.js"></script>
+<script src="widgets.js?v=1"></script>
+<script src="pet.js"></script>
+<script src="project-details.js"></script>
+<script src="projects-select.js"></script>
+</body>
+</html>

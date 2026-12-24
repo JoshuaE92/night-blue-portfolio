@@ -1,0 +1,163 @@
+/* cover flow with real cases. loaded after projects-machine.css, which has the shared parts (top bar, info, fonts, --u).
+   Every surface is a picture from assets/select/cases.
+   Here they only get folded into a box: front, spine (left side), edge (right side).
+   data-case on .sel-cases = cd | box. --w --h --t = how wide, high and thick the case is. */
+@font-face { font-family: 'Varela Round'; src: url(assets/fonts/varelaround-regular.ttf); }
+@media (min-width: 761px) {
+  /* data-room on .sel-cases = world | blue | white | psp: what is behind the cases and how the text around them looks.
+     --foot = the line the cases stand on, --k = how big they are, --fog = what the ones at the back fade into */
+  .sel-cases { background: #0b0b0d; }
+  .sel-cases .sel-stage { inset: 0; }
+  .sel-cases[data-room="world"] { --k: .9; --fog: #0c1018; } .sel-cases[data-room="world"] .sel-stage { --foot: min(100cqh - 106 * var(--u), 50cqh + 132 * var(--u)); }
+  .sel-cases[data-room="blue"] { --k: .84; --fog: #1f3048; } .sel-cases[data-room="blue"] .sel-stage { --foot: min(100cqh - 84 * var(--u), 50cqh + 144 * var(--u)); }
+  .sel-cases[data-room="white"] { --k: .84; --fog: #8d9aab; } .sel-cases[data-room="white"] .sel-stage { --foot: min(100cqh - 138 * var(--u), 50cqh + 104 * var(--u)); }
+  .sel-cases[data-case="cd"] { --fw: 318; --fh: 280; --ft: 28; --gap: 172; --step: 84; --turn-by: 56deg; --edge: url(assets/select/cases/edge-cd.webp); --open-h: 458; --lid: url(assets/select/cases/open-cd-lid.webp); --tray: url(assets/select/cases/open-cd-tray.webp); }
+  .sel-cases[data-case="box"] { --fw: 218; --fh: 306; --ft: 32; --gap: 128; --step: 98; --turn-by: 50deg; --edge: url(assets/select/cases/edge-box.webp); --open-h: 687; --lid: url(assets/select/cases/open-box-lid.webp); --tray: url(assets/select/cases/open-box-tray.webp); }
+  .sel-cases[data-case="cd"] :is(.sel-item, .c-open) { --front: var(--cd-front); --spine: var(--cd-spine); }
+  .sel-cases[data-case="box"] :is(.sel-item, .c-open) { --front: var(--box-front); --spine: var(--box-spine); }
+
+  /* ---- the row of cases ---- */
+  .sel-cases .sel-ring { position: absolute; z-index: 2; inset: 0; perspective: calc(900 * var(--u)); perspective-origin: 50% 44%; transition: opacity .25s .1s, visibility 0s .35s; }
+  .sel-cases.sel-list.open .sel-ring { transform: none; opacity: 0; visibility: hidden; }
+  .sel-cases.sel-list:not(.open) .sel-ring { transition: opacity .3s .25s; }
+  .sel-cases .sel-item, .sel-cases .sel-item.on {
+    --w: calc(var(--fw) * var(--k) * var(--u)); --h: calc(var(--fh) * var(--k) * var(--u)); --t: calc(var(--ft) * var(--k) * var(--u));
+    left: calc(50% - var(--w) / 2); top: calc(var(--foot) - var(--h)); width: var(--w); height: var(--h); padding: 0; border: 0; background: none; z-index: calc(9 - var(--a)); transform-style: preserve-3d;
+    transform: translateX(calc(var(--s) * var(--gap) * var(--u) + var(--d) * var(--step) * var(--u))) translateZ(calc(min(var(--a), 1) * -110 * var(--u) - var(--a) * 26 * var(--u))) rotateY(calc(var(--s) * -1 * var(--turn-by)));
+    transition: transform .5s cubic-bezier(.2, .75, .25, 1);
+  }
+  .sel-cases .sel-item.on { transform: translateZ(0) rotateY(12deg); }                       /* the picked one is turned a little too, so you see its spine */
+  .sel-cases .sel-item.on:hover { transform: translateZ(calc(22 * var(--u))) rotateY(6deg); }
+  .sel-cases .sel-item.jump { transition: none; }
+  .sel-cases .sel-item:not(.on):hover { --dim: .08; }
+  .sel-item { --dim: calc(min(var(--a), 1) * .2 + var(--a) * .1); }
+  .c-case { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .c-case i { position: absolute; top: 0; height: 100%; background: 0 0 / 100% 100% no-repeat; backface-visibility: hidden; }
+  .c-case i::after { content: ''; position: absolute; inset: 0; background: var(--fog); opacity: var(--dim); transition: opacity .4s; }
+  .c-front { left: 0; width: 100%; background-image: var(--front) !important; transform: translateZ(calc(var(--t) / 2)); }
+  .c-spine { left: calc(var(--t) / -2); width: var(--t); background-image: var(--spine) !important; transform: rotateY(-90deg); }
+  .c-edge { right: calc(var(--t) / -2); width: var(--t); background-image: var(--edge) !important; transform: rotateY(90deg); }
+  .c-floor { transform: translateY(calc(100% + 1px)) scaleY(-1); }                           /* the wet floor: the same box upside down, fading out */
+  .c-floor i { -webkit-mask: linear-gradient(transparent 66%, rgba(0, 0, 0, .4)); mask: linear-gradient(transparent 66%, rgba(0, 0, 0, .4)); }
+
+  /* ---- the rooms ---- */
+  .c-scene, .c-ground, .c-sign, .c-point { position: absolute; display: none; pointer-events: none; }
+  .c-under { position: absolute; z-index: 6; left: 0; right: 0; text-align: center; pointer-events: none; transition: opacity .25s, visibility 0s; }
+  .c-under > * > * { pointer-events: auto; }
+  /* the frame: bars across the whole screen, always there, also while you read. they are what makes it look like its own app */
+  .c-top, .c-low { position: absolute; z-index: 5; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 calc(18 * var(--u)); background: 50% 50% / 100% 100% no-repeat; }
+  .c-top { top: 0; height: calc(42 * var(--u)); background-image: url(assets/select/cases/bar-top.webp); }
+  .c-low { bottom: 0; height: calc(40 * var(--u)); background-image: url(assets/select/cases/bar-low.webp); }
+  .cols > .main :is(.c-top, .c-low) p { margin: 0; padding: 0; border: 0; font: calc(13.5 * var(--u)) / calc(20 * var(--u)) 'Varela Round', sans-serif; color: #c9d0d8; text-shadow: none; }
+  .cols > .main .c-top .t-name { font-size: calc(18 * var(--u)); color: #f2f6fc; }
+  .c-low i { display: inline-block; width: calc(20 * var(--u)); height: calc(20 * var(--u)); margin-right: calc(4 * var(--u)); background: url(assets/select/cases/key.webp) 0 0 / 100% 100%; color: #242933; font: calc(11.5 * var(--u)) / calc(17 * var(--u)) 'Varela Round', sans-serif; text-align: center; vertical-align: top; }
+  .c-low i.wide { width: calc(40 * var(--u)); background-image: url(assets/select/cases/key-wide.webp); }
+  .sel-cases:not(.open) .h-read, .open .h-pick, .sel-cases:not([data-room="psp"]) .h-up, [data-room="psp"] .h-side { display: none; }
+  .open .c-under, .open .c-point { opacity: 0; visibility: hidden; }
+  .cols > .main .c-under p { margin: 0; padding: 0; border: 0; font-family: 'Varela Round', sans-serif; text-shadow: none; }
+  .c-prev, .c-next { position: absolute; padding: 0; border: 0; background: 50% 50% / 100% 100% no-repeat; cursor: pointer; }
+  .c-bar { position: relative; }
+  .c-bar input { display: none; }
+
+  /* 1 world: the scene behind belongs to the picked project (muse dash), a curved floor and the title in the corner (xbox 360) */
+  [data-room="world"] .c-scene { display: block; inset: 0; bottom: 18%; background: var(--world) 50% 0 / cover; opacity: 0; transition: opacity .7s; }
+  [data-room="world"] .c-scene.on { opacity: 1; }
+  [data-room="world"] .c-ground { display: block; left: 0; right: 0; top: calc(var(--foot) - 72 * var(--u)); height: calc(350 * var(--u)); background: url(assets/select/cases/floor.webp) 50% 0 / 100% 100%; }
+  [data-room="world"] .c-under { left: calc(50% - 180 * var(--u)); right: auto; bottom: 0; width: calc(360 * var(--u)); height: calc(66 * var(--u)); background: url(assets/select/cases/tab.webp) 0 0 / 100% 100%; }
+  .cols > .main [data-room="world"] .u-name { padding-top: calc(10 * var(--u)); font-size: calc(21 * var(--u)); line-height: calc(27 * var(--u)); color: #fff; }
+  .cols > .main [data-room="world"] .u-meta { font-size: calc(13 * var(--u)); line-height: calc(18 * var(--u)); color: #c9d0d8; }
+  [data-room="world"] .c-bar { position: static; }
+  [data-room="world"] :is(.c-prev, .c-next) { top: auto; bottom: calc(100cqh - var(--foot) + 112 * var(--u)); left: calc(50% - 50cqw + 10 * var(--u)); width: calc(30 * var(--u)); height: calc(48 * var(--u)); background-image: url(assets/select/cases/tri-left.webp); opacity: .5; }
+  [data-room="world"] .c-next { left: auto; right: calc(50% - 50cqw + 10 * var(--u)); background-image: url(assets/select/cases/tri-right.webp); }
+  [data-room="world"] :is(.c-prev, .c-next):hover { opacity: 1; }
+
+  /* 2 blue: super mario all-stars. a sign, an arrow on the picked one, hard shadows, pixel letters */
+  .sel-cases[data-room="blue"] { background: #3c5a80 url(assets/select/cases/blue.webp) 50% 50% / cover; }
+  [data-room="blue"] .c-top { background-image: url(assets/select/cases/pix-top.webp); image-rendering: pixelated; } [data-room="blue"] .c-low { background-image: url(assets/select/cases/pix-low.webp); image-rendering: pixelated; height: calc(56 * var(--u)); }
+  .cols > .main [data-room="blue"] :is(.c-top, .c-low) p { font: calc(8 * var(--u)) / calc(20 * var(--u)) 'Press Start 2P', monospace; color: #cfe0f6; } .cols > .main [data-room="blue"] .t-name { visibility: hidden; }
+  [data-room="blue"] .c-sign { display: block; z-index: 6; left: calc(50% - 135 * var(--u)); top: calc(10 * var(--u)); width: calc(270 * var(--u)); height: calc(40 * var(--u)); background: url(assets/select/cases/sign.webp) 0 0 / 100% 100%; image-rendering: pixelated; }
+  [data-room="blue"] .c-point { display: block; left: calc(50% - 16 * var(--u)); top: calc(var(--foot) - (var(--fh) * var(--k) + 28) * var(--u)); width: calc(32 * var(--u)); height: calc(17.6 * var(--u)); background: url(assets/select/cases/point.webp) 0 0 / 100% 100%; image-rendering: pixelated; }
+  [data-room="blue"] .c-floor { display: none; }
+  [data-room="blue"] .c-front { box-shadow: calc(9 * var(--u)) calc(9 * var(--u)) 0 rgba(14, 21, 33, .72); }
+  [data-room="blue"] .c-under { bottom: 0; height: calc(56 * var(--u)); padding-top: calc(13 * var(--u)); box-sizing: border-box; }
+  .cols > .main [data-room="blue"] .u-name { font: calc(13 * var(--u)) / calc(20 * var(--u)) 'Press Start 2P', monospace; color: #f2f6fc; text-shadow: calc(1.6 * var(--u)) calc(1.6 * var(--u)) 0 #0e1521; }
+  .cols > .main [data-room="blue"] .u-meta { font: calc(8 * var(--u)) / calc(16 * var(--u)) 'Press Start 2P', monospace; color: #cfe0f6; text-shadow: calc(1 * var(--u)) calc(1 * var(--u)) 0 #0e1521; }
+  [data-room="blue"] .c-bar { display: none; }
+
+  /* 3 white: wii menu and ipod nano. light, a wet floor, one curved strip with the name between two round buttons */
+  .sel-cases[data-room="white"] { background: #d9dee5 url(assets/select/cases/white.webp) 50% 50% / cover; }
+  [data-room="white"] .c-ground { display: block; z-index: 5; left: 0; right: 0; bottom: 0; height: calc(118 * var(--u)); background: url(assets/select/cases/ribbon.webp) 50% 0 / 100% 100%; transition: transform .35s; }
+  .open[data-room="white"] .c-ground { transform: translateY(105%); }
+  [data-room="white"] .c-under { bottom: 0; height: calc(118 * var(--u)); }
+  .cols > .main [data-room="white"] .u-name { padding-top: calc(39 * var(--u)); font-size: calc(23 * var(--u)); line-height: calc(30 * var(--u)); color: #3b4a5e; }
+  .cols > .main [data-room="white"] .u-meta { font-size: calc(13.5 * var(--u)); line-height: calc(19 * var(--u)); color: #52647c; }
+  [data-room="white"] .c-top { background-image: url(assets/select/cases/strip-top.webp); padding-bottom: calc(8 * var(--u)); box-sizing: border-box; }
+  .cols > .main [data-room="white"] .c-top p { color: #52647c; } .cols > .main [data-room="white"] .c-top .t-name { color: #3b4a5e; }
+  .sel-cases:not(.open)[data-room="white"] .c-low { visibility: hidden; }
+  [data-room="white"] .c-low { background-image: url(assets/select/cases/strip-low.webp); padding-top: calc(7 * var(--u)); box-sizing: border-box; } .cols > .main [data-room="white"] .c-low p { color: #3b4a5e; }
+  [data-room="white"] .c-bar { position: static; }
+  [data-room="white"] :is(.c-prev, .c-next) { top: calc(24 * var(--u)); left: calc(48 * var(--u)); width: calc(76 * var(--u)); height: calc(76 * var(--u)); background-image: url(assets/select/cases/round-left.webp); }
+  [data-room="white"] .c-next { left: auto; right: calc(48 * var(--u)); background-image: url(assets/select/cases/round-right.webp); }
+  [data-room="white"] .c-prev:hover { background-image: url(assets/select/cases/round-left-hot.webp); } [data-room="white"] .c-next:hover { background-image: url(assets/select/cases/round-right-hot.webp); }
+
+  /* 4 psp: a column of small covers on the left, the picked project's own art over the whole screen (psp, ps5).
+     the covers are the same boxes as in the other rooms, only small and stacked: --far = middle of the picked one to the next, --next = from there on */
+  .sel-cases[data-room="psp"] { --k: .46; --fog: #080c14; --far: 124; --next: 95; }
+  .sel-cases[data-room="psp"][data-case="cd"] { --far: 116; --next: 88; }
+  [data-room="psp"] .c-scene { display: block; inset: 0; background: var(--full) 32% 50% / cover; opacity: 0; transition: opacity .45s; }
+  [data-room="psp"] .c-scene.on { opacity: 1; }
+  [data-room="psp"] .c-ground { display: block; inset: 0; background: url(assets/select/cases/shade.webp) 0 0 / 100% 100%; }
+  .sel-cases[data-room="psp"] .sel-ring { right: auto; width: calc(200 * var(--u)); perspective-origin: 50% 50%; }
+  .sel-cases[data-room="psp"] .sel-item, .sel-cases[data-room="psp"] .sel-item.on { left: calc(104 * var(--u) - var(--w) / 2); top: calc(50% + 1 * var(--u) - var(--h) / 2);
+    transform: translateY(calc((var(--s) * var(--far) + (var(--d) - var(--s)) * var(--next)) * var(--u))) scale(.64) rotateY(18deg); }
+  .sel-cases[data-room="psp"] .sel-item.on { transform: rotateY(18deg); }
+  .sel-cases[data-room="psp"] .sel-item.on:hover { transform: scale(1.05) rotateY(10deg); }
+  [data-room="psp"] .sel-item { --dim: calc(min(var(--a), 1) * .22 + var(--a) * .06); }
+  [data-room="psp"] .c-floor, [data-room="psp"] .c-bar { display: none; }
+  [data-room="psp"] .c-under { left: calc(206 * var(--u)); right: auto; top: calc(50% - 33 * var(--u)); width: calc(270 * var(--u)); text-align: left; }
+  .cols > .main [data-room="psp"] .u-name { font-size: calc(31 * var(--u)); line-height: calc(40 * var(--u)); color: #fff; text-shadow: 0 calc(1 * var(--u)) calc(6 * var(--u)) rgba(4, 7, 12, .9); }
+  .cols > .main [data-room="psp"] .u-meta { font-size: calc(14.5 * var(--u)); line-height: calc(20 * var(--u)); color: #dbe4ef; text-shadow: 0 calc(1 * var(--u)) calc(4 * var(--u)) rgba(4, 7, 12, .95); }
+  [data-room="psp"]:not(.open) .c-open { transform: translateX(calc(-684 * var(--u))) scale(.24); }
+
+  /* ---- the opened case. it comes towards you closed, then the lid swings open to the left ---- */
+  .c-open { position: absolute; z-index: 3; left: calc(4 * var(--u)); top: calc(50% - var(--open-h) * var(--u) / 2); width: calc(1040 * var(--u)); height: calc(var(--open-h) * var(--u)); perspective: calc(1900 * var(--u)); perspective-origin: 38% 50%; visibility: hidden; opacity: 0;
+    transform: translateX(calc(-392 * var(--u))) scale(.5); transition: transform .4s cubic-bezier(.5, 0, .3, 1), opacity .2s .18s, visibility 0s .4s; }
+  .open .c-open { visibility: visible; opacity: 1; transform: none; transition: transform .6s cubic-bezier(.3, .1, .2, 1), opacity .12s, visibility 0s; }
+  .c-tray, .c-lid { position: absolute; top: 0; width: 50%; height: 100%; }
+  .c-tray { left: 50%; background: var(--tray) 0 0 / 100% 100%; }
+  .c-lid { left: 0; transform-origin: 100% 50%; transform-style: preserve-3d; transform: rotateY(180deg); transition: transform .4s cubic-bezier(.5, 0, .3, 1); }
+  .open .c-lid { transform: none; transition: transform .7s cubic-bezier(.35, .05, .2, 1) .22s; }
+  .c-lid i { position: absolute; inset: 0; background: 0 0 / 100% 100% no-repeat; backface-visibility: hidden; }
+  .c-out { background-image: var(--front) !important; transform: rotateY(180deg); }
+  .c-in { background-image: var(--lid) !important; }
+  .c-disc { position: absolute; background: var(--disc) 0 0 / 100% 100%; border-radius: 50%; }
+  [data-case="cd"] .c-disc { left: calc(262 * var(--u) - 212 * var(--u)); top: calc(50% - 212 * var(--u)); width: calc(424 * var(--u)); height: calc(424 * var(--u)); }
+  [data-case="box"] .c-disc { left: calc(261 * var(--u) - 214 * var(--u)); top: calc(344 * var(--u) - 214 * var(--u)); width: calc(428 * var(--u)); height: calc(428 * var(--u)); }
+  .open .c-disc { animation: disc-in 1.5s cubic-bezier(.15, .6, .2, 1) .2s backwards; }        /* one slow turn, then it rests */
+  @keyframes disc-in { from { transform: rotate(-200deg); } }
+
+  /* ---- reading: dark ink on the booklet's paper ---- */
+  .sel-cases .m-info { left: calc(34 * var(--u)); right: auto; width: calc(428 * var(--u)); height: calc(353 * var(--u)); margin-top: calc(-175 * var(--u)); transform: none; }
+  .sel-cases[data-case="box"] .m-info { left: calc(54 * var(--u)); width: calc(384 * var(--u)); }
+  .sel-cases.open .m-info { transition: opacity .25s .72s, visibility 0s .72s; }
+  .sel-cases .m-info :is(.i-name, .i-meta, .i-back, .i-page, .i-tabs button) { font-family: 'Varela Round', sans-serif; } .sel-cases .i-page .tag { font-family: inherit !important; }
+  .sel-cases .m-info .i-name { color: #101826; font-weight: 400; } .sel-cases .m-info .i-meta { color: #33517a; }
+  .sel-cases .i-page { color: #161e2c; font-size: calc(15 * var(--u)); line-height: 1.45; scrollbar-color: #6e7885 transparent; }
+  .sel-cases .m-info .i-page :is(p, li, b) { color: inherit; }
+  .sel-cases .i-page li { font-size: calc(14.4 * var(--u)); line-height: 1.42; }
+  .sel-cases .i-page .pd-links a { color: #28497a; }
+  .sel-cases .i-go, .sel-cases .i-go:hover, .sel-cases .i-go:active { width: auto; margin-left: 0; padding: 0; background: none; color: #28497a; font: calc(17 * var(--u)) / calc(34 * var(--u)) 'Varela Round', sans-serif; text-decoration: underline; text-underline-offset: calc(4 * var(--u)); }
+  .sel-cases .i-go::after { content: ' →'; } .sel-cases .i-go:hover { color: #101826; }
+  .sel-cases .i-page li { background: url(assets/select/star-dark.webp) 0 calc(5 * var(--u)) / calc(10 * var(--u)) no-repeat; }
+  .sel-cases[data-case="box"] .i-page li { font-size: calc(13.9 * var(--u)); line-height: 1.4; }
+  .sel-cases .m-info .pd-cap { color: #33517a; }
+  /* on paper the buttons are just printed words */
+  .sel-cases .i-tabs { gap: calc(20 * var(--u)); margin: calc(14 * var(--u)) 0 calc(16 * var(--u)); }
+  .sel-cases .i-tabs button, .sel-cases .i-tabs button:hover, .sel-cases .i-tabs button[aria-selected="true"] { width: auto; height: calc(26 * var(--u)); padding: 0; background: none; color: #4d5b70; font-size: calc(14 * var(--u)); border-bottom: calc(2 * var(--u)) solid transparent; }
+  .sel-cases .i-tabs button:hover { color: #101826; }
+  .sel-cases .i-tabs button[aria-selected="true"] { color: #101826; border-color: #3c5a80; }
+  .sel-cases .i-back, .sel-cases .i-back:hover { width: auto; background: none; color: #33517a; font: calc(14 * var(--u)) / calc(34 * var(--u)) 'Varela Round', sans-serif; }
+  .sel-cases .i-back::before { content: '← back'; } .sel-cases .i-back:hover { color: #101826; }
+  .sel-cases :is(.m-info, .i-page) :focus-visible, .sel-cases .i-page:focus-visible { outline-color: #28497a; }
+}
+@media (prefers-reduced-motion: reduce) { .sel-cases, .sel-cases * , .sel-cases *::after { animation: none !important; transition: none !important; } }
