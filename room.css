@@ -48,3 +48,11 @@
 .go { filter: drop-shadow(0 0 2px #05060f) drop-shadow(0 0 3px #05060f); }
 .go:hover::before, .go:focus-visible::before { background: #fff; }
 .go:focus-visible { outline-color: #dfe5f2; }
+
+/* SAMPLE (UCF): worn things, baked as pictures by docs worn.py with wrinkles, ink, light and shadow already in them */
+.wall .spot.old, .wall .spot.old.here { filter: none; }
+.pap.worn, .wall .pap.worn { background: none; filter: none; }
+.wall .pap.worn:hover, .wall .pap.worn:focus-visible { filter: brightness(1.14); }
+.look .pap.worn { filter: brightness(1.18); }
+.old .badge .face { filter: brightness(.68) saturate(.6) contrast(.86) sepia(.14) blur(.35px); }
+.old .lanyard, .old .clip, .wall .old .bslot::before { filter: brightness(.62) saturate(.6); }

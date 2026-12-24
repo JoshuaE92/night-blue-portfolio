@@ -107,6 +107,6 @@
   hang.type = 'button'; hang.className = 'hang';
   const show = bare => { wall.classList.toggle('bare', bare); hang.textContent = bare ? 'try: small board' : 'try: no board'; };
   hang.addEventListener('click', () => show(!wall.classList.contains('bare')));
-  show(new URLSearchParams(location.search).get('hang') === 'wall');
+  show(new URLSearchParams(location.search).get('hang') !== 'board');
   wall.append(hang);
 })();
