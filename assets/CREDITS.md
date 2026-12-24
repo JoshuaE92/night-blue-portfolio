@@ -158,3 +158,7 @@ Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange
 - lined paper with tape: Pexels photo 18851417, Pexels License, handwriting added
 - sticky notes: Pexels photo 6991809, Pexels License, recoloured, handwriting added
 - magnifying glass pointer: Pexels photo 17311366, Pexels License, cut out, recoloured
+
+## Home desktop test (assets/desk)
+- document and film icons: [Oxygen icons](https://github.com/KDE/oxygen-icons) (text-x-generic, video-x-generic) by the KDE Oxygen team, LGPL-3.0-or-later. Recoloured.
+- Go font: Bigelow & Holmes for the Go project, licence in assets/fonts/go-LICENSE.txt
