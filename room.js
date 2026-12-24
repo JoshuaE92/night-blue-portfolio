@@ -13,7 +13,7 @@
      20px at the bottom belong to the text line ---- */
   function aim(glide) {
     const s = spots[at()], num = k => +s.style.getPropertyValue(k);
-    const part = s ? [num('--sx'), num('--sy'), 800, 390] : [-620, -30, 2900, 1630];      // x, y, width, height on the wall
+    const part = s ? [num('--sx') - 8, num('--sy') - 8, num('--sw') * num('--k') + 16, num('--sh') * num('--k') + 16] : [-620, -30, 2900, 1630];      // x, y, width, height on the wall
     const w = wall.clientWidth, h = wall.clientHeight - 20;
     const size = (s ? Math.min : Math.max)(w / part[2], h / part[3]);   // far = the room fills the glass
     const x = w / 2 - (part[0] + part[2] / 2) * size, y = h / 2 - (part[1] + part[3] / 2) * size;
