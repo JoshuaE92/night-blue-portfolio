@@ -116,7 +116,7 @@
     glass.src = 'assets/select/cases/glass-wave.webp'; silk.src = 'assets/select/cases/glass-silk.webp';
     function edge(x, mid, t) {            /* how high the edge is at x */
       var over = Math.exp(-Math.pow(Math.abs(x - mid - 7 * Math.sin(t * .32)) / 235, 3.4));      /* 1 over the name, 0 at the sides */
-      return 27 + rise * over * 70
+      return 22 + rise * over * 59
         + (1 - over * .55) * (5.5 * Math.sin(x / 68 - t * .85) + 3 * Math.sin(x / 37 - t * 1.25 + 1));
     }
     function slices(img, tall, up, drift, mid, wide, u, t) {

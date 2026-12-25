@@ -70,7 +70,7 @@
   [data-room="world"] .c-scene { display: block; inset: 0; bottom: 18%; background: var(--world) 50% 0 / cover; opacity: 0; transition: opacity .7s; }
   [data-room="world"] .c-scene.on { opacity: 1; }
   [data-room="world"] .c-ground { display: block; left: 0; right: 0; top: calc(var(--foot) - 72 * var(--u)); height: calc(350 * var(--u)); background: url(assets/select/cases/floor.webp) 50% 0 / 100% 100%; }
-  [data-room="world"] .c-under { bottom: calc(27 * var(--u)); }
+  [data-room="world"] .c-under { bottom: calc(12 * var(--u)); }
   .cols > .main [data-room="world"] .u-name { font-size: calc(25 * var(--u)); line-height: calc(29 * var(--u)); color: #fff; }
   .cols > .main [data-room="world"] .u-meta { font-size: calc(13 * var(--u)); line-height: calc(18 * var(--u)); color: #c9d0d8; }
 
