@@ -62,15 +62,15 @@
   /* world + psp: soft strips after PSPulse (out-of-focus color with a thin wave of light), pictures from docs/projects-select/bars.py.
      words only, no buttons: click a case or use the arrow keys */
   .sel-cases:is([data-room="world"], [data-room="psp"]) .c-top { height: calc(66 * var(--u)); padding-bottom: calc(26 * var(--u)); box-sizing: border-box; background-image: url(assets/select/cases/glass-top.webp); pointer-events: none; }
-  .sel-cases:is([data-room="world"], [data-room="psp"]) .c-low { height: calc(120 * var(--u)); background-image: url(assets/select/cases/glass-low.webp); pointer-events: none; }
-  .sel-cases.open:is([data-room="world"], [data-room="psp"]) .c-low { height: calc(46 * var(--u)); }   /* reading: lower, so it stays off the booklet */
+  .sel-cases:is([data-room="world"], [data-room="psp"]) .c-low { height: calc(130 * var(--u)); padding: 0; background: none; pointer-events: none; }
+  .c-wave { display: none; } .sel-cases:is([data-room="world"], [data-room="psp"]) .c-wave { display: block; width: 100%; height: 100%; }   /* drawn by wave() in projects-select.js from glass-wave.webp and glass-silk.webp */
   .cols > .main .sel-cases:is([data-room="world"], [data-room="psp"]) .c-low p, [data-room="world"] .c-bar { display: none; }
 
   /* 1 world: the scene behind belongs to the picked project (muse dash), a curved floor and the title in the corner (xbox 360) */
   [data-room="world"] .c-scene { display: block; inset: 0; bottom: 18%; background: var(--world) 50% 0 / cover; opacity: 0; transition: opacity .7s; }
   [data-room="world"] .c-scene.on { opacity: 1; }
   [data-room="world"] .c-ground { display: block; left: 0; right: 0; top: calc(var(--foot) - 72 * var(--u)); height: calc(350 * var(--u)); background: url(assets/select/cases/floor.webp) 50% 0 / 100% 100%; }
-  [data-room="world"] .c-under { bottom: calc(32 * var(--u)); }
+  [data-room="world"] .c-under { bottom: calc(27 * var(--u)); }
   .cols > .main [data-room="world"] .u-name { font-size: calc(25 * var(--u)); line-height: calc(29 * var(--u)); color: #fff; }
   .cols > .main [data-room="world"] .u-meta { font-size: calc(13 * var(--u)); line-height: calc(18 * var(--u)); color: #c9d0d8; }
 
