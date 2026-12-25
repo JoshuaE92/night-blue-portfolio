@@ -84,13 +84,13 @@
 @media (prefers-reduced-motion: reduce) { .wall .spot { animation: none !important; } }
 
 /* TALKING: the black bar at the bottom, words in skinny scratchy handwriting (Loved by the King, his pick out of 10).
-   The color is old paper, not white: white on black looked flat and harsh */
+   The color is a light grey: pure white on black looked flat and harsh, old paper was too yellow */
 @font-face { font-family: "Loved by the King"; src: url(assets/fonts/lovedbytheking.woff2) format("woff2"); font-display: swap; }
-.talk.say, .look .talk { box-sizing: border-box; display: grid; place-items: center; height: 40px; margin: 0; padding: 0 14px; background: #000; border-top: 1px solid #39415c; color: #d6cfbd; font: 400 28px/20px "Loved by the King", cursive; letter-spacing: .02em; text-align: center; text-wrap: balance; }
+.talk.say, .look .talk { box-sizing: border-box; display: grid; place-items: center; height: 40px; margin: 0; padding: 0 14px; background: #000; border-top: 1px solid #39415c; color: #d4d5d8; font: 400 28px/20px "Loved by the King", cursive; letter-spacing: .02em; text-align: center; text-wrap: balance; }
 .talk .later { opacity: 0; }
 .talk .all { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .look .talk { position: absolute; left: 50%; bottom: 18px; width: min(760px, 92vw); translate: -50% 0; border: 1px solid #39415c; }
-.what { position: absolute; z-index: 25; left: 0; bottom: 40px; margin: 0; padding: 1px 10px; background: #000c; color: #d6cfbd; font: 21px/22px "Loved by the King", cursive; pointer-events: none; }
+.what { position: absolute; z-index: 25; left: 0; bottom: 40px; margin: 0; padding: 1px 10px; background: #000c; color: #d4d5d8; font: 21px/22px "Loved by the King", cursive; pointer-events: none; }
 .what:empty { display: none; }
 .wall .go.back { bottom: 44px; }
 
