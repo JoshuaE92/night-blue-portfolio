@@ -83,8 +83,8 @@
     what.textContent =
       arrow ? arrow.getAttribute('aria-label') :
       spot && spot !== here ? spot.dataset.name :
-      paper ? paper.dataset.cap || 'a note' :
-      badge ? 'turn over the badge' : '';
+      paper ? paper.dataset.cap || 'A note' :
+      badge ? 'Turn over the badge' : '';
   }
   wall.addEventListener('pointerover', e => tell(e.target));
   wall.addEventListener('focusin', e => tell(e.target));

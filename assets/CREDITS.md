@@ -161,5 +161,5 @@ Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange
 
 ## Home desktop test (assets/desk)
 - document and film icons: [Oxygen icons](https://github.com/KDE/oxygen-icons) (text-x-generic, video-x-generic) by the KDE Oxygen team, LGPL-3.0-or-later. Recoloured.
-- Shippori Mincho font (the words in the room): The Shippori Mincho Project Authors, SIL Open Font License, licence in `assets/fonts/shipporimincho-OFL.txt`. Edited: only the letters the site uses
+- Loved by the King font (the words in the room): Kimberly Geswein, SIL Open Font License, licence in `assets/fonts/lovedbytheking-OFL.txt`. Edited: only the letters the site uses
 - Go font: Bigelow & Holmes for the Go project, licence in assets/fonts/go-LICENSE.txt

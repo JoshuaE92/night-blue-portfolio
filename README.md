@@ -99,7 +99,7 @@ This took the most tries of anything, 17 versions.
 
 **My favorite part:** my shirt changes color on every badge. It's the same photo.
 
-**Making it a game:** I remembered old point-and-click games from when I was a kid. The magnifying glass that lights up is from the Nancy Drew PC games. Dora's PC games did the same thing with an arrow. The black bar where I talk is from Crimson Room, with my face next to the words like in Ace Attorney. I ended up taking the face off. I also tried it with no bar, but the bar was better, so it stayed, with white words like a boss fight in Dark Souls.
+**Making it a game:** I remembered old point-and-click games from when I was a kid. The magnifying glass that lights up is from the Nancy Drew PC games. Dora's PC games did the same thing with an arrow. The black bar where I talk is from Crimson Room, with my face next to the words like in Ace Attorney. I ended up taking the face off. I also tried it with no bar, but the bar was better, so it stayed. The words were white like a boss fight in Dark Souls for a bit, but that looked too flat, so now they're skinny scratchy handwriting in an old paper color.
 
 **Changed my mind on:** making everything pulse so people know what to click. Too much. Now one thing glows, slowly, until your first click.
 

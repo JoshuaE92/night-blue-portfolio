@@ -3,54 +3,54 @@
    the rest = the thing you clicked (the name of its picture in assets/room/worn). */
 window.ROOM_LINES = {
   room: {
-    start: "okay, this is my room. i wonder what i should look at first...",
-    nudge: "that wall is all the places i've worked. let's take a look.",
-    back: "what else is up there?",
-    done: "that's everything... for now."
+    start: "Okay, this is my room. I wonder what I should look at first...",
+    nudge: "That wall is all the places I've worked. Let's take a look.",
+    back: "What else is up there?",
+    done: "That's everything... for now."
   },
   metil: {
-    go: "METIL. wait... the Department of Energy?",
-    again: "METIL again. the radiation is still fake.",
-    badge: "face first. it's the yellow shirt one.",
-    back: "swift, mostly. it all runs on an iphone.",
-    paper: "scan a room, plan a route, then walk through it. that's pretty cool.",
-    route: "red means radiation. i would not stand there.",
-    print: "that squiggly line is the walk through the room.",
-    note: "simulated! nobody got hurt."
+    go: "METIL. Wait... the Department of Energy?",
+    again: "METIL again. The radiation is still fake.",
+    badge: "Face first. It's the yellow shirt one.",
+    back: "Swift, mostly. It all runs on an iPhone.",
+    paper: "Scan a room, plan a route, then walk through it. That's pretty cool.",
+    route: "Red means radiation. I would not stand there.",
+    print: "That squiggly line is the walk through the room.",
+    note: "Simulated! Nobody got hurt."
   },
   bny: {
-    go: "BNY. a really old bank with a lot of servers.",
-    again: "back to the bank.",
-    badge: "teal shirt. very corporate of me.",
-    back: "gemini and python. the agents live here.",
-    paper: "first the AI agents, then the cloud. busy year.",
-    sign: "that's them. you can't miss the arrow.",
-    note: "nothing gets in without going past the firewall."
+    go: "BNY. A really old bank with a lot of servers.",
+    again: "Back to the bank.",
+    badge: "Teal shirt. Very corporate of me.",
+    back: "Gemini and Python. The agents live here.",
+    paper: "First the AI agents, then the cloud. Busy year.",
+    sign: "That's them. You can't miss the arrow.",
+    note: "Nothing gets in without going past the firewall."
   },
   ucf: {
-    go: "UCF, Institute of Artificial Intelligence. this is the research one.",
-    again: "more research? more research.",
-    badge: "black shirt. this is serious science.",
-    back: "topology. yes, the donut and coffee mug one.",
-    paper: "how little data can you get away with? that's the whole question.",
-    print: "campus at night. kind of looks like a horror game.",
-    pond: "the reflecting pond. you only get to jump in once a year.",
-    note: "one percent. is that enough?"
+    go: "UCF, Institute of Artificial Intelligence. This is the research one.",
+    again: "More research? More research.",
+    badge: "Black shirt. This is serious science.",
+    back: "Topology. Yes, the donut and coffee mug one.",
+    paper: "How little data can you get away with? That's the whole question.",
+    print: "Campus at night. Kind of looks like a horror game.",
+    pond: "The reflecting pond. You only get to jump in once a year.",
+    note: "One percent. Is that enough?"
   },
   asa: {
-    go: "AmStat. so i'm running a whole datathon?",
-    again: "datathon headquarters.",
-    badge: "blue shirt. director shirt.",
-    back: "next.js, react, and a lot of planning.",
-    paper: "100+ people. no pressure.",
-    print: "Knightlytics. UCF's first datathon, and i'm building the site.",
-    note: "next.js, react, typescript. good to know."
+    go: "AmStat. So I'm running a whole datathon?",
+    again: "Datathon headquarters.",
+    badge: "Blue shirt. Director shirt.",
+    back: "Next.js, React, and a lot of planning.",
+    paper: "100+ people. No pressure.",
+    print: "Knightlytics. UCF's first datathon, and I'm building the site.",
+    note: "Next.js, React, TypeScript. Good to know."
   },
   blackrock: {
-    go: "BlackRock. it's locked.",
-    again: "still locked.",
-    badge: "who is that? ...oh. it's me.",
-    back: "nothing here yet either.",
-    paper: "summer 2027. guess i'll come back for this one."
+    go: "BlackRock. It's locked.",
+    again: "Still locked.",
+    badge: "Who is that? ...Oh. It's me.",
+    back: "Nothing here yet either.",
+    paper: "Summer 2027. Guess I'll come back for this one."
   }
 };
