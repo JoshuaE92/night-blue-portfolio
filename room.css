@@ -86,13 +86,13 @@
 /* TALKING: the black bar at the bottom, white words like a boss fight in Dark Souls (EB Garamond = the free version of the
    Garamond people match to those games) */
 @font-face { font-family: "EB Garamond"; src: url(assets/fonts/ebgaramond-variable.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
-.talk.say, .look .talk { box-sizing: border-box; display: grid; place-items: center; height: 52px; margin: 0; padding: 0 14px; background: #000; border-top: 1px solid #39415c; color: #fff; font: 500 25px/24px "EB Garamond", Garamond, serif; letter-spacing: .02em; text-align: center; text-wrap: balance; }
+.talk.say, .look .talk { box-sizing: border-box; display: grid; place-items: center; height: 40px; margin: 0; padding: 0 14px; background: #000; border-top: 1px solid #39415c; color: #fff; font: 400 23px/20px "EB Garamond", Garamond, serif; letter-spacing: .02em; text-align: center; text-wrap: balance; }
 .talk .later { opacity: 0; }
 .talk .all { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .look .talk { position: absolute; left: 50%; bottom: 18px; width: min(760px, 92vw); translate: -50% 0; border: 1px solid #39415c; }
-.what { position: absolute; z-index: 25; left: 0; bottom: 52px; margin: 0; padding: 1px 10px; background: #000c; color: #fff; font: 18px/20px "EB Garamond", Garamond, serif; pointer-events: none; }
+.what { position: absolute; z-index: 25; left: 0; bottom: 40px; margin: 0; padding: 1px 10px; background: #000c; color: #fff; font: 18px/20px "EB Garamond", Garamond, serif; pointer-events: none; }
 .what:empty { display: none; }
-.wall .go.back { bottom: 56px; }
+.wall .go.back { bottom: 44px; }
 
 /* no footer bar under the screen on this page: the room gets its 18px */
 @media (min-width: 761px) { body.exp-page:not([data-casing]) .cols { height: max(373px, calc(100vh - 397px)); } }

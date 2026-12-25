@@ -11,7 +11,7 @@
 
   /* ---- the camera: pick the part of the wall to show, scale it to fit the glass, slide its middle to the middle.
      the bottom belongs to the talking bar ---- */
-  const BAR = 52;
+  const BAR = 40;
   function aim(glide) {
     const s = spots[at()], num = k => +s.style.getPropertyValue(k);
     const part = s ? [num('--sx') - 8, num('--sy') - 8, num('--sw') * num('--k') + 16, num('--sh') * num('--k') + 16] : [-620, -30, 2900, 1630];      // x, y, width, height on the wall
