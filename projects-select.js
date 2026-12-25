@@ -75,6 +75,7 @@
   if (flow) {
     box.dataset.case = grid.dataset.case || 'cd';
     box.dataset.room = grid.dataset.room || 'world';
+    box.dataset.floor = grid.dataset.floor || 'none';
     /* under the cases: two lines of text and a thin scroll bar, nothing else. then the opened case: lid (its inside is the booklet you read) + tray with the disc */
     plate = make('div', 'c-under', '<p class="u-name" aria-live="polite"></p><p class="u-meta"></p><div class="c-bar"><input type="range" min="0" step="1" aria-label="project"></div>');
     var bar = plate.lastChild, scrub = bar.firstChild;
