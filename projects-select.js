@@ -114,7 +114,7 @@
     var can = make('canvas', 'c-wave'), pen = can.getContext('2d'), glass = new Image(), silk = new Image();
     var still = window.matchMedia('(prefers-reduced-motion: reduce)'), rise = 1, last = 0, clock = 0;
     bar.prepend(can);
-    glass.src = 'assets/select/cases/glass-wave.webp'; silk.src = 'assets/select/cases/glass-silk.webp';
+    glass.src = 'assets/select/cases/glass-wave.webp'; silk.src = 'assets/select/cases/glass-silk.webp?v=2';
     function edge(x, mid, t) {            /* how high the edge is at x */
       var over = Math.exp(-Math.pow(Math.abs(x - mid - 7 * Math.sin(t * .32)) / 235, 3.4));      /* 1 over the name, 0 at the sides */
       var ripple = 5.5 * Math.sin(x / 68 - t * .85) + 3 * Math.sin(x / 37 - t * 1.25 + 1);
@@ -145,7 +145,7 @@
       if (still.matches && same && can.dataset.done) return;
       if (can.width !== w || can.height !== h) { can.width = w; can.height = h; }
       rise = still.matches ? goal : rise + (goal - rise) * (1 - Math.exp(-dt * 5));
-      if (!still.matches) clock += dt * .4;      /* how fast the waves move. 1 = the first, livelier version */
+      if (!still.matches) clock += dt * .2;      /* how fast the waves move. 1 = the first, livelier version */
       draw(clock); can.dataset.done = 1;
     }
     requestAnimationFrame(tick);
