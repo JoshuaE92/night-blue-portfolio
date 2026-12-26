@@ -65,9 +65,9 @@
   [data-room="world"] .c-scene.on { opacity: 1; }
   [data-room="world"] .c-floor i { -webkit-mask: linear-gradient(transparent 52%, rgba(0, 0, 0, .42)); mask: linear-gradient(transparent 52%, rgba(0, 0, 0, .42)); }
   [data-room="world"] .c-low { transition: opacity .25s; } [data-room="world"]:not(.open) .c-low { opacity: 0; }      /* the bar with the keys only shows while you read */
-  [data-room="world"] .c-under { bottom: calc(20 * var(--u)); }
-  .cols > .main [data-room="world"] :is(.u-name, .u-meta) { font-size: calc(17 * var(--u)); line-height: calc(23 * var(--u)); font-weight: 700; color: #fff; }
-  .cols > .main [data-room="world"] .u-meta { font-size: calc(14 * var(--u)); color: #c9d0d8; }
+  [data-room="world"] .c-under { bottom: calc(30 * var(--u)); }
+  .cols > .main [data-room="world"] :is(.u-name, .u-meta) { font-size: calc(21 * var(--u)); line-height: calc(26 * var(--u)); font-weight: 700; color: #fff; }
+  .cols > .main [data-room="world"] .u-meta { font-size: calc(16 * var(--u)); color: #c9d0d8; }
   [data-room="world"] .c-bar { position: static; }
   [data-room="world"] :is(.c-prev, .c-next) { top: auto; bottom: calc(100cqh - var(--foot) + 112 * var(--u)); left: calc(50% - 50cqw + 10 * var(--u)); width: calc(30 * var(--u)); height: calc(48 * var(--u)); background-image: url(assets/select/cases/tri-left.webp); opacity: .5; }
   [data-room="world"] .c-next { left: auto; right: calc(50% - 50cqw + 10 * var(--u)); background-image: url(assets/select/cases/tri-right.webp); }
