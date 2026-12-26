@@ -5,6 +5,7 @@ My portfolio, live at **[jestime.dev](https://jestime.dev)**. It's a personal si
 Plain HTML, CSS and JavaScript. No framework and no build step. GitHub Actions update the parts that change on their own (recently watched films, the update log and the pet's food).
 
 **Run it:** `python3 tools/serve.py`, then open the address it prints.
+**Test it:** `npm install`, then `npm test`. A real browser clicks through every page, also at random. What it checks: [tests/README.md](tests/README.md).
 **Credits:** photos, icons and fonts are listed in [assets/CREDITS.md](assets/CREDITS.md).
 
 ---

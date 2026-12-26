@@ -1,0 +1,38 @@
+# Opens the site in a real browser and tries to break it, on every push and pull request.
+# Same tests you can run by hand with `npm test`. What they cover: tests/README.md
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:          # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: read              # it only looks, it never commits
+
+concurrency:                  # pushed again? stop testing the old version
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Get the browser
+        run: npx playwright install --with-deps chromium
+      - name: Run the tests
+        run: npm test
+      - name: Keep the report if something failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
