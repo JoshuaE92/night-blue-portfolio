@@ -8,7 +8,7 @@
      --foot = the line the cases stand on, --k = how big they are, --fog = what the ones at the back fade into */
   .sel-cases { background: #0b0b0d; }
   .sel-cases .sel-stage { inset: 0; }
-  .sel-cases[data-room="world"] { --k: .9; --fog: #0c1018; } .sel-cases[data-room="world"] .sel-stage { --foot: min(100cqh - 106 * var(--u), 50cqh + 132 * var(--u)); }
+  .sel-cases[data-room="world"] { --k: .9; --fog: #0c1018; } .sel-cases[data-room="world"] .sel-stage { --foot: min(100cqh - 124 * var(--u), 50cqh + 114 * var(--u)); }
   .sel-cases[data-room="blue"] { --k: .84; --fog: #1f3048; } .sel-cases[data-room="blue"] .sel-stage { --foot: min(100cqh - 84 * var(--u), 50cqh + 144 * var(--u)); }
   .sel-cases[data-room="white"] { --k: .84; --fog: #8d9aab; } .sel-cases[data-room="white"] .sel-stage { --foot: min(100cqh - 138 * var(--u), 50cqh + 104 * var(--u)); }
   .sel-cases[data-case="cd"] { --fw: 318; --fh: 280; --ft: 28; --gap: 172; --step: 84; --turn-by: 56deg; --edge: url(assets/select/cases/edge-cd.webp); --open-h: 458; --lid: url(assets/select/cases/open-cd-lid.webp); --tray: url(assets/select/cases/open-cd-tray.webp); }
@@ -59,13 +59,15 @@
   .c-bar { position: relative; }
   .c-bar input { display: none; }
 
-  /* 1 world: the scene behind belongs to the picked project (muse dash), a curved floor and the title in the corner (xbox 360) */
-  [data-room="world"] .c-scene { display: block; inset: 0; background: var(--world) 50% 0 / cover; opacity: 0; transition: opacity .7s; }
+  /* 1 world: itunes cover flow (number 6 in docs/projects-ui-refs.html). black under the cases with their reflection in it, two plain lines of text on top of that.
+     the scene behind belongs to the picked project (muse dash) and fades to black before the line the cases stand on, so the reflection has something dark to sit in */
+  [data-room="world"] .c-scene { display: block; inset: 0; background: var(--world) 50% 0 / cover; opacity: 0; transition: opacity .7s; -webkit-mask: linear-gradient(#000 35%, transparent var(--foot)); mask: linear-gradient(#000 35%, transparent var(--foot)); }
   [data-room="world"] .c-scene.on { opacity: 1; }
-  [data-room="world"] :is(.c-floor, .c-ground) { display: none; }   /* no floor: only the scene behind the cases (his pick, 2026-12-26) */
-  [data-room="world"] .c-under { left: calc(50% - 180 * var(--u)); right: auto; bottom: 0; width: calc(360 * var(--u)); height: calc(66 * var(--u)); background: url(assets/select/cases/tab.webp) 0 0 / 100% 100%; }
-  .cols > .main [data-room="world"] .u-name { padding-top: calc(10 * var(--u)); font-size: calc(21 * var(--u)); line-height: calc(27 * var(--u)); color: #fff; }
-  .cols > .main [data-room="world"] .u-meta { font-size: calc(13 * var(--u)); line-height: calc(18 * var(--u)); color: #c9d0d8; }
+  [data-room="world"] .c-floor i { -webkit-mask: linear-gradient(transparent 52%, rgba(0, 0, 0, .42)); mask: linear-gradient(transparent 52%, rgba(0, 0, 0, .42)); }
+  [data-room="world"] .c-low { transition: opacity .25s; } [data-room="world"]:not(.open) .c-low { opacity: 0; }      /* the bar with the keys only shows while you read */
+  [data-room="world"] .c-under { bottom: calc(20 * var(--u)); }
+  .cols > .main [data-room="world"] :is(.u-name, .u-meta) { font-size: calc(17 * var(--u)); line-height: calc(23 * var(--u)); font-weight: 700; color: #fff; }
+  .cols > .main [data-room="world"] .u-meta { font-size: calc(14 * var(--u)); color: #c9d0d8; }
   [data-room="world"] .c-bar { position: static; }
   [data-room="world"] :is(.c-prev, .c-next) { top: auto; bottom: calc(100cqh - var(--foot) + 112 * var(--u)); left: calc(50% - 50cqw + 10 * var(--u)); width: calc(30 * var(--u)); height: calc(48 * var(--u)); background-image: url(assets/select/cases/tri-left.webp); opacity: .5; }
   [data-room="world"] .c-next { left: auto; right: calc(50% - 50cqw + 10 * var(--u)); background-image: url(assets/select/cases/tri-right.webp); }
