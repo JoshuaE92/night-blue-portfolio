@@ -55,7 +55,8 @@
   cv.width = W + ROOM * 2; cv.height = H + ROOM * 2; cv.style.width = cv.width / 2 * (loose ? .93 : 1) + 'px';   // the loose letters take more room, so a bit smaller
   cv.setAttribute('aria-hidden', 'true');
   const c = cv.getContext('2d');
-  const load = n => { const i = new Image(); i.src = `assets/name/${n}.webp`; return i.decode().then(() => i); };
+  // onload, not decode(): decode() can wait a long time in a tab the browser has slowed down
+  const load = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `assets/name/${n}.webp`; });
 
   // a buzz is a list of [seconds, brightness] steps, like a tube trying to catch
   const rnd = (a, b) => a + Math.random() * (b - a);
