@@ -8,7 +8,33 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.ceil(w), height: Math.ceil(h) });
 
-  let eager = false; $('play').onclick = () => { eager = true; };   // PLAY clicked before the fish are painted: remember it
+  /* ---------- tilt: on a phone the water stays level when you turn the phone ----------
+     the phone tells us where "up" is. on an iPhone you have to say yes first, and Safari only asks right after a tap (PLAY).
+     we listen on the page around the aquarium: some iPhones never send these events into a frame.
+     slosh.a = how steep the water is now, slosh.v = how fast that changes, slosh.want = where gravity wants it */
+  const slosh = { a: 0, v: 0, want: 0 }, finger = matchMedia('(pointer: coarse)').matches;
+  let outer = window; try { if (top.document) outer = top; } catch { /* someone else's page around us */ }
+  function felt(e) {
+    if (e.beta === null || e.gamma === null) return;
+    const b = e.beta * Math.PI / 180, g = e.gamma * Math.PI / 180;
+    const x = -Math.cos(b) * Math.sin(g), y = Math.sin(b);     // "up", seen on the glass
+    const sure = clamp((Math.hypot(x, y) - .2) / .35, 0, 1);   // phone flat on a table: no up or down on the glass, so the water calms down
+    slosh.want = clamp(Math.tan(clamp(Math.atan2(x, y), -1, 1)) * sure, -.42, .42);
+  }
+  let asked = false;
+  function askTilt() {
+    if (asked || !finger || calm.matches) return; asked = true;
+    const on = () => { outer.addEventListener('deviceorientation', felt); addEventListener('pagehide', () => outer.removeEventListener('deviceorientation', felt)); };
+    const D = outer.DeviceOrientationEvent;
+    if (D?.requestPermission) D.requestPermission().then(yes => { if (yes === 'granted') on(); }).catch(() => {}); else if (D) on();
+  }
+  function wave(dt) {                                          // a spring: pulls toward level, overshoots, swings back, settles
+    if (calm.matches) return;
+    slosh.v += (30 * (slosh.want - slosh.a) - 2.4 * slosh.v) * dt; slosh.a = clamp(slosh.a + slosh.v * dt, -.6, .6);
+  }
+  const surface = x => TOP + (W < 900 ? slosh.a * (x - W / 2) + Math.min(9, Math.abs(slosh.v) * 7) * Math.sin(x * .024 - now * 7) : 0) + (calm.matches ? 0 : Math.sin(x * .03 + now * 1.6) * 1.3 + Math.sin(x * .011 - now) * 1.2);
+
+  let eager = false; $('play').onclick = () => { eager = true; askTilt(); };   // PLAY clicked before the fish are painted: remember it
 
   // ---------- pictures ----------
   const load = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => { console.error('missing picture', src); res(canvas(1, 1)); }; i.src = src; });
@@ -38,7 +64,7 @@
 
   // ---------- world: 960 wide on a computer, 560 wide on a phone ----------
   let W = 960, H = 430, S = 1, dpr = 1, floor = 340, k = 1, scene = null, glass = null;
-  const TOP = 30, SIDE = 52;                                   // waterline, and how far in the back corners of the tank are
+  let TOP = 30; const SIDE = 52;                                   // waterline, and how far in the back corners of the tank are
   const LEN = { 1: 104, 2: 138, 3: 186, 4: 256 };            // fish length by number of uses (4 or more = the biggest)
   const FAT = { language: 1, framework: 1.06, tool: 1.16 };   // loaches are thin, so give them some length
   const BACK = .3;                                             // depth: 1 = right behind the glass, BACK = far, smaller and bluer
@@ -56,7 +82,7 @@
     const r = cv.getBoundingClientRect(); if (!r.width) return;
     const oldW = W, oldH = H;
     dpr = Math.min(devicePixelRatio || 1, 2);
-    W = matchMedia('(max-width: 620px) and (orientation: portrait)').matches ? 560 : 960; /* same breakpoint as the css */ S = r.width / W; H = r.height / S; k = W < 900 ? .84 : clamp(H / 560, .74, 1.05);   /* a short tank gets smaller fish */ floor = H - 88;
+    W = matchMedia('(max-width: 620px) and (orientation: portrait)').matches ? 560 : 960; /* same breakpoint as the css */ TOP = W < 900 ? 66 : 30; S = r.width / W; H = r.height / S; k = W < 900 ? .84 : clamp(H / 560, .74, 1.05);   /* a short tank gets smaller fish */ floor = H - 88;
     cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
     for (const f of fish) { f.x *= W / oldW; f.y *= H / oldH; aim(f); }
     buildScene(); buildGlass(); tiny.place(); seatCard();
@@ -99,19 +125,29 @@
     g.drawImage(IMG.gravel, 100, IMG.gravel.height * .55, IMG.gravel.width - 200, IMG.gravel.height * .4, 0, H - 21, W, 21);
     g.fillStyle = grad(0, H - 21, 0, H, [0, '#2a1c1a55'], [1, '#120a18d0']); g.fillRect(0, H - 21, W, 21); g.fillStyle = '#fff6dc66'; g.fillRect(0, H - 22, W, 1.5);
     // air above the water, then the water's surface seen from just below: a strip narrowing toward the back
+    if (W > 900) {                                             // on a phone the water moves, so there it is drawn every time: see air()
     g.fillStyle = grad(0, 0, 0, TOP, [0, '#e8f6ff'], [.12, '#8fb4dc'], [.4, '#3a5c98'], [1, '#22417e']); g.fillRect(0, 0, W, TOP);
     g.fillStyle = grad(0, TOP, 0, TOP + 17, [0, '#d9f7ffcc'], [1, '#7fd0f544']); g.beginPath(); g.moveTo(0, TOP); g.lineTo(W, TOP); g.lineTo(W - SIDE, TOP + 17); g.lineTo(SIDE, TOP + 17); g.fill();
     g.fillStyle = '#eafcff99'; g.fillRect(SIDE, TOP + 16, W - SIDE * 2, 1.5);
+    }
     // light sliding across the front pane
     for (const [x, w, a] of [[.07, .10, .13], [.19, .025, .1], [.80, .07, .08]]) { g.fillStyle = grad(0, 0, 0, H, [0, `rgba(255,255,255,${a})`], [.75, `rgba(255,255,255,${a * .25})`], [1, 'rgba(255,255,255,0)']); g.beginPath(); g.moveTo(W * x, 0); g.lineTo(W * (x + w), 0); g.lineTo(W * (x + w) - H * .42, H); g.lineTo(W * x - H * .42, H); g.fill(); }
     // glass edges: dark seam, green-tinted thickness, bright rim
     for (const s of [0, 1]) { g.save(); if (s) { g.translate(W, 0); g.scale(-1, 1); } g.fillStyle = grad(0, 0, 13, 0, [0, '#e6fffb'], [.14, '#5fb8b0'], [.5, '#1d6a78'], [.8, '#0a2f4a'], [.84, '#d8fff8'], [1, '#d8fff800']); g.fillRect(0, 0, 13, H); g.fillStyle = grad(13, 0, 60, 0, [0, '#031a5066'], [1, '#031a5000']); g.fillRect(13, 0, 47, H); g.restore(); }
     g.fillStyle = grad(0, H - 6, 0, H, [0, '#bff5ec'], [.3, '#2f8790'], [1, '#0a2f4a']); g.fillRect(0, H - 6, W, 6);
   }
+  function air() {                                             // the same picture as in buildGlass, but along a line that moves
+    const line = (from, to, down) => { for (let i = 0; i <= 24; i++) { const x = from + (to - from) * i / 24; ctx.lineTo(x, surface(x) + down); } };
+    const low = TOP + Math.abs(slosh.a) * W / 2, sky = ctx.createLinearGradient(0, 0, 0, low);
+    sky.addColorStop(0, '#e8f6ff'); sky.addColorStop(.1, '#8fb4dc'); sky.addColorStop(.4, '#3a5c98'); sky.addColorStop(1, '#22417e');
+    ctx.fillStyle = sky; ctx.beginPath(); ctx.moveTo(W, 0); ctx.lineTo(0, 0); line(0, W, 0); ctx.fill();
+    ctx.fillStyle = '#a9e4fa88'; ctx.beginPath(); line(0, W, 0); line(W - SIDE, SIDE, 18); ctx.fill();
+    ctx.strokeStyle = '#eafcff99'; ctx.lineWidth = 1.5; ctx.beginPath(); line(SIDE, W - SIDE, 18); ctx.stroke();
+  }
   function plant(p, t) {                                       // same trick as the fish, but slices go up the stem
     const n = 22, ih = p.img.height, a = calm.matches ? 0 : p.sway;
     for (let i = 0; i < n; i++) {
-      const up = 1 - (i + .5) / n, dx = Math.sin(t * .8 + p.p + up * 2.2) * a * up * up;
+      const up = 1 - (i + .5) / n, dx = (Math.sin(t * .8 + p.p + up * 2.2) * a - (W < 900 ? slosh.v * 16 + slosh.a * 26 : 0)) * up * up;
       ctx.drawImage(p.img, 0, ih * i / n, p.img.width, ih / n + 1, p.x - p.w / 2 + dx, p.y - p.h + p.h * i / n, p.w, p.h / n + .8);
     }
   }
@@ -212,7 +248,7 @@
 
   const chasing = f => f === watcher && f !== picked && mouse && !calm.matches;
   function step(dt) {
-    now += dt; const slow = calm.matches ? .22 : 1; tiny.step(dt, now, held, calm.matches); takeTurns(dt);
+    wave(dt); now += dt; const slow = calm.matches ? .22 : 1; tiny.step(dt, now, held, calm.matches); takeTurns(dt);
     // food drifts down; each flake is meant for one fish so the big one can't eat everything
     for (const m of food) {
       if (m.y < H - m.rest) { m.y += m.v * dt; m.x += Math.sin(now * 2 + m.p) * 9 * dt; } else m.old += dt;
@@ -255,17 +291,18 @@
       const df = f.dir - f.face, rate = dt * (f.fear > 0 ? 9 : calm.matches ? 1.2 : 3.4);
       f.face = Math.abs(df) < rate ? f.dir : f.face + Math.sign(df) * rate;
       const hold = .25 + .75 * Math.abs(f.face);               // slow down in the middle of a turn
+      if (W < 900 && f.at === 'in' && f !== picked) f.x -= slosh.v * 34 * dt;   // the water takes them along a bit
       f.x += f.vx * hold * dt; f.y += (f.vy + (calm.matches ? 0 : Math.sin(now * 1.3 + f.i * 1.9) * 3.5)) * dt;
       const mx = L / 2 + 14, past = f.x < -L / 2 - 6 || f.x > W + L / 2 + 6;
       if (f.at === 'go' && past) { f.at = 'off'; f.age = 0; f.tag = null; continue; }
       if (f.at === 'in' && f.x >= mx && f.x <= W - mx) f.free = false;
-      f.x = f.free ? clamp(f.x, -L, W + L) : clamp(f.x, mx, W - mx); f.y = clamp(f.y, hh + TOP + 4, H - hh - 22);
+      f.x = f.free ? clamp(f.x, -L, W + L) : clamp(f.x, mx, W - mx); f.y = clamp(f.y, Math.min(hh + surface(f.x) + 4, H - hh - 22), H - hh - 22);
       const lean = clamp(f.vy / (Math.abs(f.vx) + 60), -.32, .32); f.tilt += (lean - f.tilt) * Math.min(1, dt * 4);
       f.phase += dt * (calm.matches ? .8 : 2.4 + Math.hypot(f.vx, f.vy) * .055) * (120 / (70 + L * .5));
     }
 
     if (!calm.matches && Math.random() < dt * 1.6) bubbles.push({ x: W * (W < 900 ? .62 : .585) + rnd(-4, 4), y: floor + 10, r: rnd(1.5, 4), p: rnd(0, 6) });
-    for (const b of bubbles) { b.y -= (34 + b.r * 9) * dt; b.x += Math.sin(now * 4 + b.p) * 10 * dt; } bubbles = bubbles.filter(b => b.y > TOP + 2);
+    for (const b of bubbles) { b.y -= (34 + b.r * 9) * dt; b.x += Math.sin(now * 4 + b.p) * 10 * dt; } bubbles = bubbles.filter(b => b.y > surface(b.x) + 2);
     if (paw) {
       paw.t += dt;
       if (!paw.hit && paw.t > .12) { paw.hit = true; pick(null); if (!calm.matches) tiny.scare(paw.x); for (const f of fish) f.fear = calm.matches ? 0 : rnd(1.5, 2.3); if (!calm.matches) for (let i = 0; i < 34; i++) bubbles.push({ x: paw.x + rnd(-70, 70), y: rnd(20, H * .7), r: rnd(1.5, 6), p: rnd(0, 6) }); }
@@ -329,8 +366,9 @@
     if (picked) { ctx.fillStyle = `rgba(3,8,44,${.42 * picked.pop})`; ctx.fillRect(0, 0, W, H); }   // dim the rest while a card is open
     for (const f of fish) if (f.at !== 'off' && (f === picked || f.pop >= .3)) put(f);
     tiny.paint('near', now, calm.matches);
+    if (W < 900) air();
     ctx.drawImage(glass, 0, 0, W, H);
-    ctx.beginPath(); for (let x = 12; x <= W - 12; x += 12) ctx.lineTo(x, TOP + (calm.matches ? 0 : Math.sin(x * .03 + now * 1.6) * 1.3 + Math.sin(x * .011 - now) * 1.2)); ctx.lineWidth = 2.6; ctx.strokeStyle = '#f4fdff'; ctx.stroke();
+    ctx.beginPath(); for (let x = 12; x <= W - 12; x += 12) ctx.lineTo(x, surface(x)); ctx.lineWidth = 2.6; ctx.strokeStyle = '#f4fdff'; ctx.stroke();
     if (paw) drawPaw();
     if (title.hidden && !picked) tags();
   }
@@ -387,7 +425,9 @@
     if (f && f === watcher) { watcher = null; aim(f); return; } // clicking your follower lets it go
     pick(f || null);
   });
-  addEventListener('pointermove', e => { mouse = spot(e); });
+  let was = null;                                              // a finger across the glass pushes the water too, also without the tilt
+  addEventListener('pointermove', e => { mouse = spot(e); if (e.pointerType === 'touch' && W < 900) { if (was !== null) slosh.v = clamp(slosh.v - (mouse[0] - was) * .006, -2.2, 2.2); was = mouse[0]; } });
+  for (const end of ['pointerup', 'pointercancel']) addEventListener(end, () => { was = null; });
   document.documentElement.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { mouse = null; if (watcher) aim(watcher); } });
   cv.addEventListener('pointermove', e => { const [x, y] = spot(e), f = fishAt(x, y); over = tiny.over = tinyAt(x, y, f) || f || null; cv.style.cursor = over || onShell(x, y) || tiny.onRock(x, y) ? 'pointer' : 'default'; });
   cv.addEventListener('pointerleave', () => { over = tiny.over = null; });
@@ -400,7 +440,7 @@
   };
   $('feed').onclick = feed;
   $('menu').onclick = () => { pick(null); title.hidden = false; $('game').inert = true; $('play').focus(); };
-  $('play').onclick = () => { title.hidden = true; $('game').inert = false; $('feed').focus({ focusVisible: false }); };
+  $('play').onclick = () => { askTilt(); title.hidden = true; $('game').inert = false; $('feed').focus({ focusVisible: false }); };
   if (eager) requestAnimationFrame(() => $('play').click());
   // The exhibit sign: every creature in the tank. Lit = out right now. A click calls it to the front.
   const plate = (o, label, go) => { const b = document.createElement('button'); b.textContent = o.name; b.setAttribute('aria-label', `${o.name}, ${label}`); b.onclick = go; $('sign').append(b); return b; };

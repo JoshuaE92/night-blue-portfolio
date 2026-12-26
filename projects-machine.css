@@ -8,7 +8,7 @@
 @font-face { font-family: 'Chakra Petch'; src: url(assets/fonts/chakrapetch-medium.ttf); font-weight: 500; }
 @font-face { font-family: 'Chakra Petch'; src: url(assets/fonts/chakrapetch-semibold.ttf); font-weight: 600; }
 @font-face { font-family: 'DSEG7'; src: url(assets/fonts/dseg7-bolditalic.ttf); }
-@media (min-width: 761px) {
+@media all {
   .cols > .main:has(.sel-list) { padding: 0; }
   body:has(.sel-list) :is(.main, .pd-body)::-webkit-scrollbar { width: 14px; }
   body:has(.sel-list) :is(.cols > .main, .pd-body)::-webkit-scrollbar-track { border: 0; background: url(assets/select/track.webp) 0 0 / 14px 40px; }

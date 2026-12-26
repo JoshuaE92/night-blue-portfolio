@@ -14,7 +14,7 @@ Plain HTML, CSS and JavaScript. No framework and no build step. GitHub Actions u
 
 How each part ended up the way it is: what I was looking at, what I tried, and what I threw out. Some of this is still being built and isn't on the live site yet.
 
-**Jump to:** [The layout](#the-layout) · [The computer](#the-computer) · [The menu](#the-menu) · [Home](#home) · [The pet](#the-pet) · [The iPod](#the-ipod) · [Skills](#skills) · [Projects](#projects) · [Experience](#experience) · [Page to page](#page-to-page) · [What I learned](#what-i-learned)
+**Jump to:** [The layout](#the-layout) · [The computer](#the-computer) · [The menu](#the-menu) · [Home](#home) · [The pet](#the-pet) · [The iPod](#the-ipod) · [Skills](#skills) · [Projects](#projects) · [Experience](#experience) · [Page to page](#page-to-page) · [Phones](#phones) · [What I learned](#what-i-learned)
 
 ## The layout
 **Looking at:** [papiermachelover](https://papiermachelover.neocities.org/home) for the machine in the middle, [velvetblue](https://velvetblue.neocities.org) for the black, blue and white, [petrapixel](https://petrapixel.neocities.org) for calm columns, and [warak](https://warak.neocities.org) for the spinning CD.
@@ -139,6 +139,24 @@ From there it was mostly me trying to design the UI around it. I tried a moving 
 **Didn't work:** it was still a reload. The name lit up from zero every time, the music stopped, and the address said `.html`.
 
 **Won:** only the screen inside the computer changes now. The name, the pet and the iPod stay on, and every page still has its own address you can share.
+
+## Phones
+
+*First version.*
+
+**Before:** on a phone the site was one long stack. No computer, no sign, plain cards for projects, and the pet, iPod and update log piled up under every page.
+
+**Looked at:** [ryOS](https://os.ryo.lu), which keeps its Mac desktop on a phone but puts the dock at the bottom, and [Poolsuite](https://poolsuite.net), which turns into one small device with icons under it. Also the first iPhone's Cover Flow, and Apple's and Google's sizes for things you tap (44 and 48).
+
+**What I kept from them:** don't shrink the computer, walk up to it. The monitor fills the phone, only its screen scrolls, and the menu is a dock at the bottom where your thumb already is.
+
+**What changed for a finger:**
+- Projects: the CD cases are back, and you swipe through them. An open case is too wide for a phone, so the booklet slides up like a sheet of paper.
+- Skills: tilt the phone and the water stays level, sloshes and settles. Or push it with a finger.
+- Experience: the camera stands closer, so the board fits the screen.
+- The pet, iPod, update log and links moved to their own page, the desk.
+
+**A bug worth remembering:** the desk page sent phones back home when you opened it directly. It asked how wide the screen was before the line that tells a phone its real width, and until then a phone pretends to be 980 wide.
 
 ## What I learned
 - **Real photos beat code.** Nearly everything I drew with code got replaced by a picture of the real thing.

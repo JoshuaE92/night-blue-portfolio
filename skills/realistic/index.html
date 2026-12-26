@@ -78,12 +78,14 @@ button:focus-visible { outline: 3px solid #ffe45c; outline-offset: -2px; }
 .foot { font-size: 10px; color: #6d74a8; text-align: center; line-height: 1.2; }
 .foot a { color: #8f97d8; }
 /* inside skills.html the page around the tank already has the credits link, so the tank gets the whole height */
+.plaque .tilt { display: none; }
 .framed body { padding: 0; }
 .framed #stage { width: min(100%, 250vh); }
 .framed .foot { display: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: reduce) { #card, #sticker.tapped { animation: none; } }
 @media (max-width: 620px) and (orientation: portrait) {
+  #tank { touch-action: pan-y; } .plaque .tilt { display: block; color: #ffd84a; }
   #stage { --bar: 56px; } #sticker { top: 7.5%; }
   #game { padding: 0 6px 8px; } #top { margin: 0 -6px; padding: 0 9px; gap: 8px; }
   #top h1 { font-size: 21px; } #top p { display: none; } .shell { font-size: 16px; }
@@ -115,6 +117,7 @@ button:focus-visible { outline: 3px solid #ffe45c; outline-offset: -2px; }
     <div class="stone plaque">
       <h2 class="lbl">Skill<br>Aquarium</h2>
       <p class="lbl">every fish is a skill.<br>the more I use it, the bigger it grows</p>
+      <p class="lbl tilt">tilt your phone, the water moves</p>
       <button id="play" class="shell"><span class="lbl">PLAY</span></button>
     </div>
   </div>
@@ -125,7 +128,7 @@ button:focus-visible { outline: 3px solid #ffe45c; outline-offset: -2px; }
 <script src="../logos.js"></script>
 <script src="dress.js?v=2"></script>
 <script src="critters.js"></script>
-<script src="tank.js?v=4"></script>
+<script src="tank.js?v=5"></script>
 <script>/* inside skills.html: tell the page "ready" once the start screen is drawn, without waiting for every fish */
 if (self !== top) { const i = new Image(); i.src = 'img/stone.webp'; i.decode().catch(() => {}).then(() => requestAnimationFrame(() => frameElement?.classList.add('ready'))); }</script>
 </body>

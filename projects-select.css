@@ -1,5 +1,5 @@
 /* projects as a select screen: two looks for the same loop (see projects-select.js) */
-@media (min-width: 761px) {
+@media all {
   .cols > .main .sel { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; margin: 0 0 6px; }
   .sel > .bar { flex: none; }
   .sel-count { float: right; }

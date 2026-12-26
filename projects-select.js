@@ -9,7 +9,7 @@
    machine and everything both menus share, projects-cases.css = cover flow with cd cases or game boxes. */
 (function () {
   var grid = document.querySelector('.proj-grid[data-view]');
-  if (!grid || !window.matchMedia('(min-width: 761px)').matches) return;   /* phones keep the plain cards */
+  if (!grid) return;
   var flow = grid.dataset.view === 'flow';
   var cards = Array.from(grid.querySelectorAll('.proj-card'));
   var n = cards.length, now = 0;
@@ -268,6 +268,20 @@
     sum += push;
     if (Math.abs(sum) > 30) { go(now + Math.sign(sum)); sum = 0; rest = e.timeStamp + 220; }
   }, { passive: false });
+
+  /* a finger: swipe sideways to flip. a long swipe goes further than a short one */
+  if (flow) {
+    var from = null, swiped = false;
+    ring.addEventListener('touchstart', function (e) { from = e.touches.length === 1 ? [e.touches[0].clientX, now] : null; swiped = false; }, { passive: true });
+    ring.addEventListener('touchmove', function (e) {
+      if (!from) return;
+      var by = Math.round((from[0] - e.touches[0].clientX) / 75);
+      if (Math.abs(from[0] - e.touches[0].clientX) > 12) swiped = true;
+      by = Math.max(-from[1], Math.min(n - 1 - from[1], by)) || by;          /* only wrap around on a new swipe */
+      if ((from[1] + by + n) % n !== now) go(from[1] + by);
+    }, { passive: true });
+    ring.addEventListener('click', function (e) { if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; } }, true);      /* the end of a swipe is not a tap */
+  }
 
   go(0);
 })();
