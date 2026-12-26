@@ -39,6 +39,9 @@
 .hang:hover, .hang:focus-visible { background: #1b2440; outline: none; }
 .wall[data-at] .hang { display: none; }
 
+/* on the board: room.js slants every job the same way the board is slanted (matrix3d), counted from the corner of the room picture */
+.wall:not(.bare) .spot { left: 0; top: 0; scale: none; }
+
 /* from far away a job is only its badge, one photo and one paper. The small stuff shows up when you walk over */
 .wall :is(.note, .graph, .lined, .sticker, .photo ~ .photo) { transition: opacity .6s .25s, transform .2s, filter .2s; }
 .wall .spot:not(.here) :is(.note, .graph, .lined, .sticker, .photo ~ .photo) { opacity: 0; pointer-events: none; }

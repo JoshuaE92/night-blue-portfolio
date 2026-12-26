@@ -12,9 +12,35 @@
   /* ---- the camera: pick the part of the wall to show, scale it to fit the glass, slide its middle to the middle.
      the bar is see-through: far away the room goes on behind it, up close the papers stay above it ---- */
   const BAR = 40;
+
+  /* ---- the board hangs at an angle: its left side is further away, so it is shorter there (581) than on the right (665).
+     Things pinned to it have to do the same. `onBoard` takes a point on a flat board (990 x 623) and says where it lands in the photo,
+     found from the board's 4 corners in the picture. matrix3d gives the browser the same maths for a whole job at once ---- */
+  const FLAT = [990, 623], CORNERS = [[60, 62.7], [1050, 12], [1046.5, 676.7], [70.5, 643.4]];        // corners: top left, then clockwise
+  const PINNED = { metil: [52, 50, .8], bny: [530, 50, .8], ucf: [52, 334, .8], asa: [530, 334, .8], blackrock: [1110, 70, .86] };   // x, y, size on the flat board
+  const M = (() => {
+    const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = CORNERS, [w, h] = FLAT;
+    const ax = x1 - x2, ay = y1 - y2, bx = x3 - x2, by = y3 - y2, cx = x0 - x1 + x2 - x3, cy = y0 - y1 + y2 - y3, d = ax * by - bx * ay;
+    const g = (cx * by - bx * cy) / d, k = (ax * cy - cx * ay) / d;
+    return [(x1 - x0 + g * x1) / w, (x3 - x0 + k * x3) / h, x0, (y1 - y0 + g * y1) / w, (y3 - y0 + k * y3) / h, y0, g / w, k / h];
+  })();
+  const onBoard = (x, y) => { const far = M[6] * x + M[7] * y + 1; return [(M[0] * x + M[1] * y + M[2]) / far, (M[3] * x + M[4] * y + M[5]) / far]; };
+  const pinned = () => !wall.classList.contains('bare');
+  function pin() {
+    for (const s of spots) {
+      const [x, y, k] = PINNED[s.dataset.org], far = M[6] * x + M[7] * y + 1, [px, py] = onBoard(x, y);
+      s.style.transform = pinned() ? `matrix3d(${[M[0] * k, M[3] * k, 0, M[6] * k, M[1] * k, M[4] * k, 0, M[7] * k, 0, 0, 1, 0, px * far, py * far, 0, far]})` : '';
+    }
+  }
+  function framed(s, w, h) {                                 // the box around a slanted job, for the camera
+    const [x, y, k] = PINNED[s.dataset.org], p = [[0, 0], [w, 0], [w, h], [0, h]].map(([a, b]) => onBoard(x + a * k, y + b * k));
+    const xs = p.map(q => q[0]), ys = p.map(q => q[1]), l = Math.min(...xs), t = Math.min(...ys);
+    return [l - 8, t - 8, Math.max(...xs) - l + 16, Math.max(...ys) - t + 16];
+  }
+
   function aim(glide) {
     const s = spots[at()], num = k => +s.style.getPropertyValue(k);
-    const part = s ? [num('--sx') - 8, num('--sy') - 8, num('--sw') * num('--k') + 16, num('--sh') * num('--k') + 16] : [-620, -30, 2900, 1630];      // x, y, width, height on the wall
+    const part = s && pinned() ? framed(s, num('--sw'), num('--sh')) : s ? [num('--sx') - 8, num('--sy') - 8, num('--sw') * num('--k') + 16, num('--sh') * num('--k') + 16] : [-620, -30, 2900, 1630];      // x, y, width, height on the wall
     const w = wall.clientWidth, h = wall.clientHeight - (s ? BAR : 0);
     const size = (s ? Math.min : Math.max)(w / part[2], h / part[3]);   // far = the room fills the glass
     const x = w / 2 - (part[0] + part[2] / 2) * size, y = h / 2 - (part[1] + part[3] / 2) * size;
@@ -145,7 +171,7 @@
   /* ---- TEST switch: corkboard or straight on the wall ---- */
   const hang = document.createElement('button');
   hang.type = 'button'; hang.className = 'hang';
-  const show = bare => { wall.classList.toggle('bare', bare); hang.textContent = bare ? 'try: small board' : 'try: no board'; };
+  const show = bare => { wall.classList.toggle('bare', bare); hang.textContent = bare ? 'try: small board' : 'try: no board'; pin(); aim(); };
   hang.addEventListener('click', () => show(!wall.classList.contains('bare')));
   show(new URLSearchParams(location.search).get('hang') !== 'board');
   wall.append(hang);
