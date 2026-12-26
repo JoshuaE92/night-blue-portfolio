@@ -12,10 +12,10 @@
   const SLOW = 14;        // seconds for one float up and down (bigger = heavier)
   const BAD_EVERY = 8;    // about how many seconds between the bad letter acting up
   const FIRST_EVERY = 11; // same, for a random letter in JOSHUA
-  const REACH = 60;       // loose letters: how close the cursor has to be to push one (px)
-  const PUSH = 5;         // how far it gets pushed (px)
-  const SPRING = 0.03;    // how hard it pulls back home (bigger = faster)
-  const DRAG = 0.86;      // 1 = never settles, 0.8 = thick
+  const REACH = 90;       // loose letters: how close the cursor has to be to push one (px)
+  const PUSH = 8;         // how far it gets pushed (px)
+  const SPRING = 0.0022;  // how hard it pulls back home (bigger = faster). same as the asteroids
+  const DRAG = 0.91;      // 1 = never settles, 0.8 = thick
   const BAD = 8;          // the letter with the bad wire (0 = J ... 8 = T ... 11 = E)
 
   // letters: x in the strip, then where it goes on the sign: x, y, width, height
@@ -49,8 +49,6 @@
       [1628, 35, 10, 1737, 338]] },
   };
   const kind = new URLSearchParams(location.search).get('sign') === 'board' ? 'board' : 'loose';
-  const gold = new URLSearchParams(location.search).get('lights') === 'gold';
-  if (gold) SIGNS.loose.pics[1] = 'vegas-loose-gold';   // same bulbs, rusty gold color
   const { pics, W, H, drop = 0, letters: LETTERS } = SIGNS[kind];
   const loose = kind === 'loose';
   const ROOM = 50;        // empty edge so a pushed letter is never cut off (picture pixels)
@@ -98,7 +96,7 @@
         const a = turn * own[i].speed + own[i].at;
         const o = own[i];
         c.translate((Math.sin(a * .6) * BOB * .5 + o.x) * 2, (Math.sin(a) * BOB + o.y) * 2);   // 2 picture pixels = 1 screen pixel
-        c.rotate((Math.sin(a * .7 + 1) * LOOSE_SWAY + o.x * .5) * Math.PI / 180);   // a pushed letter leans too
+        c.rotate((Math.sin(a * .7 + 1) * LOOSE_SWAY + o.x * .15) * Math.PI / 180);   // a pushed letter leans too
       }
       paint(sx, w, h);
       c.restore();
