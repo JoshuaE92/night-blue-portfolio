@@ -87,8 +87,11 @@
     stage.append.apply(stage, scenes);
     /* the frame that makes it its own app: a bar on top (what this is, where you are) and one below (what you can press) */
     var top = make('div', 'c-top', '<p class="t-name">Projects</p><p class="u-count"></p>');
-    var low = make('div', 'c-low', '<p class="h-pick h-side"><i>←</i><i>→</i> browse</p><p class="h-pick h-up"><i>↑</i><i>↓</i> browse</p><p class="h-pick"><i class="wide">enter</i> open</p><p class="h-read"><i>←</i><i>→</i> next section</p><p class="h-read"><i class="wide">esc</i> back</p>');
-    low.setAttribute('aria-hidden', 'true');
+    var low = make('div', 'c-low', '<p class="h-pick h-side"><i>←</i><i>→</i> browse</p><p class="h-pick h-up"><i>↑</i><i>↓</i> browse</p><p class="h-pick"><i class="wide">enter</i> open</p><p class="h-read"><button type="button" class="k-prev" aria-label="previous section"></button><button type="button" class="k-next">next section</button></p><p class="h-read"><button type="button" class="k-back">back</button></p>');
+    low.querySelectorAll('.h-pick').forEach(function (p) { p.setAttribute('aria-hidden', 'true'); });      /* only hints. the other three are real buttons */
+    low.querySelector('.k-prev').addEventListener('click', function () { info.step(-1); });
+    low.querySelector('.k-next').addEventListener('click', function () { info.step(1); });
+    low.querySelector('.k-back').addEventListener('click', function () { openInfo(false); });
     stage.append(make('i', 'c-ground'), make('i', 'c-sign'), make('i', 'c-point'), ring, inside, info, low, plate, top);
   } else {
     box.dataset.way = grid.dataset.way || 'record';
