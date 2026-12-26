@@ -1,0 +1,13 @@
+# GitHub Pages: test pages stay in the repo but are not put on the website
+exclude:
+  - wall-test.html
+  - room-test.html
+  - room.css
+  - room.js
+  - room-lines.js
+  - desk-test.html
+  - desk.css
+  - desk.js
+  - name-test.html
+  - name-rocks.js
+  - tools/

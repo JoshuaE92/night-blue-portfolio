@@ -1,0 +1,19 @@
+/* experience: work badges hanging from a rail (badges-hang.js makes them fall and swing). what a badge itself looks like is in style.css */
+.badges-box { background: transparent; border: 0; }
+.badges {
+  position: relative; display: flex; justify-content: center; gap: 22px; flex-wrap: wrap;
+  padding: 0 10px 12px; overflow: hidden;
+  border: 1px solid #fff; background: var(--panel);
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 6px);
+}
+.badges::before {                      /* the rail the lanyards hang from */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; z-index: 3;
+  background: linear-gradient(#9aa7c4, #4a5675 55%, #262d44); border-bottom: 1px solid #000;
+  box-shadow: 0 4px 8px rgba(0,0,0,.6);
+}
+.badges-hint { text-align: center; font: 14px var(--font-term, "VT323"), monospace; color: #8fd0ff; margin: 6px 0 0; }
+@media (max-width: 780px) { .badges { gap: 8px; } }
+
+/* four badges: smaller on wide screens so all four hang in one row; narrower = 2 + 2 */
+@media (min-width: 1500px) { .bslot { zoom: .72; } }
+@media (max-width: 1499px) { .badges { max-width: 520px; margin: 0 auto; } }
