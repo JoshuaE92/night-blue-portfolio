@@ -10,9 +10,10 @@
   const SWAY = 0.1;       // billboard: how far it tilts (degrees)
   const LOOSE_SWAY = 0.35; // loose letters: how far each one tilts (degrees)
   const SLOW = 14;        // seconds for one float up and down (bigger = heavier)
-  const BUZZ_EVERY = 14;  // about how many seconds between a letter acting up
-  const REACH = 75;       // loose letters: how close the cursor has to be to push one (px)
-  const PUSH = 14;        // how far it gets pushed (px)
+  const BAD_EVERY = 8;    // about how many seconds between the bad letter acting up
+  const FIRST_EVERY = 11; // same, for a random letter in JOSHUA
+  const REACH = 60;       // loose letters: how close the cursor has to be to push one (px)
+  const PUSH = 5;         // how far it gets pushed (px)
   const SPRING = 0.03;    // how hard it pulls back home (bigger = faster)
   const DRAG = 0.86;      // 1 = never settles, 0.8 = thick
   const BAD = 8;          // the letter with the bad wire (0 = J ... 8 = T ... 11 = E)
@@ -48,6 +49,8 @@
       [1628, 35, 10, 1737, 338]] },
   };
   const kind = new URLSearchParams(location.search).get('sign') === 'board' ? 'board' : 'loose';
+  const gold = new URLSearchParams(location.search).get('lights') === 'gold';
+  if (gold) SIGNS.loose.pics[1] = 'vegas-loose-gold';   // same bulbs, rusty gold color
   const { pics, W, H, drop = 0, letters: LETTERS } = SIGNS[kind];
   const loose = kind === 'loose';
   const ROOM = 50;        // empty edge so a pushed letter is never cut off (picture pixels)
@@ -140,7 +143,12 @@
     const wake = LETTERS.map((_, i) => stutter(.4 + i * .09 + rnd(0, .35), 1 + Math.floor(rnd(0, 3))));
     wake[BAD] = stutter(1.6, 5);
     for (let i = NAME; i < LETTERS.length; i++) wake[i] = stutter(.2, 2);   // the border bulbs come on first, then stay on
-    let bad = BAD, fault = [], next = 7, t0 = 0, raf = 0, last = 0;
+    // two loose wires, each on its own timer: the bad letter, and one that jumps around JOSHUA (letters 0 to 5)
+    let wires, t0 = 0, raf = 0, last = 0;
+    const newWires = () => [
+      { pick: () => BAD, every: BAD_EVERY, next: 6 },
+      { pick: () => Math.floor(rnd(0, 6)), every: FIRST_EVERY, next: 4 },
+    ].map(w => ({ ...w, letter: -1, fault: [] }));
 
     function frame(now) {
       raf = requestAnimationFrame(frame);
@@ -150,13 +158,13 @@
       if (now - last < 32 && !busy) return;   // 30 pictures a second is plenty, unless a letter is being pushed
       if (loose) push(Math.min(6, Math.max(1, Math.round((now - last) / 16.7))));   // same speed on slow and fast screens
       last = now;
-      if (t > next) {
-        bad = Math.random() < .7 ? BAD : Math.floor(rnd(0, NAME));
-        fault = stutter(t, 1 + Math.floor(rnd(1, 4)));
-        next = t + rnd(.6, 1.4) * BUZZ_EVERY;
+      for (const w of wires) if (t > w.next) {
+        w.letter = w.pick();
+        w.fault = stutter(t, 2 + Math.floor(rnd(0, 3)));
+        w.next = t + rnd(.6, 1.4) * w.every;
       }
       draw(
-        i => level(wake[i], t, 0) * (i === bad && t > 7 ? level(fault, t, 1) : 1) * (.97 + .03 * Math.sin(t * 9 + i)),
+        i => level(wake[i], t, 0) * wires.reduce((v, w) => i === w.letter ? v * level(w.fault, t, 1) : v, 1) * (.97 + .03 * Math.sin(t * 9 + i)),
         turn
       );
     }
@@ -164,7 +172,7 @@
     function start() {
       cancelAnimationFrame(raf);
       if (still.matches) { cv.style.transform = ''; draw(() => 1, null); }
-      else { t0 = 0; next = 7; fault = []; raf = requestAnimationFrame(frame); }
+      else { t0 = 0; wires = newWires(); raf = requestAnimationFrame(frame); }
     }
     still.addEventListener('change', start);
     start();
