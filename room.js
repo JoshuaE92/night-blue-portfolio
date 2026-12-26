@@ -11,7 +11,7 @@
 
   /* ---- the camera: pick the part of the wall to show, scale it to fit the glass, slide its middle to the middle.
      the bar is see-through: far away the room goes on behind it, up close the papers stay above it ---- */
-  const BAR = 40;
+  const BAR = 50;
 
   /* ---- the board hangs at an angle: its left side is further away, so it is shorter there (581) than on the right (665).
      Things pinned to it have to do the same. `onBoard` takes a point on a flat board (990 x 623) and says where it lands in the photo,
