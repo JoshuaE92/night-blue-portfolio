@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vegas sign name test ~ Joshua Estime ~ night blue</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="mac.css?v=1">
+<link rel="stylesheet" href="panels.css?v=1">
+<!-- the big pictures every page needs: ask for them first -->
+<link rel="preload" as="image" href="assets/bg/picture-hubble-starfield.webp">
+<link rel="preload" as="image" href="assets/mac/shell.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="assets/dock/clouds.webp" media="(min-width: 761px)">
+<!-- point at a menu icon and Chrome quietly builds that page, so the click just shows it. other browsers skip this -->
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html*"},{"selector_matches":".tabs a, .main a, .find-me a"},{"not":{"selector_matches":"[target], .on"}}]},"eagerness":"moderate"}]}</script>
+<style>
+/* the name as a floating Vegas sign (name-vegas.js). the h1 text stays for screen readers and search.
+   no box around it, and it takes the same room as the old banner */
+body:not([data-casing]) .logo { background: none; border: 0; box-shadow: none; }
+body:not([data-casing]) .name-screen { position: relative; height: 93px; border: 0; background: none; padding: 0; }
+.name-sign canvas { position: absolute; left: 50%; top: -19px; width: 892px; height: auto; margin-left: -446px; z-index: 3; pointer-events: none; will-change: transform; }
+.name-sign.sign-on h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<div class="cd-wrap"><img class="cd" src="assets/cd/cd-silver-rainbow-01.webp" alt=""></div>
+
+<div class="frame">
+
+<header class="logo">
+  <div class="name-screen name-sign">
+    <h1>Joshua Estime</h1>
+  </div>
+</header>
+
+<!-- ========== THE MACHINE: one casing around nav + screen + footer ========== -->
+<div class="machine">
+<!-- ========== TOP NAV (same on every page; class="on" = the page you're on) ========== -->
+<nav class="topnav">
+  <!-- address bar: home only. the buttons work like the real browser's (widgets.js) -->
+  <div class="webbar">
+    <button type="button" class="w-back" aria-label="back" title="back"></button><button type="button" class="w-fwd" aria-label="forward" title="forward"></button><button type="button" class="w-load" aria-label="reload" title="reload"></button>
+    <span>Address</span>
+    <button type="button" class="addr" title="copy the link to my site">http://jestime.dev/<i aria-live="polite"></i></button>
+  </div>
+  <span class="topnav-deco">— — — — ✧</span>
+  <div class="tabs">
+    <a href="index.html" class="on" aria-current="page"><picture><source media="(min-width: 761px)" srcset="assets/dock/home.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>home</a>
+    <a href="index.html#about"><picture><source media="(min-width: 761px)" srcset="assets/dock/about.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>about</a>
+    <a href="projects.html"><picture><source media="(min-width: 761px)" srcset="assets/dock/projects.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>projects</a>
+    <a href="skills.html"><picture><source media="(min-width: 761px)" srcset="assets/dock/skills.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>skills</a>
+    <a href="experience.html"><picture><source media="(min-width: 761px)" srcset="assets/dock/experience.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>experience</a>
+  </div>
+  <span class="topnav-deco">✧ — — — —</span>
+</nav>
+
+<div class="cols">
+
+<!-- ========== LEFT column (same on every page) ========== -->
+<aside class="left">
+  <div class="box find-me">
+    <div class="bar"><span class="jp" lang="ja">連絡先</span>✧ Find me</div>
+    <div class="inner contact-icons">
+      <a href="resume.html" title="resume"><img src="assets/icons/resume.svg" alt="resume" width="40" height="40"></a>
+      <a href="https://github.com/JoshuaE92" title="github"><img src="assets/icons/github.svg" alt="github" width="40" height="40"></a>
+      <a href="https://linkedin.com/in/joshua-estime" title="linkedin"><img src="assets/icons/linkedin.svg" alt="linkedin" width="40" height="40"></a>
+      <a href="mailto:josh.n.estime@gmail.com" title="email me"><img src="assets/icons/email.svg" alt="email me" width="40" height="40"></a>
+    </div>
+  </div>
+  <!-- commit pet: a keychain v-pet fed by my GitHub contributions (pet.js, data: assets/pet.json) -->
+  <div class="pet-box" id="pet">
+    <div class="pet-body">
+      <!-- keychain: a real ball chain from the egg's ring down to the GitHub module (drawn by pet.js) -->
+      <div class="pet-chain" aria-hidden="true"></div>
+      <div class="pet-egg">
+        <img class="pet-shell" src="assets/pet/shell.png" alt="">
+        <span class="pet-sticker" aria-hidden="true">♡ vivi ♡</span>
+        <div class="pet-face">
+          <div class="pet-icons"><img class="pet-icon" src="assets/pet/icon-status.png" alt="status" title="status"><img class="pet-icon" src="assets/pet/icon-snack.png" alt="snack" title="snack"><img class="pet-icon" src="assets/pet/icon-pet.png" alt="pet" title="pet"><img class="pet-icon" src="assets/pet/icon-light.png" alt="lights" title="lights"></div>
+          <canvas class="pet-lcd" width="96" height="48" role="img" aria-label="Vivi, a pixel cat"></canvas>
+          <div class="pet-icons"><img class="pet-icon" src="assets/pet/icon-call.png" alt="call" title="say hi"></div>
+        </div>
+        <!-- clear buttons over the photo's 3 real buttons -->
+        <button type="button" class="pet-btn pet-a" aria-label="A: next icon / page" title="A: next icon / page"></button><button type="button" class="pet-btn pet-b" aria-label="B: do it" title="B: do it"></button><button type="button" class="pet-btn pet-c" aria-label="C: back" title="C: back"></button>
+        <a class="pet-polaroid" href="index.html#cats" hidden><img src="assets/cat/cat-now.jpg" alt="Vivi, my real cat"><span>vivi ♡</span></a>
+      </div>
+      <!-- the GitHub module: casing cut from the egg photo (tools/pet_case.py), black screen inside -->
+      <div class="pet-module">
+        <div class="pet-screen">
+          <div class="pet-heat" role="img" aria-label="contributions, last 8 weeks"></div>
+          <div class="pet-side">
+            <div class="pet-status">fed by commits</div>
+            <div class="pet-legend" aria-hidden="true">less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> more</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ========== MIDDLE: the only part that changes per page ========== -->
+<main class="main">
+<!-- two staggered columns: left = who i am + my work, right = the fun stuff.
+     "tab" = label sits on the box edge · "skin-*" = the box's texture · "sticker" = image poking over an edge -->
+<div class="mcols">
+
+  <!-- ===== LEFT column ===== -->
+  <div class="mcol mcol-l">
+    <!-- 1. INTRO: the one white box, so it's the first thing you see -->
+    <div class="box skin-invert has-sticker">
+      <img class="sticker tr" src="assets/stickers/sparkle.gif" alt="" width="34">
+      <div class="inner">
+        <!-- EVA-style title card: only shows in "nerv" screen mode (the plain h2 shows otherwise) -->
+        <div class="titlecard" aria-hidden="true">
+          <span class="tc-ep">EPISODE:01</span>
+          <span class="tc-big">JOSHUA</span>
+          <span class="tc-big">ESTIME</span>
+          <span class="tc-sub">CS + MATH @ UCF</span>
+        </div>
+        <h2>「 Welcome to my site! 」</h2>
+        <p class="lede">hi, i'm Joshua ~ CS + math @ UCF. i build AI agents and full-stack apps, and right now i'm an applied technology intern at BNY.</p>
+      </div>
+    </div>
+
+    <!-- 2. ABOUT ME (the "about" tab scrolls here) -->
+    <div class="box tab skin-scan" id="about">
+      <div class="bar"><span class="jp" lang="ja">自己紹介</span>✧ About me</div>
+      <div class="inner">
+        <div class="feat">
+          <img class="photo-slot me-photo" src="assets/me/headshot.jpg" alt="Joshua Estime">
+          <div>
+            <p>i'm a computer science student at the University of Central Florida with a minor in math, graduating May 2028.</p>
+            <p>i like building things that use AI in a real way: agents that dig through telemetry, games where the NPCs remember you, research on what happens inside transformers when they keep learning.</p>
+            <p class="ph">placeholder bio · rewrite in your own words</p>
+          </div>
+        </div>
+        <!-- photo album: one big screen, click ◀ ▶ to go through it (widgets.js).
+             slides can be <img> or a muted looping <video>. data-cap is the caption -->
+        <div class="viewer" aria-label="photo album">
+          <div class="v-screen">
+            <figure class="v-slide is-on" data-cap="the crew @ shellhacks (FIU). all four of us fit in the tv, barely.">
+              <img src="assets/album/shellhacks-crew.jpg" alt="the crew in the ShellHacks TV photo frame"></figure>
+            <figure class="v-slide" data-cap="3am at shellhacks. laptops out, snacks gone, still building.">
+              <img src="assets/album/shellhacks-3am.jpg" alt="hacking with friends at ShellHacks"></figure>
+            <figure class="v-slide" data-cap="game night: ucf basketball @ addition financial arena. it got loud.">
+              <video src="assets/album/clips/game-night-1.mp4" muted loop playsinline preload="metadata" aria-label="video clip of the crowd at a UCF basketball game"></video></figure>
+            <figure class="v-slide" data-cap="still game night. the crowd did not calm down.">
+              <video src="assets/album/clips/game-night-2.mp4" muted loop playsinline preload="metadata" aria-label="video clip of the crowd cheering at the game"></video></figure>
+            <figure class="v-slide" data-cap="walking the hall. caption coming soon.">
+              <video src="assets/album/clips/the-hall.mp4" muted loop playsinline preload="metadata" aria-label="video clip walking through a crowded event hall"></video></figure>
+          </div>
+          <div class="v-bar">
+            <button class="v-prev" type="button" aria-label="previous">◀</button>
+            <p class="v-cap"></p>
+            <span class="v-count"></span>
+            <button class="v-next" type="button" aria-label="next">▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. FEATURED PROJECTS -->
+    <div class="box tab skin-double has-sticker" id="work">
+      <div class="bar"><span class="jp" lang="ja">制作物</span>✧ Featured projects</div>
+      <img class="sticker br" src="assets/stickers/cd.gif" alt="" width="40">
+      <div class="inner">
+        <div class="feat">
+          <img src="assets/projects/paypals/paypals-01.jpg" alt="Pay Pals title screen">
+          <div>
+            <b>Pay Pals</b> <span class="small">~ won Capital One Best Financial Hack, SwampHacks 2026</span>
+            <p class="small">a social prediction game where friends bet on each other's AI-generated financial goals.</p>
+            <span class="tag">typescript</span><span class="tag">react</span><span class="tag">three.js</span><span class="tag">fastapi</span><span class="tag">mongodb</span>
+            <p class="small links"><a href="https://devpost.com/software/project-c1nomzfei7a0">» devpost</a><a href="https://github.com/GridGxly/PayPals">» github</a><a href="https://pay-pals.up.railway.app/">» live</a></p>
+          </div>
+        </div>
+        <hr class="dots">
+        <div class="feat">
+          <img src="assets/projects/slaythechoir/key-art.jpg" alt="Slay the Choir: Riff blasting the Choir with notes, cards in hand">
+          <div>
+            <b>Slay the Choir</b> <span class="small">~ ShellHacks 2026</span>
+            <p class="small">a slay the spire style roguelike where every card is a sight-reading exercise. play it on your real instrument into the mic: hit the notes and the card lands, miss and the choir sings back.</p>
+            <span class="tag">typescript</span><span class="tag">next.js</span><span class="tag">react</span><span class="tag">web audio</span><span class="tag">mongodb</span>
+            <p class="small links"><a href="https://slaythechoir.club/">» play it live</a><a href="https://devpost.com/software/slaythechoir">» devpost</a><a href="https://github.com/GridGxly/SlayTheChoir">» github</a><a href="https://www.youtube.com/watch?v=rBND0AHqjGE&amp;t=385s">» demo video</a></p>
+          </div>
+        </div>
+        <p class="small"><a href="projects.html">» all projects + details</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RIGHT column (starts lower = the stagger) ===== -->
+  <div class="mcol mcol-r">
+    <!-- cats: TV static skin + moon-cat sticker on the corner -->
+    <div class="box tab skin-static cat-box has-sticker" id="cats">
+      <div class="bar"><span class="jp" lang="ja">猫</span>✧ My cats</div>
+      <img class="sticker tr" src="assets/stickers/moon-cat.gif" alt="" width="52">
+      <div class="inner">
+        <!-- cat carousel: the set is listed twice so the slide can loop without a jump
+             (the track moves left by exactly half its width, then starts over) -->
+        <div class="cat-pics cat-reel">
+          <div class="reel-track">
+            <figure><img src="assets/cat/cat-kitten.jpg" alt="my cat as a kitten, walking across my desk"></figure>
+            <figure><img src="assets/cat/cat-now.jpg" alt="close-up of my cat's face"></figure>
+            <figure><img src="assets/cat/cat2-closeup.jpg" alt="close-up of my other cat's nose and whiskers"></figure>
+            <figure><img src="assets/cat/cat-sombrero.jpg" alt="cat wearing a small sombrero"></figure>
+            <figure><img src="assets/cat/cat-blep.jpg" alt="cat sticking its tongue out"></figure>
+            <figure><img src="assets/cat/cat-drip.jpg" alt="cat wearing a silver chain"></figure>
+            <figure><img src="assets/cat/cat-sitting.jpg" alt="grey and white cat sitting and looking up"></figure>
+            <figure><img src="assets/cat/cat-orange.jpg" alt="orange kitten looking into the camera"></figure>
+            <figure aria-hidden="true"><img src="assets/cat/cat-kitten.jpg" alt=""></figure>
+            <figure aria-hidden="true"><img src="assets/cat/cat-now.jpg" alt=""></figure>
+            <figure aria-hidden="true"><img src="assets/cat/cat2-closeup.jpg" alt=""></figure>
+            <figure aria-hidden="true"><img src="assets/cat/cat-sombrero.jpg" alt=""></figure>
+            <figure aria-hidden="true"><img src="assets/cat/cat-blep.jpg" alt=""></figure>
+            <figure aria-hidden="true"><img src="assets/cat/cat-drip.jpg" alt=""></figure>
+            <figure aria-hidden="true"><img src="assets/cat/cat-sitting.jpg" alt=""></figure>
+            <figure aria-hidden="true"><img src="assets/cat/cat-orange.jpg" alt=""></figure>
+          </div>
+        </div>
+        <p class="ph">add your cats' names + a line about each</p>
+      </div>
+    </div>
+
+    <!-- recently watched: last films from Letterboxd. refresh with: python3 tools/letterboxd.py -->
+    <div class="box tab skin-stars">
+      <div class="bar"><span class="jp" lang="ja">最近観た</span>✧ Recently watched</div>
+      <div class="inner">
+        <!-- films:start (generated by tools/letterboxd.py, edit that instead) -->
+        <div class="films">
+          <a class="film" href="https://letterboxd.com/jooooshe/film/holes/" target="_blank" rel="noopener" title="Holes (2003)"><img src="assets/films/film-1.jpg" alt="Holes (2003) poster" loading="lazy"><span class="film-stars">★★★★</span></a>
+          <a class="film" href="https://letterboxd.com/jooooshe/film/august-rush/" target="_blank" rel="noopener" title="August Rush (2007)"><img src="assets/films/film-2.jpg" alt="August Rush (2007) poster" loading="lazy"><span class="film-stars">★★★★</span></a>
+          <a class="film" href="https://letterboxd.com/jooooshe/film/primetime-2026/" target="_blank" rel="noopener" title="Primetime (2026)"><img src="assets/films/film-3.jpg" alt="Primetime (2026) poster" loading="lazy"><span class="film-stars">★★★★</span></a>
+          <a class="film" href="https://letterboxd.com/jooooshe/film/your-name/" target="_blank" rel="noopener" title="Your Name. (2016)"><img src="assets/films/film-4.jpg" alt="Your Name. (2016) poster" loading="lazy"><span class="film-stars">★★★★½</span></a>
+          <a class="film" href="https://letterboxd.com/jooooshe/film/oppenheimer-2023/" target="_blank" rel="noopener" title="Oppenheimer (2023)"><img src="assets/films/film-5.jpg" alt="Oppenheimer (2023) poster" loading="lazy"><span class="film-stars">★★½</span></a>
+          <a class="film" href="https://letterboxd.com/jooooshe/film/you-can-see-everything/" target="_blank" rel="noopener" title="You Can See Everything (2026)"><img src="assets/films/film-6.jpg" alt="You Can See Everything (2026) poster" loading="lazy"><span class="film-stars">★★★★★</span></a>
+        </div>
+        <p class="small films-more"><a href="https://letterboxd.com/jooooshe/" target="_blank" rel="noopener">» more on letterboxd</a></p>
+        <!-- films:end -->
+      </div>
+    </div>
+
+    <!-- stickers: no box, just cut-outs stuck on the screen in a loose cluster -->
+    <div class="shelf">
+      <img class="shelf-sticker st-sun" data-blurb="favorite anime: Soul Eater" src="assets/stickers/soul-sun.gif" alt="the laughing sun from Soul Eater">
+      <img class="shelf-sticker st-squirtle" data-blurb="favorite gen 1 starter: Squirtle" src="assets/stickers/squirtle.webp" alt="Squirtle dancing">
+      <img class="shelf-sticker st-cat" data-blurb="favorite instrument: guitar" src="assets/stickers/guitar-cat.webp" alt="kitten shredding an electric guitar">
+      <img class="shelf-sticker st-link" data-blurb="favorite game: Breath of the Wild" src="assets/stickers/link.webp" alt="Link from Breath of the Wild giving a thumbs up">
+    </div>
+
+    <!-- where i've been: glow skin -->
+    <div class="box tab skin-glow">
+      <div class="bar"><span class="jp" lang="ja">現職</span>✧ Current position</div>
+      <div class="inner">
+        <div class="now-job">
+          <a href="https://www.metil.org/quickstart" target="_blank" rel="noopener"><img class="now-seal" src="assets/logos/metil-seal.png" alt="METIL lab seal"></a>
+          <div>
+            <b>Intern</b> ~ QuickStart @ METIL, UCF <span class="when">now</span>
+            <p class="small">a DOE-funded program at UCF's Mixed Emerging Technology Integration Lab that trains students in quantum computing, AI, cybersecurity and modeling &amp; simulation, with partners like FAMU, Seminole State and the Y-12 National Security Complex.</p>
+          </div>
+        </div>
+        <img class="now-wordmark" src="assets/logos/quickstart.png" alt="QuickStart">
+        <p class="small"><a href="experience.html">» full experience</a></p>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- end of the page: photo credits (their licences ask for them) -->
+<footer class="foot">✧ ---------- joshua estime · night blue · since 2026 ---------- ✧<br><span class="foot-credit">monitor photos: Tekniska museet, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited · ipod photo: Michał Sulik, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a> · pet shell photo: Museum Rotterdam, edited, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a> · pet chain photo: W.carter, edited, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></footer>
+</main>
+
+<!-- ========== RIGHT: widgets (same on every page) ========== -->
+<aside class="side">
+  <div class="box">
+    <div class="bar"><span class="jp" lang="ja">更新履歴</span>✧ Update log</div>
+    <div class="inner log">
+      <div>12.14.26 ~ cleaner sidebars, contact icons</div>
+      <div>12.13.26 ~ eva ending sky + something at the bottom...</div>
+      <div>12.13.26 ~ home split into two columns, box textures + stickers</div>
+      <div>12.13.26 ~ home + about merged, music player added</div>
+      <div>12.12.26 ~ real projects + experience added</div>
+      <div>12.12.26 ~ site preview up</div>
+    </div>
+  </div>
+</aside>
+
+</div>
+
+<div class="buttons">
+  <img src="assets/img/my-button.png" alt="Joshua Estime" width="88" height="31">
+  <img src="assets/buttons/best-viewed-with-eyes-animated.gif" alt="best viewed with eyes" width="88" height="31">
+  <img src="assets/buttons/up-all-night.gif" alt="up all night" width="88" height="31">
+  <img src="assets/buttons/made-with-css.gif" alt="made with css" width="88" height="31">
+  <img src="assets/buttons/viewable-with-any-browser.gif" alt="viewable with any browser" width="88" height="31">
+  <img src="assets/buttons/made-with-neocities.gif" alt="made with neocities" width="88" height="31">
+</div>
+</div><!-- /machine -->
+
+</div>
+
+  <!-- ========== iPOD WIDGET: floats on its own (not in a column), drag it by the grip.
+     a real iPod photo turned sideways, live player over its screen, clear buttons over the wheel.
+     filled in by nowplaying.js, dragging in widgets.js ========== -->
+<div class="ipod-widget" id="ipod-widget">
+  <div class="ipw-top">
+    <div class="ipw-grip" title="drag me around">⠿ now playing ~ drag</div>
+    <label class="ip-vol"><span aria-hidden="true">◂)</span><input type="range" id="np-vol" min="0" max="1" step="0.05" value="0.5" aria-label="volume"></label>
+  </div>
+  <div class="player ipod ipod-side" id="now-playing">
+    <img class="ipod-shell" src="assets/ipod/ipod-classic-silver-side.webp" alt="">
+    <div class="ipod-screen">
+      <div class="ip-head"><span class="ip-state" aria-hidden="true"></span><span>Now Playing</span><i class="ip-batt" aria-hidden="true"></i></div>
+      <div class="ip-body">
+        <div class="cover">
+          <img id="np-cover" alt="album cover" hidden>
+          <img id="np-cd" src="assets/cd/cd-silver-rainbow-01.webp" alt="">
+        </div>
+        <div class="player-info">
+          <a id="np-track" target="_blank" rel="noopener">song title</a>
+          <p id="np-artist">artist</p>
+          <p id="np-label">♫ loading...</p>
+        </div>
+      </div>
+      <input type="range" id="np-seek" min="0" max="30" step="0.1" value="0" aria-label="song position" disabled>
+      <div class="ip-foot"><span id="np-time">-:--</span><span id="np-count">1/1</span></div>
+    </div>
+    <!-- click wheel: invisible buttons over the photo's printed labels -->
+    <p class="np-credit" id="np-credit" hidden>30s preview via <a id="np-apple" target="_blank" rel="noopener">Apple Music</a></p>
+    <button type="button" class="ipw ipw-menu" aria-label="my Spotify profile" title="my spotify"></button>
+    <button type="button" class="ipw ipw-prev" data-step="-1" aria-label="previous song"></button>
+    <button type="button" class="ipw ipw-next" data-step="1" aria-label="next song"></button>
+    <button type="button" class="ipw ipw-play" id="np-play" aria-label="play a 30 second preview" aria-pressed="false">▶</button>
+    <button type="button" class="ipw ipw-center" aria-label="play or pause"></button>
+  </div>
+</div>
+
+<!-- ========== BELOW THE FRAME: the head rises as you scroll down ========== -->
+<div class="eva-dim" aria-hidden="true"></div>   <!-- the page darkens as the head rises (see style.css, EVA DIM) -->
+<p class="scroll-hint">↓ keep scrolling ↓</p>
+<section class="eva-reveal" aria-label="end of evangelion tribute">
+  <div class="eva-glow"></div>
+  <img class="eva-head" src="assets/eva/head.png" alt="the giant head from the final scene of The End of Evangelion">
+  <p class="eva-cap">「 i mustn't run away 」<br><span>art: The End of Evangelion (1997) · © khara / GAINAX</span></p>
+</section>
+
+<script src="nowplaying.js"></script>
+<script src="name-vegas.js"></script>
+<script src="widgets.js?v=1"></script>
+<script src="pet.js"></script>
+<script src="cat-card.js"></script>
+<script src="sticker-tip.js"></script>
+<script src="update-log.js"></script>
+</body>
+</html>

@@ -180,3 +180,6 @@ Real asteroid photos, cut out, outlines eased, evened out and toned dark gray. F
 
 ## Space ad name test (name-sign.html)
 - `assets/name/sign-*.webp`: a painting generated with Z-Image Turbo on Hugging Face, background removed with BiRefNet, then recolored and split into light layers with a Python script. The idea of an ad screen on a flying hulk comes from the blimp in Blade Runner (1982); no film image is used.
+
+## Vegas sign name test (name-vegas.html)
+- `assets/name/vegas-*.webp`: letters cut from "Binion's Horseshoe Casino sign at Neon Boneyard, Las Vegas, Nevada", photo by Carol M. Highsmith, Library of Congress (LCCN 2011630285), public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Binion%27s_Horseshoe_Casino_sign_at_Neon_Boneyard,_Las_Vegas,_Nevada_LCCN2011630285.tif). O, S, H and E are the real letters; J, U, A, T, I and M are spliced from pieces of them. Recolored, and the light added, with a Python script.
