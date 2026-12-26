@@ -17,7 +17,7 @@
      Things pinned to it have to do the same. `onBoard` takes a point on a flat board (990 x 623) and says where it lands in the photo,
      found from the board's 4 corners in the picture. matrix3d gives the browser the same maths for a whole job at once ---- */
   const FLAT = [990, 623], CORNERS = [[60, 62.7], [1050, 12], [1046.5, 676.7], [70.5, 643.4]];        // corners: top left, then clockwise
-  const PINNED = { metil: [52, 50, .8], bny: [530, 50, .8], ucf: [52, 334, .8], asa: [530, 334, .8], blackrock: [945, 640, .8] };   // x, y, size on the flat board
+  const PINNED = { metil: [52, 50, .8], bny: [530, 50, .8], ucf: [52, 334, .8], asa: [530, 334, .8], blackrock: [985, 575, .8] };   // x, y, size on the flat board
   const M = (() => {
     const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = CORNERS, [w, h] = FLAT;
     const ax = x1 - x2, ay = y1 - y2, bx = x3 - x2, by = y3 - y2, cx = x0 - x1 + x2 - x3, cy = y0 - y1 + y2 - y3, d = ax * by - bx * ay;
