@@ -96,10 +96,12 @@
     background: url(assets/dock/glass.webp) 0 0 / 100% 100% no-repeat, url(assets/dock/clouds.webp);
     box-shadow: 0 0 0 1px #1d2858, 0 3px 5px #0a1026aa;
     /* clip-path hides the part that is still above the edge. the .35s wait stops it snapping shut when the mouse slips off */
-    transform: translateY(-47px); clip-path: inset(47px -8px -8px); transition: transform .2s ease-in .35s, clip-path .2s ease-in .35s;
+    /* the last 6px of the glass stay in view, so there is something to notice up there */
+    transform: translateY(-37px); clip-path: inset(37px -8px -8px); transition: transform .2s ease-in .35s, clip-path .2s ease-in .35s;
   }
-  body:not([data-casing]) .topnav:is(:hover, :has(:focus-visible)) .tabs { transform: none; clip-path: inset(0 -8px -8px); transition: transform .22s ease-out, clip-path .22s ease-out; }
+  body:not([data-casing]) .topnav:is(:hover, :has(:focus-visible), .peek) .tabs { transform: none; clip-path: inset(0 -8px -8px); transition: transform .22s ease-out, clip-path .22s ease-out; }
   body:not([data-casing]) .topnav .tabs a { width: 65px; padding-top: 30px; font-size: 12px; }
+  body:not([data-casing]) .topnav:not(:hover, :has(:focus-visible), .peek) .tabs a { opacity: 0; transition: opacity .1s .4s; }   /* no half-cut words on that edge */
   body:not([data-casing]) .topnav .tabs .ico-bullet { top: 6px; width: 25px; margin-left: -12.5px; transition: none; }
   body:not([data-casing]) .topnav a:hover .ico-bullet { transform: none; }
 
@@ -126,7 +128,7 @@
 /* the jump: up fast, down fast, one small second hop. --n makes each icon start a little after the one before it */
 .tabs a:nth-child(1) { --n: 0; } .tabs a:nth-child(2) { --n: 1; } .tabs a:nth-child(3) { --n: 2; } .tabs a:nth-child(4) { --n: 3; } .tabs a:nth-child(5) { --n: 4; }
 @media (min-width: 761px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .topnav:is(:hover, :has(:focus-visible)) .tabs .ico-bullet { animation: hop .62s calc(.16s + var(--n) * .11s) both; }
+  .topnav:is(:hover, :has(:focus-visible), .peek) .tabs .ico-bullet { animation: hop .62s calc(.16s + var(--n) * .11s) both; }
   /* the first hop stays listed, so it doesn't replay when you leave an icon */
   .topnav .tabs a:is(:hover, :focus-visible) .ico-bullet { animation: hop .62s calc(.16s + var(--n) * .11s) both, hop2 .62s; }
 }

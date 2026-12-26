@@ -48,28 +48,45 @@ document.querySelector('.ipw-menu')?.addEventListener('click', () => {
   }
   function restore() {
     if (!wide.matches) { w.style.left = w.style.top = w.style.right = ''; return; }
-    const p = JSON.parse(localStorage.getItem(KEY) || 'null');
+    const p = readSaved(KEY, v => Number.isFinite(v.x) && Number.isFinite(v.y), null);
     if (p) place(p.x, p.y);
   }
-  let dx = 0, dy = 0;
+  let dx = 0, dy = 0, moved = false;
   grip.addEventListener('pointerdown', e => {
-    if (!wide.matches) return;
+    if (!wide.matches || e.button !== 0) return;   // left button only
+    moved = false;
     const r = w.getBoundingClientRect();
     dx = e.clientX - r.left; dy = e.clientY - r.top;
     grip.setPointerCapture(e.pointerId); w.classList.add('dragging');
   });
   grip.addEventListener('pointermove', e => {
     if (!w.classList.contains('dragging')) return;
+    moved = true;
     place(e.clientX - dx + scrollX, e.clientY - dy + scrollY);
   });
-  grip.addEventListener('pointerup', () => {
+  const drop = () => {
     if (!w.classList.contains('dragging')) return;
     w.classList.remove('dragging');
-    localStorage.setItem(KEY, JSON.stringify({ x: parseFloat(w.style.left), y: parseFloat(w.style.top) }));
-  });
-  grip.addEventListener('dblclick', () => { localStorage.removeItem(KEY); w.style.left = w.style.top = w.style.right = ''; });  // double-click = back home
+    if (moved) save(KEY, { x: parseFloat(w.style.left), y: parseFloat(w.style.top) });   // a plain click is not a move
+  };
+  grip.addEventListener('pointerup', drop);
+  grip.addEventListener('pointercancel', drop);
+  grip.addEventListener('dblclick', () => { save(KEY, null); w.style.left = w.style.top = w.style.right = ''; });  // double-click = back home
   wide.addEventListener('change', restore);
+  addEventListener('resize', restore);   // a smaller window: bring it back inside
   restore();
+})();
+
+/* the menu hides behind the top edge of the screen, and new visitors never found it. so it shows itself for a moment
+   when a page opens, until you have used it once (remembered until the tab closes) */
+(() => {
+  const nav = document.querySelector('.topnav');
+  if (!nav) return;
+  const KEY = 'nightblue-menu-used';
+  try { if (sessionStorage.getItem(KEY)) return; } catch { /* blocked: it just shows every time */ }
+  nav.classList.add('peek');
+  setTimeout(() => nav.classList.remove('peek'), 3500);
+  nav.addEventListener('click', e => { if (e.target.closest('.tabs a')) try { sessionStorage.setItem(KEY, 1); } catch { /* fine */ } });
 })();
 
 /* address bar on the home page: back, forward, reload, and click the address to copy it */

@@ -54,7 +54,14 @@ const audio = new Audio();   // one invisible <audio> element plays every previe
 audio.preload = 'none';
 audio.volume = 0.5;
 
-const extras = JSON.parse(localStorage.getItem(EXTRA_KEY) || '{}');
+// saved data can be broken, blocked or full (private windows), so reading and saving must never stop the page.
+// `good` checks that what came back has the right shape; if not, you get `other` instead. (widgets.js uses these two as well)
+function readSaved(key, good, other) {
+  try { const v = JSON.parse(localStorage.getItem(key)); return v && good(v) ? v : other; } catch { return other; }
+}
+function save(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* just this visit then */ } }
+
+const extras = readSaved(EXTRA_KEY, v => typeof v === 'object' && !Array.isArray(v), {});
 const lookups = {};          // lookups already in flight, so we never ask twice at once
 const keyOf = s => s.track + '|' + s.artist;
 
@@ -120,7 +127,7 @@ function enrich(s) {
     // only remember it if both lookups actually answered (a network blip shouldn't stick forever)
     if (cov.status === 'fulfilled' && pre.status === 'fulfilled') {
       extras[k] = found;
-      localStorage.setItem(EXTRA_KEY, JSON.stringify(extras));
+      save(EXTRA_KEY, extras);
     }
     delete lookups[k];
     return found;
@@ -213,7 +220,8 @@ function setPlaying(on) {
   $('np-play').setAttribute('aria-pressed', on);
   $('now-playing').classList.toggle('playing', on);
   if (!on) { audio.pause(); clearTimeout(skipTimer); return; }   // pause keeps your spot; ▶ resumes from there
-  enrich(songs[pos]).then(ex => { if (playing) playCurrent(ex); });
+  const s = songs[pos];
+  enrich(s).then(ex => { if (playing && songs[pos] === s) playCurrent(ex); });   // you may have pressed next while this was loading
 }
 
 // keep the position slider + time in step with the audio
@@ -229,7 +237,7 @@ audio.addEventListener('ended', () => render(pos + 1));   // preview over -> nex
 /* ---------- getting the list ---------- */
 
 function showSaved() {
-  songs = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null') || FALLBACK;
+  songs = readSaved(CACHE_KEY, v => Array.isArray(v) && v.length && v.every(s => s && s.track && s.artist), FALLBACK);
   render(0);
 }
 
@@ -241,10 +249,12 @@ async function update() {
       .filter((s, i, all) => i === 0 || s.track !== all[i - 1].track)
       .slice(0, LIST_SIZE);
     if (!list.length) return showSaved();
-    localStorage.setItem(CACHE_KEY, JSON.stringify(list));
+    save(CACHE_KEY, list);
     if (playing) return;                 // don't yank the song away mid-preview; new list loads next time
+    // stay on the song you were looking at, if you had moved off the first one
+    const at = pos ? list.findIndex(s => keyOf(s) === keyOf(songs[pos])) : 0;
     songs = list;
-    render(0);
+    render(Math.max(0, at));
   } catch (err) {
     console.warn('now playing:', err);
     if (!songs.length) showSaved();
