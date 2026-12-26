@@ -63,6 +63,11 @@
      the scene behind belongs to the picked project (muse dash) and fades to black before the line the cases stand on, so the reflection has something dark to sit in */
   [data-room="world"] .c-scene { display: block; inset: 0; background: var(--world) 50% 0 / cover; opacity: 0; transition: opacity .7s; -webkit-mask: linear-gradient(#000 35%, transparent var(--foot)); mask: linear-gradient(#000 35%, transparent var(--foot)); }
   [data-room="world"] .c-scene.on { opacity: 1; }
+  /* the top: itunes too, in dark grey. a brushed metal strip with a display sunk into it (docs/projects-select/metal.py) */
+  [data-room="world"] .c-top { height: calc(50 * var(--u)); justify-content: center; background: url(assets/select/cases/metal-display.webp) 50% 46% / calc(330 * var(--u)) calc(36 * var(--u)) no-repeat, url(assets/select/cases/metal-top.webp) 0 0 / 100% 100%; }
+  .cols > .main [data-room="world"] .c-top p { position: relative; top: calc(-1 * var(--u)); color: #1b2430; }
+  .cols > .main [data-room="world"] .c-top .t-name { font-size: calc(16 * var(--u)); font-weight: 700; }
+  .cols > .main [data-room="world"] .c-top .u-count { position: absolute; top: calc(14 * var(--u)); right: calc(50% - 150 * var(--u)); font-size: calc(12.5 * var(--u)); }
   [data-room="world"] .c-floor i { -webkit-mask: linear-gradient(transparent 52%, rgba(0, 0, 0, .42)); mask: linear-gradient(transparent 52%, rgba(0, 0, 0, .42)); }
   [data-room="world"] .c-low { transition: opacity .25s; } [data-room="world"]:not(.open) .c-low { opacity: 0; }      /* the bar with the keys only shows while you read */
   [data-room="world"] .c-under { bottom: calc(30 * var(--u)); }
