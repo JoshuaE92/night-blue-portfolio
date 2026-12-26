@@ -3,7 +3,7 @@
    Here they only get folded into a box: front, spine (left side), edge (right side).
    data-case on .sel-cases = cd | box. --w --h --t = how wide, high and thick the case is. */
 @font-face { font-family: 'Varela Round'; src: url(assets/fonts/varelaround-regular.ttf); }
-@media (min-width: 761px) {
+@media all {
   /* data-room on .sel-cases = world | blue | white | psp: what is behind the cases and how the text around them looks.
      --foot = the line the cases stand on, --k = how big they are, --fog = what the ones at the back fade into */
   .sel-cases { background: #0b0b0d; }
@@ -172,3 +172,33 @@
   .sel-cases :is(.m-info, .i-page) :focus-visible, .sel-cases .i-page:focus-visible { outline-color: #28497a; }
 }
 @media (prefers-reduced-motion: reduce) { .sel-cases, .sel-cases * , .sel-cases *::after { animation: none !important; transition: none !important; } }
+
+/* ---- phones: one big case, the next ones peek in from the sides, swipe to flip through (that is how the first iPhone did it).
+   a phone is too narrow for an open case, so the booklet comes up from the bottom as a sheet of paper, with the disc behind it ---- */
+@media (max-width: 760px) {
+  .sel-list.sel-cases > * { --u: min(100cqw / 372, 100cqh / 520); }
+  .sel-list.sel-cases { --step: 70; --gap: 178; }
+  .sel-cases .sel-ring { touch-action: pan-y; }
+  [data-room="world"] :is(.c-prev, .c-next) { width: 44px; height: 60px; background-size: 24px 40px; left: 2px; bottom: calc(14 * var(--u)); }
+  [data-room="world"] .c-next { left: auto; right: 2px; }
+  .sel-cases .c-open, .sel-cases.open .c-open { left: 0; top: 0; width: 100%; height: 100%; }
+  .sel-cases:not(.open) .c-open { transform: translateY(calc(40 * var(--u))) scale(.8); }
+  .c-open .c-lid { display: none; }
+  .c-open .c-tray { left: 0; width: 100%; background: none; }
+  .sel-cases[data-case="cd"] .c-disc { left: calc(50% - 125 * var(--u)); top: calc(10 * var(--u)); width: calc(250 * var(--u)); height: calc(250 * var(--u)); }
+  .sel-cases .m-info { left: 0; right: 0; top: calc(150 * var(--u)); bottom: 50px; width: auto; height: auto; margin: 0; box-sizing: border-box; padding: 14px 16px 6px; border-radius: 12px 12px 0 0; background: #ece7d8 url(assets/wall/paper.webp) 50% 0 / cover; transform: translateY(110%); transition: transform .3s ease-in, visibility 0s .3s; opacity: 1; }
+  .sel-cases.open .m-info { transform: none; transition: transform .42s cubic-bezier(.2, .8, .25, 1), visibility 0s; }
+  .sel-cases .m-info .i-back { display: none; }                 /* "back" is in the bar at the bottom */
+  .sel-cases .m-info .i-name { padding: 0; font-size: 25px; line-height: 30px; }
+  .sel-cases .m-info .i-meta { font-size: 13px; line-height: 18px; }
+  .sel-cases .i-tabs { gap: 4px; margin: 6px -16px 8px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .sel-cases .i-tabs button, .sel-cases .i-tabs button:hover, .sel-cases .i-tabs button[aria-selected="true"] { height: 44px; padding: 0 7px; font-size: 14px; border-bottom-width: 2px; }
+  .sel-cases .i-page, .sel-cases .i-page li { font-size: 15px; line-height: 1.45; }
+  .sel-cases .i-page .i-lead { font-size: 19px; }
+  .sel-cases .i-page li { padding-left: 18px; background-size: 11px; background-position: 0 6px; }
+  .sel-cases .i-page li + li { margin-top: 8px; }
+  .sel-cases .i-go, .sel-cases .i-go:hover, .sel-cases .i-go:active { height: 44px; font-size: 17px; line-height: 44px; text-underline-offset: 4px; }
+  .sel-cases .c-low { height: 50px; padding: 0 12px; }
+  .cols > .main .sel-cases .c-low p { font-size: 15px; line-height: 44px; }
+  .c-low .h-read button { height: 44px; padding-left: 40px; background-size: 32px; } .c-low .k-prev { width: 44px; margin-right: 6px; } .c-low .k-back { padding-left: 58px; background-size: 51px 32px; }
+}

@@ -7,7 +7,7 @@
    a page you already opened is kept, so going back to it is instant and it is how you left it.
    no javascript, or something fails = the links are still normal links and the browser loads the page the old way. */
 (() => {
-  const PAGES = ['/', '/projects', '/skills', '/experience', '/resume'];
+  const PAGES = ['/', '/projects', '/skills', '/experience', '/resume', '/desk'];
   const PARTS = '.topnav > .webbar, .cols > .main, .machine > .foot, body > dialog.proj-dialog';   // what belongs to one page and not to all
   const clean = path => path.replace(/index\.html$/, '').replace(/\.html$/, '');
 
@@ -151,12 +151,12 @@
     '/projects': ['paypals', 'slaythechoir', 'troygpt', 'scantoplan', 'portfolio'].flatMap(n => [`${C}cd-${n}.webp`, `${C}cd-${n}-spine.webp`, `${C}world-${n}.webp`, `assets/select/covers/${n}.webp`])
       .concat(['edge-cd', 'open-cd-tray', 'open-cd-lid'].map(n => `${C}${n}.webp`)),
     '/skills': ['stone', 'btn-teal', 'btn-green', 'btn-purple', 'python', 'swift', 'plant-green', 'plant-red', 'gravel', 'wood'].map(n => `${T}${n}.webp`),
-    '/': ['assets/panels/bar.png'], '/resume': [],
+    '/': ['assets/panels/bar.png'], '/resume': [], '/desk': [],
   };
   const saving = navigator.connection?.saveData, big = matchMedia('(min-width: 761px)').matches;   // no pictures on phones, nothing at all when the visitor saves data
   const quiet = () => new Promise(ok => (window.requestIdleCallback || (f => setTimeout(f, 300)))(ok));
   async function ready() {
-    for (const path of ['/experience', '/projects', '/skills', '/', '/resume']) {
+    for (const path of ['/experience', '/projects', '/skills', '/', '/resume', '/desk']) {
       if (path === here) continue;
       await quiet();
       const p = await get(path).catch(() => null);

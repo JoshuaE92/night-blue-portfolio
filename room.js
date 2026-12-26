@@ -42,7 +42,8 @@
   function aim(glide) {
     const s = spots[at()], num = k => +s.style.getPropertyValue(k);
     const v = s && (VIEW[s.dataset.org] || [0, 0, num('--sw'), num('--sh')]), k = s && num('--k');
-    const part = !s ? [-620, -30, 2900, 1630] : pinned() ? framed(s, v) : [num('--sx') + v[0] * k - 8, num('--sy') + v[1] * k - 8, v[2] * k + 16, v[3] * k + 16];      // x, y, width, height on the wall
+    const tall = wall.clientHeight > wall.clientWidth;        // a phone: the middle of the room is what fits, the board with the bed and the cat under it
+    const part = !s ? (tall ? [50, -30, 1010, Math.min(1630, 1010 * wall.clientHeight / wall.clientWidth)] : [-620, -30, 2900, 1630]) : pinned() ? framed(s, v) : [num('--sx') + v[0] * k - 8, num('--sy') + v[1] * k - 8, v[2] * k + 16, v[3] * k + 16];      // x, y, width, height on the wall
     const w = wall.clientWidth, h = wall.clientHeight - (s ? BAR : 0);
     const size = (s ? Math.min : Math.max)(w / part[2], h / part[3]);   // far = the room fills the glass
     const x = w / 2 - (part[0] + part[2] / 2) * size, y = h / 2 - (part[1] + part[3] / 2) * size;

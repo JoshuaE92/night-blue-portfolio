@@ -6,9 +6,9 @@
      they are, the edges repeat, so one picture fits any box size
    - a, b, c, w.png are the fills. they just repeat
    Rules start at .cols > .main, so the widgets outside the computer
-   stay as they were. Phones keep the old boxes for now.
+   stay as they were. Phones too.
    ============================================================ */
-@media (min-width: 761px) {
+@media all {
   .cols > .main {
     --ink: #eef2ff; --soft: #b4c3ea; --link: #cbd8fa; --line: #8da2da; --shade: 1px 1px #1a2450;
     --fill: url(assets/panels/a.png); --dash: url(assets/panels/dash.png);

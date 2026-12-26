@@ -48,3 +48,12 @@ document.querySelector('.ipw-menu')?.addEventListener('click', () => {
   wide.addEventListener('change', restore);
   restore();
 })();
+
+/* on a phone the iPod is not floating: it stands on the desk page, with the pet and the update log (phone.css) */
+(() => {
+  const pod = document.getElementById('ipod-widget'), left = document.querySelector('.cols > .left'), frame = document.querySelector('.frame');
+  if (!pod || !left) return;
+  const small = matchMedia('(max-width: 760px)');
+  const put = () => { if (small.matches) left.before(pod); else frame.after(pod); };
+  small.addEventListener('change', put); put();
+})();
