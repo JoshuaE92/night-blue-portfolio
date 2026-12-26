@@ -141,21 +141,22 @@ From there it was mostly me trying to design the UI around it. I tried a moving 
 
 ## Phones
 
-*First version.*
+**Before:** on a phone the site was one long stack. No computer, no sign, and the pet, iPod and update log piled up under every page.
 
-**Before:** on a phone the site was one long stack. No computer, no sign, plain cards for projects, and the pet, iPod and update log piled up under every page.
+**Try 1:** the computer's monitor filled the phone. It worked, but a phone pretending to be a computer felt off. The water in the aquarium also looked bad: one stiff line that tipped over way too far.
 
-**Looked at:** [ryOS](https://os.ryo.lu), which keeps its Mac desktop on a phone but puts the dock at the bottom, and [Poolsuite](https://poolsuite.net), which turns into one small device with icons under it. Also the first iPhone's Cover Flow, and Apple's and Google's sizes for things you tap (44 and 48).
+**What won:** on a phone, the site is an old iPhone.
 
-**What I kept from them:** don't shrink the computer, walk up to it. The monitor fills the phone, only its screen scrolls, and the menu is a dock at the bottom where your thumb already is.
+**Looked at:** photos of the first iPhone and the 3G, and how [ryOS](https://os.ryo.lu) and [Poolsuite](https://poolsuite.net) turn into a small device on a phone. Icons are 57 units on the first iPhone, and [that number came out of a tapping game](https://blog.jim-nielsen.com/2019/how-apple-engineers-decided-the-app-icon-size-for-the-original-iphone/) its engineers made.
 
-**What changed for a finger:**
-- Projects: the CD cases are back, and you swipe through them. An open case is too wide for a phone, so the booklet slides up like a sheet of paper.
-- Skills: tilt the phone and the water stays level, sloshes and settles. Or push it with a finger.
-- Experience: the camera stands closer, so the board fits the screen.
-- The pet, iPod, update log and links moved to their own page, the desk.
+**How it's made:** the chrome, glass, speaker and home button are one real photo. It was taken from an angle, so [a script](tools/iphone.py) pulls the four corners straight first. A clean drawn iPhone was free to use too, but up close it looked fake.
 
-**A bug worth remembering:** the desk page sent phones back home when you opened it directly. It asked how wide the screen was before the line that tells a phone its real width, and until then a phone pretends to be 980 wide.
+- Every part of the site is an app. The home button brings you back.
+- The icons are my own pictures under the round shine old icons had.
+- Projects: swipe through the CD cases.
+- Swipe up on the home screen and the head from The End of Evangelion rises.
+
+**The water, second time:** the surface is a row of 57 columns, each pulled by the ones next to it ([the idea](https://code.tutsplus.com/make-a-splash-with-dynamic-2d-water-effects--gamedev-236t)). Tilting only pushes at the two walls, so a wave has to travel across, hit the glass and come back. Under the surface is the tank's own picture upside down, because from inside a tank the water is a mirror.
 
 ## What I learned
 - **Real photos beat code.** Nearly everything I drew with code got replaced by a picture of the real thing.

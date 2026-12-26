@@ -11,7 +11,7 @@
   /* ---------- tilt: on a phone the water stays level when you turn the phone ----------
      the phone tells us where "up" is. on an iPhone you have to say yes first, and Safari only asks right after a tap (PLAY).
      we listen on the page around the aquarium: some iPhones never send these events into a frame.
-     slosh.a = how steep the water is now, slosh.v = how fast that changes, slosh.want = where gravity wants it */
+     slosh.want = how steep gravity wants the water, slosh.a = how steep it is now, slosh.v = how fast that changes */
   const slosh = { a: 0, v: 0, want: 0 }, finger = matchMedia('(pointer: coarse)').matches;
   let outer = window; try { if (top.document) outer = top; } catch { /* someone else's page around us */ }
   function felt(e) {
@@ -19,7 +19,7 @@
     const b = e.beta * Math.PI / 180, g = e.gamma * Math.PI / 180;
     const x = -Math.cos(b) * Math.sin(g), y = Math.sin(b);     // "up", seen on the glass
     const sure = clamp((Math.hypot(x, y) - .2) / .35, 0, 1);   // phone flat on a table: no up or down on the glass, so the water calms down
-    slosh.want = clamp(Math.tan(clamp(Math.atan2(x, y), -1, 1)) * sure, -.42, .42);
+    slosh.want = Math.tanh(Math.atan2(x, y) * 1.9) * .165 * sure;   // tanh = a small tilt counts fully, a big one only a bit more, so the tank never tips over
   }
   let asked = false;
   function askTilt() {
@@ -28,11 +28,29 @@
     const D = outer.DeviceOrientationEvent;
     if (D?.requestPermission) D.requestPermission().then(yes => { if (yes === 'granted') on(); }).catch(() => {}); else if (D) on();
   }
-  function wave(dt) {                                          // a spring: pulls toward level, overshoots, swings back, settles
-    if (calm.matches) return;
-    slosh.v += (30 * (slosh.want - slosh.a) - 2.4 * slosh.v) * dt; slosh.a = clamp(slosh.a + slosh.v * dt, -.6, .6);
+  /* the surface is a row of 57 columns. each one is pulled by the ones next to it, so a push travels along the glass, hits the
+     side and comes back. tilting only pushes at the two walls: the rest of the water has to find out, like in a real tank */
+  const N = 57, high = new Float32Array(N), fast = new Float32Array(N); let spare = 0;
+  function wave(dt) {
+    if (calm.matches || W > 900) return;
+    const dx = W / (N - 1), pull = (620 / dx) ** 2, h = 1 / 240;
+    for (spare = Math.min(spare + dt, .05); spare > h; spare -= h) {
+      for (let i = 0; i < N; i++) {
+        const l = i ? high[i - 1] : high[0] - slosh.want * dx, r = i < N - 1 ? high[i + 1] : high[N - 1] + slosh.want * dx;
+        fast[i] += (pull * (l + r - 2 * high[i]) - 1.5 * fast[i]) * h;
+      }
+      let mean = 0; for (let i = 0; i < N; i++) { high[i] += fast[i] * h; mean += high[i] / N; }
+      for (let i = 0; i < N; i++) high[i] = clamp(high[i] - mean, -50, 50);   // no water gets lost
+    }
+    let a = 0; for (let i = 0; i < N; i++) a += high[i] * (i - (N - 1) / 2); a *= 12 / (N * (N * N - 1)) / dx;   // the straight line that fits it best
+    slosh.v += ((a - slosh.a) / Math.max(dt, .004) - slosh.v) * Math.min(1, dt * 8); slosh.a = a;
   }
-  const surface = x => TOP + (W < 900 ? slosh.a * (x - W / 2) + Math.min(9, Math.abs(slosh.v) * 7) * Math.sin(x * .024 - now * 7) : 0) + (calm.matches ? 0 : Math.sin(x * .03 + now * 1.6) * 1.3 + Math.sin(x * .011 - now) * 1.2);
+  const push = (x, by) => { for (let i = 0; i < N; i++) fast[i] += by * Math.exp(-((((i / (N - 1)) * W - x) / 46) ** 2)); };
+  function surface(x) {
+    if (W > 900) return TOP + (calm.matches ? 0 : Math.sin(x * .03 + now * 1.6) * 1.3 + Math.sin(x * .011 - now) * 1.2);
+    const p = clamp(x / W, 0, 1) * (N - 1), i = Math.min(N - 2, p | 0);
+    return TOP + high[i] + (high[i + 1] - high[i]) * (p - i) + (calm.matches ? 0 : Math.sin(x * .021 + now * 1.5) * 1.1 + Math.sin(x * .047 - now * 2.1) * .6 + Math.sin(x * .009 - now * .8) * 1.2);
+  }
 
   let eager = false; $('play').onclick = () => { eager = true; askTilt(); };   // PLAY clicked before the fish are painted: remember it
 
@@ -82,7 +100,7 @@
     const r = cv.getBoundingClientRect(); if (!r.width) return;
     const oldW = W, oldH = H;
     dpr = Math.min(devicePixelRatio || 1, 2);
-    W = matchMedia('(max-width: 620px) and (orientation: portrait)').matches ? 560 : 960; /* same breakpoint as the css */ TOP = W < 900 ? 66 : 30; S = r.width / W; H = r.height / S; k = W < 900 ? .84 : clamp(H / 560, .74, 1.05);   /* a short tank gets smaller fish */ floor = H - 88;
+    W = matchMedia('(max-width: 620px) and (orientation: portrait)').matches ? 560 : 960; /* same breakpoint as the css */ TOP = W < 900 ? 58 : 30; S = r.width / W; H = r.height / S; k = W < 900 ? .84 : clamp(H / 560, .74, 1.05);   /* a short tank gets smaller fish */ floor = H - 88;
     cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
     for (const f of fish) { f.x *= W / oldW; f.y *= H / oldH; aim(f); }
     buildScene(); buildGlass(); tiny.place(); seatCard();
@@ -136,18 +154,35 @@
     for (const s of [0, 1]) { g.save(); if (s) { g.translate(W, 0); g.scale(-1, 1); } g.fillStyle = grad(0, 0, 13, 0, [0, '#e6fffb'], [.14, '#5fb8b0'], [.5, '#1d6a78'], [.8, '#0a2f4a'], [.84, '#d8fff8'], [1, '#d8fff800']); g.fillRect(0, 0, 13, H); g.fillStyle = grad(13, 0, 60, 0, [0, '#031a5066'], [1, '#031a5000']); g.fillRect(13, 0, 47, H); g.restore(); }
     g.fillStyle = grad(0, H - 6, 0, H, [0, '#bff5ec'], [.3, '#2f8790'], [1, '#0a2f4a']); g.fillRect(0, H - 6, W, 6);
   }
-  function air() {                                             // the same picture as in buildGlass, but along a line that moves
-    const line = (from, to, down) => { for (let i = 0; i <= 24; i++) { const x = from + (to - from) * i / 24; ctx.lineTo(x, surface(x) + down); } };
-    const low = TOP + Math.abs(slosh.a) * W / 2, sky = ctx.createLinearGradient(0, 0, 0, low);
-    sky.addColorStop(0, '#e8f6ff'); sky.addColorStop(.1, '#8fb4dc'); sky.addColorStop(.4, '#3a5c98'); sky.addColorStop(1, '#22417e');
-    ctx.fillStyle = sky; ctx.beginPath(); ctx.moveTo(W, 0); ctx.lineTo(0, 0); line(0, W, 0); ctx.fill();
-    ctx.fillStyle = '#a9e4fa88'; ctx.beginPath(); line(0, W, 0); line(W - SIDE, SIDE, 18); ctx.fill();
-    ctx.strokeStyle = '#eafcff99'; ctx.lineWidth = 1.5; ctx.beginPath(); line(SIDE, W - SIDE, 18); ctx.stroke();
+  /* looking up at the water from inside a tank it is a mirror: under the edge you see the tank again, upside down.
+     so that strip is the real picture of the tank, flipped, cut in slices that follow the waves */
+  const edge = (f, to) => { for (let x = to ? 0 : W; to ? x <= W : x >= 0; x += to ? 8 : -8) ctx.lineTo(x, f(x)); };
+  function mirror() {                                          // painted before the fish, so they swim in front of it
+    const step = 8, deep = 26;
+    const k = scene.width / W;
+    for (let x = 0; x < W; x += step) {
+      const y = surface(x + step / 2), bend = (surface(x + step + 14) - surface(x - 14)) * 1.6;
+      ctx.save(); ctx.translate(0, y); ctx.scale(1, -1);
+      ctx.drawImage(scene, clamp(x + bend, 0, W - step) * k, (TOP + 24) * k, step * k, deep * 3.2 * k, x, -deep, step + .6, deep); ctx.restore();
+    }
+    // the mirror fades out going down
+    ctx.fillStyle = '#8fd0ee'; for (let n = 0; n < 5; n++) { ctx.globalAlpha = .075; ctx.beginPath(); edge(surface, true); edge(x => surface(x) + deep * (1 - n * .19), false); ctx.fill(); } ctx.globalAlpha = 1;
+  }
+  function air() {
+    const back = x => surface(x * .94 + W * .03) - 9;          // the same water at the far glass, a bit higher because it is further away
+    // the surface seen from the front: a thin lit band between the near and the far edge
+    ctx.beginPath(); edge(back, true); edge(surface, false); const lit = ctx.createLinearGradient(0, 0, W, 0); lit.addColorStop(0, '#5d9cc4'); lit.addColorStop(.35, '#b9e2f2'); lit.addColorStop(.6, '#7fb9d8'); lit.addColorStop(1, '#4a86b2'); ctx.fillStyle = lit; ctx.fill();
+    // the air above it
+    const sky = ctx.createLinearGradient(0, 0, 0, TOP + 40); sky.addColorStop(0, '#0d1c3c'); sky.addColorStop(.5, '#1d3a68'); sky.addColorStop(1, '#3a659a');
+    ctx.fillStyle = sky; ctx.beginPath(); ctx.moveTo(W, 0); ctx.lineTo(0, 0); edge(back, true); ctx.fill();
+    // light catches the slopes that face the lamp, not the whole line
+    for (let x = 0; x < W; x += 8) { const s = (surface(x + 8) - surface(x)) / 8; ctx.globalAlpha = clamp(.38 + s * 3.2 + .22 * Math.sin(x * .031 + now * .9), .1, .95); ctx.strokeStyle = '#f2fcff'; ctx.lineWidth = 1.7; ctx.beginPath(); ctx.moveTo(x, surface(x)); ctx.lineTo(x + 8.4, surface(x + 8.4)); ctx.stroke(); }
+    ctx.globalAlpha = 1;
   }
   function plant(p, t) {                                       // same trick as the fish, but slices go up the stem
     const n = 22, ih = p.img.height, a = calm.matches ? 0 : p.sway;
     for (let i = 0; i < n; i++) {
-      const up = 1 - (i + .5) / n, dx = (Math.sin(t * .8 + p.p + up * 2.2) * a - (W < 900 ? slosh.v * 16 + slosh.a * 26 : 0)) * up * up;
+      const up = 1 - (i + .5) / n, dx = (Math.sin(t * .8 + p.p + up * 2.2) * a - (W < 900 ? slosh.v * 22 + slosh.a * 30 : 0)) * up * up;
       ctx.drawImage(p.img, 0, ih * i / n, p.img.width, ih / n + 1, p.x - p.w / 2 + dx, p.y - p.h + p.h * i / n, p.w, p.h / n + .8);
     }
   }
@@ -291,7 +326,7 @@
       const df = f.dir - f.face, rate = dt * (f.fear > 0 ? 9 : calm.matches ? 1.2 : 3.4);
       f.face = Math.abs(df) < rate ? f.dir : f.face + Math.sign(df) * rate;
       const hold = .25 + .75 * Math.abs(f.face);               // slow down in the middle of a turn
-      if (W < 900 && f.at === 'in' && f !== picked) f.x -= slosh.v * 34 * dt;   // the water takes them along a bit
+      if (W < 900 && f.at === 'in' && f !== picked) f.x -= slosh.v * 40 * dt;   // the water takes them along a bit
       f.x += f.vx * hold * dt; f.y += (f.vy + (calm.matches ? 0 : Math.sin(now * 1.3 + f.i * 1.9) * 3.5)) * dt;
       const mx = L / 2 + 14, past = f.x < -L / 2 - 6 || f.x > W + L / 2 + 6;
       if (f.at === 'go' && past) { f.at = 'off'; f.age = 0; f.tag = null; continue; }
@@ -341,7 +376,7 @@
   }
   function draw() {
     const px = S * dpr; ctx.setTransform(px, 0, 0, px, 0, 0); ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(scene, 0, 0, W, H);
+    ctx.drawImage(scene, 0, 0, W, H); if (W < 900) mirror();
     if (!calm.matches) {                                       // soft moving light from above
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
       for (let i = 0; i < 6; i++) { const x = W * (i + .5) / 6 + Math.sin(now * .25 + i * 2) * 40, a = .035 + .03 * Math.sin(now * .6 + i * 1.7); const g = ctx.createLinearGradient(0, 0, 0, H * .8); g.addColorStop(0, `rgba(190,240,255,${a * 2})`); g.addColorStop(1, 'rgba(190,240,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x - 18, 0); ctx.lineTo(x + 26, 0); ctx.lineTo(x + 90, H * .8); ctx.lineTo(x - 80, H * .8); ctx.fill(); }
@@ -368,7 +403,7 @@
     tiny.paint('near', now, calm.matches);
     if (W < 900) air();
     ctx.drawImage(glass, 0, 0, W, H);
-    ctx.beginPath(); for (let x = 12; x <= W - 12; x += 12) ctx.lineTo(x, surface(x)); ctx.lineWidth = 2.6; ctx.strokeStyle = '#f4fdff'; ctx.stroke();
+    if (W > 900) { ctx.beginPath(); for (let x = 12; x <= W - 12; x += 12) ctx.lineTo(x, surface(x)); ctx.lineWidth = 2.6; ctx.strokeStyle = '#f4fdff'; ctx.stroke(); }
     if (paw) drawPaw();
     if (title.hidden && !picked) tags();
   }
@@ -426,7 +461,7 @@
     pick(f || null);
   });
   let was = null;                                              // a finger across the glass pushes the water too, also without the tilt
-  addEventListener('pointermove', e => { mouse = spot(e); if (e.pointerType === 'touch' && W < 900) { if (was !== null) slosh.v = clamp(slosh.v - (mouse[0] - was) * .006, -2.2, 2.2); was = mouse[0]; } });
+  addEventListener('pointermove', e => { mouse = spot(e); if (e.pointerType === 'touch' && W < 900) { if (was !== null) { const by = clamp((mouse[0] - was) * 5, -130, 130); push(mouse[0] + Math.sign(by) * 40, -Math.abs(by)); push(mouse[0] - Math.sign(by) * 40, Math.abs(by) * .8); } was = mouse[0]; } });
   for (const end of ['pointerup', 'pointercancel']) addEventListener(end, () => { was = null; });
   document.documentElement.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { mouse = null; if (watcher) aim(watcher); } });
   cv.addEventListener('pointermove', e => { const [x, y] = spot(e), f = fishAt(x, y); over = tiny.over = tinyAt(x, y, f) || f || null; cv.style.cursor = over || onShell(x, y) || tiny.onRock(x, y) ? 'pointer' : 'default'; });

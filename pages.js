@@ -62,6 +62,7 @@
   said.setAttribute('role', 'status');
   document.body.append(said);
 
+  const tell = () => document.dispatchEvent(new Event('page-address'));   // for phone.js: same page, other app
   const find = (p, sel) => p.parts.find(el => el.matches(sel));
   function swap(p) {
     document.querySelectorAll('dialog[open]').forEach(d => d.close());
@@ -88,7 +89,7 @@
     p.scripts = [];
     document.dispatchEvent(new Event('pageswap-done'));
     said.textContent = p.title;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) find(p, '.main').animate({ opacity: [0, 1] }, 160);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) find(p, '.main').animate(matchMedia('(max-width: 760px)').matches ? { opacity: [.3, 1], transform: ['scale(.6)', 'none'] } : { opacity: [0, 1] }, { duration: matchMedia('(max-width: 760px)').matches ? 220 : 160, easing: 'ease-out' });   // on a phone an app grows open
   }
 
   async function open(url, back) {
@@ -101,6 +102,7 @@
     if (!back) history.pushState(null, '', url.pathname + url.search + url.hash);
     here = url.pathname;
     if (p !== now) swap(p);
+    tell();
     const main = find(p, '.main'), spot = url.hash ? document.getElementById(url.hash.slice(1)) : null;
     if (back) main.scrollTo({ top: p.top, behavior: 'instant' });
     else {
@@ -128,13 +130,14 @@
       trip++; mark(here);
       if (location.hash) history.pushState(null, '', here);
       find(now, '.main').scrollTo({ top: 0 });
+      tell();
       return;
     }
     open(url);
   });
   addEventListener('popstate', () => {                        // back and forward: the address already changed, the page has to follow
     if (location.pathname !== here) open(new URL(location.href), true);
-    else { trip++; mark(here); }
+    else { trip++; mark(here); tell(); }
   });
 
   // point at a link = start getting that page, so it is ready by the time you click
