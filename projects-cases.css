@@ -65,6 +65,7 @@
   [data-room="world"] .c-scene.on { opacity: 1; }
   /* the top: just words on the scene (his pick, 2026-12-26). the dark bar only comes back while you read, the open case is too light for white words */
   [data-room="world"]:not(.open) .c-top { background: none; }
+  [data-room="world"]:not(.open) .t-name { visibility: hidden; }      /* you just clicked "projects", no need to say it again. hidden, not gone, so 1 of 5 stays on the right */
   [data-room="world"] .c-floor i { -webkit-mask: linear-gradient(transparent 52%, rgba(0, 0, 0, .42)); mask: linear-gradient(transparent 52%, rgba(0, 0, 0, .42)); }
   [data-room="world"] .c-low { transition: opacity .25s; } [data-room="world"]:not(.open) .c-low { opacity: 0; }      /* the bar with the keys only shows while you read */
   [data-room="world"] .c-under { bottom: calc(30 * var(--u)); }
