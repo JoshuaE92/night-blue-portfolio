@@ -19,7 +19,7 @@
    no box around it, and it takes the same room as the old banner */
 body:not([data-casing]) .logo { background: none; border: 0; box-shadow: none; }
 body:not([data-casing]) .name-screen { position: relative; height: 93px; border: 0; background: none; padding: 0; }
-.name-sign canvas { position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: auto; z-index: 3; pointer-events: none; will-change: transform; }
+.name-sign canvas { position: absolute; left: 50%; top: 50%; translate: -50% calc(-50% + var(--drop, 0px)); height: auto; z-index: 3; pointer-events: none; will-change: transform; }
 /* only for this test page */
 .sign-pick { position: fixed; left: 12px; bottom: 12px; z-index: 50; display: flex; gap: 12px; padding: 6px 12px; background: #0b0f1f; border: 1px solid #55617f; font-size: 13px; }
 .sign-pick a { color: #c9d3ea; } .sign-pick a:not(:hover) { text-decoration: none; }

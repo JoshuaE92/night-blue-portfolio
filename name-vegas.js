@@ -6,12 +6,15 @@
    "lighter" adds light on top, like real light does. */
 (() => {
   // ---- knobs to play with ----
-  const BOB = 3;          // how far the sign floats up and down (px)
-  const SWAY = 0.25;      // how far it tilts (degrees)
-  const SLOW = 9;         // seconds for one float up and down (bigger = heavier)
-  const LOOSE_BOB = 5;    // loose letters: how far each one floats (px)
-  const LOOSE_SWAY = 1.6; // loose letters: how far each one tilts (degrees)
-  const BUZZ_EVERY = 5;   // about how many seconds between a letter acting up
+  const BOB = 1;          // how far the sign or a letter floats up and down (px)
+  const SWAY = 0.1;       // billboard: how far it tilts (degrees)
+  const LOOSE_SWAY = 0.35; // loose letters: how far each one tilts (degrees)
+  const SLOW = 14;        // seconds for one float up and down (bigger = heavier)
+  const BUZZ_EVERY = 14;  // about how many seconds between a letter acting up
+  const REACH = 75;       // loose letters: how close the cursor has to be to push one (px)
+  const PUSH = 14;        // how far it gets pushed (px)
+  const SPRING = 0.03;    // how hard it pulls back home (bigger = faster)
+  const DRAG = 0.86;      // 1 = never settles, 0.8 = thick
   const BAD = 8;          // the letter with the bad wire (0 = J ... 8 = T ... 11 = E)
 
   // letters: x in the strip, then where it goes on the sign: x, y, width, height
@@ -29,30 +32,33 @@
       [1456, 1386, 27, 96, 207],
       [1554, 1469, 27, 222, 207],
       [1778, 1679, 29, 147, 202]] },
-    board: { pics: ['vegas-board', 'vegas-board-lights'], W: 1718, H: 274, letters: [
-      [0, 32, 25, 165, 224],
-      [167, 166, 23, 165, 225],
-      [334, 292, 24, 158, 229],
-      [494, 411, 23, 193, 227],
-      [689, 566, 23, 188, 226],
-      [879, 711, 23, 195, 226],
-      [1076, 907, 29, 154, 220],
-      [1232, 1025, 23, 159, 229],
-      [1393, 1148, 34, 160, 215],
-      [1555, 1270, 25, 111, 224],
-      [1668, 1337, 24, 239, 226],
-      [1909, 1540, 29, 156, 220]] },
+    board: { pics: ['vegas-board', 'vegas-board-lights'], W: 1808, H: 392, drop: 18, letters: [
+      [0, 233, 127, 130, 176],
+      [132, 341, 126, 129, 176],
+      [263, 443, 127, 124, 179],
+      [389, 538, 126, 153, 178],
+      [544, 663, 125, 148, 178],
+      [694, 780, 125, 153, 178],
+      [849, 942, 130, 121, 173],
+      [972, 1038, 125, 124, 180],
+      [1098, 1136, 134, 126, 169],
+      [1226, 1235, 127, 86, 176],
+      [1314, 1290, 127, 188, 176],
+      [1504, 1452, 130, 122, 173],
+      [1628, 35, 10, 1737, 338]] },
   };
   const kind = new URLSearchParams(location.search).get('sign') === 'board' ? 'board' : 'loose';
-  const { pics, W, H, letters: LETTERS } = SIGNS[kind];
+  const { pics, W, H, drop = 0, letters: LETTERS } = SIGNS[kind];
   const loose = kind === 'loose';
-  const ROOM = 16;        // empty edge so a tilted letter is never cut off (picture pixels)
+  const ROOM = 50;        // empty edge so a pushed letter is never cut off (picture pixels)
+  const NAME = 12;        // letters in the name. anything after that is the billboard's own bulbs
 
   const box = document.querySelector('.name-sign');
   if (!box) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const cv = document.createElement('canvas');
   cv.width = W + ROOM * 2; cv.height = H + ROOM * 2; cv.style.width = cv.width / 2 * (loose ? .93 : 1) + 'px';   // the loose letters take more room, so a bit smaller
+  cv.style.setProperty('--drop', drop + 'px');   // the billboard is taller, so it hangs a little over the computer
   cv.setAttribute('aria-hidden', 'true');
   const c = cv.getContext('2d');
   // onload, not decode(): decode() can wait a long time in a tab the browser has slowed down
@@ -80,15 +86,16 @@
 
     // where a letter is right now. on the billboard they are bolted down.
     // each loose letter has its own speed and starting point, so they never move together
-    const own = LETTERS.map((_, i) => ({ speed: rnd(.8, 1.25), at: i * 2.4 + rnd(0, 1) }));
+    const own = LETTERS.map((_, i) => ({ speed: rnd(.8, 1.25), at: i * 2.4 + rnd(0, 1), x: 0, y: 0, vx: 0, vy: 0 }));
     function place(i, turn, paint) {
       const [sx, x, y, w, h] = LETTERS[i];
       c.save();
       c.translate(ROOM + x + w / 2, ROOM + y + h / 2);
       if (loose && turn !== null) {
         const a = turn * own[i].speed + own[i].at;
-        c.translate(Math.sin(a * .6) * LOOSE_BOB * .5, Math.sin(a) * LOOSE_BOB * 2);   // 2 picture pixels = 1 screen pixel
-        c.rotate(Math.sin(a * .7 + 1) * LOOSE_SWAY * Math.PI / 180);
+        const o = own[i];
+        c.translate((Math.sin(a * .6) * BOB * .5 + o.x) * 2, (Math.sin(a) * BOB + o.y) * 2);   // 2 picture pixels = 1 screen pixel
+        c.rotate((Math.sin(a * .7 + 1) * LOOSE_SWAY + o.x * .5) * Math.PI / 180);   // a pushed letter leans too
       }
       paint(sx, w, h);
       c.restore();
@@ -106,9 +113,33 @@
       }));
     }
 
+    // the cursor pushes letters away, a spring pulls each one home, drag settles it
+    let mouse = null, busy = false;
+    if (loose) {
+      addEventListener('pointermove', e => { mouse = [e.clientX, e.clientY]; }, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => { mouse = null; });
+    }
+    function push(steps) {
+      let mx = -1e4, my = -1e4;
+      const size = cv.offsetWidth / cv.width;             // screen pixels per picture pixel
+      if (mouse) { const b = cv.getBoundingClientRect(); mx = (mouse[0] - b.left) / size; my = (mouse[1] - b.top) / size; }
+      busy = false;
+      LETTERS.forEach(([, x, y, w, h], i) => {
+        const o = own[i], dx = (ROOM + x + w / 2 - mx) * size, dy = (ROOM + y + h / 2 - my) * size;
+        const far = Math.hypot(dx, dy) || 1, near = Math.max(0, 1 - far / REACH);
+        const tx = dx / far * near * PUSH, ty = dy / far * near * PUSH;   // where the push wants it
+        for (let n = 0; n < steps; n++) {
+          o.vx = (o.vx + (tx - o.x) * SPRING) * DRAG; o.vy = (o.vy + (ty - o.y) * SPRING) * DRAG;
+          o.x += o.vx; o.y += o.vy;
+        }
+        if (Math.abs(o.x) + Math.abs(o.y) + Math.abs(o.vx) + Math.abs(o.vy) > .05) busy = true;
+      });
+    }
+
     // each letter catches in its own time
     const wake = LETTERS.map((_, i) => stutter(.4 + i * .09 + rnd(0, .35), 1 + Math.floor(rnd(0, 3))));
     wake[BAD] = stutter(1.6, 5);
+    for (let i = NAME; i < LETTERS.length; i++) wake[i] = stutter(.2, 2);   // the border bulbs come on first, then stay on
     let bad = BAD, fault = [], next = 7, t0 = 0, raf = 0, last = 0;
 
     function frame(now) {
@@ -116,10 +147,11 @@
       if (!t0) t0 = now;
       const t = (now - t0) / 1000, turn = t / SLOW * Math.PI * 2;
       if (!loose) cv.style.transform = `translate(${(Math.sin(turn * .37) * BOB).toFixed(2)}px, ${(Math.sin(turn) * BOB).toFixed(2)}px) rotate(${(Math.sin(turn * .6 + 1) * SWAY).toFixed(3)}deg)`;
-      if (now - last < (loose ? 15 : 32)) return;   // lights only need about 30 pictures a second, moving letters need 60
+      if (now - last < 32 && !busy) return;   // 30 pictures a second is plenty, unless a letter is being pushed
+      if (loose) push(Math.min(6, Math.max(1, Math.round((now - last) / 16.7))));   // same speed on slow and fast screens
       last = now;
       if (t > next) {
-        bad = Math.random() < .7 ? BAD : Math.floor(rnd(0, LETTERS.length));
+        bad = Math.random() < .7 ? BAD : Math.floor(rnd(0, NAME));
         fault = stutter(t, 1 + Math.floor(rnd(1, 4)));
         next = t + rnd(.6, 1.4) * BUZZ_EVERY;
       }
