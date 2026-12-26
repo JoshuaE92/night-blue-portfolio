@@ -96,12 +96,13 @@
 @media (prefers-reduced-motion: reduce) { .wall .topsheet { animation: none; transition: none; } }
 
 /* WHAT CAN I CLICK, like in the old point and click games (Nancy Drew, Dora):
-   1. your pointer is a magnifying glass, and it lights up over anything you can click
+   1. over a paper or a badge your pointer turns into a magnifying glass. Everywhere else it is the normal one, arrows too
    2. until your first click ONE job breathes, slowly. The rest you find yourself
    3. the thing under the glass gets a thin pale edge */
-.wall { --glass: image-set(url(assets/room/glass.png) 1x, url(assets/room/glass@2x.png) 2x) 18 17; --lit: image-set(url(assets/room/glass-lit.png) 1x, url(assets/room/glass-lit@2x.png) 2x) 18 17; }
-.wall, .wall .spot.here { cursor: var(--glass), default; }
-.wall .spot, .wall .pap, .wall .badge, .wall .here .badge, .wall .go { cursor: var(--lit), pointer; }
+.wall { --look: image-set(url(assets/room/glass-small.png) 1x, url(assets/room/glass-small@2x.png) 2x) 14 13; }
+.wall, .wall .spot, .wall .spot.here { cursor: default; }
+.wall .pap, .wall .badge, .wall .here .badge { cursor: var(--look), zoom-in; }
+.wall .go { cursor: pointer; }
 @keyframes breathe { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.28); } }
 .wall:not(.knows) .spot:first-child { animation: breathe 6s ease-in-out 3s infinite; }
 .wall:not([data-at]) .spot:is(:hover, :focus-within:has(:focus-visible)),
