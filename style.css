@@ -843,6 +843,15 @@ body:not([data-casing]) .name-screen {
   border: 1px solid #fff; border-radius: 9px; padding: 14px 10px 8px;
   background: url(assets/img/logo-stars.png) rgba(0, 0, 255, var(--blue-a));
 }
+/* the name as a floating Vegas sign (name.js): no box, same room as the old banner.
+   phones keep the plain text name for now */
+.name-sign canvas { display: none; }
+@media (min-width: 761px) {
+  body:not([data-casing]) .logo:has(.name-sign) { background: none; border: 0; box-shadow: none; }
+  body:not([data-casing]) .name-sign { position: relative; height: 93px; border: 0; background: none; padding: 0; }
+  .name-sign canvas { display: block; position: absolute; left: 50%; top: 50%; translate: -50% -50%; max-width: 96vw; height: auto; z-index: 3; pointer-events: none; }
+  .name-sign.sign-on h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 body:not([data-casing]) .machine {
   --mp: 16px;
   border: 1px solid #fff; border-radius: 15px; padding: 6px var(--mp) 8px;

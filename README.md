@@ -24,6 +24,17 @@ How each part ended up the way it is: what I was looking at, what I tried, and w
 
 **Won:** one machine in the middle, with the pet, CD and iPod floating in space around it.
 
+## The name
+**Looking at:** old Las Vegas casino signs with rows of bulbs, and the ad blimp in Blade Runner.
+
+**Tried:** my name spelled in real NASA asteroids, a painted junk ship carrying a lit-up billboard, a casino arrow sign, and gold bulbs.
+
+**Didn't work:** the painted ship looked out of place next to everything else. The first Vegas letters were blue on a blue sky, so they disappeared.
+
+**Won:** letters cut from a photo of the old **Binion's Horseshoe** sign. O, S, H and E are the real ones, and the rest are built from pieces of them. Gray metal behind each letter makes it stand out. The T has a bad wire.
+
+**What I kept from the asteroids:** how they drift apart around the cursor and glide back.
+
 ## The computer
 **Looking at:** beige 90s monitors, the kind that sat next to a Windows 98 tower.
 
