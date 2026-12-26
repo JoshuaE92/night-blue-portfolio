@@ -177,3 +177,6 @@ Real asteroid photos, cut out, outlines eased, evened out and toned dark gray. F
 
 - projects-ddr.webp: one frame of Dance Dance Revolution Extreme, (c) Konami, from https://www.youtube.com/watch?v=QXKAgyaZLeg. Shown in the README only, as the reference it talks about.
 - projects-song-list.webp, projects-now.webp: screenshots of this site.
+
+## Space ad name test (name-sign.html)
+- `assets/name/sign-*.webp`: a painting generated with Z-Image Turbo on Hugging Face, background removed with BiRefNet, then recolored and split into light layers with a Python script. The idea of an ad screen on a flying hulk comes from the blimp in Blade Runner (1982); no film image is used.
