@@ -111,6 +111,12 @@
 }
 @media (prefers-reduced-motion: reduce) { .wall .spot { animation: none !important; } }
 
+/* THE CAT on the bed. One picture with 12 frames (4 across, 3 down), --f = which one. The button is only his body, so the empty corners don't count as a click */
+.cat { position: absolute; left: 170px; top: 1000px; width: 791px; height: 464px; background: url(assets/room/cat.webp?v=1) 0 0 / 400% 300%; filter: brightness(.76); pointer-events: none; }
+.cat button { position: absolute; left: 24%; top: 30%; width: 62%; height: 38%; padding: 0; border: 0; border-radius: 50% / 60%; background: none; cursor: pointer; pointer-events: auto; }
+.cat:has(button:hover), .cat:has(button:focus-visible) { filter: brightness(.98); }
+.cat button:focus-visible { outline: 6px solid #aebbd0; }
+
 /* TALKING: one see-through swipe of black paint, as long as the words are (the picture's streaky ends keep their shape, the middle stretches), words in skinny scratchy handwriting (Loved by the King, his pick out of 10).
    The color is a light grey: pure white on black looked flat and harsh, old paper was too yellow */
 @font-face { font-family: "Loved by the King"; src: url(assets/fonts/lovedbytheking.woff2) format("woff2"); font-display: swap; }

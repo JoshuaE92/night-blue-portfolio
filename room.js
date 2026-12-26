@@ -102,6 +102,7 @@
     if (i < 0) delete wall.dataset.at; else wall.dataset.at = spots[i].dataset.org;
     wall.classList.toggle('lifted', i === secret);            // standing at the hidden one = the paper is up
     aim(true);
+    wall.querySelector('.cat').inert = i >= 0;                // up close he is out of the picture
     if (!opening) spots[i < 0 ? Math.max(from, 0) : i].querySelector('.badge').focus({ preventScroll: true, focusVisible: false });
     tell();
     clearTimeout(nudge); wall.classList.add('knows');         // you got it: the hint light can stop
@@ -119,6 +120,7 @@
   what.className = 'what'; what.setAttribute('aria-hidden', 'true');
   wall.append(what);
   function tell(el) {
+    if (el && el.closest('.cat')) { what.textContent = 'The cat'; return; }
     const badge = el && el.closest('.badge'), paper = el && el.closest('.pap'), arrow = el && el.closest('.go');
     const here = spots[at()], spot = el && el.closest('.spot');
     what.textContent =
@@ -184,6 +186,25 @@
   tell();
   talk((LINES.room || {}).start);
   const nudge = setTimeout(() => { if (!been.size) talk((LINES.room || {}).nudge); }, 12000);   // still standing there? say it plainly
+
+  /* ---- the cat: like a flip book. Each move is a list of [frame, how long it stays up]. The frames change slowly on purpose, so it looks choppy.
+     When a move is over he sleeps, and now and then he moves his tail or gets up ---- */
+  const cat = wall.querySelector('.cat'), SAYS = LINES.cat || [];
+  const SLEEP = [[0, 900], [1, 260], [2, 700], [1, 260]];     // breathing
+  const TAIL = [[3, 140], [4, 260], [3, 140], [0, 140], [5, 260], [0, 140]];
+  const UP = [[6, 1100], [7, 240], [8, 1100], [9, 180], [8, 180], [9, 180], [8, 1400], [7, 240], [6, 900]];
+  const STARE = [[6, 200], [10, 1300], [11, 1100], [10, 900], [6, 400]];
+  let catTimer, breaths = 0, pets = 0;
+  const frame = f => { cat.style.backgroundPosition = `${f % 4 / 3 * 100}% ${(f >> 2) / 2 * 100}%`; cat.dataset.f = f; };
+  function play(move, i = 0) {
+    clearTimeout(catTimer);
+    if (i < move.length) { frame(move[i][0]); catTimer = setTimeout(() => play(move, i + 1), move[i][1]); return; }
+    breaths = move === SLEEP ? breaths + 1 : breaths;
+    if (calm) return frame(0);                                // less motion: he only moves when you click him
+    play(move !== SLEEP ? SLEEP : breaths % 12 === 0 ? UP : breaths % 3 === 0 ? TAIL : SLEEP);
+  }
+  cat.firstElementChild.addEventListener('click', () => { play(STARE); talk(SAYS[pets++ % SAYS.length]); });
+  if (calm) frame(0); else play(SLEEP);
 
   /* ---- the jobs hang on the board. room-test.html?hang=wall still shows the wall without it ---- */
   wall.classList.toggle('bare', new URLSearchParams(location.search).get('hang') === 'wall');

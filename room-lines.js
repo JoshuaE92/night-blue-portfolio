@@ -8,6 +8,11 @@ window.ROOM_LINES = {
     back: "What else is up there?",
     done: "That's everything... for now."
   },
+  cat: [                                                      // click him again = the next line
+    "He's judging me.",
+    "Okay, okay. Go back to sleep.",
+    "He doesn't pay rent, by the way."
+  ],
   metil: {
     go: "METIL. Wait... the Department of Energy?",
     again: "METIL again. The radiation is still fake.",
