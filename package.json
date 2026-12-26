@@ -1,0 +1,14 @@
+{
+  "name": "night-blue-portfolio",
+  "private": true,
+  "description": "Only for the tests. The site itself has no build step.",
+  "scripts": {
+    "test": "playwright test",
+    "test:monkey": "playwright test tests/monkey.spec.js",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1"
+  }
+}

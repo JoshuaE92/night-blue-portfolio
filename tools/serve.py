@@ -16,7 +16,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import os
 
-PORT = 8765
+PORT = int(os.environ.get('PORT', 8765))   # tests use their own port: PORT=8791 python3 tools/serve.py
 
 
 class NoCacheHandler(SimpleHTTPRequestHandler):
