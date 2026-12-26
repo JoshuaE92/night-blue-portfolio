@@ -164,12 +164,5 @@
   .sel-cases .i-back, .sel-cases .i-back:hover { width: auto; background: none; color: #33517a; font: calc(14 * var(--u)) / calc(34 * var(--u)) 'Varela Round', sans-serif; }
   .sel-cases .i-back::before { content: '← back'; } .sel-cases .i-back:hover { color: #101826; }
   .sel-cases :is(.m-info, .i-page) :focus-visible, .sel-cases .i-page:focus-visible { outline-color: #28497a; }
-
-  /* world + cd: the open case stands on the same black glass as the row does. case and text are 88% (a smaller --u shrinks both together), so there is air above and glass below. its reflection fades out under it, the keys are words on top of that.
-     box-reflect: chrome, safari, edge. firefox just gets the black */
-  [data-room="world"][data-case="cd"] :is(.c-open, .m-info) { --u: calc(min(100cqw / 780, 100cqh / 440) * .88); }
-  [data-room="world"][data-case="cd"] .c-open { top: calc(50% - 243 * var(--u)); -webkit-box-reflect: below 1px linear-gradient(transparent 88%, rgba(0, 0, 0, .5)); }
-  [data-room="world"][data-case="cd"] .m-info { margin-top: calc(-189 * var(--u)); }
-  [data-room="world"][data-case="cd"] .c-low { height: calc(32 * var(--u)); background: none; }
 }
 @media (prefers-reduced-motion: reduce) { .sel-cases, .sel-cases * , .sel-cases *::after { animation: none !important; transition: none !important; } }
