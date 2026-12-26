@@ -23,7 +23,7 @@ for (const [i, url] of PAGES.entries()) {
     const r = random(SEED + i), pick = list => list[Math.floor(r() * list.length)];
     const crashes = [], log = [];
     // Chrome itself complains when a page fade is cut short by the next click. Nothing of ours is broken then.
-    page.on('pageerror', e => e.message.startsWith('Transition was aborted') || crashes.push(`${e.message}\n  after: ${log.slice(-5).join(' > ')}`));
+    page.on('pageerror', e => e.message.startsWith('Transition was (aborted|skipped)') || crashes.push(`${e.message}\n  after: ${log.slice(-5).join(' > ')}`));
     page.on('dialog', d => d.dismiss().catch(() => {}));
     await page.goto(url);
 

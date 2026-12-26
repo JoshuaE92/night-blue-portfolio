@@ -150,6 +150,7 @@ test.describe('projects', () => {
 
 test.describe('aquarium', () => {
   test('play, feed a lot, call every creature, tap the glass', async ({ page, errors }) => {
+    test.slow(!!process.env.CI, 'GitHub has no graphics card, so the moving water draws slowly there');   // 3x the time, same checks
     await page.goto('skills.html');
     const tank = page.frameLocator('#tank');
     await tank.locator('#play').dblclick();
