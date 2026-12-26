@@ -196,7 +196,7 @@
     up: [[6, 1100], [7, 240], [8, 1100], [9, 180], [8, 180], [9, 180], [8, 1400], [7, 240], [6, 900]],
     ears: [[13, 130], [0, 110], [15, 130], [0, 110], [14, 130], [0, 260], [13, 130], [0, 300]],
     tail: [[4, 90], [11, 90], [12, 260], [11, 80], [4, 80], [0, 200], [4, 90], [11, 90], [12, 260], [11, 80], [4, 80], [0, 300]],   // up, then down on the bed, twice
-    stare: [[6, 420], [16, 150], [17, 80], [18, 100], [10, 3200], [18, 110], [17, 80], [16, 170], [6, 380]]   // ears up, the turn (17 is blurry on purpose), holds the face, turns back
+    stare: [[6, 450], [16, 80], [17, 90], [18, 110], [10, 3200], [18, 110], [17, 90], [16, 80], [6, 450]]   // ears up, only the head turns (16 is blurry on purpose), holds the face, turns back
   };
   const TOO_MANY = 4, FORGETS = 5000;                          // this many clicks, each within 5 seconds of the last one = he has had enough
   let catTimer, doing, breaths = 0, pets = 0, lastPet = 0;
