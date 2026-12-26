@@ -112,7 +112,7 @@
 @media (prefers-reduced-motion: reduce) { .wall .spot { animation: none !important; } }
 
 /* THE CAT on the bed. One picture with 20 frames (4 across, 5 down), room.js picks which one. scaleX(-1) = he faces the pillow. The button is only his body, so the empty corners don't count as a click */
-.cat { position: absolute; left: 158px; top: 1066px; width: 831px; height: 488px; background: url(assets/room/cat.webp?v=4) 0 0 / 400% 500%; transform: scaleX(-1); filter: brightness(.76); pointer-events: none; }
+.cat { position: absolute; left: 158px; top: 1066px; width: 831px; height: 488px; background: url(assets/room/cat.webp?v=5) 0 0 / 400% 500%; transform: scaleX(-1); filter: brightness(.76); pointer-events: none; }
 .cat button { position: absolute; left: 24%; top: 30%; width: 62%; height: 38%; padding: 0; border: 0; border-radius: 50% / 60%; background: none; cursor: pointer; pointer-events: auto; }
 .cat:has(button:hover), .cat:has(button:focus-visible) { filter: brightness(.98); }
 .cat button:focus-visible { outline: 6px solid #aebbd0; }

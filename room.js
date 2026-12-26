@@ -185,7 +185,11 @@
   });
   tell();
   talk((LINES.room || {}).start);
-  const nudge = setTimeout(() => { if (!been.size) talk((LINES.room || {}).nudge); }, 12000);   // still standing there? say it plainly
+  let nudge = setTimeout(function hint() {
+    if (been.size) return;
+    if (Date.now() - lastPet < 7000) nudge = setTimeout(hint, 7000);   // busy with the cat: don't talk over him
+    else talk((LINES.room || {}).nudge);
+  }, 12000);   // still standing there? say it plainly
 
   /* ---- the cat: like a flip book. Each move is a list of [frame, how long it stays up]. The frames change slowly on purpose, so it looks choppy.
      When a move is over he sleeps, and now and then he moves his tail or gets up ---- */
@@ -196,7 +200,8 @@
     up: [[6, 1100], [7, 240], [8, 1100], [9, 180], [8, 180], [9, 180], [8, 1400], [7, 240], [6, 900]],
     ears: [[13, 130], [0, 110], [15, 130], [0, 110], [14, 130], [0, 260], [13, 130], [0, 300]],
     tail: [[4, 90], [11, 90], [12, 260], [11, 80], [4, 80], [0, 200], [4, 90], [11, 90], [12, 260], [11, 80], [4, 80], [0, 300]],   // up, then down on the bed, twice
-    stare: [[6, 450], [16, 80], [17, 90], [18, 110], [10, 3200], [18, 110], [17, 90], [16, 80], [6, 450]]   // ears up, only the head turns (16 is blurry on purpose), holds the face, turns back
+    stare: [[3, 120], [4, 120], [6, 420], [16, 100], [17, 130], [18, 130], [19, 120], [10, 3200],      // tail, ears up, then only the head: back, side (17), three quarters (18), a bit too far (19), the face
+            [18, 130], [17, 130], [16, 110], [6, 420], [4, 120], [3, 120]]                               // and back the same way
   };
   const TOO_MANY = 4, FORGETS = 5000;                          // this many clicks, each within 5 seconds of the last one = he has had enough
   let catTimer, doing, breaths = 0, pets = 0, lastPet = 0;
