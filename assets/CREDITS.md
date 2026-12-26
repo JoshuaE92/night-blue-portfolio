@@ -164,8 +164,11 @@ Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange
 - Loved by the King font (the words in the room): Kimberly Geswein, SIL Open Font License, licence in `assets/fonts/lovedbytheking-OFL.txt`. Edited: only the letters the site uses
 - Go font: Bigelow & Holmes for the Go project, licence in assets/fonts/go-LICENSE.txt
 
-## Asteroid name test (assets/name/asteroids-round.webp)
-Real asteroid photos, cut out, rounded, evened out and toned dark gray. Free to use, NASA images are not copyrighted:
-- Vesta: ["Vesta full mosaic"](https://commons.wikimedia.org/wiki/File:Vesta_full_mosaic.jpg), [PIA14778](https://images.nasa.gov/details/PIA14778), [PIA14894](https://images.nasa.gov/details/PIA14894), Dawn, NASA/JPL-Caltech/UCLA/MPS/DLR/IDA
-- Dimorphos: ["Last image showing all of Dimorphos by DART"](https://commons.wikimedia.org/wiki/File:Last_image_showing_all_of_Dimorphos_by_DART.png), ["Dimorphos from DART aprox. 3 sec before impact"](https://commons.wikimedia.org/wiki/File:Dimorphos_from_DART_aprox._3_sec_before_impact.jpg), NASA/Johns Hopkins APL, public domain
+## Asteroid name test (assets/name/asteroids-chunky.webp)
+Real asteroid photos, cut out, outlines eased, evened out and toned dark gray. Free to use, NASA images are not copyrighted:
+- Gaspra: [PIA00118](https://images.nasa.gov/details/PIA00118), [PIA00079](https://images.nasa.gov/details/PIA00079), Galileo, NASA/JPL
+- Ida: [PIA00136](https://images.nasa.gov/details/PIA00136) (NASA/JPL), [PIA00330](https://images.nasa.gov/details/PIA00330), Galileo, NASA/JPL/USGS
+- Eros: [PIA02475](https://images.nasa.gov/details/PIA02475), [PIA02923](https://images.nasa.gov/details/PIA02923), NEAR Shoemaker, NASA/JPL/JHUAPL
+- Vesta: ["Vesta full mosaic"](https://commons.wikimedia.org/wiki/File:Vesta_full_mosaic.jpg), [PIA14778](https://images.nasa.gov/details/PIA14778), Dawn, NASA/JPL-Caltech/UCLA/MPS/DLR/IDA
+- Dimorphos: ["Last image showing all of Dimorphos by DART"](https://commons.wikimedia.org/wiki/File:Last_image_showing_all_of_Dimorphos_by_DART.png), NASA/Johns Hopkins APL, public domain
 - Bennu: ["Bennu rotation PolyCam 2018-12-02"](https://commons.wikimedia.org/wiki/File:Bennu_rotation_PolyCam_2018-12-02.gif), OSIRIS-REx, NASA/Goddard/University of Arizona, public domain
