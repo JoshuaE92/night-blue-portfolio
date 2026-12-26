@@ -20,6 +20,12 @@ PORT = int(os.environ.get('PORT', 8765))   # tests use their own port: PORT=8791
 
 
 class NoCacheHandler(SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        # GitHub Pages answers /skills with skills.html. do the same here
+        file = super().translate_path(path)
+        page = Path(file + '.html')
+        return str(page) if not file.endswith('/') and page.is_file() else file
+
     def end_headers(self):
         self.send_header('Cache-Control', 'no-cache')
         super().end_headers()

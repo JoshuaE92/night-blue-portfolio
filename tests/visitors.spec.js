@@ -53,5 +53,5 @@ test('the tucked away menu still says menu, and opens when you point at it', asy
   const box = await nav.boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + 8);
   await nav.locator('a', { hasText: 'home' }).click();
-  await page.waitForURL(/index/);
+  await expect(page.getByRole('heading', { name: 'Welcome to my site!' })).toBeVisible();
 });

@@ -8,6 +8,8 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.ceil(w), height: Math.ceil(h) });
 
+  let eager = false; $('play').onclick = () => { eager = true; };   // PLAY clicked before the fish are painted: remember it
+
   // ---------- pictures ----------
   const load = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => { console.error('missing picture', src); res(canvas(1, 1)); }; i.src = src; });
   const slug = n => n.replace(/\W+/g, '-');
@@ -23,8 +25,14 @@
   ]);
 
   // each fish wears its skill's colors and logo (dress.js). two copies, because a flipped photo would mirror the logo. ?plain = the original photos
-  const PAIR = {}; for (const { name: n } of FISH) PAIR[n] = qs.has('plain') ? [IMG[n], IMG[n]] : [dressFish(IMG[n], n), dressFish(IMG[n], n, true)];
-  for (const { name: n, kind } of CRITTERS) PAIR[n] = qs.has('plain') ? [IMG[kind], IMG[kind]] : [dressFish(IMG[kind], n), dressFish(IMG[kind], n, true)];
+  // painting them all takes about a third of a second, and the whole site stands still while javascript works. so: one fish, let the browser draw, next fish
+  const PAIR = {}, breathe = () => new Promise(ok => requestAnimationFrame(ok));
+  for (const { name: n, kind } of [...FISH, ...CRITTERS]) {
+    const img = IMG[kind || n];
+    PAIR[n] = [img, img];
+    if (qs.has('plain')) continue;
+    for (const back of [0, 1]) { PAIR[n][back] = dressFish(img, n, !!back); await breathe(); }
+  }
 
   document.querySelectorAll('#title > img').forEach((el, i) => el.src = PAIR[['python', 'swift'][i]][i].toDataURL?.() || el.src);   // the title fish are dressed too
 
@@ -393,6 +401,7 @@
   $('feed').onclick = feed;
   $('menu').onclick = () => { pick(null); title.hidden = false; $('game').inert = true; $('play').focus(); };
   $('play').onclick = () => { title.hidden = true; $('game').inert = false; $('feed').focus({ focusVisible: false }); };
+  if (eager) requestAnimationFrame(() => $('play').click());
   // The exhibit sign: every creature in the tank. Lit = out right now. A click calls it to the front.
   const plate = (o, label, go) => { const b = document.createElement('button'); b.textContent = o.name; b.setAttribute('aria-label', `${o.name}, ${label}`); b.onclick = go; $('sign').append(b); return b; };
   const plates = [...fish].sort((a, b) => b.uses.length - a.uses.length).map(f => [f, plate(f, `fish, ${f.uses.length} use${f.uses.length > 1 ? 's' : ''}`, () => pick(f))]);

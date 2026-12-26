@@ -16,6 +16,7 @@ A real browser opens the site and tries to break it. GitHub runs these on every 
 |---|---|
 | `smoke.spec.js` | Does every page open, with no errors, missing files or dead links? |
 | `interactions.spec.js` | Does each toy (iPod, pet, cat cards, room, projects, aquarium) survive fast and odd use? |
+| `pages.spec.js` | Going from page to page without a reload: is anything lost, doubled or left running? |
 | `resilience.spec.js` | What if a service is down, slow or sends junk, or saved data is broken or blocked? |
 | `monkey.spec.js` | What if someone just clicks, types and scrolls at random? |
 | `a11y.spec.js` | Can people with a keyboard or a screen reader use it? (serious problems only) |

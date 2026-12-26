@@ -1,27 +1,4 @@
-/* small widgets: album, dragging, etc. (the commit pet lives in pet.js) */
-
-/* ---------- photo album: one screen, ◀ ▶ step through the slides ----------
-   only the slide with .is-on shows. video slides play only while they're on screen
-   (muted + playsinline is what lets browsers autoplay them) */
-document.querySelectorAll('.viewer').forEach(v => {
-  const slides = [...v.querySelectorAll('.v-slide')];
-  const cap = v.querySelector('.v-cap'), count = v.querySelector('.v-count');
-  let i = 0;
-  function show(n) {
-    i = (n + slides.length) % slides.length;          // wrap around both ways
-    slides.forEach((s, k) => {
-      s.classList.toggle('is-on', k === i);
-      const vid = s.querySelector('video');
-      if (vid) { if (k === i) vid.play().catch(() => {}); else vid.pause(); }
-    });
-    cap.textContent = slides[i].dataset.cap || '';
-    count.textContent = (i + 1) + '/' + slides.length;
-  }
-  v.querySelector('.v-prev').onclick = () => show(i - 1);
-  v.querySelector('.v-next').onclick = () => show(i + 1);
-  v.querySelector('.v-screen').onclick = () => show(i + 1);   // clicking the picture also goes forward
-  show(0);
-});
+/* small widgets that are on every page: dragging, etc. the home page ones are in home.js. (the commit pet lives in pet.js) */
 
 /* ---------- iPod wheel extras: centre button = play/pause, MENU = open the song ---------- */
 document.querySelector('.ipw-center')?.addEventListener('click', () => document.getElementById('np-play').click());
@@ -87,34 +64,4 @@ document.querySelector('.ipw-menu')?.addEventListener('click', () => {
   nav.classList.add('peek');
   setTimeout(() => nav.classList.remove('peek'), 3500);
   nav.addEventListener('click', e => { if (e.target.closest('.tabs a')) try { sessionStorage.setItem(KEY, 1); } catch { /* fine */ } });
-})();
-
-/* address bar on the home page: back, forward, reload, and click the address to copy it */
-(() => {
-  const bar = document.querySelector('.webbar');
-  if (!bar) return;
-  const back = bar.querySelector('.w-back'), fwd = bar.querySelector('.w-fwd'), addr = bar.querySelector('.addr'), note = addr.querySelector('i');
-  // grey out an arrow when there is nowhere to go. pageshow also runs when you come back to a page the browser kept
-  const sync = () => { if (window.navigation) { back.disabled = !navigation.canGoBack; fwd.disabled = !navigation.canGoForward; } };
-  addEventListener('pageshow', sync); sync();
-  back.onclick = () => history.back();
-  fwd.onclick = () => history.forward();
-  bar.querySelector('.w-load').onclick = () => location.reload();
-  addr.onclick = async () => {
-    try { await navigator.clipboard.writeText('https://jestime.dev/'); note.textContent = 'link copied'; }
-    catch { note.textContent = 'could not copy'; }
-    setTimeout(() => note.textContent = '', 1600);
-  };
-})();
-
-/* quick page switches: once this page is done and the browser has nothing to do, fetch the big pictures
-   the other pages open with. they wait in the browser's saved files, so a click finds them already here */
-(() => {
-  if (!matchMedia('(min-width: 761px)').matches || navigator.connection?.saveData) return;   // not on phones, not when the visitor saves data
-  const T = 'skills/realistic/img/';
-  const files = [T + 'stone.webp', T + 'btn-teal.webp', T + 'btn-green.webp', T + 'btn-purple.webp', T + 'python.webp', T + 'swift.webp',
-    T + 'plant-green.webp', T + 'plant-red.webp', T + 'gravel.webp', T + 'wood.webp', 'assets/wall/wall.webp', 'assets/wall/paper.webp', 'assets/panels/bar.png'];
-  const idle = window.requestIdleCallback || (f => setTimeout(f, 300));
-  const start = () => idle(() => files.forEach(href => document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', as: 'image', href }))));
-  if (document.readyState === 'complete') start(); else addEventListener('load', start);
 })();

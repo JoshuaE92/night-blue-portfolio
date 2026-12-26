@@ -43,15 +43,15 @@ for (const [width, height] of [[1280, 800], [1525, 830], [1920, 1080]]) {
 
 test('old addresses still land somewhere', async ({ page }) => {
   await page.goto('about.html');
-  await expect(page).toHaveURL(/index\.html#about$/);
+  await expect(page).toHaveURL(/\/#about$/);
   await page.goto('contact.html');
-  await expect(page).toHaveURL(/index\.html$/);
+  await expect(page).toHaveURL(/:8791\/$/);
 });
 
 test('the menu takes you to every page', async ({ page }) => {
   await page.goto('index.html');
   for (const name of ['projects', 'skills', 'experience', 'home']) {
     await useMenu(page, name);
-    await expect(page).toHaveURL(new RegExp(name === 'home' ? 'index' : name));
+    await expect(page).toHaveURL(name === 'home' ? /:8791\/$/ : new RegExp("/" + name + "$"));
   }
 });
