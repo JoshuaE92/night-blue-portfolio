@@ -13,7 +13,7 @@ Plain HTML, CSS and JavaScript. No framework and no build step. GitHub Actions u
 
 How each part ended up the way it is: what I was looking at, what I tried, and what I threw out. Some of this is still being built and isn't on the live site yet.
 
-**Jump to:** [The layout](#the-layout) · [The computer](#the-computer) · [The menu](#the-menu) · [Home](#home) · [The pet](#the-pet) · [The iPod](#the-ipod) · [Skills](#skills) · [Projects](#projects) · [Experience](#experience) · [What I learned](#what-i-learned)
+**Jump to:** [The layout](#the-layout) · [The computer](#the-computer) · [The menu](#the-menu) · [Home](#home) · [The pet](#the-pet) · [The iPod](#the-ipod) · [Skills](#skills) · [Projects](#projects) · [Experience](#experience) · [Page to page](#page-to-page) · [What I learned](#what-i-learned)
 
 ## The layout
 **Looking at:** [papiermachelover](https://papiermachelover.neocities.org/home) for the machine in the middle, [velvetblue](https://velvetblue.neocities.org) for the black, blue and white, [petrapixel](https://petrapixel.neocities.org) for calm columns, and [warak](https://warak.neocities.org) for the spinning CD.
@@ -129,6 +129,15 @@ From there it was mostly me trying to design the UI around it. I tried a moving 
 **Making it a game:** I remembered old point-and-click games from when I was a kid. The magnifying glass that lights up is from the Nancy Drew PC games. Dora's PC games did the same thing with an arrow. The black bar where I talk is from Crimson Room, with my face next to the words like in Ace Attorney. I ended up taking the face off. I also tried it with no bar, but the bar was better, so it stayed. The words were white like a boss fight in Dark Souls for a bit, but that looked too flat, so now they're skinny scratchy handwriting in light grey.
 
 **Changed my mind on:** making everything pulse so people know what to click. Too much. Now one thing glows, slowly, until your first click.
+
+## Page to page
+**Looking at:** how other portfolios do addresses. [rauno.me](https://rauno.me), [paco.me](https://paco.me) and [joshwcomeau.com](https://www.joshwcomeau.com) give every page a clean one, like `/projects`. [bruno-simon.com](https://bruno-simon.com) is one world with one address.
+
+**Tried:** a quick fade between full page loads.
+
+**Didn't work:** it was still a reload. The name lit up from zero every time, the music stopped, and the address said `.html`.
+
+**Won:** only the screen inside the computer changes now. The name, the pet and the iPod stay on, and every page still has its own address you can share.
 
 ## What I learned
 - **Real photos beat code.** Nearly everything I drew with code got replaced by a picture of the real thing.

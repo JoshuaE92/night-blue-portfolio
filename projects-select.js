@@ -229,6 +229,7 @@
   }
   /* ---- keys and scrolling ---- */
   document.addEventListener('keydown', function (e) {
+    if (!box.isConnected) return;          /* another page is on right now */
     var at = document.activeElement;
     if (document.querySelector('dialog[open]') || e.metaKey || e.ctrlKey || e.altKey) return;
     if (at !== document.body && !box.contains(at)) return;

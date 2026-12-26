@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>projects ~ Joshua Estime ~ night blue</title>
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="mac.css?v=1">
+<link rel="stylesheet" href="mac.css?v=2">
 <link rel="stylesheet" href="panels.css?v=1">
 <link rel="stylesheet" href="projects-select.css">
 <link rel="stylesheet" href="projects-machine.css">
@@ -14,8 +14,7 @@
 <link rel="preload" as="image" href="assets/bg/picture-hubble-starfield.webp">
 <link rel="preload" as="image" href="assets/mac/shell.webp" media="(min-width: 761px)">
 <link rel="preload" as="image" href="assets/dock/clouds.webp" media="(min-width: 761px)">
-<!-- point at a menu icon and Chrome quietly builds that page, so the click just shows it. other browsers skip this -->
-<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html*"},{"selector_matches":".tabs a, .main a, .find-me a"},{"not":{"selector_matches":"[target], .on"}}]},"eagerness":"moderate"}]}</script>
+<link rel="canonical" href="https://jestime.dev/projects">
 </head>
 <body>
 
@@ -35,11 +34,11 @@
 <nav class="topnav">
   <span class="topnav-deco">— — — — ✧</span>
   <div class="tabs">
-    <a href="index.html"><picture><source media="(min-width: 761px)" srcset="assets/dock/home.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>home</a>
-    <a href="index.html#about"><picture><source media="(min-width: 761px)" srcset="assets/dock/about.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>about</a>
-    <a href="projects.html" class="on" aria-current="page"><picture><source media="(min-width: 761px)" srcset="assets/dock/projects.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>projects</a>
-    <a href="skills.html"><picture><source media="(min-width: 761px)" srcset="assets/dock/skills.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>skills</a>
-    <a href="experience.html"><picture><source media="(min-width: 761px)" srcset="assets/dock/experience.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>experience</a>
+    <a href="/"><picture><source media="(min-width: 761px)" srcset="assets/dock/home.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>home</a>
+    <a href="/#about"><picture><source media="(min-width: 761px)" srcset="assets/dock/about.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>about</a>
+    <a href="/projects" class="on" aria-current="page"><picture><source media="(min-width: 761px)" srcset="assets/dock/projects.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>projects</a>
+    <a href="/skills"><picture><source media="(min-width: 761px)" srcset="assets/dock/skills.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>skills</a>
+    <a href="/experience"><picture><source media="(min-width: 761px)" srcset="assets/dock/experience.webp"><img class="ico-bullet" src="assets/img/star-bullet.png" alt=""></picture>experience</a>
   </div>
   <span class="topnav-deco">✧ — — — —</span>
 </nav>
@@ -51,7 +50,7 @@
   <div class="box find-me">
     <div class="bar"><span class="jp" lang="ja">連絡先</span>✧ Find me</div>
     <div class="inner contact-icons">
-      <a href="resume.html" title="resume"><img src="assets/icons/resume.svg" alt="resume" width="40" height="40"></a>
+      <a href="/resume" title="resume"><img src="assets/icons/resume.svg" alt="resume" width="40" height="40"></a>
       <a href="https://github.com/JoshuaE92" title="github"><img src="assets/icons/github.svg" alt="github" width="40" height="40"></a>
       <a href="https://linkedin.com/in/joshua-estime" title="linkedin"><img src="assets/icons/linkedin.svg" alt="linkedin" width="40" height="40"></a>
       <a href="mailto:josh.n.estime@gmail.com" title="email me"><img src="assets/icons/email.svg" alt="email me" width="40" height="40"></a>
@@ -72,7 +71,7 @@
         </div>
         <!-- clear buttons over the photo's 3 real buttons -->
         <button type="button" class="pet-btn pet-a" aria-label="A: next icon / page" title="A: next icon / page"></button><button type="button" class="pet-btn pet-b" aria-label="B: do it" title="B: do it"></button><button type="button" class="pet-btn pet-c" aria-label="C: back" title="C: back"></button>
-        <a class="pet-polaroid" href="index.html#cats" hidden><img src="assets/cat/cat-now.jpg" alt="Vivi, my real cat"><span>vivi ♡</span></a>
+        <a class="pet-polaroid" href="/#cats" hidden><img src="assets/cat/cat-now.jpg" alt="Vivi, my real cat"><span>vivi ♡</span></a>
       </div>
       <!-- the GitHub module: casing cut from the egg photo (tools/pet_case.py), black screen inside -->
       <div class="pet-module">
@@ -312,10 +311,12 @@
 </section>
 
 <script src="nowplaying.js"></script>
-<script src="widgets.js?v=1"></script>
+<script src="widgets.js?v=2"></script>
 <script src="pet.js"></script>
 <script src="name.js"></script>
+<script src="update-log.js"></script>
 <script src="project-details.js"></script>
-<script src="projects-select.js?v=10"></script>
+<script src="projects-select.js?v=11"></script>
+<script src="pages.js"></script>
 </body>
 </html>

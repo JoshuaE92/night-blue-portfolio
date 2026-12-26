@@ -134,13 +134,8 @@
 @keyframes hop { 0%, 62%, 100% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); } 30% { transform: translateY(-6px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); } 80% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); } }
 @keyframes hop2 { 0%, 62%, 100% { translate: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); } 30% { translate: 0 -6px; animation-timing-function: cubic-bezier(.6, 0, .8, .3); } 80% { translate: 0 -2px; animation-timing-function: cubic-bezier(.6, 0, .8, .3); } }
 
-/* ---------- going from page to page ----------
-   normally the browser throws the old page away and shows an empty one until the new one is ready (the black flash).
-   this line tells it to keep a picture of the old page up and fade to the new one instead */
-@view-transition { navigation: auto; }
-::view-transition-group(root) { animation-duration: .16s; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
-@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+/* pages.js says the name of the new page here. only for screen readers */
+.page-said { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* "about" should only scroll the page inside the computer. without this the browser also scrolls the whole window, and the top of the screen goes out of view */
 @media (min-width: 761px) { html { scroll-padding-top: 60vh; } }

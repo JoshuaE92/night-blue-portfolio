@@ -178,7 +178,7 @@
     if (spots[at()] !== spot) go(spots.indexOf(spot)); else flipped(spot);
   });
   addEventListener('keydown', e => {
-    if (look.open || at() < 0) return;
+    if (!wall.isConnected || look.open || at() < 0) return;   // not on this page right now
     if (e.key === 'Escape') go(-1);
     if (e.key === 'ArrowLeft') step(-1);
     if (e.key === 'ArrowRight') step(1);
@@ -226,7 +226,7 @@
   });
   if (calm) frame(0); else play('sleep');
 
-  /* ---- the jobs hang on the board. experience.html?hang=wall still shows the wall without it ---- */
+  /* ---- the jobs hang on the board. /experience?hang=wall still shows the wall without it ---- */
   wall.classList.toggle('bare', new URLSearchParams(location.search).get('hang') === 'wall');
   pin(); aim();
 })();
