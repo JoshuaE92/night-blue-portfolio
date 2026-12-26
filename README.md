@@ -141,7 +141,7 @@ From there it was mostly me trying to design the UI around it. I tried a moving 
 
 ## Phones
 
-*First try. Not on the live site yet.*
+*First version.*
 
 **Before:** on a phone the site was one long stack. No computer, no sign, plain cards for projects, and the pet, iPod and update log piled up under every page.
 
