@@ -32,7 +32,7 @@
     const w = img.width, h = img.height, { body, eye, logo } = s.on;
     const photo = canvas(w, h); photo.drawImage(img, 0, 0);
     // a tiny copy stretched back up = the average light around each pixel. dividing by it removes the fish's own pattern but keeps the scales
-    const tiny = canvas(Math.round(w / 22), Math.round(h / 22)); tiny.imageSmoothingQuality = 'high'; tiny.drawImage(img, 0, 0, tiny.canvas.width, tiny.canvas.height);
+    const tiny = canvas(Math.max(1, Math.round(w / 22)), Math.max(1, Math.round(h / 22))); tiny.imageSmoothingQuality = 'high'; tiny.drawImage(img, 0, 0, tiny.canvas.width, tiny.canvas.height);
     const soft = canvas(w, h); soft.imageSmoothingQuality = 'high'; soft.drawImage(tiny.canvas, 0, 0, w, h);
     // the new colors: fins, then a soft-edged body
     const map = canvas(w, h); map.fillStyle = s.fin; map.fillRect(0, 0, w, h);

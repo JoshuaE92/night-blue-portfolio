@@ -225,7 +225,18 @@
     info.inert = !open; ring.inert = open;
     if (sleeve) sleeve.tabIndex = open ? -1 : 0;
     if (plate) plate.inert = open;
-    (open ? info.querySelector('.i-name') : items[now]).focus({ preventScroll: true });
+    if (open) focusName(); else items[now].focus({ preventScroll: true });
+  }
+  /* a hidden thing can't take the focus, and the panel stays hidden until the case has opened. so try now, and again when it shows */
+  function focusName() {
+    var name = info.querySelector('.i-name');
+    name.focus({ preventScroll: true });
+    if (document.activeElement === name) return;
+    info.addEventListener('transitionend', function again(e) {
+      if (e.target !== info) return;
+      info.removeEventListener('transitionend', again);
+      if (box.classList.contains('open') && document.activeElement === document.body) name.focus({ preventScroll: true });
+    });
   }
   /* ---- keys and scrolling ---- */
   document.addEventListener('keydown', function (e) {

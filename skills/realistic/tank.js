@@ -31,7 +31,7 @@
   // ---------- world: 960 wide on a computer, 560 wide on a phone ----------
   let W = 960, H = 430, S = 1, dpr = 1, floor = 340, k = 1, scene = null, glass = null;
   const TOP = 30, SIDE = 52;                                   // waterline, and how far in the back corners of the tank are
-  const LEN = { 1: 104, 2: 138, 3: 186, 4: 256 };            // fish length by number of uses
+  const LEN = { 1: 104, 2: 138, 3: 186, 4: 256 };            // fish length by number of uses (4 or more = the biggest)
   const FAT = { language: 1, framework: 1.06, tool: 1.16 };   // loaches are thin, so give them some length
   const BACK = .3;                                             // depth: 1 = right behind the glass, BACK = far, smaller and bluer
   const fish = FISH.map((d, i) => ({
@@ -39,7 +39,7 @@
     z: BACK, front: false, at: 'off', free: false, age: rnd(0, 40), layAge: 0, pop: 0, phase: rnd(0, 6), pace: rnd(.8, 1.2), fed: rnd(.3, .6),
     tx: 0, ty: 0, wait: 0, fear: 0, tilt: 0, bite: 0, tagY: null,
   }));
-  const len = f => LEN[f.uses.length] * FAT[f.type] * k * (.6 + .4 * f.z) * (1 + .22 * f.pop);
+  const len = f => LEN[Math.min(4, f.uses.length)] * FAT[f.type] * k * (.6 + .4 * f.z) * (1 + .22 * f.pop);
   const tall = f => len(f) * f.img.height / f.img.width;
 
   const tiny = makeCritters({ get W() { return W; }, get H() { return H; }, get px() { return S * dpr; }, ctx, shadow: (...a) => shadow(...a) }, IMG, PAIR);
