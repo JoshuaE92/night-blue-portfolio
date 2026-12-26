@@ -48,15 +48,3 @@ document.querySelector('.ipw-menu')?.addEventListener('click', () => {
   wide.addEventListener('change', restore);
   restore();
 })();
-
-/* quick page switches: once this page is done and the browser has nothing to do, fetch the big pictures
-   the other pages open with. they wait in the browser's saved files, so a click finds them already here */
-(() => {
-  if (!matchMedia('(min-width: 761px)').matches || navigator.connection?.saveData) return;   // not on phones, not when the visitor saves data
-  const T = 'skills/realistic/img/';
-  const files = [T + 'stone.webp', T + 'btn-teal.webp', T + 'btn-green.webp', T + 'btn-purple.webp', T + 'python.webp', T + 'swift.webp',
-    T + 'plant-green.webp', T + 'plant-red.webp', T + 'gravel.webp', T + 'wood.webp', 'assets/wall/wall.webp', 'assets/wall/paper.webp', 'assets/panels/bar.png'];
-  const idle = window.requestIdleCallback || (f => setTimeout(f, 300));
-  const start = () => idle(() => files.forEach(href => document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', as: 'image', href }))));
-  if (document.readyState === 'complete') start(); else addEventListener('load', start);
-})();

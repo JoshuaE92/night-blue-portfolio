@@ -141,4 +141,29 @@
   const early = e => { const url = ours(e); if (url) get(url.pathname).catch(() => {}); };
   document.addEventListener('pointerover', early, { passive: true });
   document.addEventListener('focusin', early);
+
+  /* get the other pages ready before anyone clicks: once this page is done and the browser has nothing to do, fetch them one by one
+     (small), then the pictures they open with. the pictures wait in the browser's saved files, so they don't pop in late.
+     PICTURES = the ones the stylesheets and scripts ask for. the <img> ones are read out of the page itself */
+  const T = 'skills/realistic/img/', C = 'assets/select/cases/', R = 'assets/room/';
+  const PICTURES = {
+    '/experience': ['room-small.webp', 'cat.webp?v=5', 'grain.webp', 'worn/asa-paper-back.webp?v=3', 'brush-black.png?v=1'].map(f => R + f),
+    '/projects': ['paypals', 'slaythechoir', 'troygpt', 'scantoplan', 'portfolio'].flatMap(n => [`${C}cd-${n}.webp`, `${C}cd-${n}-spine.webp`, `${C}world-${n}.webp`, `assets/select/covers/${n}.webp`])
+      .concat(['edge-cd', 'open-cd-tray', 'open-cd-lid'].map(n => `${C}${n}.webp`)),
+    '/skills': ['stone', 'btn-teal', 'btn-green', 'btn-purple', 'python', 'swift', 'plant-green', 'plant-red', 'gravel', 'wood'].map(n => `${T}${n}.webp`),
+    '/': ['assets/panels/bar.png'], '/resume': [],
+  };
+  const saving = navigator.connection?.saveData, big = matchMedia('(min-width: 761px)').matches;   // no pictures on phones, nothing at all when the visitor saves data
+  const quiet = () => new Promise(ok => (window.requestIdleCallback || (f => setTimeout(f, 300)))(ok));
+  async function ready() {
+    for (const path of ['/experience', '/projects', '/skills', '/', '/resume']) {
+      if (path === here) continue;
+      await quiet();
+      const p = await get(path).catch(() => null);
+      if (!p || !big) continue;
+      const own = p === now ? [] : p.parts.flatMap(el => [...el.querySelectorAll('img[src]:not([loading="lazy"])')]).map(i => i.getAttribute('src'));
+      for (const href of new Set([...PICTURES[path], ...own])) document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', as: 'image', href }));
+    }
+  }
+  if (!saving) { if (document.readyState === 'complete') ready(); else addEventListener('load', ready); }
 })();
