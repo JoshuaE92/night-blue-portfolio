@@ -189,22 +189,37 @@
 
   /* ---- the cat: like a flip book. Each move is a list of [frame, how long it stays up]. The frames change slowly on purpose, so it looks choppy.
      When a move is over he sleeps, and now and then he moves his tail or gets up ---- */
-  const cat = wall.querySelector('.cat'), SAYS = LINES.cat || [];
-  const SLEEP = [[0, 900], [1, 260], [2, 700], [1, 260]];     // breathing
-  const TAIL = [[3, 140], [4, 260], [3, 140], [0, 140], [5, 260], [0, 140]];
-  const UP = [[6, 1100], [7, 240], [8, 1100], [9, 180], [8, 180], [9, 180], [8, 1400], [7, 240], [6, 900]];
-  const STARE = [[6, 200], [10, 1300], [11, 1100], [10, 900], [6, 400]];
-  let catTimer, breaths = 0, pets = 0;
-  const frame = f => { cat.style.backgroundPosition = `${f % 4 / 3 * 100}% ${(f >> 2) / 2 * 100}%`; cat.dataset.f = f; };
-  function play(move, i = 0) {
+  const cat = wall.querySelector('.cat'), SAYS = LINES.cat || {};
+  const MOVES = {
+    sleep: [[0, 900], [1, 260], [2, 700], [1, 260]],           // breathing
+    sway: [[3, 140], [4, 260], [3, 140], [0, 140], [5, 260], [0, 140]],
+    up: [[6, 1100], [7, 240], [8, 1100], [9, 180], [8, 180], [9, 180], [8, 1400], [7, 240], [6, 900]],
+    ears: [[13, 130], [0, 110], [15, 130], [0, 110], [14, 130], [0, 260], [13, 130], [0, 300]],
+    tail: [[4, 90], [11, 90], [12, 260], [11, 80], [4, 80], [0, 200], [4, 90], [11, 90], [12, 260], [11, 80], [4, 80], [0, 300]],   // up, then down on the bed, twice
+    stare: [[6, 180], [10, 3200], [6, 220]]                    // turns around, holds the face, turns back
+  };
+  const TOO_MANY = 4, FORGETS = 5000;                          // this many clicks, each within 5 seconds of the last one = he has had enough
+  let catTimer, doing, breaths = 0, pets = 0, lastPet = 0;
+  const frame = f => { cat.style.backgroundPosition = `${f % 4 / 3 * 100}% ${(f >> 2) / 3 * 100}%`; cat.dataset.f = f; };
+  function play(name, i = 0) {
     clearTimeout(catTimer);
-    if (i < move.length) { frame(move[i][0]); catTimer = setTimeout(() => play(move, i + 1), move[i][1]); return; }
-    breaths = move === SLEEP ? breaths + 1 : breaths;
-    if (calm) return frame(0);                                // less motion: he only moves when you click him
-    play(move !== SLEEP ? SLEEP : breaths % 12 === 0 ? UP : breaths % 3 === 0 ? TAIL : SLEEP);
+    doing = name;
+    const move = MOVES[name];
+    if (i < move.length) { frame(move[i][0]); catTimer = setTimeout(() => play(name, i + 1), move[i][1]); return; }
+    if (name === 'sleep') breaths++;
+    if (calm) { doing = ''; return frame(0); }                // less motion: he only moves when you click him
+    play(name !== 'sleep' ? 'sleep' : breaths % 12 === 0 ? 'up' : breaths % 3 === 0 ? 'sway' : 'sleep');
   }
-  cat.firstElementChild.addEventListener('click', () => { play(STARE); talk(SAYS[pets++ % SAYS.length]); });
-  if (calm) frame(0); else play(SLEEP);
+  cat.firstElementChild.addEventListener('click', () => {
+    if (doing === 'stare') return;                            // no rushing him
+    const now = Date.now();
+    pets = now - lastPet < FORGETS ? pets + 1 : 1;
+    lastPet = now;
+    const does = pets >= TOO_MANY ? 'stare' : pets % 2 ? 'ears' : 'tail';
+    if (does === 'stare') pets = 0;
+    play(does); talk(SAYS[does]);
+  });
+  if (calm) frame(0); else play('sleep');
 
   /* ---- the jobs hang on the board. room-test.html?hang=wall still shows the wall without it ---- */
   wall.classList.toggle('bare', new URLSearchParams(location.search).get('hang') === 'wall');
