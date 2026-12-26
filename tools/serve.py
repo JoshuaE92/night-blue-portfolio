@@ -28,4 +28,7 @@ class NoCacheHandler(SimpleHTTPRequestHandler):
 if __name__ == '__main__':
     os.chdir(Path(__file__).resolve().parent.parent)   # serve the site folder
     print(f'serving http://localhost:{PORT} (always the newest files)')
+    # python lets only 5 requests wait in line and refuses the rest. a page here asks for 100+ files at once,
+    # so now and then pictures or a stylesheet went missing
+    ThreadingHTTPServer.request_queue_size = 256
     ThreadingHTTPServer(('', PORT), NoCacheHandler).serve_forever()
