@@ -159,12 +159,22 @@
   }
   look.addEventListener('click', e => { if (!e.target.closest('.pap')) look.close(); });   // click anywhere else = put it back
 
+  // from far away the whole board is clickable: a click between the jobs walks to the closest one
+  function nearest(e) {
+    if (at() >= 0 || e.target.closest('.cat, .say, button')) return null;
+    const open = spots.filter(s => s !== spots[secret]).map(s => [s, s.getBoundingClientRect()]);   // the hidden one stays a secret
+    const side = (k, f) => Math[f](...open.map(([, r]) => r[k]));
+    if (e.clientX < side('left', 'min') || e.clientX > side('right', 'max') || e.clientY < side('top', 'min') || e.clientY > side('bottom', 'max')) return null;
+    const far = ([, r]) => Math.hypot(e.clientX - (r.left + r.right) / 2, e.clientY - (r.top + r.bottom) / 2);
+    return open.sort((a, b) => far(a) - far(b))[0][0];
+  }
+
   function flipped(spot) {
     const l = LINES[spot.dataset.org] || {};
     talk(spot.querySelector('.bslot').classList.contains('flipped') ? l.back : l.badge);
   }
   wall.addEventListener('click', e => {
-    const spot = e.target.closest('.spot'), paper = e.target.closest('.pap');
+    const spot = e.target.closest('.spot') || nearest(e), paper = e.target.closest('.pap');
     if (!spot) return;
     if (e.target.closest('.hot') && at() !== secret) return go(secret);   // the loose corner: flip it up
     if (spots.indexOf(spot) !== at()) go(spots.indexOf(spot));   // not there yet: walk over
