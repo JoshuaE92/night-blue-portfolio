@@ -1,4 +1,4 @@
-/* projects as a select screen (test pages: projects-flow.html, projects-list.html)
+/* projects as a select screen
    The facts stay in the normal project cards in the HTML. This script reads them and
    builds the menu, so adding a project = adding one more card, nothing here changes.
 

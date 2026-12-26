@@ -75,11 +75,27 @@ This took the most tries of anything, 17 versions.
 **Won:** it works like an exhibit. They take turns, and a sign under the glass calls anyone to the front.
 
 ## Projects
-**Tried:** a grid of cards, a song list painted on a machine, then Cover Flow like old iTunes.
+The biggest thing for me here was showing information in a way that's actually fun, or cool. I was just thinking about it and it kind of came to me: what if it was like a video game library? Or books on a shelf? That's where the whole idea came from.
 
-**Won so far:** Cover Flow, because you actually get to see the artwork.
+So I went through a whole bunch of references. The one I really wanted was the Dance Dance Revolution song menu. I thought that would be so cool.
 
-**Still deciding:** one version puts each project in its own world. The other looks like a PSP menu, but its covers are small and the background shows the same picture twice.
+<img src="assets/readme/projects-ddr.webp" width="400" alt="the green song menu of Dance Dance Revolution Extreme: names on the right, the picked song on the left">
+
+*Dance Dance Revolution Extreme (Konami), from [this video](https://www.youtube.com/watch?v=QXKAgyaZLeg)*
+
+I even built one for my projects. But nah, it wasn't gonna work.
+
+<img src="assets/readme/projects-song-list.webp" width="400" alt="my version: project names on a painted machine, with a stereo in the corner">
+
+I wanted to do the Wii too, but that doesn't really make sense on a computer.
+
+Then I saw the CDs, the way iTunes used to do it, and that was basically what I wanted. I kept thinking about those old video game menus where you can see all the games around each other as you click through them. This went perfectly with that.
+
+<img src="assets/readme/projects-now.webp" width="400" alt="the page now: my projects as CD cases in a row, with their reflection under them">
+
+From there it was mostly me trying to design the UI around it. I tried a moving wave, bars on the top and bottom, a metal strip like iTunes. Every time, it looked better when I took it off. Simple is better.
+
+**It's not done yet.** Once I'm done with the design of everything, I need to go back and decide on the content. I might end up shortening almost all of it, if it turns out I don't need as much. And I still need to design it for mobile.
 
 ## Experience
 **First version:** work badges hanging on lanyards that you flip over. I loved them, but they didn't fit the rest of the site.

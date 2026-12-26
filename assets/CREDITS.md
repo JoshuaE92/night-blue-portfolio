@@ -172,3 +172,8 @@ Real asteroid photos, cut out, outlines eased, evened out and toned dark gray. F
 - Vesta: ["Vesta full mosaic"](https://commons.wikimedia.org/wiki/File:Vesta_full_mosaic.jpg), [PIA14778](https://images.nasa.gov/details/PIA14778), Dawn, NASA/JPL-Caltech/UCLA/MPS/DLR/IDA
 - Dimorphos: ["Last image showing all of Dimorphos by DART"](https://commons.wikimedia.org/wiki/File:Last_image_showing_all_of_Dimorphos_by_DART.png), NASA/Johns Hopkins APL, public domain
 - Bennu: ["Bennu rotation PolyCam 2018-12-02"](https://commons.wikimedia.org/wiki/File:Bennu_rotation_PolyCam_2018-12-02.gif), OSIRIS-REx, NASA/Goddard/University of Arizona, public domain
+
+## README pictures (assets/readme/)
+
+- projects-ddr.webp: one frame of Dance Dance Revolution Extreme, (c) Konami, from https://www.youtube.com/watch?v=QXKAgyaZLeg. Shown in the README only, as the reference it talks about.
+- projects-song-list.webp, projects-now.webp: screenshots of this site.
