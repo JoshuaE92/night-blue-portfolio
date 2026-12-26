@@ -55,7 +55,7 @@
   /* round glass buttons after the first cover flow app from 2005, and the strip of clear glass they sit in. pictures from docs/projects-select/glass.py */
   .c-low button { height: calc(26 * var(--u)); padding: 0 0 0 calc(34 * var(--u)); border: 0; background: 0 50% / calc(26 * var(--u)) calc(26 * var(--u)) no-repeat; color: inherit; font: inherit; text-shadow: none; cursor: pointer; vertical-align: top; }
   .c-low .k-prev { width: calc(26 * var(--u)); margin-right: calc(5 * var(--u)); padding: 0; background-image: url(assets/select/cases/btn-prev.webp); }
-  .c-low .k-next { background-image: url(assets/select/cases/btn-next.webp); } .c-low .k-back { background-image: url(assets/select/cases/btn-eject.webp); }
+  .c-low .k-next { background-image: url(assets/select/cases/btn-next.webp); } .c-low .k-back { padding-left: calc(50 * var(--u)); background-image: url(assets/select/cases/btn-esc.webp); background-size: calc(41.74 * var(--u)) calc(26 * var(--u)); }
   .c-low button:hover { filter: brightness(1.25); } .c-low button:active { filter: brightness(.85); }
   .sel-cases:not(.open) .h-read, .open .h-pick, .sel-cases:not([data-room="psp"]) .h-up, [data-room="psp"] .h-side { display: none; }
   .open .c-under, .open .c-point { opacity: 0; visibility: hidden; }
@@ -72,7 +72,8 @@
   [data-room="world"] .c-top { background: none; transition: opacity .25s; } [data-room="world"].open .c-top { opacity: 0; }
   [data-room="world"] .t-name { visibility: hidden; }      /* you just clicked "projects", no need to say it again. hidden, not gone, so 1 of 5 stays on the right */
   [data-room="world"] .c-floor i { -webkit-mask: linear-gradient(transparent 52%, rgba(0, 0, 0, .42)); mask: linear-gradient(transparent 52%, rgba(0, 0, 0, .42)); }
-  [data-room="world"] .c-low { background-image: url(assets/select/cases/bar-glass.webp?v=2); -webkit-backdrop-filter: blur(calc(2.5 * var(--u))); backdrop-filter: blur(calc(2.5 * var(--u))); transition: opacity .25s; } [data-room="world"]:not(.open) .c-low { opacity: 0; pointer-events: none; }      /* the keys only show while you read */
+  [data-room="world"] .c-low { background-image: url(assets/select/cases/bar-glass.webp?v=2); -webkit-backdrop-filter: blur(calc(2.5 * var(--u))); backdrop-filter: blur(calc(2.5 * var(--u))); transition: opacity .25s, visibility 0s; } [data-room="world"]:not(.open) .c-low { opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }      /* only there while you read */
+  .sel-cases[data-room="world"] .h-read { display: block; } .sel-cases[data-room="world"] .h-pick { display: none; }      /* same buttons while it fades out, never the old key hints */
   [data-room="world"] .c-under { bottom: calc(30 * var(--u)); }
   .cols > .main [data-room="world"] :is(.u-name, .u-meta) { font-size: calc(21 * var(--u)); line-height: calc(26 * var(--u)); font-weight: 700; color: #fff; }
   .cols > .main [data-room="world"] .u-meta { font-size: calc(16 * var(--u)); color: #c9d0d8; }
