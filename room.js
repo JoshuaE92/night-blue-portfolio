@@ -169,7 +169,6 @@
     return open.sort((a, b) => far(a) - far(b))[0][0];
   }
 
-  let walked = -1000;
   function flipped(spot) {
     const l = LINES[spot.dataset.org] || {};
     talk(spot.querySelector('.bslot').classList.contains('flipped') ? l.back : l.badge);
@@ -178,8 +177,8 @@
     const spot = e.target.closest('.spot') || nearest(e), paper = e.target.closest('.pap');
     if (!spot) return;
     if (e.target.closest('.hot') && at() !== secret) return go(secret);   // the loose corner: flip it up
-    if (spots.indexOf(spot) !== at()) { walked = e.timeStamp; go(spots.indexOf(spot)); }   // not there yet: walk over
-    else if (e.timeStamp - walked < 500) return;                 // the second half of a double click: you are still walking
+    if (spots.indexOf(spot) !== at()) go(spots.indexOf(spot));   // not there yet: walk over
+    else if (paper && e.detail > 1) return;                       // the second half of a double click: you are still walking
     else if (paper) open(paper);
     else if (e.target.closest('.badge')) flipped(spot);          // badges.js turned it over just before this
   });

@@ -55,3 +55,10 @@ test('the tucked away menu still says menu, and opens when you point at it', asy
   await nav.locator('a', { hasText: 'home' }).click();
   await expect(page.getByRole('heading', { name: 'Welcome to my site!' })).toBeVisible();
 });
+
+test('a double click on a job walks up to it without picking up a paper', async ({ page }) => {
+  await page.goto('/experience');
+  await page.locator('.spot[data-org="bny"] .pap').first().dblclick();
+  await expect(page.locator('.wall')).toHaveAttribute('data-at', 'bny');
+  await expect(page.locator('dialog.look')).toBeHidden();
+});
