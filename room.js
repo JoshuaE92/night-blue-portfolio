@@ -1,4 +1,4 @@
-/* TEST: wall.js with the camera set up for the room photo (room-test.html), no automatic opening */
+/* The experience page: my room. */
 /* The experience wall: a small point and click game.
    It is one big wall and this file is the camera. Far away you see all 5 jobs. Click one = glide to that part of the wall
    (data-at on .wall says which). Up close: arrows glide to the next job or step back, a click on a paper lifts it up to read. */
@@ -226,7 +226,7 @@
   });
   if (calm) frame(0); else play('sleep');
 
-  /* ---- the jobs hang on the board. room-test.html?hang=wall still shows the wall without it ---- */
+  /* ---- the jobs hang on the board. experience.html?hang=wall still shows the wall without it ---- */
   wall.classList.toggle('bare', new URLSearchParams(location.search).get('hang') === 'wall');
   pin(); aim();
 })();

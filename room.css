@@ -1,4 +1,4 @@
-/* TEST: the experience wall inside a bedroom photo (room-test.html + room.js).
+/* The experience wall inside a bedroom photo (experience.html + room.js).
    Stage units: about 1 unit = 1 mm in the photo, so things can be given their real size.
    A spot: --sx --sy where it hangs, --k its size, --sw --sh the part the camera frames when you walk up. */
 .wall { background: #14161c; }
@@ -33,7 +33,7 @@
 .wall .bslot::before { width: 54px; height: 54px; top: -24px; margin-left: -23px; border-radius: 0; box-shadow: none; background-image: url(assets/room/pin-grey.webp); }
 .wall .label { background: #ece7d8 url(assets/wall/paper.webp) center / cover; padding: 0 22px 0 34px; line-height: 1.45; filter: drop-shadow(2px 4px 3px rgba(4,6,20,.55)); }
 .wall .label::after { content: ""; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; background-image: url(assets/room/pin-maroon.webp); }
-/* the same things pinned straight to the wall, no board (room-test.html?hang=wall) */
+/* the same things pinned straight to the wall, no board (experience.html?hang=wall) */
 .wall.bare .stage::before { background-image: url(assets/room/room-bare.webp); }
 
 /* on the board: room.js slants every job the same way the board is slanted (matrix3d), counted from the corner of the room picture */
@@ -132,3 +132,13 @@
 /* no footer bar under the screen on this page: the room gets its 18px */
 @media (min-width: 761px) { body.exp-page:not([data-casing]) .cols { height: max(373px, calc(100vh - 397px)); } }
 @media (min-width: 1290px) { body.exp-page:not([data-casing]) .cols { height: max(425px, calc(100vh - 345px)); } }
+
+/* photo credits: small, top right corner of the room, only while you see the whole room */
+.photo-credits { position: absolute; z-index: 24; right: 8px; top: 6px; padding: 1px 8px; background: #000a; color: #b9bdc6; font: 17px/20px "Loved by the King", cursive; text-decoration: none; }
+.photo-credits:is(:hover, :focus-visible) { color: #fff; text-decoration: underline; }
+.wall[data-at] .photo-credits { display: none; }
+
+/* phones: smaller words, the paint grows with the lines */
+@media (max-width: 760px) {
+  .wall .talk.say, .look .talk { height: auto; min-height: 34px; max-width: calc(100% - 12px); padding: 5px 0; border-width: 0 22px; font-size: 20px; line-height: 22px; }
+}

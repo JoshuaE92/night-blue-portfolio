@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css?v=1">
 <link rel="stylesheet" href="mac.css?v=1">
 <link rel="stylesheet" href="panels.css?v=1">
-<link rel="stylesheet" href="badges-hang.css">
+<link rel="stylesheet" href="room.css?v=47">
 <!-- the big pictures every page needs: ask for them first -->
 <link rel="preload" as="image" href="assets/bg/picture-hubble-starfield.webp">
 <link rel="preload" as="image" href="assets/mac/shell.webp" media="(min-width: 761px)">
@@ -88,183 +88,111 @@
 
 <!-- ========== MIDDLE: the only part that changes per page ========== -->
 <main class="main">
-  <div class="box">
-    <div class="inner">
-      <h2>「 Experience 」<img class="ico-head" src="assets/icons/sparkle-white-burst-04.gif" alt=""></h2>
-      <p>where i've worked and what i did there.</p>
+  <!-- One big wall with 5 spots on it. wall.js is the camera: far = the whole wall, click = glide to that spot (.wall gets data-at="bny").
+       --sx --sy = where a spot is on the wall. To move a paper inside its spot, change --x --y --w --r (a spot is 800 x 390). -->
+  <section class="badges wall" aria-label="experience: click a badge to look closer">
+    <h2 class="unseen">Experience</h2>
+    <div class="stage">
+      <!-- the cat: assets/room/cat.webp has 20 frames, room.js flips through them -->
+      <div class="cat"><button type="button" aria-label="pet the cat"></button></div>
+    <div class="spot" data-org="metil" data-name="METIL" style="--sx:-20;--sy:120;--k:0.92;--sw:556;--sh:284;--bx:24;--tilt:-1.6deg">
+    <div class="bslot real" data-org="metil" style="--lan:79px">
+      <div class="swing">
+        <img class="loop right" src="assets/room/worn/metil-loop.webp?v=13" alt="">
+        <img class="strap" src="assets/room/worn/metil-strap.webp?v=13" alt="">
+        <div class="badge" role="button" tabindex="0" aria-pressed="false" aria-label="METIL badge: look closer">
+          <div class="flipper">
+            <div class="face front"><img src="assets/room/worn/metil-badge.webp?v=13" alt="METIL at UCF ID badge. Joshua Estime, QuickStart intern"></div>
+            <div class="face back"><img src="assets/room/worn/metil-badge-back.webp?v=13" alt="Back of the badge. Built with Swift, SwiftUI, RealityKit, ARKit"></div>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
+      <button type="button" class="pap worn" style="--x:168;--y:-10;--w:297;--r:-1.4deg;--z:2" data-cap="METIL: what I did"><img src="assets/room/worn/metil-paper.webp?v=13" alt="Lined paper. METIL winternship, december 2026 to now. Scan to plan: scan a room with an iPhone, plan the route in AR, then walk it life size. Radiation heat map and dosimeter, simulated."></button>
+      <button type="button" class="pap worn" style="--x:346;--y:-12;--w:223;--r:3deg;--z:2" data-cap="Scan to plan: the route, planned on a scan of the room"><img src="assets/room/worn/metil-route.webp?v=13" alt="Polaroid of a planned route through a scanned room, over a simulated heat map"></button>
+      <button type="button" class="pap worn" style="--x:370;--y:144;--w:290;--r:-3deg;--z:2" data-cap="The scanned room, with the path I walked"><img src="assets/room/worn/metil-print.webp?v=13" alt="Photo of a room scan with the walking path drawn on it"></button>
+      <button type="button" class="pap worn" style="--x:462;--y:44;--w:177;--r:5deg;--z:2" data-cap="The radiation is simulated!"><img src="assets/room/worn/metil-note.webp?v=13" alt="Sticky note: radiation is not real, simulated"></button>
+    </div>
 
-  <div class="box badges-box">
-  <section class="badges" aria-label="experience badges: click one to flip it">
-    <div class="bslot" data-org="metil" style="--lan:68px">
+    <div class="spot" data-org="bny" data-name="BNY" style="--sx:590;--sy:70;--k:0.94;--sw:500;--sh:284;--bx:372;--tilt:1.8deg">
+    <div class="bslot real" data-org="bny" style="--lan:79px">
       <div class="swing">
-        <div class="lanyard lan-yellow" aria-hidden="true"></div>
-        <div class="clip" aria-hidden="true"><i class="hook-rod"></i></div>
-        <div class="badge" role="button" tabindex="0" aria-pressed="false" aria-label="METIL badge: flip for details">
+        <img class="loop left" src="assets/room/worn/bny-loop.webp?v=13" alt="">
+        <img class="strap" src="assets/room/worn/bny-strap.webp?v=13" alt="">
+        <div class="badge" role="button" tabindex="0" aria-pressed="false" aria-label="BNY badge: look closer">
           <div class="flipper">
-            <div class="face front holder-metal">
-              <i class="h-slot" aria-hidden="true"></i>
-              <div class="card">
-                
-                <div class="c-top metil"><img src="assets/logos/metil-seal.png" alt="METIL seal"><span class="c-loc">orlando, fl</span></div>
-                <div class="c-band"></div>
-                <img class="c-photo" src="assets/me/headshot.jpg" alt="Joshua">
-                <div class="c-name"><b>joshua</b><span>estime</span></div>
-                <div class="c-role">quickstart intern</div>
-                <div class="c-org">metil @ ucf</div>
-                <span class="c-id" aria-hidden="true">NB-2026-0004</span>
-              </div>
-              <i class="glare" aria-hidden="true"></i>
-            </div>
-            <div class="face back holder-metal">
-              <i class="h-slot" aria-hidden="true"></i>
-              <div class="card">
-                
-                <div class="c-mag" aria-hidden="true"></div>
-                <div class="c-back">
-                  <h3>quickstart winternship <em>dec 2026 – now</em></h3>
-                  <ul><li>solo project "scan to plan" for the DOE/NNSA problem statements: scan a room with an iPhone (RoomPlan), then plan and review the route together in AR.</li>
-                  <li>Workspace (AR planning) + Walkthrough (life-size, joystick walking with collision).</li>
-                  <li>simulated radiation heat map, route line with an objective flag, and a dosimeter.</li></ul>
-                  <p class="c-tags"><span class="tag">swift</span><span class="tag">swiftui</span><span class="tag">realitykit</span><span class="tag">arkit</span></p>
-                </div>
-                <div class="c-barcode" aria-hidden="true"></div>
-                <div class="c-fine">property of joshua estime · if found, please return to ~night blue~</div>
-              </div>
-              <i class="glare" aria-hidden="true"></i>
-            </div>
+            <div class="face front"><img src="assets/room/worn/bny-badge.webp?v=13" alt="BNY ID badge. Joshua Estime, applied technology intern"></div>
+            <div class="face back"><img src="assets/room/worn/bny-badge-back.webp?v=13" alt="Back of the badge. Built with Gemini, Python, PostgreSQL, cloud"></div>
           </div>
         </div>
       </div>
     </div>
-    <div class="bslot" data-org="bny" style="--lan:84px">
+      <button type="button" class="pap worn" style="--x:-10;--y:-8;--w:297;--r:1.5deg;--z:2" data-cap="BNY: what I did"><img src="assets/room/worn/bny-paper.webp?v=13" alt="Lined paper. BNY cloud, august 2026 to now. A 3 region cloud: Europe, North America, India. I own the public subnets. AI agents, january to may 2026. A Gemini agent that finds what broke and how to fix it, and one that digs through git."></button>
+      <button type="button" class="pap worn" style="--x:170;--y:-12;--w:223;--r:-3.5deg;--z:2" data-cap="BNY"><img src="assets/room/worn/bny-sign.webp?v=13" alt="Polaroid of the BNY sign on the building"></button>
+      <button type="button" class="pap worn" style="--x:190;--y:158;--w:177;--r:4deg;--z:2" data-cap="Load balancers only take HTTPS from the WAF"><img src="assets/room/worn/bny-note.webp?v=13" alt="Sticky note: only take HTTPS from the WAF"></button>
+    </div>
+
+    <div class="spot" data-org="ucf" data-name="UCF Institute of Artificial Intelligence" style="--sx:70;--sy:620;--k:0.94;--sw:570;--sh:284;--bx:276;--tilt:1.2deg">
+    <div class="bslot real" data-org="ucf" style="--lan:79px">
       <div class="swing">
-        <div class="lanyard lan-navy" aria-hidden="true"></div>
-        <div class="clip" aria-hidden="true"><i class="hook-rod"></i></div>
-        <div class="badge" role="button" tabindex="0" aria-pressed="false" aria-label="bny badge: flip for details">
+        <img class="loop left" src="assets/room/worn/ucf-loop.webp?v=13" alt="">
+        <img class="strap" src="assets/room/worn/ucf-strap.webp?v=13" alt="">
+        <div class="badge" role="button" tabindex="0" aria-pressed="false" aria-label="UCF Institute of Artificial Intelligence badge: look closer">
           <div class="flipper">
-            <div class="face front holder-frosted">
-              <i class="h-slot" aria-hidden="true"></i>
-              <div class="card">
-                
-                <div class="c-top bny"><img src="assets/experience/bny-logo.png" alt="bny logo"><span class="c-loc">new york</span></div>
-                <div class="c-band"></div>
-                <img class="c-photo" src="assets/me/headshot.jpg" alt="Joshua">
-                <div class="c-name"><b>joshua</b><span>estime</span></div>
-                <div class="c-role">applied technology intern</div>
-                <div class="c-org">bny</div>
-                <span class="c-id" aria-hidden="true">NB-2026-0001</span>
-              </div>
-              <i class="glare" aria-hidden="true"></i>
-            </div>
-            <div class="face back holder-frosted">
-              <i class="h-slot" aria-hidden="true"></i>
-              <div class="card">
-                
-                <div class="c-mag" aria-hidden="true"></div>
-                <div class="c-back">
-                  <h3>cloud architecture <em>aug 2026 – now</em></h3>
-                  <ul><li>co-designed a 3-region cloud architecture (europe, north america, india): geo DNS, WAF + DDoS, autoscaling, cross-region db replication.</li>
-                  <li>own the public subnet tier: regional load balancers that only take HTTPS from the WAF.</li></ul>
-                  <h3>AI ops agents <em>jan – may 2026</em></h3>
-                  <ul><li>Gemini agent that ties Isolation Forest anomalies to live Prometheus + AppDynamics data to diagnose services and suggest CLI fixes.</li>
-                  <li>second agent with Git tools to dig through code changes and commits.</li></ul>
-                  <p class="c-tags"><span class="tag">gemini</span><span class="tag">python</span><span class="tag">postgresql</span><span class="tag">cloud</span></p>
-                </div>
-                <div class="c-barcode" aria-hidden="true"></div>
-                <div class="c-fine">property of joshua estime · if found, please return to ~night blue~</div>
-              </div>
-              <i class="glare" aria-hidden="true"></i>
-            </div>
+            <div class="face front"><img src="assets/room/worn/ucf-badge.webp?v=13" alt="UCF Institute of Artificial Intelligence ID badge. Joshua Estime, undergraduate research assistant"></div>
+            <div class="face back"><img src="assets/room/worn/ucf-badge-back.webp?v=13" alt="Back of the badge. Built with Python, LLMs, topology, research"></div>
           </div>
         </div>
       </div>
     </div>
-    <div class="bslot" data-org="ucf" style="--lan:46px">
+      <button type="button" class="pap worn" style="--x:-14;--y:-10;--w:290;--r:-2.5deg;--z:2" data-cap="UCF at night"><img src="assets/room/worn/ucf-print.webp?v=13" alt="Photo of the UCF campus at night"></button>
+      <button type="button" class="pap worn" style="--x:-10;--y:116;--w:223;--r:3deg;--z:2" data-cap="The reflecting pond at UCF"><img src="assets/room/worn/ucf-pond.webp?v=13" alt="Polaroid of the UCF reflecting pond"></button>
+      <button type="button" class="pap worn" style="--x:394;--y:-8;--w:297;--r:1.6deg;--z:2" data-cap="UCF Institute of Artificial Intelligence: what I did"><img src="assets/room/worn/ucf-paper.webp?v=13" alt="Lined paper. UCF Institute of Artificial Intelligence, may 2026 to now. How little data can you train on, 1% up to 99%. Turning attention into pictures with topology. Read a pile of papers on models that keep learning."></button>
+      <button type="button" class="pap worn" style="--x:120;--y:164;--w:177;--r:-5deg;--z:2" data-cap="The question I keep asking"><img src="assets/room/worn/ucf-note.webp?v=13" alt="Sticky note: does it still hold with only 1%?"></button>
+    </div>
+
+    <div class="spot" data-org="asa" data-name="AmStat @ UCF" style="--sx:820;--sy:540;--k:0.92;--sw:514;--sh:284;--bx:176;--tilt:-2deg">
+    <div class="bslot real" data-org="asa" style="--lan:79px">
       <div class="swing">
-        <div class="lanyard lan-black" aria-hidden="true"></div>
-        <div class="clip" aria-hidden="true"><i class="hook-rod"></i></div>
-        <div class="badge" role="button" tabindex="0" aria-pressed="false" aria-label="ucf badge: flip for details">
+        <img class="loop right" src="assets/room/worn/asa-loop.webp?v=13" alt="">
+        <img class="strap" src="assets/room/worn/asa-strap.webp?v=13" alt="">
+        <div class="badge" role="button" tabindex="0" aria-pressed="false" aria-label="AmStat @ UCF badge: look closer">
           <div class="flipper">
-            <div class="face front holder-clear">
-              <i class="h-slot" aria-hidden="true"></i>
-              <div class="card">
-                
-                <div class="c-top ucf"><img src="assets/experience/ucf-knights-logo.png" alt="ucf logo"><span class="c-loc">orlando, fl</span></div>
-                <div class="c-band"></div>
-                <img class="c-photo" src="assets/me/headshot.jpg" alt="Joshua">
-                <div class="c-name"><b>joshua</b><span>estime</span></div>
-                <div class="c-role">undergraduate research assistant</div>
-                <div class="c-org">ucf</div>
-                <span class="c-id" aria-hidden="true">NB-2026-0002</span>
-              </div>
-              <i class="glare" aria-hidden="true"></i>
-            </div>
-            <div class="face back holder-clear">
-              <i class="h-slot" aria-hidden="true"></i>
-              <div class="card">
-                
-                <div class="c-mag" aria-hidden="true"></div>
-                <div class="c-back">
-                  <h3>research assistant <em>may 2026 – now</em></h3>
-                  <ul><li>data-efficiency visualizations for a topological layer-profiling method on Llama 3.1 8B (1–99% training data, Kendall’s τ for layer-ordering stability).</li>
-                  <li>topological visuals of transformer Q/K/V attention matrices (persistence diagrams, heatmaps) to interpret continual fine-tuning.</li>
-                  <li>screened continual-learning papers to build the baseline shortlist + eval protocol.</li></ul>
-                  <p class="c-tags"><span class="tag">llms</span><span class="tag">topology</span><span class="tag">python</span><span class="tag">research</span></p>
-                </div>
-                <div class="c-barcode" aria-hidden="true"></div>
-                <div class="c-fine">property of joshua estime · if found, please return to ~night blue~</div>
-              </div>
-              <i class="glare" aria-hidden="true"></i>
-            </div>
+            <div class="face front"><img src="assets/room/worn/asa-badge.webp?v=13" alt="AmStat at UCF ID badge. Joshua Estime, datathon director"></div>
+            <div class="face back"><img src="assets/room/worn/asa-badge-back.webp?v=13" alt="Back of the badge. Built with Next.js, React, TypeScript, leadership"></div>
           </div>
         </div>
       </div>
     </div>
-    <div class="bslot" data-org="asa" style="--lan:112px">
+      <button type="button" class="pap worn" style="--x:-10;--y:2;--w:290;--r:3deg;--z:2" data-cap="The Knightlytics site, UCF&#39;s first datathon"><img src="assets/room/worn/asa-print.webp?v=13" alt="Photo of the Knightlytics datathon website"></button>
+      <button type="button" class="pap worn" style="--x:30;--y:144;--w:177;--r:-6deg;--z:2" data-cap="What the site is built with"><img src="assets/room/worn/asa-note.webp?v=13" alt="Sticky note: Next.js, React, TypeScript"></button>
+      <button type="button" class="pap worn topsheet" data-under="blackrock" style="--x:332;--y:-10;--w:297;--r:-1.8deg;--z:2" data-cap="AmStat @ UCF: what I did"><img src="assets/room/worn/asa-paper.webp?v=13" alt="Lined paper. AmStat datathon director, august 2026 to now. Building the site for Knightlytics, the first UCF datathon. Sign up for 100+ people. Sponsors, prizes, outreach."></button>
+    </div>
+
+<!-- LOCKED: not started yet. Its badge hangs UNDER the AmStat paper (class topsheet): click the corner and the paper flips up -->
+    <div class="spot locked" data-org="blackrock" data-name="BlackRock (incoming)" style="--sx:1145;--sy:549;--k:0.92;--sw:350;--sh:284;--bx:20;--tilt:-3deg">
+    <div class="bslot real" data-org="blackrock" style="--lan:79px">
       <div class="swing">
-        <div class="lanyard lan-blue" aria-hidden="true"></div>
-        <div class="clip" aria-hidden="true"><i class="hook-rod"></i></div>
-        <div class="badge" role="button" tabindex="0" aria-pressed="false" aria-label="asa @ ucf badge: flip for details">
+        <img class="loop right" src="assets/room/worn/blackrock-loop.webp?v=13" alt="">
+        <img class="strap" src="assets/room/worn/blackrock-strap.webp?v=13" alt="">
+        <div class="badge" role="button" tabindex="0" aria-pressed="false" aria-label="BlackRock (incoming) badge: look closer">
           <div class="flipper">
-            <div class="face front holder-black">
-              <i class="h-slot" aria-hidden="true"></i>
-              <div class="card">
-                
-                <div class="c-top asa"><img src="assets/experience/asa-amstatucf-logo.png" alt="asa @ ucf logo"><span class="c-loc">orlando, fl</span></div>
-                <div class="c-band"></div>
-                <img class="c-photo" src="assets/me/headshot.jpg" alt="Joshua">
-                <div class="c-name"><b>joshua</b><span>estime</span></div>
-                <div class="c-role">datathon director</div>
-                <div class="c-org">asa @ ucf</div>
-                <span class="c-id" aria-hidden="true">NB-2026-0003</span>
-              </div>
-              <i class="glare" aria-hidden="true"></i>
-            </div>
-            <div class="face back holder-black">
-              <i class="h-slot" aria-hidden="true"></i>
-              <div class="card">
-                
-                <div class="c-mag" aria-hidden="true"></div>
-                <div class="c-back">
-                  <h3>datathon director <em>aug 2026 – now</em></h3>
-                  <ul><li>building the Next.js + React/TypeScript site for Knightlytics, UCF’s first datathon: sign-up and onboarding for participants, mentors, judges, volunteers (100+ projected).</li>
-                  <li>leading planning for UCF’s first university-wide data science competition: logistics, outreach, sponsors, prizes.</li></ul>
-                  <p class="c-tags"><span class="tag">next.js</span><span class="tag">react</span><span class="tag">typescript</span><span class="tag">leadership</span></p>
-                </div>
-                <div class="c-barcode" aria-hidden="true"></div>
-                <div class="c-fine">property of joshua estime · if found, please return to ~night blue~</div>
-              </div>
-              <i class="glare" aria-hidden="true"></i>
-            </div>
+            <div class="face front"><img src="assets/room/worn/blackrock-badge.webp?v=13" alt="BlackRock badge, locked. Software engineering intern, incoming"></div>
+            <div class="face back"><img src="assets/room/worn/blackrock-badge-back.webp?v=13" alt="Back of the badge. Unlocks summer 2027"></div>
           </div>
         </div>
       </div>
     </div>
+      <button type="button" class="pap worn" style="--x:78;--y:38;--w:133;--r:4deg;--z:5" data-cap="BlackRock: software engineering intern, summer 2027"><img src="assets/room/worn/blackrock-note.webp?v=2" alt="Sticky note: summer 2027"></button>
+    </div>
+
+    </div>
+    <button type="button" class="go prev" aria-label="Previous job"></button>
+    <button type="button" class="go next" aria-label="Next job"></button>
+    <button type="button" class="go back" aria-label="Step back"></button>
+    <p class="say" aria-hidden="true"></p>
+    <a class="photo-credits" href="assets/CREDITS.md" target="_blank" rel="noopener">photo credits</a>   <!-- the photo licences ask for this -->
   </section>
-  <p class="badges-hint">✧ click a badge to flip it ✧</p>
-  </div>
 </main>
 
 <!-- ========== RIGHT: widgets (same on every page) ========== -->
@@ -292,7 +220,6 @@
   <img src="assets/buttons/viewable-with-any-browser.gif" alt="viewable with any browser" width="88" height="31">
   <img src="assets/buttons/made-with-neocities.gif" alt="made with neocities" width="88" height="31">
 </div>
-<footer class="foot">✧ ---------- joshua estime · night blue · since 2026 ---------- ✧ <a href="assets/CREDITS.md" target="_blank" rel="noopener">credits</a></footer>
 </div><!-- /machine -->
 
 </div>
@@ -345,6 +272,8 @@
 <script src="widgets.js?v=1"></script>
 <script src="pet.js"></script>
 <script src="name.js"></script>
-<script src="badges-hang.js"></script>
+<script src="badges.js?v=wall4"></script>
+<script src="room-lines.js?v=12"></script>
+<script src="room.js?v=35"></script>
 </body>
 </html>
