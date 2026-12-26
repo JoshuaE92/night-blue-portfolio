@@ -163,3 +163,11 @@ Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange
 - document and film icons: [Oxygen icons](https://github.com/KDE/oxygen-icons) (text-x-generic, video-x-generic) by the KDE Oxygen team, LGPL-3.0-or-later. Recoloured.
 - Loved by the King font (the words in the room): Kimberly Geswein, SIL Open Font License, licence in `assets/fonts/lovedbytheking-OFL.txt`. Edited: only the letters the site uses
 - Go font: Bigelow & Holmes for the Go project, licence in assets/fonts/go-LICENSE.txt
+
+## Asteroid name test (assets/name/asteroids.webp)
+Real asteroid photos, cut out, turned, sharpened and toned cool grey. Free to use, NASA images are not copyrighted:
+- Gaspra: [PIA00118](https://images.nasa.gov/details/PIA00118), [PIA00079](https://images.nasa.gov/details/PIA00079), Galileo, NASA/JPL
+- Ida: [PIA00136](https://images.nasa.gov/details/PIA00136) (NASA/JPL), [PIA00330](https://images.nasa.gov/details/PIA00330), Galileo, NASA/JPL/USGS
+- Eros: [PIA03141](https://images.nasa.gov/details/PIA03141), [PIA02475](https://images.nasa.gov/details/PIA02475), NEAR Shoemaker, NASA/JPL/JHUAPL
+- Vesta: [PIA15678](https://images.nasa.gov/details/PIA15678), Dawn, NASA/JPL-Caltech/UCLA/MPS/DLR/IDA
+- Dimorphos: ["Last image showing all of Dimorphos by DART"](https://commons.wikimedia.org/wiki/File:Last_image_showing_all_of_Dimorphos_by_DART.png), NASA/Johns Hopkins APL, public domain
