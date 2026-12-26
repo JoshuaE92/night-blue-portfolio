@@ -43,3 +43,15 @@ test('a click between the jobs on the board walks up to one', async ({ page }) =
   await page.mouse.click(gap.x, gap.y);
   await expect(page.locator('.wall')).toHaveAttribute('data-at', /.+/);
 });
+
+test('the tucked away menu still says menu, and opens when you point at it', async ({ page }) => {
+  await page.goto('/projects.html');
+  const nav = page.locator('.topnav'), tabs = nav.locator('.tabs');
+  await expect(nav).not.toHaveClass(/peek/, { timeout: 7000 });
+  const label = () => tabs.evaluate(el => { const s = getComputedStyle(el, '::after'); return s.opacity === '1' ? s.content : ''; });
+  await expect.poll(label).toContain('menu');
+  const box = await nav.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + 8);
+  await nav.locator('a', { hasText: 'home' }).click();
+  await page.waitForURL(/index/);
+});
