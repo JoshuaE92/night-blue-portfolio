@@ -50,6 +50,7 @@ window.ROOM_LINES = {
     go: "Wait, there's something under here... BlackRock. It's locked.",
     again: "Still locked.",
     badge: "Who is that? ...Oh. It's me.",
-    back: "Summer 2027. Guess I'll come back for this one."
+    back: "Nothing here yet either.",
+    note: "Summer 2027. Guess I'll come back for this one."
   }
 };

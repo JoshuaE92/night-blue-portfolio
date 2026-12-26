@@ -32,7 +32,7 @@
       s.style.transform = pinned() ? `matrix3d(${[M[0] * k, M[3] * k, 0, M[6] * k, M[1] * k, M[4] * k, 0, M[7] * k, 0, 0, 1, 0, px * far, py * far, 0, far]})` : '';
     }
   }
-  const VIEW = { blackrock: [-125, -84, 420, 370] };        // this one also needs room for the flipped paper: x, y, width, height inside its spot
+  const VIEW = { blackrock: [-125, -20, 420, 306] };        // this one also needs room for the flipped paper: x, y, width, height inside its spot
   function framed(s, [l0, t0, w, h]) {                       // the box around a slanted job, for the camera
     const [x, y, k] = PINNED[s.dataset.org], p = [[l0, t0], [l0 + w, t0], [l0 + w, t0 + h], [l0, t0 + h]].map(([a, b]) => onBoard(x + a * k, y + b * k));
     const xs = p.map(q => q[0]), ys = p.map(q => q[1]), l = Math.min(...xs), t = Math.min(...ys);
