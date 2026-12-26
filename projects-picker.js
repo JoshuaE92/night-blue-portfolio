@@ -13,7 +13,6 @@
   box.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:50;display:flex;gap:4px;padding:5px;background:#0b0b0d;border:1px solid #6e7885;font:14px/1 VT323,monospace';
   var looks = [
     { key: 'proj-room', data: 'room', label: 'room:', of: { world: 'its own world', psp: 'psp' } },
-    { key: 'proj-floor', data: 'floor', label: 'floor:', of: { none: 'none', calm: 'calm', shiny: 'shiny' } },
     { key: 'proj-case', data: 'case', label: 'made of:', of: { cd: 'cd cases', box: 'game boxes' } }
   ];
   looks.forEach(function (look) {

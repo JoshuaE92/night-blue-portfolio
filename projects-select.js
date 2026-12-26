@@ -75,7 +75,6 @@
   if (flow) {
     box.dataset.case = grid.dataset.case || 'cd';
     box.dataset.room = grid.dataset.room || 'world';
-    box.dataset.floor = grid.dataset.floor || 'none';
     /* under the cases: two lines of text and a thin scroll bar, nothing else. then the opened case: lid (its inside is the booklet you read) + tray with the disc */
     plate = make('div', 'c-under', '<p class="u-name" aria-live="polite"></p><p class="u-meta"></p><div class="c-bar"><input type="range" min="0" step="1" aria-label="project"></div>');
     var bar = plate.lastChild, scrub = bar.firstChild;
@@ -90,7 +89,6 @@
     var top = make('div', 'c-top', '<p class="t-name">Projects</p><p class="u-count"></p>');
     var low = make('div', 'c-low', '<p class="h-pick h-side"><i>←</i><i>→</i> browse</p><p class="h-pick h-up"><i>↑</i><i>↓</i> browse</p><p class="h-pick"><i class="wide">enter</i> open</p><p class="h-read"><i>←</i><i>→</i> next section</p><p class="h-read"><i class="wide">esc</i> back</p>');
     low.setAttribute('aria-hidden', 'true');
-    wave(low, 130); wave(top, 80, true);
     stage.append(make('i', 'c-ground'), make('i', 'c-sign'), make('i', 'c-point'), ring, inside, info, low, plate, top);
   } else {
     box.dataset.way = grid.dataset.way || 'record';
@@ -106,50 +104,6 @@
   }
   box.appendChild(stage);
   grid.replaceWith(box);
-
-  /* ---- the two bars: slow waves. the bottom one starts low and rises over the project's name, the top one hangs down at the sides, where its words are ----
-     two pictures (dark glass with a lit edge, silky lines of light) drawn in thin upright slices, each slice a bit higher or lower.
-     everything is measured in units: high = how many units the canvas is high. the top one is the same drawing upside down */
-  function wave(bar, high, down) {
-    var can = make('canvas', 'c-wave'), pen = can.getContext('2d'), glass = new Image(), silk = new Image();
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)'), rise = 1, last = 0, clock = 0;
-    bar.prepend(can);
-    glass.src = 'assets/select/cases/glass-wave.webp'; silk.src = 'assets/select/cases/glass-silk.webp?v=2';
-    function edge(x, mid, t) {            /* how high the edge is at x */
-      var over = Math.exp(-Math.pow(Math.abs(x - mid - 7 * Math.sin(t * .32)) / 235, 3.4));      /* 1 over the name, 0 at the sides */
-      var ripple = 5.5 * Math.sin(x / 68 - t * .85) + 3 * Math.sin(x / 37 - t * 1.25 + 1);
-      return down ? 45 - rise * over * 15 + ripple * .6
-                  : 22 + rise * over * 59 + (1 - over * .55) * ripple;
-    }
-    function slices(img, tall, up, drift, mid, wide, u, t) {
-      var step = 2, k = 3;                /* 3 picture pixels = 1 unit */
-      for (var px = 0; px < can.width; px += step) {
-        var x = px / u, from = ((x * k + drift) % img.width + img.width) % img.width;
-        pen.drawImage(img, Math.min(from, img.width - step * k / u), 0, step * k / u, img.height, px, can.height - (edge(x, mid, t) + up) * u, step, tall * u);
-      }
-    }
-    function draw(t) {
-      var u = can.height / high, wide = can.width / u;
-      pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, can.width, can.height);
-      if (down) pen.setTransform(1, 0, 0, -1, 0, can.height);
-      slices(glass, 130, 20, t * 14, wide / 2, wide, u, t);
-      slices(silk, 140 / 3, 14, t * -26, wide / 2, wide, u, t - .7);
-    }
-    function tick(ms) {
-      requestAnimationFrame(tick);
-      if (!can.offsetParent || !glass.naturalWidth || !silk.naturalWidth) return;
-      var dt = Math.min((ms - last) / 1000, .05); last = ms;
-      var sharp = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(can.clientWidth * sharp), h = Math.round(can.clientHeight * sharp);
-      var goal = (down || box.dataset.room === 'world') && !box.classList.contains('open') ? 1 : 0;       /* no name in the bar? then it stays low */
-      var same = can.width === w && can.height === h && Math.abs(goal - rise) < .002;
-      if (still.matches && same && can.dataset.done) return;
-      if (can.width !== w || can.height !== h) { can.width = w; can.height = h; }
-      rise = still.matches ? goal : rise + (goal - rise) * (1 - Math.exp(-dt * 5));
-      if (!still.matches) clock += dt * .2;      /* how fast the waves move. 1 = the first, livelier version */
-      draw(clock); can.dataset.done = 1;
-    }
-    requestAnimationFrame(tick);
-  }
 
   /* ---- pick one ---- */
   function far(i) {                       /* shortest way around the loop */

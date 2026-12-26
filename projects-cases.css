@@ -59,24 +59,17 @@
   .c-bar { position: relative; }
   .c-bar input { display: none; }
 
-  /* world + psp: soft strips after PSPulse (out-of-focus color with a thin wave of light), pictures from docs/projects-select/bars.py.
-     words only, no buttons: click a case or use the arrow keys */
-  .sel-cases:is([data-room="world"], [data-room="psp"]) .c-top { height: calc(80 * var(--u)); padding-bottom: calc(40 * var(--u)); box-sizing: border-box; background: none; pointer-events: none; }
-  .sel-cases:is([data-room="world"], [data-room="psp"]) .c-low { height: calc(130 * var(--u)); padding: 0; background: none; pointer-events: none; }
-  .c-wave { display: none; } .sel-cases:is([data-room="world"], [data-room="psp"]) .c-wave { display: block; position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }   /* drawn by wave() in projects-select.js from glass-wave.webp and glass-silk.webp */
-  .cols > .main .sel-cases:is([data-room="world"], [data-room="psp"]) .c-low p, [data-room="world"] .c-bar { display: none; }
-
   /* 1 world: the scene behind belongs to the picked project (muse dash), a curved floor and the title in the corner (xbox 360) */
-  [data-room="world"] .c-scene { display: block; inset: 0; bottom: 18%; background: var(--world) 50% 0 / cover; opacity: 0; transition: opacity .7s; }
+  [data-room="world"] .c-scene { display: block; inset: 0; background: var(--world) 50% 0 / cover; opacity: 0; transition: opacity .7s; }
   [data-room="world"] .c-scene.on { opacity: 1; }
-  [data-room="world"] .c-ground { display: block; left: 0; right: 0; top: calc(var(--foot) - 72 * var(--u)); height: calc(350 * var(--u)); background: url(assets/select/cases/floor.webp) 50% 0 / 100% 100%; }
-  /* data-floor = none | calm | shiny. none: only the scene behind the cases. calm: a dim floor without reflections. shiny: the first one, it fought with the wave */
-  [data-room="world"]:is([data-floor="none"], [data-floor="calm"]) .c-scene { bottom: 0; }
-  [data-room="world"]:is([data-floor="none"], [data-floor="calm"]) .c-floor, [data-room="world"][data-floor="none"] .c-ground { display: none; }
-  [data-room="world"][data-floor="calm"] .c-ground { opacity: .5; }
-  [data-room="world"] .c-under { bottom: calc(12 * var(--u)); }
-  .cols > .main [data-room="world"] .u-name { font-size: calc(25 * var(--u)); line-height: calc(29 * var(--u)); color: #fff; }
+  [data-room="world"] :is(.c-floor, .c-ground) { display: none; }   /* no floor: only the scene behind the cases (his pick, 2026-12-26) */
+  [data-room="world"] .c-under { left: calc(50% - 180 * var(--u)); right: auto; bottom: 0; width: calc(360 * var(--u)); height: calc(66 * var(--u)); background: url(assets/select/cases/tab.webp) 0 0 / 100% 100%; }
+  .cols > .main [data-room="world"] .u-name { padding-top: calc(10 * var(--u)); font-size: calc(21 * var(--u)); line-height: calc(27 * var(--u)); color: #fff; }
   .cols > .main [data-room="world"] .u-meta { font-size: calc(13 * var(--u)); line-height: calc(18 * var(--u)); color: #c9d0d8; }
+  [data-room="world"] .c-bar { position: static; }
+  [data-room="world"] :is(.c-prev, .c-next) { top: auto; bottom: calc(100cqh - var(--foot) + 112 * var(--u)); left: calc(50% - 50cqw + 10 * var(--u)); width: calc(30 * var(--u)); height: calc(48 * var(--u)); background-image: url(assets/select/cases/tri-left.webp); opacity: .5; }
+  [data-room="world"] .c-next { left: auto; right: calc(50% - 50cqw + 10 * var(--u)); background-image: url(assets/select/cases/tri-right.webp); }
+  [data-room="world"] :is(.c-prev, .c-next):hover { opacity: 1; }
 
   /* 2 blue: super mario all-stars. a sign, an arrow on the picked one, hard shadows, pixel letters */
   .sel-cases[data-room="blue"] { background: #3c5a80 url(assets/select/cases/blue.webp) 50% 50% / cover; }
