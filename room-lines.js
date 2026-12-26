@@ -47,10 +47,9 @@ window.ROOM_LINES = {
     note: "Next.js, React, TypeScript. Good to know."
   },
   blackrock: {
-    go: "BlackRock. It's locked.",
+    go: "Wait, there's something under here... BlackRock. It's locked.",
     again: "Still locked.",
     badge: "Who is that? ...Oh. It's me.",
-    back: "Nothing here yet either.",
-    paper: "Summer 2027. Guess I'll come back for this one."
+    back: "Summer 2027. Guess I'll come back for this one."
   }
 };

@@ -17,7 +17,7 @@
      Things pinned to it have to do the same. `onBoard` takes a point on a flat board (990 x 623) and says where it lands in the photo,
      found from the board's 4 corners in the picture. matrix3d gives the browser the same maths for a whole job at once ---- */
   const FLAT = [990, 623], CORNERS = [[60, 62.7], [1050, 12], [1046.5, 676.7], [70.5, 643.4]];        // corners: top left, then clockwise
-  const PINNED = { metil: [52, 50, .8], bny: [530, 50, .8], ucf: [52, 334, .8], asa: [530, 334, .8], blackrock: [985, 575, .8] };   // x, y, size on the flat board
+  const PINNED = { metil: [52, 50, .8], bny: [530, 50, .8], ucf: [52, 334, .8], asa: [530, 334, .8], blackrock: [812, 342, .8] };   // x, y, size on the flat board
   const M = (() => {
     const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = CORNERS, [w, h] = FLAT;
     const ax = x1 - x2, ay = y1 - y2, bx = x3 - x2, by = y3 - y2, cx = x0 - x1 + x2 - x3, cy = y0 - y1 + y2 - y3, d = ax * by - bx * ay;
@@ -32,15 +32,17 @@
       s.style.transform = pinned() ? `matrix3d(${[M[0] * k, M[3] * k, 0, M[6] * k, M[1] * k, M[4] * k, 0, M[7] * k, 0, 0, 1, 0, px * far, py * far, 0, far]})` : '';
     }
   }
-  function framed(s, w, h) {                                 // the box around a slanted job, for the camera
-    const [x, y, k] = PINNED[s.dataset.org], p = [[0, 0], [w, 0], [w, h], [0, h]].map(([a, b]) => onBoard(x + a * k, y + b * k));
+  const VIEW = { blackrock: [-125, -84, 420, 370] };        // this one also needs room for the flipped paper: x, y, width, height inside its spot
+  function framed(s, [l0, t0, w, h]) {                       // the box around a slanted job, for the camera
+    const [x, y, k] = PINNED[s.dataset.org], p = [[l0, t0], [l0 + w, t0], [l0 + w, t0 + h], [l0, t0 + h]].map(([a, b]) => onBoard(x + a * k, y + b * k));
     const xs = p.map(q => q[0]), ys = p.map(q => q[1]), l = Math.min(...xs), t = Math.min(...ys);
     return [l - 8, t - 8, Math.max(...xs) - l + 16, Math.max(...ys) - t + 16];
   }
 
   function aim(glide) {
     const s = spots[at()], num = k => +s.style.getPropertyValue(k);
-    const part = s && pinned() ? framed(s, num('--sw'), num('--sh')) : s ? [num('--sx') - 8, num('--sy') - 8, num('--sw') * num('--k') + 16, num('--sh') * num('--k') + 16] : [-620, -30, 2900, 1630];      // x, y, width, height on the wall
+    const v = s && (VIEW[s.dataset.org] || [0, 0, num('--sw'), num('--sh')]), k = s && num('--k');
+    const part = !s ? [-620, -30, 2900, 1630] : pinned() ? framed(s, v) : [num('--sx') + v[0] * k - 8, num('--sy') + v[1] * k - 8, v[2] * k + 16, v[3] * k + 16];      // x, y, width, height on the wall
     const w = wall.clientWidth, h = wall.clientHeight - (s ? BAR : 0);
     const size = (s ? Math.min : Math.max)(w / part[2], h / part[3]);   // far = the room fills the glass
     const x = w / 2 - (part[0] + part[2] / 2) * size, y = h / 2 - (part[1] + part[3] / 2) * size;
@@ -72,6 +74,18 @@
   const talk = talker(say);
   const been = new Set();                                    // jobs you already walked up to
 
+  /* ---- the paper with something under it. Paper bends, so it is cut into 8 strips and each one hangs off the strip above it:
+     turn every strip a little and the whole sheet curls. How much = --wind and --lift in room.css. The bottom 2 strips are the corner you can click ---- */
+  const cover = wall.querySelector('.topsheet'), secret = spots.findIndex(s => s.dataset.org === cover.dataset.under);
+  let hold = cover.appendChild(document.createElement('span'));
+  hold.className = 'flap';
+  for (let i = 0; i < 8; i++) {
+    const strip = document.createElement('span');
+    strip.className = "bend"; strip.style.setProperty('--i', i);
+    strip.innerHTML = `<span class="leaf${i > 5 ? ' hot' : ''}"></span><span class="leaf under"></span>`;
+    hold = hold.appendChild(strip);
+  }
+
   /* ---- moving around ---- */
   let start;                                                 // the opening's timer, see the end of this file
   function go(i, opening) {
@@ -86,6 +100,7 @@
       b.setAttribute('aria-label', s.dataset.name + ' badge: ' + (n === i ? 'turn it over' : 'look closer'));
     });
     if (i < 0) delete wall.dataset.at; else wall.dataset.at = spots[i].dataset.org;
+    wall.classList.toggle('lifted', i === secret);            // standing at the hidden one = the paper is up
     aim(true);
     if (!opening) spots[i < 0 ? Math.max(from, 0) : i].querySelector('.badge').focus({ preventScroll: true, focusVisible: false });
     tell();
@@ -108,6 +123,7 @@
     const here = spots[at()], spot = el && el.closest('.spot');
     what.textContent =
       arrow ? arrow.getAttribute('aria-label') :
+      at() !== secret && el && (el.closest('.hot') || spot === spots[secret]) ? 'Is something under there?' :
       spot && spot !== here ? spot.dataset.name :
       paper ? paper.dataset.cap || 'A note' :
       badge ? 'Turn over the badge' : '';
@@ -148,6 +164,7 @@
   wall.addEventListener('click', e => {
     const spot = e.target.closest('.spot'), paper = e.target.closest('.pap');
     if (!spot) return;
+    if (e.target.closest('.hot') && at() !== secret) return go(secret);   // the loose corner: flip it up
     if (spots.indexOf(spot) !== at()) go(spots.indexOf(spot));   // not there yet: walk over
     else if (paper) open(paper);
     else if (e.target.closest('.badge')) flipped(spot);          // badges.js turned it over just before this

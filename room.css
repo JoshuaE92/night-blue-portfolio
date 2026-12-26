@@ -68,6 +68,33 @@
 .real .flipper { transform-origin: 50% 11px; }
 .wall .bslot.real::before { width: 26px; height: 26px; top: -10px; margin-left: -11px; filter: brightness(.62) saturate(.6); }
 
+/* SOMETHING UNDER THE PAPER: the BlackRock badge hangs under the AmStat paper and its corner sticks out.
+   --wind 0 to 1 = the bottom of the sheet picks up, --lift 0 to 1 = flipped all the way up. room.js builds the strips.
+   picture sizes: the paper is 736 x 1186, it bends at row 200 (where the tape ends), so 986 / 8 = 123.25 per strip. --p = one picture pixel */
+@property --wind { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --lift { syntax: "<number>"; inherits: true; initial-value: 0; }
+.wall .spot[data-org="asa"] { z-index: 2; pointer-events: none; }
+.wall .spot[data-org="asa"] :is(.pap, .badge) { pointer-events: auto; }
+.wall .spot[data-org="blackrock"] { z-index: 1; pointer-events: none; }
+.wall .spot[data-org="blackrock"] .badge { pointer-events: auto; }
+.topsheet { --p: calc(var(--u) * var(--w) / 736); transition: --lift .95s cubic-bezier(.45,.05,.3,1), --wind .5s, transform .2s, filter .3s; }
+.wall .topsheet { animation: gust 11s ease-in-out -2.5s infinite; pointer-events: none !important; }
+.wall .topsheet > img { clip-path: inset(0 0 calc(100% - 100% * 200 / 1186) 0); pointer-events: auto; }
+.wall .topsheet:hover, .wall .topsheet:focus-visible { transform: rotate(var(--r)); }
+.look .flap { display: none; }
+.flap { position: absolute; left: 0; top: calc(var(--p) * 200); width: 100%; perspective: calc(var(--p) * 2600); perspective-origin: 50% calc(var(--p) * 400); }
+.bend { position: absolute; left: 0; top: calc(var(--p) * 123.25); width: 100%; height: calc(var(--p) * 123.25); transform-origin: 50% 0; transform-style: preserve-3d;
+  transform: rotateX(calc((var(--wind) * (3 + var(--i)) + var(--lift) * 5 + 7 * sin(var(--lift) * 180deg)) * 1deg)); }
+.flap > .bend { top: 0; transform: rotateX(calc((var(--wind) * 3 + var(--lift) * 140) * 1deg)); }
+.leaf { position: absolute; inset: 0 0 calc(var(--p) * -1.5); backface-visibility: hidden; pointer-events: auto;
+  background: url(assets/room/worn/asa-paper.webp?v=13) 0 calc(var(--p) * (-200 - 123.25 * var(--i))) / calc(var(--p) * 736) calc(var(--p) * 1186) no-repeat; }
+.leaf.under { inset: 0 0 calc(var(--p) * -1.5); transform: rotateX(180deg);
+  background: url(assets/room/worn/asa-paper-back.webp?v=2) 0 calc(var(--p) * (-861.25 + 123.25 * var(--i))) / calc(var(--p) * 736) calc(var(--p) * 986) no-repeat; }
+@keyframes gust { 0%, 66%, 100% { --wind: 0; } 71% { --wind: .45; } 75% { --wind: .3; } 81% { --wind: 1; } 86% { --wind: .55; } 90% { --wind: .8; } }
+.wall:not(.lifted) .topsheet:has(.hot:hover) { animation: none; --wind: .85; }
+.wall.lifted .pap.topsheet { animation: none; --lift: 1; filter: drop-shadow(calc(var(--u) * 5) calc(var(--u) * 9) calc(var(--u) * 8) rgba(3,5,18,.6)); }
+@media (prefers-reduced-motion: reduce) { .wall .topsheet { animation: none; transition: none; } }
+
 /* WHAT CAN I CLICK, like in the old point and click games (Nancy Drew, Dora):
    1. your pointer is a magnifying glass, and it lights up over anything you can click
    2. until your first click ONE job breathes, slowly. The rest you find yourself
