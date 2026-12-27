@@ -596,7 +596,7 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
     grid-template-columns: 180px minmax(0, 1fr) 180px;
     gap: 20px;
   }
-  .cd { margin-left: 237px; top: 170px; }   /* half hidden: its middle sits on the right edge of the computer. keep it high: while it spins its corners swing ~90px past its box, and too low makes the page scroll */
+  .cd { margin-left: 237px; top: min(300px, 100vh - 440px); }   /* half hidden: its middle sits on the right edge of the computer. on short windows it moves up, so .cd-wrap never cuts its bottom off */
 }
 
 /* ============================================================
