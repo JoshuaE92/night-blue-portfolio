@@ -14,7 +14,18 @@ Plain HTML, CSS and JavaScript. No framework and no build step. GitHub Actions u
 
 How each part ended up the way it is: what I was looking at, what I tried, and what I threw out. Some of this is still being built and isn't on the live site yet.
 
-**Jump to:** [The layout](#the-layout) · [The computer](#the-computer) · [The menu](#the-menu) · [Home](#home) · [The pet](#the-pet) · [The iPod](#the-ipod) · [Skills](#skills) · [Projects](#projects) · [Experience](#experience) · [Page to page](#page-to-page) · [Phones](#phones) · [What I learned](#what-i-learned)
+**Jump to:** [The loading screen](#the-loading-screen) · [The layout](#the-layout) · [The computer](#the-computer) · [The menu](#the-menu) · [Home](#home) · [The pet](#the-pet) · [The iPod](#the-ipod) · [Skills](#skills) · [Projects](#projects) · [Experience](#experience) · [Page to page](#page-to-page) · [Phones](#phones) · [What I learned](#what-i-learned)
+
+## The loading screen
+**Looking at:** [naviweb](https://naviweb.neocities.org) for the "press enter to power on" boot text, Gundam and Evangelion cockpits, the split screens anime uses when two people react at once, and Evangelion's red hexagon alarms.
+
+**Tried:** four rough films that each showed "you are inside a giant robot" a different way: moving its hands, climbing in, building it part by part, and walls that turn into windows. Then a small panel that starts it, against a terminal that is already running.
+
+**Didn't work:** building the robot part by part. Opening your eyes after you already clicked a button. Lifting your head twice. Looking around at the arms right after a cut that already showed them.
+
+**Won:** the terminal, with the choice inside it: launch the robot, or go straight to the site. If you launch, every body part gets a split screen, you and the robot moving together. You are headed for the moon, the lookout cat says the coast is clear, and you crash land here by mistake.
+
+**Still to do:** sound, a version for phones, and maybe drawn cats. It asks once. [Play it again](https://jestime.dev/?launch).
 
 ## The layout
 **Looking at:** [papiermachelover](https://papiermachelover.neocities.org/home) for the machine in the middle, [velvetblue](https://velvetblue.neocities.org) for the black, blue and white, [petrapixel](https://petrapixel.neocities.org) for calm columns, and [warak](https://warak.neocities.org) for the spinning CD.

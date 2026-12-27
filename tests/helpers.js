@@ -45,6 +45,7 @@ const test = base.extend({
   mock: [{}, { option: true }],
   context: async ({ context, mock }, use) => {
     await mockOutside(context, mock);
+    if (!mock.firstVisit) await context.addInitScript(() => { try { localStorage.setItem('launched', '1'); } catch (e) {} });   // no loading screen
     context.on('page', p => p.opener().then(o => o && p.close()).catch(() => {}));   // close pop-ups
     await use(context);
   },

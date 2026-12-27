@@ -8,6 +8,19 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/img/icon-phone.png">
+<!-- the loading screen: first visit to the homepage, big screens only, not for people who turned motion off. /?launch plays it again -->
+<script>
+(function (d) {
+  var again = /[?&]launch\b/.test(location.search), seen = true;
+  try { seen = localStorage.getItem('launched'); } catch (e) {}
+  var fits = matchMedia('(min-width: 761px) and (min-height: 480px) and (prefers-reduced-motion: no-preference)').matches;
+  var inside = document.referrer.indexOf(location.origin + '/') === 0;
+  if (!again && (seen || !fits || inside || location.hash)) return;
+  d.classList.add('launching');
+  setTimeout(function () { if (!window.launchReady) d.classList.remove('launching'); }, 4000);   // launch.js never came: open the site
+})(document.documentElement);
+</script>
+<link rel="stylesheet" href="launch.css?v=1">
 <link rel="stylesheet" href="style.css?v=12">
 <link rel="stylesheet" href="mac.css?v=7">
 <link rel="stylesheet" href="panels.css?v=6">
@@ -19,6 +32,8 @@
 <link rel="canonical" href="https://jestime.dev/">
 </head>
 <body>
+<div id="launch" role="dialog" aria-modal="true" aria-label="Loading screen: launch the robot, or go to the site" tabindex="-1"></div>
+<script src="launch.js?v=1"></script>
 
 <div class="cd-wrap"><img class="cd" src="assets/cd/cd-silver-rainbow-01.webp" alt=""></div>
 
