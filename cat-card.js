@@ -49,6 +49,7 @@
   }
 
   function tilt(e) {                                       // pointer position (0..1) -> rotation + shine spot
+    if (!open) return;                                     // it is already shrinking away
     const r = open.card.getBoundingClientRect();
     const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
     const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));

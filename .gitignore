@@ -4,3 +4,8 @@
 # editor / local-only stuff
 .vscode/
 *.swp
+
+# tests
+node_modules/
+test-results/
+playwright-report/

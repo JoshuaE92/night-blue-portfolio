@@ -9,3 +9,8 @@ exclude:
   - name-sign.html
   - name-sign.js
   - tools/
+  - tests/
+  - package.json
+  - package-lock.json
+  - playwright.config.js
+  - node_modules/

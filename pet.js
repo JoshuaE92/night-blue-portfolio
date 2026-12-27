@@ -370,7 +370,7 @@ const PET = {
       { transform: 'translate(0,0)' },
       { transform: `translate(${dx / 2}px, ${dy - 40}px)`, offset: 0.5 },
       { transform: `translate(${dx}px, ${dy}px)` },
-    ], { duration: 900, easing: 'steps(12)' }).onfinish = () => { dot.remove(); startAction('eat'); };
+    ], { duration: 900, easing: 'steps(12)' }).onfinish = () => { dot.remove(); if (view === 'pet') startAction('eat'); };   // don't close the status page on someone reading it
   }, 1200);
 
   // ---------- keychain: lay real chain balls along a curve, ring -> module ----------
