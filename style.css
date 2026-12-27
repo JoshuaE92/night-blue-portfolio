@@ -258,11 +258,11 @@ img { image-rendering: pixelated; }
 }
 .feat img { image-rendering: auto; }
 .links a { margin-right: 10px; }
-/* featured projects: name, what it was, a short line, tags, then a row of equal buttons */
+/* featured projects: name, what it was, a short line, then a row of equal buttons */
 .feat-name { display: block; font-size: 1.25em; line-height: 1.2; }
 .feat-kind { display: block; margin: 2px 0 6px; font-size: 12px; }
-#work .feat p { margin: 0; line-height: 1.5; }
-.feat-tags { margin: 8px 0 0; }
+#work .feat p, .now-job p { margin: 0; line-height: 1.5; }
+.now-job p + p { margin-top: 6px; }
 .feat-btns { display: flex; gap: 6px; margin: 8px 0 0; }
 .feat-btns .pbtn { flex: 1 1 0; min-width: 0; text-align: center; }
 
@@ -1060,7 +1060,6 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 /* current position card: lab seal on the left, program blurb on the right */
 .now-job { display: flex; gap: 10px; align-items: flex-start; }
 .now-seal { width: 54px; height: 54px; flex: none; border-radius: 50%; box-shadow: 0 0 0 1px #fff, 0 0 10px rgba(90,140,255,.5); }
-.now-job p { margin: 4px 0 0; }
 .now-wordmark { display: block; width: 62%; max-width: 180px; margin: 8px auto 2px; }
 .now-wordmark + p { margin-top: 12px; }   /* gap between the QuickStart logo and the "full experience" link */
 
