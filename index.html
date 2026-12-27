@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joshua Estime ~ night blue</title>
-<link rel="stylesheet" href="style.css?v=8">
-<link rel="stylesheet" href="mac.css?v=5">
+<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="mac.css?v=7">
 <link rel="stylesheet" href="panels.css?v=5">
 <link rel="stylesheet" href="phone.css?v=7">
 <!-- the big pictures every page needs: ask for them first -->
@@ -325,15 +325,15 @@
 </div>
 
   <!-- ========== iPOD WIDGET: floats on its own (not in a column), drag it by the grip.
-     a real iPod photo turned sideways, live player over its screen, clear buttons over the wheel.
-     filled in by nowplaying.js, dragging in widgets.js ========== -->
+     a real iPod photo, live player over its screen, clear buttons over the wheel.
+     filled in by nowplaying.js, dragging in widgets.js, the earbuds in earbuds.js ========== -->
 <div class="ipod-widget" id="ipod-widget">
   <div class="ipw-top">
-    <div class="ipw-grip" title="drag me around">⠿ now playing ~ drag</div>
+    <div class="ipw-grip" title="drag me around">⠿ drag</div>
     <label class="ip-vol"><span aria-hidden="true">◂)</span><input type="range" id="np-vol" min="0" max="1" step="0.05" value="0.5" aria-label="volume"></label>
   </div>
-  <div class="player ipod ipod-side" id="now-playing">
-    <img class="ipod-shell" src="assets/ipod/ipod-classic-silver-side.webp" alt="">
+  <div class="player ipod" id="now-playing">
+    <img class="ipod-shell" src="assets/ipod/ipod-classic-silver.webp" alt="">
     <div class="ipod-screen">
       <div class="ip-head"><span class="ip-state" aria-hidden="true"></span><span>Now Playing</span><i class="ip-batt" aria-hidden="true"></i></div>
       <div class="ip-body">
@@ -370,9 +370,10 @@
 </section>
 
 <script src="nowplaying.js?v=3"></script>
-<script src="widgets.js?v=6"></script>
-<script src="phone.js?v=4"></script>
+<script src="widgets.js?v=7"></script>
+<script src="phone.js?v=5"></script>
 <script src="home.js?v=2"></script>
+<script src="earbuds.js"></script>
 <script src="pet.js"></script>
 <script src="cat-card.js"></script>
 <script src="sticker-tip.js"></script>

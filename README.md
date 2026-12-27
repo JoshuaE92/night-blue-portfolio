@@ -75,7 +75,11 @@ This took the most tries of anything, 17 versions.
 ## The iPod
 **Tried:** a music player in a program window, then an iPod standing up, then an iPod on its side that you can drag around.
 
-**Now:** the sideways one. I might stand it back up.
+**Then:** sideways lost. It looked perfect standing up on phones, and a real iPod stands up.
+
+**Now:** it stands up, right against the bottom corner of the computer, in front of the CD.
+
+**The earbuds:** real ones, cut out of photos, plugged into the top right where the jack is on a real iPod. First they floated straight up above it, but that was too much. Then a small tight coil. Now the cable lies in big loose loops next to it, like when you put them down. It works like the letters of my name: your cursor pushes it away and it drifts back. Drag the iPod and they trail behind.
 
 ## The update log
 **Looking at:** the message signs road crews tow out to the highway. About 90 photos of them, plus the pages of the companies that make them. They all share the same parts: a black board that is nearly all lights, a few short lines of big letters, a solar panel on top, one pole, and a small trailer.

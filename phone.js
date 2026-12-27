@@ -9,13 +9,11 @@
   const tick = () => { bar.querySelector('time').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
   tick(); setInterval(tick, 5000);
 
-  /* 2. the iPod stands upright in its own app. on a computer it lies on its side and floats next to the page */
-  const pod = $('#ipod-widget'), shell = pod?.querySelector('.ipod-shell'), side = shell?.getAttribute('src');
+  /* 2. the iPod is its own app on a phone. on a computer it floats next to the page */
+  const pod = $('#ipod-widget');
   function stand() {
     if (!pod) return;
     if (phone.matches) $('.cols > .left').before(pod); else $('.frame').after(pod);
-    pod.querySelector('.player').classList.toggle('ipod-side', !phone.matches);
-    shell.src = phone.matches ? 'assets/ipod/ipod-classic-silver.png' : side;
   }
   phone.addEventListener('change', stand); stand();
 
