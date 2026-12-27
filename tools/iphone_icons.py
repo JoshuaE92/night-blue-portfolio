@@ -29,7 +29,6 @@ def finish(i, name, shine=1):
     m = Image.new('L', (B, B), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, B - 1, B - 1), B * .175, fill=255); i.putalpha(m)
     i.resize((S, S), Image.LANCZOS).save(OUT + 'app-' + name + '.webp', quality=90)
 night, steel, sea = ((52, 78, 122), (14, 22, 46)), ((178, 190, 206), (84, 99, 122)), ((58, 128, 190), (10, 38, 92))
-finish(cover('assets/me/headshot.jpg', (75, 30, 375, 330)), 'about', .4)
 finish(put(fade(*night), 'assets/select/cases/disc-paypals.webp', .9), 'projects')
 finish(put(fade(*sea), 'skills/realistic/img/python.webp', .9), 'skills')
 finish(put(fade((132, 104, 78), (74, 55, 40)), 'assets/dock/experience.webp', .92), 'experience')
@@ -54,3 +53,45 @@ def left(d):
 def right(d):
     d.rounded_rectangle((0, u, 21 * u, 10 * u), 2 * u, outline=ink, width=int(1.1 * u)); d.rectangle((2.1 * u, 3.1 * u, 16 * u, 7.9 * u), fill='#9fb4d2'); d.rounded_rectangle((21.6 * u, 3.6 * u, 23.2 * u, 7.4 * u), 10, fill=ink)
 tiny('bar-left.webp', 40, 11, left); tiny('bar-right.webp', 24, 11, right)
+
+# ---- Safari, the way it looked in 2007: blue-grey metal bars, a white address field, and a compass for the icon ----
+Q = 8                                                         # drawn 8x too big, saved at 3x
+def small(i, w, h, name): i.resize((w * 3, h * 3), Image.LANCZOS).save(OUT + name, lossless=True)
+def bar(h, name):                                             # two shades that meet in the middle = the glassy look. a light line on top, a dark one below
+    i = Image.new('RGB', (4, h * 3)); d = ImageDraw.Draw(i); mix = lambda a, b, t: tuple(round(x + (y - x) * t) for x, y in zip(a, b))
+    for y in range(h * 3):
+        t = y / (h * 3 - 1); d.line((0, y, 4, y), fill=mix((176, 189, 206), (138, 156, 181), t * 2) if t < .5 else mix((128, 148, 175), (109, 132, 162), t * 2 - 1))
+    d.rectangle((0, 0, 4, 2), fill=(205, 214, 225)); d.rectangle((0, h * 3 - 3, 4, h * 3), fill=(45, 54, 66)); i.save(OUT + name, lossless=True)
+bar(60, 'saf-top.webp'); bar(44, 'saf-low.webp')
+i = Image.new('RGBA', (30 * Q, 30 * Q)); d = ImageDraw.Draw(i)                          # the field: cut in 9 by border-image, 8 px corners
+d.rounded_rectangle((0, 0, 30 * Q - 1, 30 * Q - 1), 7 * Q, fill=(203, 213, 225, 190)); d.rounded_rectangle((0, 0, 30 * Q - 1, 29 * Q - 1), 7 * Q, fill=(72, 90, 117)); d.rounded_rectangle((Q, 2 * Q, 29 * Q - 1, 28 * Q - 1), 6 * Q, fill=(198, 205, 215)); d.rounded_rectangle((Q, 3 * Q, 29 * Q - 1, 28 * Q - 1), 6 * Q, fill='white')
+small(i, 30, 30, 'saf-field.webp')
+def glyph(name, draw, ink='white', shade=(40, 54, 78, 200)):   # 26 x 26, with a dark edge above so it looks pressed into the metal
+    m = Image.new('L', (26 * Q, 26 * Q), 0); draw(ImageDraw.Draw(m)); i = Image.new('RGBA', m.size)
+    if shade: i.paste(shade, (0, -Q), m)
+    top = Image.new('RGBA', m.size, ink); top.putalpha(m); i.alpha_composite(top); small(i, 26, 26, name)
+p = lambda *xy: [(x * Q, y * Q) for x, y in xy]
+glyph('saf-back.webp', lambda d: d.polygon(p((19, 4), (19, 22), (5, 13)), fill=255))
+glyph('saf-fwd.webp', lambda d: d.polygon(p((7, 4), (7, 22), (21, 13)), fill=255))
+def book(d):                                                  # an open book
+    for s in (1, -1):
+        x = lambda v: 13 + s * v
+        d.polygon(p((x(.7), 7), (x(4), 5), (x(8), 5), (x(11), 6.4), (x(11), 20), (x(8), 18.6), (x(4), 18.6), (x(.7), 20.6)), fill=255)
+        for y in (9, 12, 15): d.line(p((x(3), y), (x(8.8), y)), fill=0, width=Q)
+glyph('saf-book.webp', book)
+def again(d): d.arc((6 * Q, 6 * Q, 20 * Q, 20 * Q), -20, 270, fill=255, width=int(2.4 * Q)); d.polygon(p((12.5, 2.6), (12.5, 11.4), (19, 7)), fill=255)
+glyph('saf-load.webp', again)
+glyph('saf-plus.webp', lambda d: [d.rectangle((11.2 * Q, 5 * Q, 14.8 * Q, 21 * Q), fill=255), d.rectangle((5 * Q, 11.2 * Q, 21 * Q, 14.8 * Q), fill=255)])
+
+face = fade((196, 206, 220), (96, 112, 138)); d = ImageDraw.Draw(face); c = B / 2       # the icon: a steel compass
+def disc(r, col): d.ellipse((c - r * B, c - r * B, c + r * B, c + r * B), fill=col)
+disc(.43, (58, 70, 92)); disc(.42, (226, 232, 240)); disc(.375, (52, 76, 118))
+blue = fade((110, 152, 200), (32, 62, 112)); m = Image.new('L', (B, B), 0); ImageDraw.Draw(m).ellipse((c - .365 * B, c - .365 * B, c + .365 * B, c + .365 * B), fill=255); face.paste(blue, (0, 0), m); d = ImageDraw.Draw(face)
+for n in range(36):
+    a = n * np.pi / 18; r = .27 if n % 9 == 0 else .305 if n % 3 == 0 else .325
+    d.line((c + np.sin(a) * r * B, c - np.cos(a) * r * B, c + np.sin(a) * .345 * B, c - np.cos(a) * .345 * B), fill=(232, 238, 246), width=9 if n % 9 == 0 else 5)
+a = np.radians(40); tip = lambda r, t: (c + np.sin(t) * r * B, c - np.cos(t) * r * B)
+needle = Image.new('RGBA', (B, B)); nd = ImageDraw.Draw(needle); l, r = tip(.062, a - np.pi / 2), tip(.062, a + np.pi / 2)
+nd.polygon([tip(.31, a), l, (c, c)], fill=(186, 84, 84)); nd.polygon([tip(.31, a), r, (c, c)], fill=(146, 56, 60)); nd.polygon([tip(.31, a + np.pi), l, (c, c)], fill=(246, 248, 251)); nd.polygon([tip(.31, a + np.pi), r, (c, c)], fill=(196, 206, 220))
+sh = Image.new('RGBA', (B, B)); sh.paste((0, 0, 0, 150), (4, 14), needle.getchannel('A')); face.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8))); face.alpha_composite(needle)
+finish(face, 'safari', .75)

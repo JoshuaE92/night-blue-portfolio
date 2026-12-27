@@ -3,11 +3,11 @@
    The chrome, the glass, the speaker and the home button are cut out of a real photo (tools/iphone.py).
    From top to bottom: my name, the iPhone (speaker, status bar, screen, home button), a strip of sky. That is one full screen.
    Scroll on, past the iPhone, and the head from evangelion rises. An app scrolls inside the iPhone's own screen first.
-   Home is the home screen: one icon for each part. An app takes the whole screen, the home button brings you back.
+   It opens on Safari with my page in it (/). The home button goes to the home screen (/#apps): one icon for each part.
    phone.js does the clock, which app is open, and how far the head has come up (--up, 0 to 1).
    Everything here is inside one @media, so a computer never uses any of it.
    ============================================================ */
-.springboard, .phone-bar { display: none !important; }
+.springboard, .phone-bar, .saf-top, .saf-low, .press-me { display: none !important; }
 @media (max-width: 760px) {
   /* --p = 1% of the iPhone's width. --sign = the room for my name, --sky = the strip under the iPhone */
   :root { --p: min(.92vw, 4.2px); --top: calc(11 * var(--p)); --low: calc(16.5 * var(--p)); --edge: calc(2.8 * var(--p)); --sign: calc(14.5 * var(--p)); --sky: 26px; --up: 0; }
@@ -45,9 +45,9 @@
   body:not([data-casing]) .topnav { position: absolute; z-index: 5; left: 0; right: 0; bottom: calc(-1 * var(--low)); height: var(--low); margin: 0; padding: 0; border: 0; background: none; }
   body:not([data-casing]) .topnav .tabs { display: block; height: 100%; background: none; }
   .topnav .tabs a { display: none; }
-  body:not([data-casing]) .topnav .tabs a[href="/"] { display: block; position: absolute; left: 50%; top: 50%; box-sizing: border-box; width: calc(15.6 * var(--p)); height: calc(14.3 * var(--p)); min-height: 0; margin: 0; padding: 0; translate: -50% -52%; border: 0; border-radius: 50%; background: url(assets/iphone/home.webp) 50% / 100% 100% no-repeat; font-size: 0; -webkit-tap-highlight-color: transparent; }
-  .topnav .tabs a[href="/"] picture { display: none; }
-  body:not([data-casing]) .topnav .tabs a[href="/"]:active { filter: brightness(.6); }
+  body:not([data-casing]) .topnav .tabs a:first-child { display: block; position: absolute; left: 50%; top: 50%; box-sizing: border-box; width: calc(15.6 * var(--p)); height: calc(14.3 * var(--p)); min-height: 0; margin: 0; padding: 0; translate: -50% -52%; border: 0; border-radius: 50%; background: url(assets/iphone/home.webp) 50% / 100% 100% no-repeat; font-size: 0; -webkit-tap-highlight-color: transparent; }
+  .topnav .tabs a:first-child picture { display: none; }
+  body:not([data-casing]) .topnav .tabs a:first-child:active { filter: brightness(.6); }
 
   /* ---- the home screen ---- */
   .main.at-home { padding: 0; overflow: hidden; background: none; }
@@ -60,6 +60,31 @@
   .sb-apps img { filter: drop-shadow(0 2px 3px #000a); }
   /* the dock: a strip of glass, with the icons standing on it and mirrored in it */
   .sb-dock { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); padding: 9px 4px 6px; background: url(assets/select/cases/bar-glass.webp?v=2) 0 0 / 100% 100%; }
+
+  /* ---- safari, around the home page ---- */
+  .main:has(> .saf-low) { padding-bottom: 0; }
+  .saf-top, .saf-low { box-sizing: border-box; margin: 0 -8px; background: url(assets/iphone/saf-top.webp) 0 0 / auto 100% repeat-x; }
+  .main:not(.at-home) > :is(.saf-top, .saf-low) { display: grid !important; }
+  .saf-top { grid-template: 20px 34px / 44px 1fr 44px; align-items: center; height: 60px; margin: -8px -8px 8px; padding: 3px 0; }
+  .saf-top p { grid-column: 1 / -1; margin: 0; color: #36445a; font: 700 12.5px/20px Helvetica, Arial, sans-serif; text-align: center; text-shadow: 0 1px 0 #ffffff80; }
+  .saf-field { overflow: hidden; height: 30px; box-sizing: border-box; border: 8px solid transparent; border-width: 3px 8px; border-image: url(assets/iphone/saf-field.webp) 24 fill / 8px stretch; color: #4c5666; font: 14px/24px Helvetica, Arial, sans-serif; text-shadow: none; white-space: nowrap; }
+  :is(.saf-top, .saf-low) :is(button, a) { display: block; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: 50% / 26px no-repeat; -webkit-tap-highlight-color: transparent; }
+  .saf-top button { height: 40px; } .saf-low :is(button, a) { height: 44px; }
+  :is(.saf-top, .saf-low) :is(button, a):active { filter: brightness(.7); } .saf-low button:disabled { opacity: .35; }
+  .saf-top .saf-plus { background-image: url(assets/iphone/saf-plus.webp); } .saf-top .saf-load { background-image: url(assets/iphone/saf-load.webp); }
+  .saf-low .saf-back { background-image: url(assets/iphone/saf-back.webp); } .saf-low .saf-fwd { background-image: url(assets/iphone/saf-fwd.webp); } .saf-low .saf-book { background-image: url(assets/iphone/saf-book.webp); }
+  .saf-low { position: sticky; z-index: 6; bottom: 0; grid-template-columns: repeat(3, 1fr); height: 44px; background-image: url(assets/iphone/saf-low.webp); }
+  #about { scroll-margin-top: 8px; }
+
+  /* ---- "press for more" on the glass next to the home button, and a soft light around the button. both leave after the first press (phone.js) ---- */
+  .press-me { position: absolute; z-index: 5; right: calc(50% + 11 * var(--p)); bottom: calc(-1 * var(--low)); display: block !important; height: calc(16 * var(--p)); margin: 0; color: #dfe7f2; font: 700 min(13px, calc(3.8 * var(--p)))/calc(16 * var(--p)) Helvetica, Arial, sans-serif; text-shadow: 0 0 8px #9fb4d2a0; white-space: nowrap; pointer-events: none; }
+  .hint-on .topnav .tabs a:first-child::after { content: ''; position: absolute; inset: calc(1.4 * var(--p)); border-radius: 50%; box-shadow: 0 0 5px 1px #b9cbe6, 0 0 16px 4px #7f9cca; opacity: .55; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hint-on .topnav .tabs a:first-child::after { animation: glow 2s ease-in-out infinite alternate; }
+    .press-me { animation: nudge 2s ease-in-out infinite alternate; }
+  }
+  @keyframes glow { from { opacity: .12; } to { opacity: 1; } }
+  @keyframes nudge { from { transform: translateX(-4px); opacity: .75; } to { transform: none; opacity: 1; } }
 
   /* ---- past the iPhone: the head from the end of evangelion ---- */
   body > .eva-reveal { display: block; height: 100vh; height: 100svh; min-height: 0; margin: 0; scroll-snap-align: end; }

@@ -154,7 +154,9 @@ From there it was mostly me trying to design the UI around it. I tried a moving 
 
 **How it's made:** the chrome, glass, speaker and home button are one real photo. It was taken from an angle, so [a script](tools/iphone.py) pulls the four corners straight first. A clean drawn iPhone was free to use too, but up close it looked fake.
 
-- Every part of the site is an app. The home button brings you back.
+- It opens on Safari with my page in it, because this is a website first. Copied from [a photo of Safari on a real first iPhone](https://lowendmac.com/2017/iphone-os-1-the-beginning-of-an-era/): title on top, address in the middle, arrows and bookmarks below. They all work.
+- Press the home button and you find the rest: every part of the site is an app.
+- Nobody knows that button works until they press it. So it glows and says "press for more" next to it, until the first press. No pop-up, because [people skip those](https://medium.com/livefront/put-me-in-coach-marks-8146c61ca875).
 - The icons are my own pictures under the round shine old icons had.
 - Projects: swipe through the CD cases.
 - Scroll past the iPhone and the head from The End of Evangelion rises, from any app. A long app scrolls inside the iPhone first, then the page moves on.

@@ -19,20 +19,24 @@
   }
   phone.addEventListener('change', stand); stand();
 
-  /* 3. which app is open. it is in the address: / = home screen, /#about = the about app, /desk#pet = vivi */
-  let last = '';
-  const eva = $('.eva-reveal'), quiet = matchMedia('(prefers-reduced-motion: reduce)');
+  /* 3. which app is open. it is in the address: / = safari with my page, /#apps = the home screen, /desk#pet = vivi */
+  let last = '', place = 0;                                                    // place = how far down safari was when you left it
+  const eva = $('.eva-reveal'), calm = matchMedia('(prefers-reduced-motion: reduce)'), button = $('.topnav .tabs a');
   function show() {
     const main = $('.cols > .main'), board = main.querySelector('.springboard'), was = last;
-    const spot = location.hash === '#eva' ? '' : location.hash.slice(1);      // eva is not an app: it is under the iPhone
+    const spot = location.hash.slice(1), home = spot === 'apps';
     last = location.pathname + location.hash;
     if (spot && location.pathname === '/desk') $('.cols').dataset.app = spot; else delete $('.cols').dataset.app;
-    if (board) main.classList.toggle('at-home', phone.matches && !spot);
-    if (!phone.matches || was === last || location.hash === '#eva') return;
-    if (board) {
-      const at = spot && document.getElementById(spot);
-      main.scrollTop = at ? main.scrollTop + at.getBoundingClientRect().top - main.getBoundingClientRect().top - 8 : 0;
-    }
+    button.setAttribute('href', phone.matches ? '/#apps' : '/');               // the first menu link is the home button on a phone
+    if (!board) return still();
+    if (home && !main.classList.contains('at-home')) place = main.scrollTop;
+    main.classList.toggle('at-home', phone.matches && home);
+    if (!phone.matches || was === last || spot === 'eva') return;
+    const at = !home && spot && document.getElementById(spot);
+    if (home) main.scrollTop = 0;
+    else if (at) main.scrollTop += at.getBoundingClientRect().top - main.getBoundingClientRect().top - 8;
+    else if (was === '/#apps') main.scrollTop = place;                         // back in safari: right where you were
+    if (was && !calm.matches && (home || was === '/#apps')) main.animate({ opacity: [.3, 1], transform: [home ? 'scale(1.25)' : 'scale(.6)', 'none'] }, { duration: 220, easing: 'ease-out' });
     still();
   }
   /* jumping to a spot like #about also moves the page around the iPhone. put that back, so the iPhone stays where it is */
@@ -44,8 +48,41 @@
   function rise() { if (phone.matches) document.documentElement.style.setProperty('--up', Math.min(1, Math.max(0, scrollY / (eva.offsetTop + eva.offsetHeight - innerHeight || 1))).toFixed(3)); }
   addEventListener('scroll', rise, { passive: true }); addEventListener('resize', rise);
   document.addEventListener('click', e => {
-    if (phone.matches && e.target.closest('.sb-eva')) { e.preventDefault(); eva.scrollIntoView({ block: 'end', behavior: quiet.matches ? 'instant' : 'smooth' }); }
+    if (phone.matches && e.target.closest('.sb-eva')) { e.preventDefault(); eva.scrollIntoView({ block: 'end', behavior: calm.matches ? 'instant' : 'smooth' }); }
   });
   document.addEventListener('page-address', show); addEventListener('hashchange', show); phone.addEventListener('change', () => { show(); rise(); });
   show(); rise();
+
+  /* 4. safari's own buttons. the page comes and goes (pages.js), so listen on the document */
+  const arrows = () => { if (window.navigation && $('.saf-back')) { $('.saf-back').disabled = !navigation.canGoBack; $('.saf-fwd').disabled = !navigation.canGoForward; } };
+  for (const e of ['pageswap-done', 'page-address']) document.addEventListener(e, arrows);
+  addEventListener('hashchange', arrows); addEventListener('pageshow', arrows); arrows();
+  document.addEventListener('click', async e => {
+    const b = e.target.closest?.('.saf-back, .saf-fwd, .saf-load, .saf-plus');
+    if (!b) return;
+    if (b.matches('.saf-back')) history.back();
+    else if (b.matches('.saf-fwd')) history.forward();
+    else if (b.matches('.saf-load')) location.reload();
+    else {
+      const field = $('.saf-field'), text = 'http://jestime.dev/';
+      try { await navigator.clipboard.writeText('https://jestime.dev/'); field.textContent = 'link copied'; } catch { field.textContent = 'could not copy'; }
+      setTimeout(() => field.textContent = text, 1600);
+    }
+  });
+
+  /* 5. nobody knows the home button works until they press it once. so it glows and says so, and then never again */
+  const KEY = 'nightblue-pressed-home';
+  let pressed; try { pressed = localStorage.getItem(KEY); } catch { /* blocked: the hint just comes back next time */ }
+  if (!pressed) {
+    const hint = Object.assign(document.createElement('p'), { className: 'press-me', textContent: 'press for more \u2192' });
+    hint.setAttribute('aria-hidden', 'true'); $('.machine').append(hint); document.documentElement.classList.add('hint-on');
+    const done = () => {
+      if (!phone.matches || location.hash !== '#apps') return;
+      hint.remove(); document.documentElement.classList.remove('hint-on');
+      try { localStorage.setItem(KEY, 1); } catch { /* fine */ }
+      removeEventListener('hashchange', done); document.removeEventListener('page-address', done);
+    };
+    addEventListener('hashchange', done); document.addEventListener('page-address', done); done();
+  }
+  button.addEventListener('click', () => { if (phone.matches && scrollY) scrollTo({ top: 0, behavior: calm.matches ? 'instant' : 'smooth' }); });
 })();
