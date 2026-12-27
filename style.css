@@ -596,7 +596,7 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
     grid-template-columns: 180px minmax(0, 1fr) 180px;
     gap: 20px;
   }
-  .cd { margin-left: 470px; top: 170px; }   /* peeks out from behind the right column. keep it high: while it spins its corners swing ~90px past its box, and too low makes the page scroll */
+  .cd { margin-left: 330px; top: 170px; }   /* tucked behind the computer, the rest peeks out on its right. keep it high: while it spins its corners swing ~90px past its box, and too low makes the page scroll */
 }
 
 /* ============================================================
