@@ -60,3 +60,10 @@
 
 /* the pixel font draws "fi" as one joined shape that reads like an A ("first" looked like "Arst"): keep the letters apart */
 body { font-variant-ligatures: none; }
+
+/* TRY: small reading text in Verdana, like real sites of that time. titles, buttons and menus stay pixel.
+   Verdana (1996) was made for small sizes on a screen: wide letters, open shapes. most phones without it use their own plain font */
+.main .box :is(.bio, .lede, .small, .feat-kind), .main .credits :is(li, p) { font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; text-shadow: none; }
+.main .box .bio { font-size: 12px; line-height: 1.6; }
+.main .box .lede { font-size: 13px; }
+.main .box :is(.small, .feat-kind), .main .credits li { font-size: 11px; line-height: 1.55; }
