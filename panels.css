@@ -42,7 +42,7 @@
 
   /* things inside the boxes */
   .cols > .main .box a:not(:hover, .pbtn) { color: var(--link); }
-  .cols > .main .box :is(.links a, .small > a) { text-decoration: underline; text-underline-offset: 2px; }
+  .cols > .main .box :is(.links a, .small > a, .bio a) { text-decoration: underline; text-underline-offset: 2px; }
   .cols > .main .box :is(.ph, .when, .film-stars, .proj-meta, .proj-tech-h) { color: var(--soft); }
   .cols > .main .box .tag { border-color: var(--line); background: #26336a; color: var(--ink); text-shadow: none; }
   .cols > .main .box .tag.more { color: var(--soft); }
@@ -60,3 +60,6 @@
   .cols > .main > .foot a { color: var(--link); }
   .cols > .main > .foot .foot-credit { opacity: 1; }
 }
+
+/* the pixel font draws "fi" as one joined shape that reads like an A ("first" looked like "Arst"): keep the letters apart */
+body { font-variant-ligatures: none; }
