@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="mac.css?v=7">
 <link rel="stylesheet" href="panels.css?v=6">
 <link rel="stylesheet" href="phone.css?v=7">
-<link rel="stylesheet" href="guestbook.css?v=1">
+<link rel="stylesheet" href="guestbook.css?v=2">
 <!-- the big pictures every page needs: ask for them first -->
 <link rel="preload" as="image" href="assets/bg/picture-hubble-starfield.webp">
 <link rel="preload" as="image" href="assets/mac/shell.webp">
@@ -102,14 +102,13 @@
 
   <div class="gb-room">
     <p class="gb-to"><b>To:</b> josh <span>&lt;everyone can read this&gt;</span></p>
-    <p class="gb-away">josh is away. new messages show up after he reads them.</p>
+    <p class="gb-away">josh is away. messages show up after he reads them.</p>
     <ol class="gb-log" tabindex="0" aria-label="messages, newest at the bottom"></ol>
   </div>
 
   <form class="gb-write" autocomplete="off">
     <div class="gb-fields">
-      <input class="gb-name" name="name" type="text" maxlength="24" required placeholder="your name" aria-label="your name">
-      <textarea class="gb-text" name="text" maxlength="280" required placeholder="write something..." aria-label="your message"></textarea>
+      <textarea class="gb-text" name="text" maxlength="280" required rows="1" placeholder="write something..." aria-label="your message"></textarea>
       <!-- people never see this one. bots fill in everything, so if it has words in it, it was a bot -->
       <input class="gb-trap" name="website" type="text" tabindex="-1" aria-hidden="true">
     </div>
@@ -119,7 +118,7 @@
 
   <aside class="gb-side">
     <figure class="gb-pic"><img src="assets/cat/cat-now.jpg" alt="Vivi, my cat" width="104" height="104"><figcaption>josh <span>(Away)</span></figcaption></figure>
-    <div class="gb-who"><h3>who stopped by</h3><ul></ul></div>
+    <div class="gb-who"><b></b><span></span></div>
     <button class="gb-pic gb-add" type="button" aria-haspopup="dialog"><img src="assets/ipod/ipod-classic-silver.png" alt=""><span>add a song</span></button>
   </aside>
 
@@ -212,7 +211,7 @@
 <script src="pet.js"></script>
 <script src="name.js"></script>
 <script src="update-log.js?v=4"></script>
-<script src="guestbook.js?v=1"></script>
+<script src="guestbook.js?v=2"></script>
 <script src="pages.js?v=7"></script>
 </body>
 </html>
