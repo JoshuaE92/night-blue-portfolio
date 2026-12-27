@@ -47,6 +47,10 @@
   .cols > .main .box .tag { border-color: var(--line); background: #26336a; color: var(--ink); text-shadow: none; }
   .cols > .main .box .tag.more { color: var(--soft); }
   .cols > .main .box :is(.feat img, .cat-pics img, .film img, .viewer, .proj-blurb) { border-color: var(--line); }
+  .cols > .main .box .feat-kind { color: var(--soft); }
+  .cols > .main .box .feat-btns .pbtn { border: 2px outset var(--line); background: #46599a; color: var(--ink); text-shadow: none; }
+  .cols > .main .box .feat-btns .pbtn:hover { background: #566bb0; color: #fff; }
+  .cols > .main .box .feat-btns .pbtn:active { border-style: inset; }
   .cols > .main .box .film:hover img { border-color: #fff; }
   .cols > .main .box .v-bar { border-top-color: var(--line); background: #26336a; color: var(--ink); text-shadow: none; }
   .cols > .main .box .v-bar button { border-color: var(--line); background: #46599a; }
