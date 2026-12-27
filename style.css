@@ -492,7 +492,11 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
 .sign-board:focus-visible { outline: 2px solid #9db8ee; outline-offset: 1px; }
 /* big screens: a bit wider than its column, in the middle of it. never so wide that the page scrolls sideways */
 @media (min-width: 1290px) { .cols > aside.side:has(.has-sign) { overflow: visible; }   /* or the column cuts the sign's edges off */
-  .road-sign { --w: clamp(180px, calc((100vw - 836px) / 2 - 100px), 230px); width: var(--w); margin-left: calc((180px - var(--w)) / 2); } }
+  .road-sign { --w: clamp(180px, calc((100vw - 836px) / 2 - 100px), 230px); width: var(--w); margin-left: calc((180px - var(--w)) / 2);
+    /* a little above the iPod. --pod is the iPod's width and the max() its top edge, both the same as in .ipod-widget.
+       then up by: the headphone plug (50), the sign's own height (.658 of its width), and where it sat before (64) */
+    --pod: clamp(142px, calc((100vw - 893px) / 2 - 140px), 200px);
+    top: max(0px, max(410px, 100vh - var(--pod) * 1.703 - 45px) - 50px - var(--w) * .658 - 64px); } }
 @keyframes sign-float { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .road-sign { animation: none; } }
 
