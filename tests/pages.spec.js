@@ -42,7 +42,7 @@ test('the room, projects and album still work on the second visit', async ({ pag
     await expect(page.locator('.sel')).not.toHaveClass(/open/);
     await useMenu(page, 'home');
     await page.locator('.v-next').click();
-    await expect(page.locator('.v-count')).toHaveText(`${lap + 2}/5`);
+    await expect(page.locator('.v-count')).toHaveText(`${lap + 2}/${await page.locator('.v-slide').count()}`);
   }
   expect(errors).toEqual([]);
 });
