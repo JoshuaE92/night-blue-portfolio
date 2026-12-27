@@ -88,7 +88,9 @@ This took the most tries of anything, 17 versions.
 
 **Tried:** the sign at the width of the old box. Then much bigger, which took over the whole side and pushed the page wider than the window. It ended up in between.
 
-**Now:** a real photo of a sign in Brighton, recolored, with its old message taken out. The new one is drawn light by light, with letters 5 lights wide and 7 high like on real signs. Long updates are split over a few boards, and it waits while your mouse is on it.
+**Cut:** the pole and the trailer. The words are the part people need, and the wheels only crowded the CD.
+
+**Now:** just the board from a real photo of a sign in Brighton, recolored, with its old message taken out. It floats a little to the left, over the edge of the computer, so it does not line up with the iPod. The new one is drawn light by light, with letters 5 lights wide and 7 high like on real signs. Long updates are split over a few boards, and it waits while your mouse is on it.
 
 ## Skills
 **Looking at:** early 2000s fish tank games.
