@@ -1,6 +1,6 @@
 // Going from page to page swaps only the screen (pages.js). These check that nothing is lost or doubled on the way.
 const { test, expect, useMenu } = require('./helpers');
-const OPENS = { home: 'Welcome to my site!', projects: 'Pay Pals', resume: 'download my resume' };
+const OPENS = { home: 'Welcome to my site!', projects: 'Pay Pals' };
 
 test('no reload between pages, and the music player stays the same one', async ({ page, errors }) => {
   await page.goto('/');
@@ -62,8 +62,16 @@ test('keys pressed on another page do nothing to the room you left', async ({ pa
 test('a page that fails to load falls back to a normal link', async ({ page }) => {
   await page.goto('/');
   let tries = 0;
-  await page.route('**/resume', r => (r.request().isNavigationRequest() ? r.continue() : (tries++, r.abort())));
-  await page.locator('a[href="/resume"]').first().click();
-  await expect(page.getByText(OPENS.resume)).toBeVisible();
-  await expect(page).toHaveURL(/\/resume$/);
+  await page.route('**/projects', r => (r.request().isNavigationRequest() ? r.continue() : (tries++, r.abort())));
+  await useMenu(page, 'projects');
+  await expect(page).toHaveURL(/\/projects$/);
+  await expect(page.locator('.sel-item.on')).toBeVisible();
+});
+
+test('the resume link opens the pdf itself', async ({ page }) => {
+  await page.goto('/');
+  const link = await page.locator('.find-me a[title^="resume"]').getAttribute('href');
+  const res = await page.request.get(link);
+  expect(res.ok()).toBe(true);
+  expect((await res.body()).subarray(0, 5).toString()).toBe('%PDF-');
 });

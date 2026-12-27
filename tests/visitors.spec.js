@@ -1,7 +1,7 @@
 // Things real visitors tripped over: not crashes, just confusing. Each test is one finding from the review.
 const { test, expect } = require('./helpers');
 
-for (const path of ['index.html', 'projects.html', 'experience.html', 'skills.html', 'resume.html']) {
+for (const path of ['index.html', 'projects.html', 'experience.html', 'skills.html']) {
   test(`${path}: the hidden menu shows itself, then tucks away`, async ({ page }) => {
     await page.goto('/' + path);
     const home = page.locator('.topnav .tabs a', { hasText: 'home' });

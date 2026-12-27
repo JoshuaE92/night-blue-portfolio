@@ -98,10 +98,10 @@ test('no pictures at all: the name and the text are still there', async ({ page 
   await expect(page.locator('.lede')).toBeVisible();
 });
 
-test('JavaScript off: home, projects and resume are still readable', async ({ browser, baseURL }) => {
+test('JavaScript off: home and projects are still readable', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
-  for (const [url, text] of [['index.html', 'Welcome to my site'], ['projects.html', 'Pay Pals'], ['resume.html', 'download my resume']]) {
+  for (const [url, text] of [['index.html', 'Welcome to my site'], ['projects.html', 'Pay Pals']]) {
     await page.goto(url);
     await expect(page.getByText(text).first()).toBeVisible();
   }

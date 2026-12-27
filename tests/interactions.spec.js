@@ -55,7 +55,7 @@ test.describe('music player', () => {
     await page.goto('index.html');
     await drag(page, 400, 500);
     const before = await ipod(page).boundingBox();
-    await page.goto('resume.html');
+    await page.goto('projects.html');
     const after = await ipod(page).boundingBox();
     expect(Math.abs(after.x - before.x)).toBeLessThan(2);
     expect(Math.abs(after.y - before.y)).toBeLessThan(2);

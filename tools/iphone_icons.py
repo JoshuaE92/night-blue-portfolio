@@ -37,6 +37,7 @@ finish(put(fade((104, 122, 152), (38, 50, 78)), 'assets/pet/shell.png', .92), 'v
 finish(lined(), 'log')
 sky = cover('assets/bg/picture-hubble-starfield.webp'); finish(put(ImageEnhance.Brightness(sky).enhance(.8), 'assets/eva/head.png', 1.9, 0, .16, shadow=0), 'eva')
 import sys
+if len(sys.argv) > 1: finish(put(fade(*steel), sys.argv[1] + '/resume.png', .86), 'resume')
 if len(sys.argv) > 1:                                         # a folder with github.png, linkedin.png, email.png: the site's own svg icons, drawn at 171 px
     for n, bg in (('github', ((66, 72, 84), (16, 18, 24))), ('linkedin', ((62, 108, 156), (22, 58, 102))), ('email', ((98, 146, 196), (34, 74, 126)))):
         i = Image.open(f'{sys.argv[1]}/{n}.png').convert('RGBA').resize((B, B), Image.LANCZOS)

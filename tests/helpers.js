@@ -63,6 +63,6 @@ async function useMenu(page, label) {
   await page.locator('.tabs a', { hasText: label }).click();
 }
 
-const PAGES = ['index.html', 'projects.html', 'experience.html', 'skills.html', 'resume.html', 'skills/realistic/'];
+const PAGES = ['index.html', 'projects.html', 'experience.html', 'skills.html', 'skills/realistic/'];
 
 module.exports = { test, expect, useMenu, PAGES };
