@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>asteroid name test ~ Joshua Estime ~ night blue</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="mac.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="mac.css?v=2">
 <link rel="stylesheet" href="panels.css?v=1">
 <!-- the big pictures every page needs: ask for them first -->
 <link rel="preload" as="image" href="assets/bg/picture-hubble-starfield.webp">
@@ -294,15 +294,15 @@ body:not([data-casing]) .name-screen.rocks-on { padding: 0; }
 </div>
 
   <!-- ========== iPOD WIDGET: floats on its own (not in a column), drag it by the grip.
-     a real iPod photo turned sideways, live player over its screen, clear buttons over the wheel.
-     filled in by nowplaying.js, dragging in widgets.js ========== -->
+     a real iPod photo, live player over its screen, clear buttons over the wheel.
+     filled in by nowplaying.js, dragging in widgets.js, the earbuds in earbuds.js ========== -->
 <div class="ipod-widget" id="ipod-widget">
   <div class="ipw-top">
-    <div class="ipw-grip" title="drag me around">⠿ now playing ~ drag</div>
+    <div class="ipw-grip" title="drag me around">⠿ drag</div>
     <label class="ip-vol"><span aria-hidden="true">◂)</span><input type="range" id="np-vol" min="0" max="1" step="0.05" value="0.5" aria-label="volume"></label>
   </div>
-  <div class="player ipod ipod-side" id="now-playing">
-    <img class="ipod-shell" src="assets/ipod/ipod-classic-silver-side.webp" alt="">
+  <div class="player ipod" id="now-playing">
+    <img class="ipod-shell" src="assets/ipod/ipod-classic-silver.webp" alt="">
     <div class="ipod-screen">
       <div class="ip-head"><span class="ip-state" aria-hidden="true"></span><span>Now Playing</span><i class="ip-batt" aria-hidden="true"></i></div>
       <div class="ip-body">
@@ -340,8 +340,9 @@ body:not([data-casing]) .name-screen.rocks-on { padding: 0; }
 
 <script src="nowplaying.js"></script>
 <script src="name-rocks.js"></script>
-<script src="widgets.js?v=1"></script>
+<script src="widgets.js?v=7"></script>
 <script src="home.js"></script>
+<script src="earbuds.js"></script>
 <script src="pet.js"></script>
 <script src="cat-card.js"></script>
 <script src="sticker-tip.js"></script>

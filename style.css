@@ -963,20 +963,25 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .ip-photo-credit a { color: #aab; }
 
 /* ============================================================
-   iPOD WIDGET: sideways iPod, floating on its own.
-   wide screens: sits in the free space top-right, draggable.
+   iPOD WIDGET: floating on its own, with real earbuds (earbuds.js).
+   wide screens: low on the right, in front of the CD, draggable. the big
+   name is heavy at the top and the pet stack is on the left, so the
+   iPod's weight goes low on the right and the light earbuds get the
+   empty corner above it.
    smaller screens: just sits under the site, centred.
-   sideways photo positions (the portrait ones turned 90°):
-   screen 4.31% in / 7.25% down, 38.8% x 85.5%; wheel centre 70.8% / 50%
    ============================================================ */
-.ipod-widget { width: 290px; margin: 18px auto 0; z-index: 30; }
+.ipod-widget { width: 230px; margin: 18px auto 0; z-index: 30; }
 @media (min-width: 1290px) {
   .ipod-widget {
-    position: absolute; top: 10px; right: 20px; margin: 0;
-    /* shrink to fit the gap beside the name banner (frame is 860 wide) */
-    width: clamp(200px, calc((100vw - 860px) / 2 - 44px), 300px);
+    --pod: clamp(150px, calc((100vw - 893px) / 2 - 140px), 200px);   /* the gap beside the computer, minus room for the CD */
+    position: absolute; right: clamp(8px, 2vw, 44px); margin: 0; width: var(--pod);
+    top: max(410px, min(54vh, 100vh - var(--pod) * 1.7 - 45px));     /* under the update log, but not off the bottom */
+    display: flex; flex-direction: column-reverse;                   /* the drag bar goes below, the headphone jack needs the top */
   }
+  .ipod-widget .ipw-top { border: 1px solid #5a8cff; border-top: 0; border-radius: 0 0 8px 8px; }
 }
+.earbuds { position: absolute; z-index: -1; pointer-events: none; }   /* behind the computer and the iPod, in front of the CD */
+.earbuds.front { z-index: 29; }
 .ipw-grip {
   font: 13px 'VT323', monospace; letter-spacing: 1px; text-align: center;
   color: #dfe8ff; background: rgba(0, 10, 60, .75); border: 1px solid #5a8cff; border-bottom: 0;
@@ -987,23 +992,7 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .ipod-widget.dragging { opacity: .92; }
 .ipod-widget .player.ipod { max-width: none; margin: 0; }
 
-/* sideways: screen is now taller than wide, so the content stacks */
-.ipod-side .ipod-screen { left: 4.31%; top: 7.25%; width: 38.8%; height: 85.5%; }
-.ipod-side .ip-body { flex-direction: column; align-items: center; gap: 3px; padding: 4px 5px 2px; text-align: center; }
-.ipod-side .cover { width: 58%; }
-.ipod-side .player-info { align-items: center; width: 100%; }
-.ipod-side #np-track { -webkit-line-clamp: 2; }
-.ipod-side #np-artist { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.ipod-side #np-label { white-space: nowrap; }
-.ipod-side .ipw { width: 11.2%; }
-/* the wheel itself was turned back upright, so MENU is on top again */
-.ipod-side .ipw-menu { left: 70.8%; top: 26.8%; }
-.ipod-side .ipw-prev { left: 57.2%; top: 50%; }
-.ipod-side .ipw-next { left: 84.4%; top: 50%; }
-.ipod-side .ipw-play { left: 70.8%; top: 73.2%; }
-.ipod-side .ipw-center { left: 70.8%; top: 50%; width: 13.2%; }
 .ipod-widget .ip-extras { margin: 2px 0 0; }
-@media (min-width: 1290px) { .ipod-widget { top: 2px; } }
 .ipod-widget .ip-extras { margin: 0; line-height: 1.15; }
 .ipod-widget .ip-vol input { height: 12px; }
 
@@ -1031,8 +1020,10 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 .ipw-top .ipw-grip { background: none; border: 0; width: auto; margin: 0; padding: 1px 0; flex: none; }
 .ipw-top .ip-vol { display: flex; align-items: center; gap: 3px; flex: 1; margin: 0; font-size: 10px; color: #dfe8ff; }
 .ipw-top .ip-vol input { width: 100%; height: 10px; margin: 0; }
-.ipod-side .np-credit { position: absolute; left: 4.5%; bottom: 0.8%; margin: 0; font: 8px/1 sans-serif; color: #444; text-shadow: none; z-index: 3; }
-.ipod-side .np-credit a { color: #333; }
+@media (min-width: 761px) {   /* printed on the metal, between the screen and the wheel. phones keep it under the iPod */
+  .ipod-widget .np-credit { position: absolute; left: 0; right: 0; top: 44.6%; margin: 0; font: 8px/1 sans-serif; text-align: center; color: #333; text-shadow: none; }
+  .ipod-widget .np-credit a { color: #222; }
+}
 
 /* sticker cluster: no frame, three cut-outs overlapping a little like they were
    stuck on by hand. grid areas keep it tidy at any column width */

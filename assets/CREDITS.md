@@ -125,6 +125,8 @@ Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange
 - badge lettering: EB Garamond (OFL).
 
 ## Side widgets (iPod, pet)
+- Earbud, front, `assets/ipod/earbud-front.webp`: [IPod earphones.jpg](https://commons.wikimedia.org/wiki/File:IPod_earphones.jpg) by Liam Dunn, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0). Changes: one bud cut out, turned upright, colors evened out, resized
+- Earbud, back, and plug, `assets/ipod/earbud-back.webp`, `earbud-plug.webp`: [IpodHeadphones.jpg](https://commons.wikimedia.org/wiki/File:IpodHeadphones.jpg) by QWERT2364, copyrighted free use. Changes: cut out, turned upright, resized
 - iPod, `assets/ipod/`: [IPod Classic 6th Generation 120 GB - front.jpg](https://commons.wikimedia.org/wiki/File:IPod_Classic_6th_Generation_120_GB_-_front.jpg) by Michał Sulik, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0). Changes: cropped, background removed, resized
 - pet shell, `assets/pet/shell.png`: [Gele tamagotchi, objectnr 78041.JPG](https://commons.wikimedia.org/wiki/File:Gele_tamagotchi,_objectnr_78041.JPG) by Museum Rotterdam, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0). Changes: straightened, background removed, logo painted out, resized
 - pet chain, `assets/pet/chain.png`: [Stainless steel ball chain.jpg](https://commons.wikimedia.org/wiki/File:Stainless_steel_ball_chain.jpg) by W.carter, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0). Changes: cropped to one ball, background removed

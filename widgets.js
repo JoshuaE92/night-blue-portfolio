@@ -16,7 +16,7 @@ document.querySelector('.ipw-menu')?.addEventListener('click', () => {
   const w = document.getElementById('ipod-widget'), grip = w?.querySelector('.ipw-grip');
   if (!w || !grip) return;
   const wide = matchMedia('(min-width: 1290px)');
-  const KEY = 'nightblue-ipod-pos';
+  const KEY = 'nightblue-ipod-spot';   // new name: spots saved for the old sideways iPod don't fit this one
   function place(x, y) {
     // keep it on the page
     x = Math.max(0, Math.min(x, document.documentElement.clientWidth - w.offsetWidth));
