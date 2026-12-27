@@ -11,20 +11,23 @@
   const SPRING = 0.0022;  // how hard a bud pulls back home. same as the name
   const STIFF = 0.03;     // the same, right at the plug
   const DRAG = 0.91;      // 1 = never settles, 0.8 = thick
-  const LOOP = 44;        // how big the loops are, middle to edge (px)
+  const WIDE = 52, TALL = 80;   // the big outer loop, middle to edge (px). it is an egg, not a circle
+  const LOOSE = .36;      // how much smaller the last loop is than the first (0 = same size, tight coil)
   const TURNS = 2;        // how many times the cable goes around
+  const THICK = 4;        // how thick the cable is (px)
   const BUD = 66;         // how long a bud is on screen (px)
   const JACK = 0.83;      // where the headphone jack is along the top of the iPod (a real one has it on the right)
 
   // where the cable goes, in px from the middle of the loops. it comes over from the jack, goes around, then splits in two
-  const around = Array.from({ length: TURNS * 8 + 4 }, (_, i) => {
-    const a = (-150 + i * 45) * Math.PI / 180, lap = i / 8;       // starts at the top left, goes clockwise, leaves on the right going down
-    const r = LOOP + Math.sin(i * 1.9) * 2.5 - lap * 3;           // not a perfect circle: every lap sits a bit differently
-    return [Math.cos(a) * r + Math.sin(lap * 2.6) * 5, Math.sin(a) * r * 1.08 + lap * 5];
+  const around = Array.from({ length: TURNS * 8 + 5 }, (_, i) => {
+    const a = (-150 + i * 45) * Math.PI / 180, lap = i / (TURNS * 8 + 4);   // starts at the top left, goes clockwise, leaves on the right going down
+    const x = Math.cos(a) * WIDE * (1 - LOOSE * lap), y = Math.sin(a) * TALL * (1 - LOOSE * lap);
+    const lean = .3 - lap * .75;                                             // every lap leans another way, like a cable you just dropped
+    return [x * Math.cos(lean) - y * Math.sin(lean) - lap * 6, x * Math.sin(lean) + y * Math.cos(lean) + lap * 20];
   });
   const CORD = [null, null, null, ...around];                     // the first three hang on the jack, see settle()
-  const LEFT = [[30, 58], [17, 76], [6, 91]];                    // one cable to each bud
-  const RIGHT = [[43, 60], [44, 80], [47, 97]];
+  const LEFT = [[24, 70], [10, 88], [-4, 102]];                   // one cable to each bud
+  const RIGHT = [[35, 72], [37, 92], [36, 110]];
 
   const pod = document.getElementById('ipod-widget');
   if (!pod) return;
@@ -48,10 +51,10 @@
       const first = !spot || jump || size !== innerWidth; spot = now; size = innerWidth;   // first = jump there, don't drift
       cv.classList.toggle('front', !!pod.style.left);            // you moved the iPod: its cable comes along in front of the computer
       const x = pod.offsetLeft, w0 = pod.offsetWidth, page = document.documentElement.clientWidth, jx = x + w0 * JACK, jy = pod.offsetTop + 3;
-      const k = Math.max(.72, Math.min(1, (page - x - w0) / (LOOP * 2 + 36)));   // smaller loops when the window is small
-      const room = (LOOP + 18) * k;                                    // half the space the loops need
+      const k = Math.max(.72, Math.min(1, (page - x - w0) / (WIDE * 2 + 22)));   // smaller loops when the window is small
+      const room = (WIDE + 11) * k;                                    // half the space the loops need
       const flip = pod.style.left && x + w0 + room * 2 > page && x > room * 2;   // you dragged it to the right edge: loops go on its left
-      const cx = flip ? x - room : Math.min(x + w0 + room, page - room), cy = jy + 150, side = flip ? -1 : 1;
+      const cx = flip ? x - room : Math.min(x + w0 + room, page - room), cy = jy + 128 * k + 10, side = flip ? -1 : 1;
       const near = flip ? x - 6 : x + w0 + 6;                    // the edge of the iPod the cable comes down along
       const start = [[jx, jy], [jx + side * 5, jy - 31], [(jx + near) / 2 + side * 9, jy - 27]];   // up out of the jack, then straight over the edge
       pts.forEach((p, i) => {
@@ -107,9 +110,9 @@
     function draw() {
       c.setTransform(dpr, 0, 0, dpr, -ox * dpr, -oy * dpr);
       c.clearRect(ox, oy, cv.width, cv.height); c.imageSmoothingQuality = 'high';
-      cable(cord, 2.8); cable(left, 2); cable(right, 2);
+      cable(cord, THICK); cable(left, THICK * .7); cable(right, THICK * .7);
       const s = cord[n - 1], q = cord[n - 2], a = Math.atan2(s.y - q.y, s.x - q.x);       // the little white piece where it splits
-      cable([{ x: s.x - Math.cos(a) * 7, y: s.y - Math.sin(a) * 7 }, { x: s.x + Math.cos(a) * 3, y: s.y + Math.sin(a) * 3 }], 5);
+      cable([{ x: s.x - Math.cos(a) * 7, y: s.y - Math.sin(a) * 7 }, { x: s.x + Math.cos(a) * 3, y: s.y + Math.sin(a) * 3 }], THICK + 2.5);
       bud(back, left); bud(front, right);
       const w = 15, h = plug.height / plug.width * w;
       c.drawImage(plug, cord[0].x - w / 2, cord[0].y - h + 5, w, h);

@@ -117,7 +117,7 @@
   body:not([data-casing]) .cols { background: none; }
   body:not([data-casing]) .cols > .main { background-position: 0 calc(-1 * var(--top)); }
   body:not([data-casing]) .cols > aside { margin-top: calc(-46px - var(--top)); }
-  body:not([data-casing]) .cols > aside.side { margin-top: calc(-6px - var(--top)); }
+  body:not([data-casing]) .cols > aside.side { margin-top: calc(-150px - var(--top)); }   /* the sign takes the corner beside the name, so the CD and the iPod fit under it */
 }
 /* the jump: up fast, down fast, one small second hop. --n makes each icon start a little after the one before it */
 .tabs a:nth-child(1) { --n: 0; } .tabs a:nth-child(2) { --n: 1; } .tabs a:nth-child(3) { --n: 2; } .tabs a:nth-child(4) { --n: 3; } .tabs a:nth-child(5) { --n: 4; }

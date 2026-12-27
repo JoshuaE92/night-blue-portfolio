@@ -79,7 +79,16 @@ This took the most tries of anything, 17 versions.
 
 **Now:** it stands up, right against the bottom corner of the computer, in front of the CD.
 
-**The earbuds:** real ones, cut out of photos, plugged into the top right where the jack is on a real iPod. First they floated straight up above it, but that was too much. Now the cable is looped up next to it, like when you put them down. It works like the letters of my name: your cursor pushes it away and it drifts back. Drag the iPod and they trail behind.
+**The earbuds:** real ones, cut out of photos, plugged into the top right where the jack is on a real iPod. First they floated straight up above it, but that was too much. Then a small tight coil. Now the cable lies in big loose loops next to it, like when you put them down. It works like the letters of my name: your cursor pushes it away and it drifts back. Drag the iPod and they trail behind.
+
+## The update log
+**Looking at:** the message signs road crews tow out to the highway. About 90 photos of them, plus the pages of the companies that make them. They all share the same parts: a black board that is nearly all lights, a few short lines of big letters, a solar panel on top, one pole, and a small trailer.
+
+**The idea:** the same sign, but parked in space. Gray instead of construction orange.
+
+**Tried:** the sign at the width of the old box. It was too small next to the computer, so it grew into the empty space.
+
+**Now:** a real photo of a sign in Brighton, recolored, with its old message taken out. The new one is drawn light by light, with letters 5 lights wide and 7 high like on real signs. Long updates are split over a few boards, and it waits while your mouse is on it.
 
 ## Skills
 **Looking at:** early 2000s fish tank games.
