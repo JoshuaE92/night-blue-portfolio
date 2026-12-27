@@ -77,9 +77,9 @@ This took the most tries of anything, 17 versions.
 
 **Then:** sideways lost. It looked perfect standing up on phones, and a real iPod stands up.
 
-**Now:** it stands up, low on the right, in front of the CD. The big name is heavy at the top and the pet is on the left, so the iPod's weight goes in the opposite corner.
+**Now:** it stands up, right against the bottom corner of the computer, in front of the CD.
 
-**The earbuds:** real ones, cut out of photos, plugged into the top right where the jack is on a real iPod. They float in the empty corner above it. They work like the letters of my name: your cursor pushes them away and they drift back. Drag the iPod and they trail behind.
+**The earbuds:** real ones, cut out of photos, plugged into the top right where the jack is on a real iPod. First they floated straight up above it, but that was too much. Now the cable is looped up next to it, like when you put them down. It works like the letters of my name: your cursor pushes it away and it drifts back. Drag the iPod and they trail behind.
 
 ## Skills
 **Looking at:** early 2000s fish tank games.

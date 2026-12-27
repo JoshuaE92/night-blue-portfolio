@@ -964,22 +964,22 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
 
 /* ============================================================
    iPOD WIDGET: floating on its own, with real earbuds (earbuds.js).
-   wide screens: low on the right, in front of the CD, draggable. the big
-   name is heavy at the top and the pet stack is on the left, so the
-   iPod's weight goes low on the right and the light earbuds get the
-   empty corner above it.
+   wide screens: right against the computer's bottom right corner, in front
+   of the CD, draggable. its earbuds lie looped up beside it.
    smaller screens: just sits under the site, centred.
    ============================================================ */
 .ipod-widget { width: 230px; margin: 18px auto 0; z-index: 30; }
 @media (min-width: 1290px) {
   .ipod-widget {
-    --pod: clamp(150px, calc((100vw - 893px) / 2 - 140px), 200px);   /* the gap beside the computer, minus room for the CD */
-    position: absolute; right: clamp(8px, 2vw, 44px); margin: 0; width: var(--pod);
-    top: max(410px, min(54vh, 100vh - var(--pod) * 1.7 - 45px));     /* under the update log, but not off the bottom */
+    --pod: clamp(142px, calc((100vw - 893px) / 2 - 140px), 200px);   /* the gap beside the computer, minus room for the CD */
+    --edge: calc(clamp(836px, 100vw - 632px, 930px) / 2 + 6px);      /* middle of the page to the side of the computer: half of .frame in mac.css, plus a sliver */
+    position: absolute; left: calc(50% + var(--edge)); margin: 0; width: var(--pod);
+    top: max(410px, 100vh - var(--pod) * 1.703 - 45px);              /* its foot a little lower than the computer's, never under the update log */
     display: flex; flex-direction: column-reverse;                   /* the drag bar goes below, the headphone jack needs the top */
   }
   .ipod-widget .ipw-top { border: 1px solid #5a8cff; border-top: 0; border-radius: 0 0 8px 8px; }
 }
+@media (min-width: 1290px) and (max-width: 1500px) { .ipod-widget { --edge: 424px; } }   /* the computer is narrower here */
 .earbuds { position: absolute; z-index: -1; pointer-events: none; }   /* behind the computer and the iPod, in front of the CD */
 .earbuds.front { z-index: 29; }
 .ipw-grip {
