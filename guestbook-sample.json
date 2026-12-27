@@ -1,0 +1,7 @@
+{ "messages": [
+  { "id": 1, "name": "sample guest 1", "text": "found this from your github. the fish page got me", "sent_at": "2026-12-20T19:14:00Z", "song_id": null, "from_josh": false },
+  { "id": 2, "name": "sample guest 2", "text": "you need to hear this one", "sent_at": "2026-12-21T21:40:00Z", "song_id": 1536004533, "from_josh": false },
+  { "id": 3, "name": "josh", "text": "ok this one is good", "sent_at": "2026-12-21T22:02:00Z", "song_id": null, "from_josh": true },
+  { "id": 4, "name": "sample guest 3", "text": "hi from orlando! tell the cats i said hi", "sent_at": "2026-12-23T23:31:00Z", "song_id": null, "from_josh": false },
+  { "id": 5, "name": "sample guest 4", "text": "for the drive home", "sent_at": "2026-12-26T02:07:00Z", "song_id": 1498699710, "from_josh": false }
+] }

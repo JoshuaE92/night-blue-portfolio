@@ -35,6 +35,11 @@ finish(put(fade((132, 104, 78), (74, 55, 40)), 'assets/dock/experience.webp', .9
 finish(put(fade(*steel), 'assets/ipod/ipod-classic-silver.png', .86), 'ipod')
 finish(put(fade((104, 122, 152), (38, 50, 78)), 'assets/pet/shell.png', .92), 'vivi')
 finish(lined(), 'log')
+def talk():                                                   # the guest book: a white speech bubble, three lines of writing in it
+    i = Image.new('RGBA', (B, B)); d = ImageDraw.Draw(i); d.ellipse((B * .15, B * .19, B * .85, B * .73), fill='white'); d.polygon([(B * .25, B * .6), (B * .2, B * .87), (B * .47, B * .7)], fill='white')
+    for y, w in ((.36, .2), (.46, .25), (.56, .17)): d.rounded_rectangle((B * (.5 - w), B * y - 8, B * (.5 + w), B * y + 8), 8, fill=(92, 116, 166))
+    bg = fade((112, 142, 194), (38, 62, 116)); sh = Image.new('RGBA', (B, B)); sh.paste((0, 0, 0, 130), (0, 12), i.getchannel('A')); bg.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10))); bg.alpha_composite(i); return bg
+finish(talk(), 'guest')
 sky = cover('assets/bg/picture-hubble-starfield.webp'); finish(put(ImageEnhance.Brightness(sky).enhance(.8), 'assets/eva/head.png', 1.9, 0, .16, shadow=0), 'eva')
 import sys
 if len(sys.argv) > 1: finish(put(fade(*steel), sys.argv[1] + '/resume.png', .86), 'resume')

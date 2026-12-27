@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-phone.png">
 <link rel="stylesheet" href="style.css?v=12">
 <link rel="stylesheet" href="mac.css?v=7">
-<link rel="stylesheet" href="panels.css?v=5">
+<link rel="stylesheet" href="panels.css?v=6">
 <link rel="stylesheet" href="phone.css?v=7">
 <!-- the big pictures every page needs: ask for them first -->
 <link rel="preload" as="image" href="assets/bg/picture-hubble-starfield.webp">
@@ -106,6 +106,7 @@
     <a href="/experience"><img src="assets/iphone/app-experience.webp" alt="" width="60" height="60" loading="lazy">experience</a>
     <a href="/desk#pet"><img src="assets/iphone/app-vivi.webp" alt="" width="60" height="60" loading="lazy">vivi</a>
     <a href="/desk#log"><img src="assets/iphone/app-log.webp" alt="" width="60" height="60" loading="lazy">updates</a>
+    <a href="/guestbook" class="gb-door" hidden><img src="assets/iphone/app-guest.webp" alt="" width="60" height="60" loading="lazy">guest book</a>
     <a href="#eva" class="sb-eva"><img src="assets/iphone/app-eva.webp" alt="" width="60" height="60" loading="lazy">eva</a>
     <a href="/assets/resume/Joshua_Estime_Resume.pdf" target="_blank" rel="noopener"><img src="assets/iphone/app-resume.webp" alt="" width="60" height="60" loading="lazy">resume</a>
   </div>
@@ -151,7 +152,10 @@
       <div class="bar"><span class="jp" lang="ja">自己紹介</span>✧ About me</div>
       <div class="inner">
         <div class="feat">
-          <img class="photo-slot me-photo" src="assets/me/headshot.jpg" alt="Joshua Estime">
+          <div class="me-side">
+            <img class="photo-slot me-photo" src="assets/me/headshot.jpg" alt="Joshua Estime">
+            <a class="pbtn gb-door" href="/guestbook" hidden>sign guest book</a>   <!-- hidden on the live site until the server is there (home.js) -->
+          </div>
           <div class="bio">
             <p>i'm a software engineer and computer science student at the University of Central Florida, with a minor in math, graduating May 2028.</p>
             <p>my work has taken me all over the place: a Department of Energy project at <a href="https://www.metil.org/quickstart" target="_blank" rel="noopener">METIL</a>, some work for UCF's <a href="https://ai.ucf.edu/" target="_blank" rel="noopener">Institute of AI</a>, an internship at <a href="https://www.bny.com/" target="_blank" rel="noopener">BNY</a>, and directing the first datathon for the <a href="https://www.amstat.org/" target="_blank" rel="noopener">American Statistical Association</a> at UCF.</p>
@@ -383,6 +387,6 @@
 <script src="sticker-tip.js"></script>
 <script src="name.js"></script>
 <script src="update-log.js?v=4"></script>
-<script src="pages.js?v=6"></script>
+<script src="pages.js?v=7"></script>
 </body>
 </html>

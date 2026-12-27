@@ -42,3 +42,6 @@ document.querySelectorAll('.viewer').forEach(v => {
     setTimeout(() => note.textContent = '', 1600);
   };
 })();
+
+/* the guest book has no server yet, so its links only show on test copies. it is ready: delete this and the two "hidden" in index.html */
+if (!/(^|\.)jestime\.dev$/.test(location.hostname)) document.querySelectorAll('.gb-door').forEach(a => { a.hidden = false; });

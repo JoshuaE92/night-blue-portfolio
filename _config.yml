@@ -8,6 +8,8 @@ exclude:
   - name-rocks.js
   - name-sign.html
   - name-sign.js
+  - guestbook.html
+  - guestbook-sample.json
   - tools/
   - tests/
   - package.json

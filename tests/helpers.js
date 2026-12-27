@@ -28,9 +28,9 @@ async function mockOutside(context, { slowSong, delay = 2000 } = {}) {
       return route.fulfill(json({ payload: { listens: url.pathname.endsWith('playing-now') ? [] : [listen(1), listen(2), listen(3)] } }));
     if (url.hostname === 'open.spotify.com' && url.pathname === '/oembed') return route.fulfill(json({}));
     if (url.hostname === 'itunes.apple.com') {
-      const n = Number((url.searchParams.get('term').match(/song (\d)/i) || [])[1]);
+      const n = Number(((url.searchParams.get('term') || '').match(/song (\d)/i) || [])[1]);
       if (n === slowSong) await new Promise(done => setTimeout(done, delay));
-      return route.fulfill(json({ results: n ? [{ trackName: `Song ${n}`, artistName: `Artist ${n}`,
+      return route.fulfill(json({ results: n ? [{ trackId: n, trackName: `Song ${n}`, artistName: `Artist ${n}`,
         previewUrl: `https://audio.test/song-${n}.wav`, trackViewUrl: `https://music.apple.com/song-${n}`,
         artworkUrl100: 'https://art.test/100x100.png' }] : [] }));
     }
@@ -63,6 +63,6 @@ async function useMenu(page, label) {
   await page.locator('.tabs a', { hasText: label }).click();
 }
 
-const PAGES = ['index.html', 'projects.html', 'experience.html', 'skills.html', 'credits.html', 'skills/realistic/'];
+const PAGES = ['index.html', 'projects.html', 'experience.html', 'skills.html', 'credits.html', 'guestbook.html', 'skills/realistic/'];
 
 module.exports = { test, expect, useMenu, PAGES };
