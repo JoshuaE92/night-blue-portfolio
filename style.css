@@ -482,12 +482,12 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
 .log { max-height: 150px; overflow-y: auto; }   /* update log scrolls inside itself, like petrapixel's changelog */
 
 /* ---------- the update log is a road work sign floating in space (update-log.js) ----------
-   the photo is assets/sign/sign.webp. the board of lights lies exactly on its black screen */
+   the photo is assets/sign/board.webp (sign.webp = the same one with its trailer). the board of lights lies exactly on its black screen */
 .cols > aside > .box.has-sign { overflow: visible; padding: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .has-sign > .bar, .has-sign > .log { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }   /* still there for screen readers */
 .road-sign { position: relative; animation: sign-float 9s ease-in-out infinite alternate; }
 .road-sign img { display: block; width: 100%; height: auto; image-rendering: auto; filter: drop-shadow(0 5px 7px #000b); }
-.sign-board { position: absolute; left: 3.14%; top: 8.39%; width: 93.06%; height: 42.42%; padding: 0; border: 0; background: none; cursor: pointer; }
+.sign-board { position: absolute; left: 3.14%; top: 15.58%; width: 93.06%; height: 78.77%; padding: 0; border: 0; background: none; cursor: pointer; }
 .sign-board canvas { display: block; width: 100%; height: 100%; }
 .sign-board:focus-visible { outline: 2px solid #9db8ee; outline-offset: 1px; }
 /* big screens: a bit wider than its column, in the middle of it. never so wide that the page scrolls sideways */

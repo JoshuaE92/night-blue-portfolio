@@ -40,7 +40,7 @@
   function build() {
     const box = log.closest('.box'), sign = document.createElement('div');
     sign.className = 'road-sign';
-    sign.innerHTML = '<img src="assets/sign/sign.webp" alt="" width="900" height="1099"><button type="button" class="sign-board" aria-label="update log sign: show the next message"><canvas aria-hidden="true"></canvas></button>';
+    sign.innerHTML = '<img src="assets/sign/board.webp" alt="" width="900" height="592"><button type="button" class="sign-board" aria-label="update log sign: show the next message"><canvas aria-hidden="true"></canvas></button>';
     log.removeAttribute('tabindex');                          // nothing to scroll any more
     box.classList.add('has-sign'); box.append(sign);
     const board = sign.querySelector('button'), canvas = sign.querySelector('canvas'), ink = canvas.getContext('2d');

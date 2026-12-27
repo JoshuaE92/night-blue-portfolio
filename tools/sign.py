@@ -85,3 +85,6 @@ pic = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), 'RGBA').crop((50, 5
 print('crop', pic.size, 'screen in %:', [round(v, 2) for v in ((88 - 50) / 12.10, (176 - 52) / pic.height * 100, (1214 - 88) / 12.10, (803 - 176) / pic.height * 100)])
 OUT.mkdir(exist_ok=True)
 pic.resize((900, round(pic.height * 900 / pic.width)), Image.LANCZOS).save(OUT / 'sign.webp', quality=88, method=6)
+# the same sign without its pole and trailer: only the board and the solar panels
+board = pic.crop((0, 0, 1210, 796))
+board.resize((900, round(796 * 900 / 1210)), Image.LANCZOS).save(OUT / 'board.webp', quality=88, method=6)
