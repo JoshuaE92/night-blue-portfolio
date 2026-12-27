@@ -490,9 +490,9 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
 .sign-board { position: absolute; left: 3.14%; top: 8.39%; width: 93.06%; height: 42.42%; padding: 0; border: 0; background: none; cursor: pointer; }
 .sign-board canvas { display: block; width: 100%; height: 100%; }
 .sign-board:focus-visible { outline: 2px solid #9db8ee; outline-offset: 1px; }
-/* big screens: as wide as the space next to the computer allows (836 = the computer) */
+/* big screens: a bit wider than its column, in the middle of it. never so wide that the page scrolls sideways */
 @media (min-width: 1290px) { .cols > aside.side:has(.has-sign) { overflow: visible; }   /* or the column cuts the sign's edges off */
-  .road-sign { width: clamp(190px, calc((100vw - 836px) / 2 - 30px), 320px); margin-left: -26px; } }
+  .road-sign { --w: clamp(180px, calc((100vw - 836px) / 2 - 100px), 230px); width: var(--w); margin-left: calc((180px - var(--w)) / 2); } }
 @keyframes sign-float { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .road-sign { animation: none; } }
 
