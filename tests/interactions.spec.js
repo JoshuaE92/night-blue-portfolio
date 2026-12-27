@@ -5,10 +5,11 @@ test.describe('home', () => {
   test.beforeEach(async ({ page }) => { await page.goto('index.html'); });
 
   test('photo album survives fast clicking and wraps around', async ({ page, errors }) => {
+    const n = await page.locator('.v-slide').count();        // however many pictures there are
     for (let i = 0; i < 23; i++) await page.locator('.v-next').click();
-    await expect(page.locator('.v-count')).toHaveText('4/5');
+    await expect(page.locator('.v-count')).toHaveText(`${23 % n + 1}/${n}`);
     await page.locator('.v-prev').click({ clickCount: 2 });
-    await expect(page.locator('.v-count')).toHaveText('2/5');
+    await expect(page.locator('.v-count')).toHaveText(`${21 % n + 1}/${n}`);
     expect(errors).toEqual([]);
   });
 
