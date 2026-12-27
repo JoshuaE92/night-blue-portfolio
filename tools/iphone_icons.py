@@ -62,7 +62,7 @@ def bar(h, name):                                             # two shades that 
     for y in range(h * 3):
         t = y / (h * 3 - 1); d.line((0, y, 4, y), fill=mix((176, 189, 206), (138, 156, 181), t * 2) if t < .5 else mix((128, 148, 175), (109, 132, 162), t * 2 - 1))
     d.rectangle((0, 0, 4, 2), fill=(205, 214, 225)); d.rectangle((0, h * 3 - 3, 4, h * 3), fill=(45, 54, 66)); i.save(OUT + name, lossless=True)
-bar(60, 'saf-top.webp'); bar(44, 'saf-low.webp')
+bar(60, 'saf-top.webp')
 i = Image.new('RGBA', (30 * Q, 30 * Q)); d = ImageDraw.Draw(i)                          # the field: cut in 9 by border-image, 8 px corners
 d.rounded_rectangle((0, 0, 30 * Q - 1, 30 * Q - 1), 7 * Q, fill=(203, 213, 225, 190)); d.rounded_rectangle((0, 0, 30 * Q - 1, 29 * Q - 1), 7 * Q, fill=(72, 90, 117)); d.rounded_rectangle((Q, 2 * Q, 29 * Q - 1, 28 * Q - 1), 6 * Q, fill=(198, 205, 215)); d.rounded_rectangle((Q, 3 * Q, 29 * Q - 1, 28 * Q - 1), 6 * Q, fill='white')
 small(i, 30, 30, 'saf-field.webp')
@@ -71,14 +71,6 @@ def glyph(name, draw, ink='white', shade=(40, 54, 78, 200)):   # 26 x 26, with a
     if shade: i.paste(shade, (0, -Q), m)
     top = Image.new('RGBA', m.size, ink); top.putalpha(m); i.alpha_composite(top); small(i, 26, 26, name)
 p = lambda *xy: [(x * Q, y * Q) for x, y in xy]
-glyph('saf-back.webp', lambda d: d.polygon(p((19, 4), (19, 22), (5, 13)), fill=255))
-glyph('saf-fwd.webp', lambda d: d.polygon(p((7, 4), (7, 22), (21, 13)), fill=255))
-def book(d):                                                  # an open book
-    for s in (1, -1):
-        x = lambda v: 13 + s * v
-        d.polygon(p((x(.7), 7), (x(4), 5), (x(8), 5), (x(11), 6.4), (x(11), 20), (x(8), 18.6), (x(4), 18.6), (x(.7), 20.6)), fill=255)
-        for y in (9, 12, 15): d.line(p((x(3), y), (x(8.8), y)), fill=0, width=Q)
-glyph('saf-book.webp', book)
 def again(d): d.arc((6 * Q, 6 * Q, 20 * Q, 20 * Q), -20, 270, fill=255, width=int(2.4 * Q)); d.polygon(p((12.5, 2.6), (12.5, 11.4), (19, 7)), fill=255)
 glyph('saf-load.webp', again)
 glyph('saf-plus.webp', lambda d: [d.rectangle((11.2 * Q, 5 * Q, 14.8 * Q, 21 * Q), fill=255), d.rectangle((5 * Q, 11.2 * Q, 21 * Q, 14.8 * Q), fill=255)])

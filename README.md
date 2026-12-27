@@ -154,13 +154,13 @@ From there it was mostly me trying to design the UI around it. I tried a moving 
 
 **How it's made:** the chrome, glass, speaker and home button are one real photo. It was taken from an angle, so [a script](tools/iphone.py) pulls the four corners straight first. A clean drawn iPhone was free to use too, but up close it looked fake.
 
-- It opens on Safari with my page in it, because this is a website first. Copied from [a photo of Safari on a real first iPhone](https://lowendmac.com/2017/iphone-os-1-the-beginning-of-an-era/): title on top, address in the middle, arrows and bookmarks below. They all work.
+- It opens on Safari with my page in it, because this is a website first. Copied from [a photo of Safari on a real first iPhone](https://lowendmac.com/2017/iphone-os-1-the-beginning-of-an-era/): title, address, "+" and reload. I had the arrows and bookmarks at the bottom too, but on one page they lead nowhere, so they went.
 - Press the home button and you find the rest: every part of the site is an app.
 - Nobody knows that button works until they press it. So it glows and says "press for more" next to it, until the first press. No pop-up, because [people skip those](https://medium.com/livefront/put-me-in-coach-marks-8146c61ca875).
 - The icons are my own pictures under the round shine old icons had.
 - Projects: swipe through the CD cases.
 - Scroll past the iPhone and the head from The End of Evangelion rises, from any app. A long app scrolls inside the iPhone first, then the page moves on.
-- The iPhone's wallpaper is the same cloudy sky as the computer's screen, so it doesn't melt into the stars behind it.
+- The clouds are the website, like on the computer. The home screen is plain black, like it was on the first iPhone, so you can tell you left the website.
 
 **The water, second time:** the surface is a row of 57 columns, each pulled by the ones next to it ([the idea](https://code.tutsplus.com/make-a-splash-with-dynamic-2d-water-effects--gamedev-236t)). Tilting only pushes at the two walls, so a wave has to travel across, hit the glass and come back. Under the surface is the tank's own picture upside down, because from inside a tank the water is a mirror.
 

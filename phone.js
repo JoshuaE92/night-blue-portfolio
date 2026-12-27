@@ -53,21 +53,21 @@
   document.addEventListener('page-address', show); addEventListener('hashchange', show); phone.addEventListener('change', () => { show(); rise(); });
   show(); rise();
 
-  /* 4. safari's own buttons. the page comes and goes (pages.js), so listen on the document */
-  const arrows = () => { if (window.navigation && $('.saf-back')) { $('.saf-back').disabled = !navigation.canGoBack; $('.saf-fwd').disabled = !navigation.canGoForward; } };
-  for (const e of ['pageswap-done', 'page-address']) document.addEventListener(e, arrows);
-  addEventListener('hashchange', arrows); addEventListener('pageshow', arrows); arrows();
+  /* 4. the two buttons in safari's bar. the page comes and goes (pages.js), so listen on the document */
   document.addEventListener('click', async e => {
-    const b = e.target.closest?.('.saf-back, .saf-fwd, .saf-load, .saf-plus');
+    const b = e.target.closest?.('.saf-load, .saf-plus');
     if (!b) return;
-    if (b.matches('.saf-back')) history.back();
-    else if (b.matches('.saf-fwd')) history.forward();
-    else if (b.matches('.saf-load')) location.reload();
-    else {
-      const field = $('.saf-field'), text = 'http://jestime.dev/';
-      try { await navigator.clipboard.writeText('https://jestime.dev/'); field.textContent = 'link copied'; } catch { field.textContent = 'could not copy'; }
-      setTimeout(() => field.textContent = text, 1600);
+    const field = $('.saf-field'), main = $('.cols > .main');
+    if (b.matches('.saf-load')) {                                              // only the page inside the iPhone starts over. my name, the music and the rest stay
+      field.classList.remove('loading'); void field.offsetWidth; field.classList.add('loading');
+      field.addEventListener('animationend', () => field.classList.remove('loading'), { once: true });
+      main.scrollTo({ top: 0, behavior: 'instant' });
+      main.querySelector('.mcols').animate({ opacity: [0, 0, 1] }, { duration: 700 });
+      return;
     }
+    const text = 'http://jestime.dev/';
+    try { await navigator.clipboard.writeText('https://jestime.dev/'); field.textContent = 'link copied'; } catch { field.textContent = 'could not copy'; }
+    setTimeout(() => field.textContent = text, 1600);
   });
 
   /* 5. nobody knows the home button works until they press it once. so it glows and says so, and then never again */

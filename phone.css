@@ -7,7 +7,7 @@
    phone.js does the clock, which app is open, and how far the head has come up (--up, 0 to 1).
    Everything here is inside one @media, so a computer never uses any of it.
    ============================================================ */
-.springboard, .phone-bar, .saf-top, .saf-low, .press-me { display: none !important; }
+.springboard, .phone-bar, .saf-top, .press-me { display: none !important; }
 @media (max-width: 760px) {
   /* --p = 1% of the iPhone's width. --sign = the room for my name, --sky = the strip under the iPhone */
   :root { --p: min(.92vw, 4.2px); --top: calc(11 * var(--p)); --low: calc(16.5 * var(--p)); --edge: calc(2.8 * var(--p)); --sign: calc(14.5 * var(--p)); --sky: 26px; --up: 0; }
@@ -49,8 +49,8 @@
   .topnav .tabs a:first-child picture { display: none; }
   body:not([data-casing]) .topnav .tabs a:first-child:active { filter: brightness(.6); }
 
-  /* ---- the home screen ---- */
-  .main.at-home { padding: 0; overflow: hidden; background: none; }
+  /* ---- the home screen: plain black, like the first iPhone. the clouds belong to the website, so you see that you left it ---- */
+  .main.at-home { padding: 0; overflow: hidden; background: #000; }
   .main.at-home > :not(.springboard) { display: none; }
   .main.at-home > .springboard { display: flex !important; flex-direction: column; height: 100%; }
   .springboard a { display: block; color: #fff; font: 700 12px/16px Helvetica, Arial, sans-serif; text-align: center; text-decoration: none; text-shadow: 0 1px 2px #000; -webkit-tap-highlight-color: transparent; }
@@ -62,18 +62,17 @@
   .sb-dock { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); padding: 9px 4px 6px; background: url(assets/select/cases/bar-glass.webp?v=2) 0 0 / 100% 100%; }
 
   /* ---- safari, around the home page ---- */
-  .main:has(> .saf-low) { padding-bottom: 0; }
-  .saf-top, .saf-low { box-sizing: border-box; margin: 0 -8px; background: url(assets/iphone/saf-top.webp) 0 0 / auto 100% repeat-x; }
-  .main:not(.at-home) > :is(.saf-top, .saf-low) { display: grid !important; }
-  .saf-top { grid-template: 20px 34px / 44px 1fr 44px; align-items: center; height: 60px; margin: -8px -8px 8px; padding: 3px 0; }
+  .main:not(.at-home) > .saf-top { display: grid !important; }
+  /* 60 high on a 320 wide screen: the size it really was */
+  .saf-top { box-sizing: border-box; background: url(assets/iphone/saf-top.webp) 0 0 / auto 100% repeat-x; grid-template: 20px 34px / 44px 1fr 44px; align-items: center; height: 60px; margin: -8px -8px 8px; padding: 3px 0; }
   .saf-top p { grid-column: 1 / -1; margin: 0; color: #36445a; font: 700 12.5px/20px Helvetica, Arial, sans-serif; text-align: center; text-shadow: 0 1px 0 #ffffff80; }
   .saf-field { overflow: hidden; height: 30px; box-sizing: border-box; border: 8px solid transparent; border-width: 3px 8px; border-image: url(assets/iphone/saf-field.webp) 24 fill / 8px stretch; color: #4c5666; font: 14px/24px Helvetica, Arial, sans-serif; text-shadow: none; white-space: nowrap; }
-  :is(.saf-top, .saf-low) :is(button, a) { display: block; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: 50% / 26px no-repeat; -webkit-tap-highlight-color: transparent; }
-  .saf-top button { height: 40px; } .saf-low :is(button, a) { height: 44px; }
-  :is(.saf-top, .saf-low) :is(button, a):active { filter: brightness(.7); } .saf-low button:disabled { opacity: .35; }
+  .saf-top button { display: block; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: 50% / 26px no-repeat; -webkit-tap-highlight-color: transparent; }
+  .saf-top button { height: 40px; } .saf-top button:active { filter: brightness(.7); }
   .saf-top .saf-plus { background-image: url(assets/iphone/saf-plus.webp); } .saf-top .saf-load { background-image: url(assets/iphone/saf-load.webp); }
-  .saf-low .saf-back { background-image: url(assets/iphone/saf-back.webp); } .saf-low .saf-fwd { background-image: url(assets/iphone/saf-fwd.webp); } .saf-low .saf-book { background-image: url(assets/iphone/saf-book.webp); }
-  .saf-low { position: sticky; z-index: 6; bottom: 0; grid-template-columns: repeat(3, 1fr); height: 44px; background-image: url(assets/iphone/saf-low.webp); }
+  /* reload: the field fills up with blue, the way it did */
+  .saf-field { position: relative; } .saf-field::after { content: ''; position: absolute; inset: 0 -4px; background: #b4cbe8; mix-blend-mode: multiply; transform: scaleX(0); transform-origin: 0 0; }
+  .saf-field.loading::after { animation: load .7s ease-out; }
   #about { scroll-margin-top: 8px; }
 
   /* ---- "press for more" on the glass next to the home button, and a soft light around the button. both leave after the first press (phone.js) ---- */
@@ -83,6 +82,7 @@
     .hint-on .topnav .tabs a:first-child::after { animation: glow 2s ease-in-out infinite alternate; }
     .press-me { animation: nudge 2s ease-in-out infinite alternate; }
   }
+  @keyframes load { to { transform: none; } }
   @keyframes glow { from { opacity: .12; } to { opacity: 1; } }
   @keyframes nudge { from { transform: translateX(-4px); opacity: .75; } to { transform: none; opacity: 1; } }
 
@@ -113,6 +113,7 @@
   .exp-page .wall { min-height: 0; border: 0; }
 
   /* three small apps on one page (desk.html): the iPod, vivi and the update log. data-app = which one is open */
+  body.desk-page:not([data-casing]) .cols { background: #000; }
   .desk-page .cols { overflow: hidden auto; }
   .desk-page .cols > .main { display: none; }
   .desk-page .cols:not([data-app]) > .ipod-widget { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; height: 100%; width: min(78%, calc((100svh - var(--sign) - var(--sky) - var(--top) - var(--low) - 108px) / 1.703)); margin: 0 auto; }
