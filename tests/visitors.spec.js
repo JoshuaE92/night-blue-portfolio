@@ -53,7 +53,7 @@ test('the tucked away menu still says menu, and opens when you point at it', asy
   const box = await nav.boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + 8);
   await nav.locator('a', { hasText: 'home' }).click();
-  await expect(page.getByRole('heading', { name: 'Welcome to my site!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: "Hi, I'm Josh" })).toBeVisible();
 });
 
 test('a double click on a job walks up to it without picking up a paper', async ({ page }) => {
