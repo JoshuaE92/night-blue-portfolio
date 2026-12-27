@@ -146,7 +146,9 @@ From there it was mostly me trying to design the UI around it. I tried a moving 
 
 **Try 1:** the computer's monitor filled the phone. It worked, but a phone pretending to be a computer felt off. The water in the aquarium also looked bad: one stiff line that tipped over way too far.
 
-**What won:** on a phone, the site is an old iPhone.
+**Try 2:** an old iPhone that filled the whole screen. I liked the apps, but space was gone, and the whole idea is a machine floating in space with my name over it.
+
+**What won:** the same iPhone, a little smaller, floating in space. My name is above it, like it is above the computer.
 
 **Looked at:** photos of the first iPhone and the 3G, and how [ryOS](https://os.ryo.lu) and [Poolsuite](https://poolsuite.net) turn into a small device on a phone. Icons are 57 units on the first iPhone, and [that number came out of a tapping game](https://blog.jim-nielsen.com/2019/how-apple-engineers-decided-the-app-icon-size-for-the-original-iphone/) its engineers made.
 
@@ -155,7 +157,8 @@ From there it was mostly me trying to design the UI around it. I tried a moving 
 - Every part of the site is an app. The home button brings you back.
 - The icons are my own pictures under the round shine old icons had.
 - Projects: swipe through the CD cases.
-- Swipe up on the home screen and the head from The End of Evangelion rises.
+- Scroll past the iPhone and the head from The End of Evangelion rises, from any app. A long app scrolls inside the iPhone first, then the page moves on.
+- The iPhone's wallpaper is the same cloudy sky as the computer's screen, so it doesn't melt into the stars behind it.
 
 **The water, second time:** the surface is a row of 57 columns, each pulled by the ones next to it ([the idea](https://code.tutsplus.com/make-a-splash-with-dynamic-2d-water-effects--gamedev-236t)). Tilting only pushes at the two walls, so a wave has to travel across, hit the glass and come back. Under the surface is the tank's own picture upside down, because from inside a tank the water is a mirror.
 
