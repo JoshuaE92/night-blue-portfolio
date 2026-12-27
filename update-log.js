@@ -51,7 +51,7 @@
       const w = board.clientWidth, h = board.clientHeight;
       if (!w) return;                                         // the sign is not on screen right now (phones: another app is open)
       const sharp = Math.max(2, window.devicePixelRatio || 1);
-      if (canvas.width !== Math.round(w * sharp)) { canvas.width = Math.round(w * sharp); canvas.height = Math.round(h * sharp); }
+      if (canvas.width !== Math.round(w * sharp) || canvas.height !== Math.round(h * sharp)) { canvas.width = Math.round(w * sharp); canvas.height = Math.round(h * sharp); }
       ink.clearRect(0, 0, canvas.width, canvas.height);
       const gap = Math.min(canvas.width / WIDE, canvas.height / HIGH), left = (canvas.width - gap * WIDE) / 2, top = (canvas.height - gap * HIGH) / 2;
       const lit = new Map();

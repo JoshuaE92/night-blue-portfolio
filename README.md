@@ -86,7 +86,7 @@ This took the most tries of anything, 17 versions.
 
 **The idea:** the same sign, but parked in space. Gray instead of construction orange.
 
-**Tried:** the sign at the width of the old box. It was too small next to the computer, so it grew into the empty space.
+**Tried:** the sign at the width of the old box. Then much bigger, which took over the whole side and pushed the page wider than the window. It ended up in between.
 
 **Now:** a real photo of a sign in Brighton, recolored, with its old message taken out. The new one is drawn light by light, with letters 5 lights wide and 7 high like on real signs. Long updates are split over a few boards, and it waits while your mouse is on it.
 
