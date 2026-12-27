@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joshua Estime ~ night blue</title>
-<link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="mac.css?v=4">
-<link rel="stylesheet" href="panels.css?v=3">
-<link rel="stylesheet" href="phone.css?v=5">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="mac.css?v=5">
+<link rel="stylesheet" href="panels.css?v=5">
+<link rel="stylesheet" href="phone.css?v=6">
 <!-- the big pictures every page needs: ask for them first -->
 <link rel="preload" as="image" href="assets/bg/picture-hubble-starfield.webp">
 <link rel="preload" as="image" href="assets/mac/shell.webp">
@@ -26,7 +26,7 @@
   </div>
 </header>
 
-<!-- ========== THE MACHINE: one casing around nav + screen + footer ========== -->
+<!-- ========== THE MACHINE: one casing around nav + screen ========== -->
 <div class="machine">
 <!-- ========== TOP NAV (same on every page; class="on" = the page you're on) ========== -->
 <nav class="topnav">
@@ -159,27 +159,26 @@
           <p>this site is pretty much how my brain works. i kept having random ideas, then had to figure out how to build them so they make sense together and still feel like me. click around to find out more ✧</p>
         </div>
         <!-- photo album: one big screen, click ◀ ▶ to go through it (widgets.js).
-             slides can be <img> or a muted looping <video>. data-cap is the caption -->
+             slides can be <img> or a muted looping <video> -->
         <div class="viewer" aria-label="photo album">
           <div class="v-screen">
-            <figure class="v-slide is-on" data-cap="swamphacks 2026: pay pals wins capital one's best financial hack.">
+            <figure class="v-slide is-on">
               <img src="assets/album/swamphacks-win.jpg" alt="the Pay Pals team on stage at SwampHacks, under a screen that says Capital One, Best Financial Hack, PayPals"></figure>
-            <figure class="v-slide" data-cap="the pay pals team @ swamphacks.">
+            <figure class="v-slide">
               <img src="assets/album/swamphacks-table.jpg" alt="the four of us sitting at a long table in the SwampHacks lecture hall" loading="lazy"></figure>
-            <figure class="v-slide" data-cap="knight hacks VIII @ ucf. matching shirts and everything.">
+            <figure class="v-slide">
               <img src="assets/album/knighthacks-banner.jpg" alt="four friends in matching shirts in front of the KnightHacks VIII banner" loading="lazy"></figure>
-            <figure class="v-slide" data-cap="shellhacks @ fiu, out at night.">
-              <img src="assets/album/shellhacks-night.jpg" alt="four friends taking a selfie at night by the lit FIU sign" loading="lazy"></figure>
-            <figure class="v-slide" data-cap="the crew @ shellhacks (FIU). all four of us fit in the tv, barely.">
+            <figure class="v-slide">
+              <img src="assets/album/knighthacks-night.jpg" alt="four friends in matching KnightHacks shirts taking a selfie at night" loading="lazy"></figure>
+            <figure class="v-slide">
               <img src="assets/album/shellhacks-crew.jpg" alt="the crew in the ShellHacks TV photo frame"></figure>
-            <figure class="v-slide" data-cap="3am at shellhacks. laptops out, snacks gone, still building.">
+            <figure class="v-slide">
               <img src="assets/album/shellhacks-3am.jpg" alt="hacking with friends at ShellHacks"></figure>
-            <figure class="v-slide" data-cap="walking the hall.">
+            <figure class="v-slide">
               <video src="assets/album/clips/the-hall.mp4" muted loop playsinline preload="metadata" aria-label="video clip walking through a crowded event hall"></video></figure>
           </div>
           <div class="v-bar">
             <button class="v-prev" type="button" aria-label="previous">◀</button>
-            <p class="v-cap"></p>
             <span class="v-count"></span>
             <button class="v-next" type="button" aria-label="next">▶</button>
           </div>
@@ -192,26 +191,28 @@
       <div class="bar"><span class="jp" lang="ja">制作物</span>✧ Featured projects</div>
       <img class="sticker br" src="assets/stickers/cd.gif" alt="" width="40">
       <div class="inner">
+        <!-- every project uses the same format: name, what it was, one or two short lines, then devpost / github / live -->
         <div class="feat">
           <img src="assets/projects/paypals/paypals-01.jpg" alt="Pay Pals title screen">
           <div>
-            <b>Pay Pals</b> <span class="small">~ won Capital One Best Financial Hack, SwampHacks 2026</span>
+            <b class="feat-name">Pay Pals</b>
+            <span class="feat-kind">★ hackathon winner · SwampHacks</span>
             <p class="small">a social prediction game where friends bet on each other's AI-generated financial goals.</p>
-            <span class="tag">typescript</span><span class="tag">react</span><span class="tag">three.js</span><span class="tag">fastapi</span><span class="tag">mongodb</span>
-            <p class="small links"><a href="https://devpost.com/software/project-c1nomzfei7a0">» devpost</a><a href="https://github.com/GridGxly/PayPals">» github</a><a href="https://pay-pals.up.railway.app/">» live</a></p>
           </div>
         </div>
+        <p class="feat-btns"><a class="pbtn" href="https://devpost.com/software/project-c1nomzfei7a0" target="_blank" rel="noopener">devpost</a><a class="pbtn" href="https://github.com/GridGxly/PayPals" target="_blank" rel="noopener">github</a><a class="pbtn" href="https://pay-pals.up.railway.app/" target="_blank" rel="noopener">live</a></p>
         <hr class="dots">
         <div class="feat">
           <img src="assets/projects/slaythechoir/key-art.jpg" alt="Slay the Choir: Riff blasting the Choir with notes, cards in hand">
           <div>
-            <b>Slay the Choir</b> <span class="small">~ ShellHacks 2026</span>
-            <p class="small">a slay the spire style roguelike where every card is a sight-reading exercise. play it on your real instrument into the mic: hit the notes and the card lands, miss and the choir sings back.</p>
-            <span class="tag">typescript</span><span class="tag">next.js</span><span class="tag">react</span><span class="tag">web audio</span><span class="tag">mongodb</span>
-            <p class="small links"><a href="https://slaythechoir.club/">» play it live</a><a href="https://devpost.com/software/slaythechoir">» devpost</a><a href="https://github.com/GridGxly/SlayTheChoir">» github</a><a href="https://www.youtube.com/watch?v=rBND0AHqjGE&amp;t=385s">» demo video</a></p>
+            <b class="feat-name">Slay the Choir</b>
+            <span class="feat-kind">hackathon project · ShellHacks</span>
+            <p class="small">a card game you play with your real instrument. hit the notes and the card lands, miss and the choir sings back.</p>
           </div>
         </div>
-        <p class="small"><a href="/projects">» all projects + details</a></p>
+        <p class="feat-btns"><a class="pbtn" href="https://devpost.com/software/slaythechoir" target="_blank" rel="noopener">devpost</a><a class="pbtn" href="https://github.com/GridGxly/SlayTheChoir" target="_blank" rel="noopener">github</a><a class="pbtn" href="https://slaythechoir.club/" target="_blank" rel="noopener">live</a></p>
+        <hr class="dots">
+        <p class="feat-btns"><a class="pbtn" href="/projects">see all projects + details</a></p>
       </div>
     </div>
   </div>
@@ -278,22 +279,20 @@
     <div class="box tab skin-glow">
       <div class="bar"><span class="jp" lang="ja">現職</span>✧ Current position</div>
       <div class="inner">
+        <!-- same format as the featured projects -->
         <div class="now-job">
-          <a href="https://www.metil.org/quickstart" target="_blank" rel="noopener"><img class="now-seal" src="assets/logos/metil-seal.png" alt="METIL lab seal"></a>
+          <a href="https://www.metil.org/" target="_blank" rel="noopener"><img class="now-seal" src="assets/logos/metil-seal.png" alt="METIL lab seal"></a>
           <div>
-            <b>Intern</b> ~ QuickStart @ METIL, UCF <span class="when">now</span>
-            <p class="small">a DOE-funded program at UCF's Mixed Emerging Technology Integration Lab that trains students in quantum computing, AI, cybersecurity and modeling &amp; simulation, with partners like FAMU, Seminole State and the Y-12 National Security Complex.</p>
+            <b class="feat-name">METIL</b>
+            <span class="feat-kind">software engineering intern</span>
           </div>
         </div>
-        <img class="now-wordmark" src="assets/logos/quickstart.png" alt="QuickStart">
-        <p class="small"><a href="/experience">» full experience</a></p>
+        <p class="feat-btns"><a class="pbtn" href="/experience">see experience</a></p>
       </div>
     </div>
   </div>
 
 </div>
-<!-- end of the page: photo credits (their licences ask for them) -->
-<footer class="foot">✧ ---------- joshua estime · night blue · since 2026 ---------- ✧<br><span class="foot-credit">monitor photos: Tekniska museet, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited · iphone photo (on phones): <a href="https://commons.wikimedia.org/wiki/File:IPhone_%26_iPhone_3G_fronts.jpg">Dan Taylor</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, edited · ipod photo: Michał Sulik, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a> · pet shell photo: Museum Rotterdam, edited, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a> · pet chain photo: W.carter, edited, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></footer>
 </main>
 
 <!-- ========== RIGHT: widgets (same on every page) ========== -->
@@ -367,18 +366,18 @@
 <section id="eva" class="eva-reveal" aria-label="end of evangelion tribute">
   <div class="eva-glow"></div>
   <img class="eva-head" src="assets/eva/head.png" alt="the giant head from the final scene of The End of Evangelion">
-  <p class="eva-cap">「 i mustn't run away 」<br><span>art: The End of Evangelion (1997) · © khara / GAINAX</span></p>
+  <p class="eva-cap">「 i mustn't run away 」<br><span>art: The End of Evangelion (1997) · © khara / GAINAX · <a href="/credits">all credits</a></span></p>
 </section>
 
 <script src="nowplaying.js?v=3"></script>
 <script src="widgets.js?v=6"></script>
 <script src="phone.js?v=4"></script>
-<script src="home.js"></script>
+<script src="home.js?v=2"></script>
 <script src="pet.js"></script>
 <script src="cat-card.js"></script>
 <script src="sticker-tip.js"></script>
 <script src="name.js"></script>
 <script src="update-log.js"></script>
-<script src="pages.js?v=5"></script>
+<script src="pages.js?v=6"></script>
 </body>
 </html>

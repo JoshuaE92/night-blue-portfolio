@@ -14,7 +14,7 @@ document.querySelectorAll('.viewer').forEach(v => {
       const vid = s.querySelector('video');
       if (vid) { if (k === i) vid.play().catch(() => {}); else vid.pause(); }
     });
-    cap.textContent = slides[i].dataset.cap || '';
+    if (cap) cap.textContent = slides[i].dataset.cap || '';   // no caption line on the home page any more
     count.textContent = (i + 1) + '/' + slides.length;
   }
   v.querySelector('.v-prev').onclick = () => show(i - 1);

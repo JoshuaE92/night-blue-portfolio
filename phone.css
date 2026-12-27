@@ -99,9 +99,6 @@
   .mcol > *, .cols > .main > .box { margin-bottom: 12px; }
   .mcol-r { padding-top: 0; }
   .main .inner { padding: 8px; }
-  .cols > .main > .foot { margin-bottom: 8px; }
-  .machine > .foot { flex: none; order: 1; height: 18px; padding: 0 6px; overflow: hidden; border: 0; font-size: 11px; line-height: 18px; white-space: nowrap; }
-  .machine > .foot a { padding: 0 6px; margin: 0; }
   /* one thing at a time: a small headshot with the words around it, not a photo that fills the screen */
   #about .feat { display: block; }
   #about .feat .me-photo { float: left; width: 96px; height: 116px; margin: 2px 10px 6px 0; }

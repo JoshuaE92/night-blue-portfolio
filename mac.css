@@ -46,14 +46,8 @@
   /* the 88x31 buttons are stickers on the chin, between the badge and the power light */
   .machine > .buttons { position: absolute; right: 14px; bottom: -49px; margin: 0; padding: 0; border: 0; background: none; }
 
-  body:not([data-casing]) .cols { height: max(312px, calc(100vh - 458px)); }
-  /* pages whose credits sit at the end of the page (no bar under the screen): the page gets the bar's 61px */
-  body:not([data-casing]) .cols:has(.main > .foot) { height: max(373px, calc(100vh - 397px)); }
+  body:not([data-casing]) .cols { height: max(373px, calc(100vh - 397px)); }
 
-  /* skills + experience: a one-line footer and no title bar, and every px that saves goes to the tank / the wall.
-     footer 61 -> 18px, so the middle is 43px taller and the computer keeps its size */
-  .skills-page .foot, .exp-page .foot { height: 18px; padding: 0 6px; line-height: 17px; }
-  body.skills-page:not([data-casing]) .cols, body.exp-page:not([data-casing]) .cols { height: max(355px, calc(100vh - 415px)); }
   .skills-page #tank { min-height: 340px; }
 }
 /* side columns float outside the case. first/last column = 180px widget + 36px gap + the plastic they must clear */
@@ -86,10 +80,8 @@
   body:not([data-casing]) .machine:has(.webbar) { --top: 24px; }
 
   body:not([data-casing]) .topnav { position: absolute; z-index: 7; top: 0; left: 0; right: 0; height: max(var(--top), 14px); background: none; }
-  /* 406, 345 and 363 = everything on the page that is not the screen (name banner, plastic, foot) */
-  body:not([data-casing]) .cols { margin-top: var(--top); height: calc(max(364px, 100vh - 406px) - var(--top)); background-position: 0 calc(-1 * var(--top)); }
-  body:not([data-casing]) .cols:has(.main > .foot) { height: calc(max(425px, 100vh - 345px) - var(--top)); }
-  body:is(.skills-page, .exp-page):not([data-casing]) .cols { height: max(407px, calc(100vh - 363px)); }
+  /* 345 = everything on the page that is not the screen (name banner, plastic) */
+  body:not([data-casing]) .cols { margin-top: var(--top); height: calc(max(425px, 100vh - 345px) - var(--top)); background-position: 0 calc(-1 * var(--top)); }
 
   body:not([data-casing]) .topnav .tabs {
     position: absolute; z-index: 3; top: 0; left: 50%; width: 330px; height: 43px; margin-left: -165px;

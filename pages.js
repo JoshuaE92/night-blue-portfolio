@@ -7,8 +7,8 @@
    a page you already opened is kept, so going back to it is instant and it is how you left it.
    no javascript, or something fails = the links are still normal links and the browser loads the page the old way. */
 (() => {
-  const PAGES = ['/', '/projects', '/skills', '/experience', '/desk'];
-  const PARTS = '.topnav > .webbar, .cols > .main, .machine > .foot, body > dialog.proj-dialog';   // what belongs to one page and not to all
+  const PAGES = ['/', '/projects', '/skills', '/experience', '/desk', '/credits'];
+  const PARTS = '.topnav > .webbar, .cols > .main, body > dialog.proj-dialog';   // what belongs to one page and not to all
   const clean = path => path.replace(/index\.html$/, '').replace(/\.html$/, '');
 
   // came in through an old link with .html in it? same page, nicer address
@@ -77,7 +77,6 @@
       el.querySelector('#tank')?.classList.remove('ready');   // the aquarium starts again, so hide it until it is drawn
       if (el.matches('.webbar')) document.querySelector('.topnav').prepend(el);
       else if (el.matches('.main')) document.querySelector('.cols > .side').before(el);
-      else if (el.matches('.foot')) document.querySelector('.machine').append(el);
       else document.body.append(el);
     }
     now = p;
@@ -154,7 +153,7 @@
     '/projects': ['paypals', 'slaythechoir', 'troygpt', 'scantoplan', 'portfolio'].flatMap(n => [`${C}cd-${n}.webp`, `${C}cd-${n}-spine.webp`, `${C}world-${n}.webp`, `assets/select/covers/${n}.webp`])
       .concat(['edge-cd', 'open-cd-tray', 'open-cd-lid'].map(n => `${C}${n}.webp`)),
     '/skills': ['stone', 'btn-teal', 'btn-green', 'btn-purple', 'python', 'swift', 'plant-green', 'plant-red', 'gravel', 'wood'].map(n => `${T}${n}.webp`),
-    '/': ['assets/panels/bar.png'], '/desk': [],
+    '/': ['assets/panels/bar.png'], '/desk': [], '/credits': [],
   };
   const saving = navigator.connection?.saveData, big = matchMedia('(min-width: 761px)').matches;   // no pictures on phones, nothing at all when the visitor saves data
   const quiet = () => new Promise(ok => (window.requestIdleCallback || (f => setTimeout(f, 300)))(ok));
