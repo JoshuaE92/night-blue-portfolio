@@ -481,6 +481,21 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
 .currently span { display: block; font-size: 10px; color: #aaf; }   /* label on its own line: the column is too narrow for side-by-side */
 .log { max-height: 150px; overflow-y: auto; }   /* update log scrolls inside itself, like petrapixel's changelog */
 
+/* ---------- the update log is a road work sign floating in space (update-log.js) ----------
+   the photo is assets/sign/sign.webp. the board of lights lies exactly on its black screen */
+.cols > aside > .box.has-sign { overflow: visible; padding: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.has-sign > .bar, .has-sign > .log { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }   /* still there for screen readers */
+.road-sign { position: relative; animation: sign-float 9s ease-in-out infinite alternate; }
+.road-sign img { display: block; width: 100%; height: auto; image-rendering: auto; filter: drop-shadow(0 5px 7px #000b); }
+.sign-board { position: absolute; left: 3.14%; top: 8.39%; width: 93.06%; height: 42.42%; padding: 0; border: 0; background: none; cursor: pointer; }
+.sign-board canvas { display: block; width: 100%; height: 100%; }
+.sign-board:focus-visible { outline: 2px solid #9db8ee; outline-offset: 1px; }
+/* big screens: as wide as the space next to the computer allows (836 = the computer) */
+@media (min-width: 1290px) { .cols > aside.side:has(.has-sign) { overflow: visible; }   /* or the column cuts the sign's edges off */
+  .road-sign { width: clamp(190px, calc((100vw - 836px) / 2 - 30px), 320px); margin-left: -26px; } }
+@keyframes sign-float { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .road-sign { animation: none; } }
+
 /* phones: one column, so go back to a normal scrolling page */
 @media (max-width: 760px) {
   .cols { height: auto; }

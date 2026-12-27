@@ -120,7 +120,7 @@
   .desk-page .ipod .cover { height: auto; aspect-ratio: 1; align-self: center; }
   .desk-page .left > .find-me { display: none; }
   .desk-page .cols[data-app="log"] > .side { display: block; box-sizing: border-box; height: 100%; padding: 8px; overflow: hidden auto; }
-  .desk-page .side .log { max-height: none; font-size: 14px; line-height: 1.5; } .desk-page .side .log div { padding: 9px 0; }
+  .desk-page .has-sign { display: flex; flex-direction: column; justify-content: center; min-height: 100%; background: none; }   /* the sign floats in the middle of the updates app */
   .cols > .side { scrollbar-width: none; } .cols > .side::-webkit-scrollbar { display: none; }
 }
 /* a phone on its side is short: the sign goes, so the page gets the room */

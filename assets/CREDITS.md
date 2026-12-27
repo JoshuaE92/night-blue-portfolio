@@ -185,3 +185,6 @@ Real asteroid photos, cut out, outlines eased, evened out and toned dark gray. F
 ## Vegas sign name (home page, name.js)
 - `assets/name/vegas-*.webp`: letters cut from "Binion's Horseshoe Casino sign at Neon Boneyard, Las Vegas, Nevada", photo by Carol M. Highsmith, Library of Congress (LCCN 2011630285), public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Binion%27s_Horseshoe_Casino_sign_at_Neon_Boneyard,_Las_Vegas,_Nevada_LCCN2011630285.tif). O, S, H and E are the real letters; J, U, A, T, I and M are spliced from pieces of them. Recolored, and the light added, with a Python script.
 - gray metal behind the letters: "PaintedMetal014", [ambientCG](https://ambientcg.com/a/PaintedMetal014), CC0. Edited: recolored, cut into plates, shaded
+
+## Road work sign (update log)
+- `assets/sign/sign.webp`: cut from "Church Street closed 3 weeks 2025-09-26", photo by Andy Li, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Church_Street_closed_3_weeks_2025-09-26.jpg). Edited with `tools/sign.py`: cut out, old message and graffiti removed, pole shortened, recolored to blue-gray
