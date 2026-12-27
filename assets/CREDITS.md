@@ -190,3 +190,10 @@ Real asteroid photos, cut out, outlines eased, evened out and toned dark gray. F
 
 ## Road work sign (update log)
 - `assets/sign/sign.webp`: cut from "Church Street closed 3 weeks 2025-09-26", photo by Andy Li, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Church_Street_closed_3_weeks_2025-09-26.jpg). Edited with `tools/sign.py`: cut out, old message and graffiti removed, pole shortened, recolored to blue-gray
+
+## Loading screen (assets/launch/)
+The film was made in three.js. The cat photos in it are cropped, tinted and drawn over with lines. The two CC BY-SA photos keep that licence as they appear in the film.
+- the lookout cat: photo by Magnus Bråth, CC BY 2.0, [source](https://www.flickr.com/photos/38867588@N05/5390274881)
+- the screaming cat: photo by Pancakeman88, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Blini58673737.jpg)
+- the cat on its break: photo by VSerebrenikov, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Cat_eating_bulgur.jpg)
+- the cat with glasses: photo by ~Pawsitive~Candie_N, CC BY 2.0, [source](https://www.flickr.com/photos/66301564@N00/5116423086)

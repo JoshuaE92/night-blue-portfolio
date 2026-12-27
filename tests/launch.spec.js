@@ -1,0 +1,60 @@
+// The loading screen: who sees it, both ways out of it, and that it never locks anyone out.
+const { test, expect } = require('./helpers');
+test.use({ mock: { firstVisit: true } });
+const box = page => page.locator('#launch');
+
+test('first visit asks, "go to the site" opens it, and it does not ask again', async ({ page, errors }) => {
+  await page.goto('/');
+  await expect(box(page)).toBeVisible();
+  await expect(page.locator('.frame')).toHaveAttribute('inert', '');
+  await page.getByRole('button', { name: /go to the site/i }).click();
+  await expect(box(page)).toHaveCount(0);
+  await expect(page.locator('.frame')).not.toHaveAttribute('inert', '');
+  await page.reload();
+  await expect(box(page)).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test('launching always ends on the site', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /launch the robot/i }).click();
+  await expect(box(page)).toHaveCount(0, { timeout: 27_000 });
+  await expect(page.locator('.frame')).not.toHaveAttribute('inert', '');
+});
+
+test('escape skips the film', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /launch the robot/i }).click();
+  await page.keyboard.press('Escape');
+  await expect(box(page)).toHaveCount(0);
+});
+
+test('?launch plays it again', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Escape');
+  await expect(box(page)).toHaveCount(0);
+  await page.goto('/?launch');
+  await expect(box(page)).toBeVisible();
+});
+
+test('the site still opens when launch.js does not load', async ({ page }) => {
+  await page.route('**/launch.js*', r => r.abort());
+  await page.goto('/');
+  await expect(box(page)).toBeHidden({ timeout: 8000 });
+});
+
+test('not on phones, other pages, or links to a part of the homepage', async ({ page }) => {
+  await page.goto('/projects.html');
+  await expect(page.locator('#launch')).toHaveCount(0);
+  await page.goto('/#about');
+  await expect(box(page)).toBeHidden();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(box(page)).toBeHidden();
+});
+
+test('not for people who turned motion off', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(box(page)).toBeHidden();
+});
