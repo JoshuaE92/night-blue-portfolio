@@ -55,14 +55,7 @@
   .cols > .main .box .v-bar { border-top-color: var(--line); background: #26336a; color: var(--ink); text-shadow: none; }
   .cols > .main .box .v-bar button { border-color: var(--line); background: #46599a; }
 
-  /* credits at the end of the page */
-  .cols > .main > .foot {
-    border: 5px solid transparent; border-image: url(assets/panels/frame.png) 8 / 8px round; border-radius: 7px;
-    background: var(--fill) 0 0 / auto padding-box; image-rendering: pixelated;
-    color: var(--ink); text-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
-  }
-  .cols > .main > .foot a { color: var(--link); }
-  .cols > .main > .foot .foot-credit { opacity: 1; }
+  .cols > .main .box.credits h3 { color: var(--soft); }
 }
 
 /* the pixel font draws "fi" as one joined shape that reads like an A ("first" looked like "Arst"): keep the letters apart */

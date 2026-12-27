@@ -134,9 +134,6 @@
 @media (min-width: 1290px) { body.exp-page:not([data-casing]) .cols { height: max(425px, calc(100vh - 345px)); } }
 
 /* photo credits: small, top right corner of the room, only while you see the whole room */
-.photo-credits { position: absolute; z-index: 24; right: 8px; top: 6px; padding: 1px 8px; background: #000a; color: #b9bdc6; font: 17px/20px "Loved by the King", cursive; text-decoration: none; }
-.photo-credits:is(:hover, :focus-visible) { color: #fff; text-decoration: underline; }
-.wall[data-at] .photo-credits { display: none; }
 
 /* phones: smaller words, the paint grows with the lines */
 @media (max-width: 760px) {
