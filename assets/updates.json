@@ -1,6 +1,10 @@
 [
  {
   "date": "12.27.26",
+  "text": "a pixel cat in the browser tab"
+ },
+ {
+  "date": "12.27.26",
   "text": "there's a loading screen now: launch a giant robot, hit a rock, and crash into my site"
  },
  {
@@ -26,9 +30,5 @@
  {
   "date": "12.26.26",
   "text": "my name is a floating Vegas sign now, touch it and the letters drift apart"
- },
- {
-  "date": "12.26.26",
-  "text": "projects are CD cases now, flip through them and open one"
  }
 ]
