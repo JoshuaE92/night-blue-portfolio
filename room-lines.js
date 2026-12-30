@@ -20,8 +20,7 @@ window.ROOM_LINES = {
     back: "Swift, mostly. It all runs on an iPhone.",
     paper: "Scan a room, plan a route, then walk through it. That's pretty cool.",
     route: "Red means radiation. I would not stand there.",
-    print: "That squiggly line is the walk through the room.",
-    note: "Simulated! Nobody got hurt."
+    print: "That squiggly line is the walk through the room."
   },
   bny: {
     go: "BNY. A really old bank with a lot of servers.",
