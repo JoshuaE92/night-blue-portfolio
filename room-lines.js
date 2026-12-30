@@ -21,6 +21,7 @@ window.ROOM_LINES = {
     paper: "Scan a room, plan a route, then walk through it. That's pretty cool.",
     route: "Red means radiation. I would not stand there.",
     print: "A whole house, sitting on a table.",
+    robot: "He lives in the app. He helps you plan.",
     swift: "The whole app is written in this.",
     ar: "The plan shows up right on top of the real room.",
     ai: "It looks at the scan and tells you what's in there."
