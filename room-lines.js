@@ -20,7 +20,7 @@ window.ROOM_LINES = {
     back: "Swift, mostly. It all runs on an iPhone.",
     paper: "Scan a room, plan a route, then walk through it. That's pretty cool.",
     route: "Red means radiation. I would not stand there.",
-    print: "That squiggly line is the walk through the room.",
+    print: "A whole house, sitting on a table.",
     swift: "The whole app is written in this.",
     ar: "The plan shows up right on top of the real room.",
     ai: "It looks at the scan and tells you what's in there."
