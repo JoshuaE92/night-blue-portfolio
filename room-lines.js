@@ -42,7 +42,10 @@ window.ROOM_LINES = {
     back: "Topology. Yes, the donut and coffee mug one.",
     paper: "How little data can you get away with? That's the whole question.",
     heatmap: "Fine-tuning changes some attention heads a lot more than others.",
-    attention: "I read this one. Every chatbot you use started here."
+    attention: "I read this one. Every chatbot you use started here.",
+    python: "All of the research code was Python.",
+    matplotlib: "This is what drew the charts.",
+    dataviz: "Millions of numbers. One picture."
   },
   asa: {
     go: "AmStat. So I'm running a whole datathon?",
