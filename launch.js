@@ -155,6 +155,10 @@
       vx: 0,
       bank: 0,
       shake: 0,
+      hp: 3,
+      maxHp: 3,
+      hitFlash: 0,
+      invuln: 0,
       moved: false,
       dodged: 0,
       nextSpawn: 0.22,
@@ -376,6 +380,8 @@
     const targetBank = clamp(-d.vx * 0.085, -0.24, 0.24);
     d.bank += (targetBank - d.bank) * (1 - Math.exp(-15 * dt));
     d.shake = Math.max(0, d.shake - dt * 18);
+    d.hitFlash = Math.max(0, d.hitFlash - dt);
+    d.invuln = Math.max(0, d.invuln - dt);
 
     // Spawn asteroids
     if (!d.forcedSpawned && d.t >= FORCED_AT) {
@@ -398,7 +404,7 @@
     }
 
     // Update rocks & check collision
-    let hit = false;
+    let fatalHit = false;
     for (let i = d.rocks.length - 1; i >= 0; i--) {
       const rock = d.rocks[i];
       const prevZ = rock.z;
@@ -410,14 +416,21 @@
       if (rock.forced) {
         // Inevitably tracks the player and grows to fill the cockpit glass
         rock.x += (d.playerX - rock.x) * (1 - Math.exp(-7.5 * dt));
-        if (rock.z <= 2.75) { hit = true; break; }
+        if (rock.z <= 2.75) { d.hp = 0; fatalHit = true; break; }
       } else {
         if (prevZ > 1.25 && rock.z <= 1.25) {
           const dx = Math.abs(rock.x - d.playerX);
           const dy = Math.abs(rock.y);
           if (dx < rock.r * 0.78 + 0.34 && dy < rock.r * 0.78 + 0.52) {
-            hit = true;
-            break;
+            d.rocks.splice(i, 1);
+            if (d.invuln <= 0) {
+              d.hp = Math.max(0, d.hp - 1);
+              d.hitFlash = 0.42;
+              d.invuln = 0.35;
+              d.shake = 18;
+              if (d.hp <= 0) { fatalHit = true; break; }
+            }
+            continue;
           } else if (!rock.passed) {
             rock.passed = true;
             d.dodged++;
@@ -510,16 +523,23 @@
       ctx.drawImage(cat, 884, 54, 270, 308);
     }
 
-    // Top-center: steering reticle / lateral thruster bar + prompt
+    // Non-fatal hit flash overlay (red cockpit impact pulse)
+    if (d.hitFlash > 0) {
+      const a = (d.hitFlash / 0.42) * 0.38;
+      ctx.fillStyle = `rgba(255, 62, 48, ${a.toFixed(3)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // Top-center: steering reticle / lateral thruster bar + 3-hit hull health bar
     const barW = 260, barX = (W - barW) * 0.5, barY = 58;
     const normX = clamp(d.playerX / MAX_X, -1, 1);
     const pipX = barX + barW * 0.5 + normX * (barW * 0.44);
 
-    ctx.fillStyle = 'rgba(6, 12, 24, 0.58)';
-    ctx.fillRect(barX - 18, barY - 22, barW + 36, 56);
-    ctx.strokeStyle = d.forcedSpawned ? 'rgba(255, 76, 60, 0.85)' : 'rgba(143, 192, 255, 0.45)';
+    ctx.fillStyle = 'rgba(6, 12, 24, 0.64)';
+    ctx.fillRect(barX - 18, barY - 22, barW + 36, 86);
+    ctx.strokeStyle = (d.forcedSpawned || d.hitFlash > 0 || d.hp === 1) ? 'rgba(255, 76, 60, 0.85)' : 'rgba(143, 192, 255, 0.45)';
     ctx.lineWidth = 1.5;
-    ctx.strokeRect(barX - 18, barY - 22, barW + 36, 56);
+    ctx.strokeRect(barX - 18, barY - 22, barW + 36, 86);
 
     // Track line + center tick + ship chevron
     ctx.strokeStyle = 'rgba(169, 195, 234, 0.4)';
@@ -530,7 +550,7 @@
     ctx.lineTo(W * 0.5, barY + 20);
     ctx.stroke();
 
-    ctx.fillStyle = d.forcedSpawned ? '#ff4c3c' : '#a9c3ea';
+    ctx.fillStyle = (d.forcedSpawned || d.hitFlash > 0) ? '#ff4c3c' : '#a9c3ea';
     ctx.beginPath();
     ctx.moveTo(pipX, barY + 5);
     ctx.lineTo(pipX + 8, barY + 14);
@@ -539,12 +559,36 @@
     ctx.closePath();
     ctx.fill();
 
+    // 3-segment HULL health bar
+    ctx.textAlign = 'start';
+    ctx.font = '22px VT323, monospace';
+    ctx.fillStyle = d.hp === 1 ? '#ff6454' : '#a9b8cf';
+    ctx.fillText('HULL', barX, barY + 51);
+    const segStart = barX + 52, segGap = 8, segW = (barW - 52 - segGap * 2) / 3, segH = 14, segY = barY + 37;
+    const hpColor = d.hp === 3 ? '#8fd0ff' : d.hp === 2 ? '#f2b94b' : (Math.floor(d.t * 8) % 2 ? '#ff4c3c' : '#ff8a7a');
+    for (let i = 0; i < d.maxHp; i++) {
+      const sx = segStart + i * (segW + segGap);
+      if (i < d.hp) {
+        ctx.fillStyle = hpColor;
+        ctx.fillRect(sx, segY, segW, segH);
+      } else {
+        ctx.fillStyle = 'rgba(255, 76, 60, 0.16)';
+        ctx.fillRect(sx, segY, segW, segH);
+      }
+      ctx.strokeStyle = i < d.hp ? 'rgba(255, 255, 255, 0.55)' : 'rgba(255, 76, 60, 0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(sx, segY, segW, segH);
+    }
+
     ctx.textAlign = 'center';
     ctx.font = '24px VT323, monospace';
     if (d.forcedSpawned) {
       const blink = Math.floor(d.t * 10) % 2 === 0;
       ctx.fillStyle = blink ? '#ff5444' : '#ffd26a';
       ctx.fillText('!! IMPACT IMMINENT !!', W * 0.5, barY - 2);
+    } else if (d.hitFlash > 0) {
+      ctx.fillStyle = '#ff5c4c';
+      ctx.fillText(`HULL HIT! (${d.hp}/${d.maxHp})`, W * 0.5, barY - 2);
     } else if (!d.moved || d.t < 2.4) {
       ctx.fillStyle = '#e8f1ff';
       ctx.fillText('◄  MOVE MOUSE TO DODGE  ►', W * 0.5, barY - 2);
@@ -556,7 +600,7 @@
     ctx.restore();
     ctx.restore();
 
-    if (hit) {
+    if (fatalHit) {
       triggerImpact();
       return;
     }
