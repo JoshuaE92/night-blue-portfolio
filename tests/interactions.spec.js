@@ -121,6 +121,17 @@ test.describe('experience room', () => {
     await expect(page.locator('.wall .say .all')).not.toBeEmpty();
     expect(errors).toEqual([]);
   });
+
+  test('the x button always closes a wide paper (never covered by the paper)', async ({ page, errors }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('experience.html');
+    await page.locator('.spot[data-org=ucf] .badge').click();
+    await page.locator('.spot[data-org=ucf] .pap').first().click();
+    await expect(page.locator('dialog.look')).toBeVisible();
+    await page.locator('dialog.look .shut').click();
+    await expect(page.locator('dialog.look')).toBeHidden();
+    expect(errors).toEqual([]);
+  });
 });
 
 test.describe('projects', () => {

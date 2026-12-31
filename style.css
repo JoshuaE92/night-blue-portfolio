@@ -1659,5 +1659,5 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 .look .pap { display: block; position: relative; left: auto; top: auto; cursor: default; animation: lift .28s ease-out; transform: rotate(calc(var(--r) * .25)); }
 @keyframes lift { from { opacity: 0; transform: translateY(26px) rotate(var(--r)) scale(.8); } }
 .look p { margin: 0; padding: 0 20px; text-align: center; color: #fff; font: 27px/1 "Reenie Beanie", cursive; }
-.look .shut { position: absolute; right: 16px; top: 14px; width: 44px; height: 44px; border: 0; background: none; color: #fff; font: 34px/1 "Reenie Beanie", cursive; cursor: pointer; }
+.look .shut { position: absolute; right: 16px; top: 14px; z-index: 10; width: 44px; height: 44px; border: 0; background: none; color: #fff; font: 34px/1 "Reenie Beanie", cursive; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .look .pap { animation: none; } .stage.glide { transition: none; } .pap { transition: none; } }
