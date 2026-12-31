@@ -14,8 +14,8 @@ window.ROOM_LINES = {
     stare: "He's judging me."                                  // you clicked too many times
   },
   metil: {
-    go: "METIL. Wait... the Department of Energy?",
-    again: "METIL again. The radiation is still fake.",
+    go: "Simulation and Training. Wait... the Department of Energy?",
+    again: "Simulation and Training again. The radiation is still fake.",
     badge: "Face first. It's the yellow shirt one.",
     back: "Swift, mostly. It all runs on an iPhone.",
     paper: "Scan a room, plan a route, then walk through it. That's pretty cool.",

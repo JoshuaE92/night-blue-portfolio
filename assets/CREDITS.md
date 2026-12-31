@@ -160,6 +160,7 @@ Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange
 - lined paper with tape: Pexels photo 18851417, Pexels License, handwriting added
 - sticky notes: Pexels photo 6991809, Pexels License, recoloured, handwriting added
 - magnifying glass pointer: Pexels photo 17311366, Pexels License, cut out, recoloured
+- Institute for Simulation and Training logo on the first badge: from [ist.ucf.edu](https://www.ist.ucf.edu/). It belongs to the University of Central Florida.
 - skill stickers (metil-swift, metil-ar, metil-ai): the Swift logo is from [Simple Icons](https://simpleicons.org) (CC0; Swift is a trademark of Apple Inc.). The box, scan and brain-circuit icons are from [Lucide](https://lucide.dev), [ISC license](https://lucide.dev/license), copyright Lucide Contributors. Printed on a sticker shape, worn and shaded.
 
 ## Home desktop test (assets/desk)
