@@ -40,7 +40,9 @@ window.ROOM_LINES = {
     azure: "The cloud all of it runs on.",
     terraform: "You write the servers down, and it builds them.",
     waf: "SQL injection? Not past this.",
-    sign: "That's them. You can't miss the arrow."
+    spring: "My team from the spring. Big day, so we dressed up.",
+    fall: "My team from the fall. Same room, new project.",
+    cloud: "Everything has to get past the WAF first."
   },
   ucf: {
     go: "UCF, Institute of Artificial Intelligence. This is the research one.",
