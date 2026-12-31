@@ -31,9 +31,16 @@ window.ROOM_LINES = {
     again: "Back to the bank.",
     badge: "Teal shirt. Very corporate of me.",
     back: "Gemini and Python. The agents live here.",
-    paper: "First the AI agents, then the cloud. Busy year.",
-    sign: "That's them. You can't miss the arrow.",
-    note: "Nothing gets in without going past the firewall."
+    swe: "Two agents. One finds the problem, one finds the cause.",
+    python: "Both agents are written in this.",
+    gemini: "The brain inside both agents.",
+    postgresql: "Where the agents keep what they know.",
+    prometheus: "It watches the servers. My agent watches it.",
+    infra: "Same bank, new job. This time I kept the bad requests out.",
+    azure: "The cloud all of it runs on.",
+    terraform: "You write the servers down, and it builds them.",
+    waf: "SQL injection? Not past this.",
+    sign: "That's them. You can't miss the arrow."
   },
   ucf: {
     go: "UCF, Institute of Artificial Intelligence. This is the research one.",
