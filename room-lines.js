@@ -41,7 +41,7 @@ window.ROOM_LINES = {
     badge: "Black shirt. This is serious science.",
     back: "Topology. Yes, the donut and coffee mug one.",
     paper: "How little data can you get away with? That's the whole question.",
-    heatmap: "The bright parts are what changed the most.",
+    heatmap: "Fine-tuning changes some attention heads a lot more than others.",
     attention: "I read this one. Every chatbot you use started here.",
     note: "One percent. Is that enough?"
   },
