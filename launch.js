@@ -114,10 +114,99 @@
   function onPointer(e) {
     if (state !== 'dodge' || !dodge) return;
     const rect = stage.getBoundingClientRect();
-    if (!rect.width) return;
+    if (!rect.width || !rect.height) return;
     const nx = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+    const ny = clamp((e.clientY - rect.top) / rect.height, 0, 1);
+    dodge.mouseX = nx * W;
+    dodge.mouseY = ny * H;
     dodge.targetX = clamp((nx * 2 - 1) * 1.5, -1, 1) * MAX_X;
     dodge.moved = true;
+  }
+
+  function rockScreenPos(rock, playerX, bank) {
+    const rxOff = rock.x - playerX;
+    const invZ = FOCAL / Math.max(0.35, rock.z);
+    const wx = rxOff * invZ;
+    const wy = (rock.y * invZ) - H * 0.035; // relative to center (W/2, H/2)
+    const cb = Math.cos(bank), sb = Math.sin(bank);
+    return {
+      x: W * 0.5 + wx * cb - wy * sb,
+      y: H * 0.5 + wx * sb + wy * cb,
+      r: rock.r * invZ
+    };
+  }
+
+  function findLockedRock(d) {
+    let best = null, bestDist = Infinity;
+    for (const rock of d.rocks) {
+      if (rock.z <= 0.4 || rock.z > 30) continue;
+      const p = rockScreenPos(rock, d.playerX, d.bank);
+      const dist = Math.hypot(p.x - d.mouseX, p.y - d.mouseY);
+      const lockR = Math.max(p.r * 1.5, 62);
+      if (dist <= lockR && dist < bestDist) {
+        best = { rock, p };
+        bestDist = dist;
+      }
+    }
+    return best;
+  }
+
+  function fireBlaster() {
+    if (state !== 'dodge' || !dodge) return;
+    const d = dodge;
+    if (d.fireCd > 0) return;
+    d.fireCd = 0.14;
+    d.shake = Math.max(d.shake, 3.2);
+
+    const lock = findLockedRock(d);
+    const tx = lock ? lock.p.x : d.mouseX;
+    const ty = lock ? lock.p.y : d.mouseY;
+    d.beams.push({ tx, ty, life: 0.16, maxLife: 0.16, deflected: !!(lock && lock.rock.forced) });
+
+    if (lock) {
+      const { rock, p } = lock;
+      if (rock.forced) {
+        // Mega-asteroid shrugs off shots with sparks!
+        d.deflectFlash = 0.35;
+        d.bursts.push({ x: tx, y: ty, r: 16, maxR: 75, life: 0.25, maxLife: 0.25, color: '#ff8a4c' });
+        for (let i = 0; i < 10; i++) {
+          const a = Math.random() * Math.PI * 2, sp = 140 + Math.random() * 240;
+          d.shards.push({
+            x: tx, y: ty, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+            size: 3 + Math.random() * 5, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 14,
+            life: 0.32, maxLife: 0.32, color: '#ffbe6b'
+          });
+        }
+      } else {
+        // Shatter the asteroid into flying chunks!
+        const idx = d.rocks.indexOf(rock);
+        if (idx !== -1) d.rocks.splice(idx, 1);
+        d.blasted++;
+        d.shake = Math.max(d.shake, 6.5);
+        d.bursts.push({ x: p.x, y: p.y, r: Math.max(12, p.r * 0.4), maxR: Math.max(58, p.r * 2.1), life: 0.34, maxLife: 0.34, color: '#8fd8ff' });
+        const count = 10;
+        for (let i = 0; i < count; i++) {
+          const a = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
+          const sp = 110 + Math.random() * 240;
+          d.shards.push({
+            x: p.x + (Math.random() - 0.5) * p.r * 0.5,
+            y: p.y + (Math.random() - 0.5) * p.r * 0.5,
+            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+            size: Math.max(5, Math.min(20, p.r * (0.18 + Math.random() * 0.22))),
+            rot: Math.random() * 6, vr: (Math.random() - 0.5) * 12,
+            life: 0.48 + Math.random() * 0.16, maxLife: 0.64,
+            color: i % 3 === 0 ? '#b7c7dc' : '#738094'
+          });
+        }
+      }
+    }
+  }
+
+  function onPointerDown(e) {
+    if (state !== 'dodge' || !dodge) return;
+    if (e.button !== undefined && e.button !== 0) return;
+    onPointer(e);
+    fireBlaster();
   }
 
   function startDodge() {
@@ -152,6 +241,8 @@
       last: performance.now(),
       playerX: 0,
       targetX: 0,
+      mouseX: W * 0.5,
+      mouseY: H * 0.465,
       vx: 0,
       bank: 0,
       shake: 0,
@@ -159,19 +250,26 @@
       maxHp: 3,
       hitFlash: 0,
       invuln: 0,
+      fireCd: 0,
+      deflectFlash: 0,
       moved: false,
       dodged: 0,
+      blasted: 0,
       nextSpawn: 0.22,
       wave: 0,
       forcedSpawned: false,
       snap,
       stars,
       rocks: [],
+      beams: [],
+      bursts: [],
+      shards: [],
       keys: { l: false, r: false }
     };
 
     addEventListener('pointermove', onPointer);
     addEventListener('mousemove', onPointer);
+    addEventListener('pointerdown', onPointerDown);
     raf = requestAnimationFrame(tickDodge);
   }
 
@@ -382,6 +480,26 @@
     d.shake = Math.max(0, d.shake - dt * 18);
     d.hitFlash = Math.max(0, d.hitFlash - dt);
     d.invuln = Math.max(0, d.invuln - dt);
+    d.fireCd = Math.max(0, d.fireCd - dt);
+    d.deflectFlash = Math.max(0, d.deflectFlash - dt);
+
+    // Update laser beams, explosion rings, and shattered rock shards
+    for (let i = d.beams.length - 1; i >= 0; i--) {
+      d.beams[i].life -= dt;
+      if (d.beams[i].life <= 0) d.beams.splice(i, 1);
+    }
+    for (let i = d.bursts.length - 1; i >= 0; i--) {
+      d.bursts[i].life -= dt;
+      if (d.bursts[i].life <= 0) d.bursts.splice(i, 1);
+    }
+    for (let i = d.shards.length - 1; i >= 0; i--) {
+      const sh = d.shards[i];
+      sh.life -= dt;
+      if (sh.life <= 0) { d.shards.splice(i, 1); continue; }
+      sh.x += sh.vx * dt;
+      sh.y += sh.vy * dt;
+      sh.rot += sh.vr * dt;
+    }
 
     // Spawn asteroids
     if (!d.forcedSpawned && d.t >= FORCED_AT) {
@@ -495,6 +613,63 @@
       ctx.restore();
     }
 
+    // Shattered rock shards + explosion rings (drawn in screen space before cockpit foreground)
+    for (const b of d.bursts) {
+      const k = 1 - b.life / b.maxLife;
+      const rad = b.r + (b.maxR - b.r) * (1 - Math.pow(1 - k, 2));
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - k);
+      ctx.strokeStyle = b.color;
+      ctx.lineWidth = 3 * (1 - k) + 1;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, rad, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.globalAlpha = Math.max(0, (1 - k * 2) * 0.6);
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, rad * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    for (const sh of d.shards) {
+      ctx.save();
+      ctx.globalAlpha = clamp(sh.life / sh.maxLife, 0, 1);
+      ctx.translate(sh.x, sh.y);
+      ctx.rotate(sh.rot);
+      ctx.fillStyle = sh.color;
+      ctx.beginPath();
+      ctx.moveTo(-sh.size, -sh.size * 0.5);
+      ctx.lineTo(sh.size * 0.8, -sh.size * 0.8);
+      ctx.lineTo(sh.size, sh.size * 0.6);
+      ctx.lineTo(-sh.size * 0.5, sh.size * 0.9);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Twin cockpit blaster beams converging on target
+    for (const bm of d.beams) {
+      const a = clamp(bm.life / bm.maxLife, 0, 1);
+      const origins = [[205 - d.playerX * 22, 610], [1075 - d.playerX * 22, 610]];
+      for (const [ox, oy] of origins) {
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = bm.deflected ? `rgba(255, 146, 76, ${(a * 0.7).toFixed(3)})` : `rgba(88, 186, 255, ${(a * 0.75).toFixed(3)})`;
+        ctx.lineWidth = 10 * a;
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(bm.tx, bm.ty);
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(255, 255, 255, ${a.toFixed(3)})`;
+        ctx.lineWidth = 3.2 * a;
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(bm.tx, bm.ty);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
     // Cockpit foreground (SYNC 100% console + left/right robot arms) with subtle steering inertia
     const fg = imgs.fg;
     if (fg && fg.complete && fg.naturalWidth) {
@@ -531,7 +706,7 @@
     }
 
     // Top-center: steering reticle / lateral thruster bar + 3-hit hull health bar
-    const barW = 260, barX = (W - barW) * 0.5, barY = 58;
+    const barW = 300, barX = (W - barW) * 0.5, barY = 58;
     const normX = clamp(d.playerX / MAX_X, -1, 1);
     const pipX = barX + barW * 0.5 + normX * (barW * 0.44);
 
@@ -582,21 +757,59 @@
 
     ctx.textAlign = 'center';
     ctx.font = '24px VT323, monospace';
-    if (d.forcedSpawned) {
+    if (d.deflectFlash > 0) {
+      ctx.fillStyle = '#ffae54';
+      ctx.fillText('NO EFFECT // TOO MASSIVE!', W * 0.5, barY - 2);
+    } else if (d.forcedSpawned) {
       const blink = Math.floor(d.t * 10) % 2 === 0;
       ctx.fillStyle = blink ? '#ff5444' : '#ffd26a';
       ctx.fillText('!! IMPACT IMMINENT !!', W * 0.5, barY - 2);
     } else if (d.hitFlash > 0) {
       ctx.fillStyle = '#ff5c4c';
       ctx.fillText(`HULL HIT! (${d.hp}/${d.maxHp})`, W * 0.5, barY - 2);
-    } else if (!d.moved || d.t < 2.4) {
+    } else if (!d.moved || d.t < 2.6) {
       ctx.fillStyle = '#e8f1ff';
-      ctx.fillText('◄  MOVE MOUSE TO DODGE  ►', W * 0.5, barY - 2);
+      ctx.fillText('MOVE TO DODGE  •  CLICK TO BLAST', W * 0.5, barY - 2);
     } else {
       ctx.fillStyle = '#a9c3ea';
-      ctx.fillText('ASTEROIDS DODGED: ' + String(d.dodged).padStart(2, '0'), W * 0.5, barY - 2);
+      ctx.fillText(`DODGED: ${String(d.dodged).padStart(2, '0')}   BLASTED: ${String(d.blasted).padStart(2, '0')}`, W * 0.5, barY - 2);
     }
     ctx.textAlign = 'start';
+
+    // Cockpit targeting crosshair + lock-on indicator
+    const lock = findLockedRock(d);
+    const cx = lock ? lock.p.x : d.mouseX;
+    const cy = lock ? lock.p.y : d.mouseY;
+    ctx.save();
+    if (lock) {
+      const lr = clamp(lock.p.r * 1.12, 22, 160);
+      ctx.strokeStyle = lock.rock.forced ? 'rgba(255, 92, 64, 0.9)' : 'rgba(110, 220, 255, 0.92)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - lr); ctx.lineTo(cx + lr, cy);
+      ctx.lineTo(cx, cy + lr); ctx.lineTo(cx - lr, cy);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.font = '18px VT323, monospace';
+      ctx.fillStyle = lock.rock.forced ? '#ff8a6b' : '#8fe6ff';
+      ctx.textAlign = 'center';
+      ctx.fillText(lock.rock.forced ? 'ARMOR' : 'LOCK', cx, cy - lr - 6);
+    }
+    // Crisp aiming reticle at cursor
+    const mx = d.mouseX, my = d.mouseY, r0 = lock ? 11 : 14;
+    ctx.strokeStyle = lock ? '#8fe6ff' : 'rgba(216, 234, 255, 0.8)';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(mx, my, r0, 0, Math.PI * 2);
+    ctx.moveTo(mx - r0 - 6, my); ctx.lineTo(mx - r0 + 3, my);
+    ctx.moveTo(mx + r0 - 3, my); ctx.lineTo(mx + r0 + 6, my);
+    ctx.moveTo(mx, my - r0 - 6); ctx.lineTo(mx, my - r0 + 3);
+    ctx.moveTo(mx, my + r0 - 3); ctx.lineTo(mx, my + r0 + 6);
+    ctx.stroke();
+    ctx.fillStyle = lock ? '#ffffff' : '#8fd0ff';
+    ctx.fillRect(mx - 1.5, my - 1.5, 3, 3);
+    ctx.restore();
+
     ctx.restore();
     ctx.restore();
 
@@ -611,6 +824,7 @@
     cancelAnimationFrame(raf);
     removeEventListener('pointermove', onPointer);
     removeEventListener('mousemove', onPointer);
+    removeEventListener('pointerdown', onPointerDown);
   }
 
   function triggerImpact() {
@@ -688,6 +902,7 @@
     } else if (state === 'dodge' && dodge) {
       if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); dodge.keys.l = true; }
       if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); dodge.keys.r = true; }
+      if (e.key === ' ') { e.preventDefault(); fireBlaster(); }
     }
   }
   function keyup(e) {
