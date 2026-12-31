@@ -8,6 +8,9 @@
   const W = 1280, H = 720;
   const DODGE_AT = 8.28;      // right after "COAST CLEAR" appears, right before the video's rock spawns
   const FORCED_AT = 6.8;      // seconds of dodging before the unavoidable mega-asteroid arrives
+  const qs = new URLSearchParams(location.search);
+  const playTest = qs.get('launch') === 'play' || qs.has('play');
+  const initSpeed = Math.min(2, Math.max(0.1, parseFloat(qs.get('speed')) || 1));
 
   box.innerHTML = `<div class="ls-stage">
     <img class="ls-m0" src="${A}menu0.jpg" alt=""><img class="ls-m1" src="${A}menu1.jpg" alt="" hidden><img class="ls-m2" src="${A}menu2.jpg" alt="" hidden>
@@ -24,7 +27,8 @@
   const film = $('.ls-film'), impact = $('.ls-impact'), start = $('.ls-start'), spin = $('.ls-spin'), game = $('.ls-game');
   const ctx = game.getContext('2d');
   const quiet = v => v.play().catch(() => {});
-  let state = 'menu', wait, raf = 0;
+  let state = 'menu', wait, raf = 0, devBar = null;
+  let timeScale = playTest ? initSpeed : 1, paused = false, endless = playTest;
 
   const show = n => [0, 1, 2].forEach(i => { $('.ls-m' + i).hidden = i !== n; });
   const menu = () => { if (start.hidden) return; start.hidden = true; quiet(spin); };
@@ -266,29 +270,82 @@
 
   function onPointerDown(e) {
     if (state !== 'dodge' || !dodge) return;
+    if (devBar && devBar.contains(e.target)) return;
     if (e.button !== undefined && e.button !== 0) return;
     onPointer(e);
     fireBlaster();
   }
 
-  function startDodge() {
-    if (state !== 'film-pre') return;
+  function applyHullHit(d) {
+    d.hp = Math.max(0, d.hp - 1);
+    d.hitFlash = 0.42;
+    d.invuln = 0.35;
+    d.shake = 18;
+    return d.hp <= 0;
+  }
+
+  function mountDevBar() {
+    if (!playTest || devBar) return;
+    devBar = document.createElement('div');
+    devBar.className = 'ls-dev';
+    devBar.innerHTML = `
+      <button type="button" data-spd="0.25">0.25x</button>
+      <button type="button" data-spd="0.5">0.5x</button>
+      <button type="button" data-spd="1">1x</button>
+      <button type="button" data-act="pause">PAUSE</button>
+      <button type="button" data-act="endless">ENDLESS</button>
+      <button type="button" data-act="hit" class="warn">TEST HIT</button>
+      <button type="button" data-act="mega" class="warn">MEGA ROCK</button>
+      <button type="button" data-act="reset">RESET</button>`;
+    const syncUI = () => {
+      devBar.querySelectorAll('[data-spd]').forEach(b => b.classList.toggle('on', !paused && Math.abs(parseFloat(b.dataset.spd) - timeScale) < 0.01));
+      devBar.querySelector('[data-act="pause"]').classList.toggle('on', paused);
+      devBar.querySelector('[data-act="endless"]').classList.toggle('on', endless);
+    };
+    devBar.addEventListener('pointerdown', e => e.stopPropagation());
+    devBar.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b || !dodge) return;
+      if (b.dataset.spd) { timeScale = parseFloat(b.dataset.spd); paused = false; }
+      else if (b.dataset.act === 'pause') { paused = !paused; }
+      else if (b.dataset.act === 'endless') { endless = !endless; }
+      else if (b.dataset.act === 'hit') { if (applyHullHit(dodge)) triggerImpact(); }
+      else if (b.dataset.act === 'mega') {
+        endless = false;
+        if (!dodge.forcedSpawned) { dodge.forcedSpawned = true; spawnRock(dodge, true); }
+      } else if (b.dataset.act === 'reset') {
+        paused = false;
+        dodge.t = 0; dodge.hp = dodge.maxHp; dodge.dodged = 0; dodge.blasted = 0;
+        dodge.hitFlash = 0; dodge.invuln = 0; dodge.deflectFlash = 0;
+        dodge.forcedSpawned = false; dodge.wave = 0; dodge.nextSpawn = 0.22;
+        dodge.rocks.length = 0; dodge.beams.length = 0; dodge.bursts.length = 0; dodge.shards.length = 0;
+      }
+      syncUI();
+    });
+    syncUI();
+    stage.appendChild(devBar);
+    devBar._sync = syncUI;
+  }
+
+  function startDodge(direct = false) {
+    if (!direct && state !== 'film-pre') return;
     state = 'dodge';
     clearTimeout(wait);
 
     // Grab current video frame so frame 0 of the canvas matches launch.mp4 seamlessly
     let snap = null;
-    try {
-      snap = document.createElement('canvas');
-      snap.width = W; snap.height = H;
-      snap.getContext('2d').drawImage(film, 0, 0, W, H);
-    } catch (e) { snap = null; }
-
-    // Pause launch.mp4 while the playable cockpit canvas takes over
-    film.pause();
+    if (!direct) {
+      try {
+        snap = document.createElement('canvas');
+        snap.width = W; snap.height = H;
+        snap.getContext('2d').drawImage(film, 0, 0, W, H);
+      } catch (e) { snap = null; }
+      film.pause();
+    }
 
     game.classList.remove('fade');
     game.hidden = false;
+    mountDevBar();
 
     // 84 animated 3D warp star streaks (fast space cruise)
     const stars = Array.from({ length: 84 }, () => ({
@@ -525,8 +582,9 @@
   function tickDodge(now) {
     if (state !== 'dodge' || !dodge) return;
     const d = dodge;
-    const dt = Math.min(0.05, Math.max(0.001, (now - d.last) / 1000));
+    const rawDt = Math.min(0.05, Math.max(0.001, (now - d.last) / 1000));
     d.last = now;
+    const dt = paused ? 0 : rawDt * timeScale;
     d.t += dt;
 
     // Keyboard steering support alongside mouse/pointer
@@ -535,14 +593,16 @@
 
     // Smooth lateral steering + cockpit roll/banking
     const prevX = d.playerX;
-    d.playerX += (d.targetX - d.playerX) * (1 - Math.exp(-22 * dt));
-    d.vx = (d.playerX - prevX) / dt;
-    const targetBank = clamp(-d.vx * 0.085, -0.24, 0.24);
-    d.bank += (targetBank - d.bank) * (1 - Math.exp(-15 * dt));
+    if (dt > 0) {
+      d.playerX += (d.targetX - d.playerX) * (1 - Math.exp(-22 * rawDt));
+      d.vx = (d.playerX - prevX) / rawDt;
+      const targetBank = clamp(-d.vx * 0.085, -0.24, 0.24);
+      d.bank += (targetBank - d.bank) * (1 - Math.exp(-15 * rawDt));
+    }
     d.shake = Math.max(0, d.shake - dt * 18);
     d.hitFlash = Math.max(0, d.hitFlash - dt);
     d.invuln = Math.max(0, d.invuln - dt);
-    d.fireCd = Math.max(0, d.fireCd - dt);
+    d.fireCd = Math.max(0, d.fireCd - rawDt);
     d.deflectFlash = Math.max(0, d.deflectFlash - dt);
 
     // Update laser beams, explosion rings, and shattered rock shards
@@ -564,7 +624,7 @@
     }
 
     // Spawn asteroids
-    if (!d.forcedSpawned && d.t >= FORCED_AT) {
+    if (!endless && !d.forcedSpawned && d.t >= FORCED_AT) {
       d.forcedSpawned = true;
       spawnRock(d, true);
     } else if (!d.forcedSpawned && d.t >= d.nextSpawn) {
@@ -603,12 +663,8 @@
           const dy = Math.abs(rock.y);
           if (dx < rock.r * 0.78 + 0.34 && dy < rock.r * 0.78 + 0.52) {
             d.rocks.splice(i, 1);
-            if (d.invuln <= 0) {
-              d.hp = Math.max(0, d.hp - 1);
-              d.hitFlash = 0.42;
-              d.invuln = 0.35;
-              d.shake = 18;
-              if (d.hp <= 0) { fatalHit = true; break; }
+            if (d.invuln <= 0 && applyHullHit(d)) {
+              fatalHit = true; break;
             }
             continue;
           } else if (!rock.passed) {
@@ -954,6 +1010,7 @@
     if (state !== 'dodge') return;
     state = 'film-post';
     stopDodgeListeners();
+    if (devBar) devBar.hidden = true;
 
     // White-blue impact flash matching impact.mp4 frame 0
     ctx.fillStyle = 'rgba(232, 238, 250, 0.85)';
@@ -1026,6 +1083,12 @@
       if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); dodge.keys.l = true; }
       if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); dodge.keys.r = true; }
       if (e.key === ' ') { e.preventDefault(); fireBlaster(); }
+      if (playTest) {
+        if (e.key === 'p' || e.key === 'P') { paused = !paused; devBar && devBar._sync(); }
+        if (e.key === '1') { timeScale = 0.25; paused = false; devBar && devBar._sync(); }
+        if (e.key === '2') { timeScale = 0.5; paused = false; devBar && devBar._sync(); }
+        if (e.key === '3') { timeScale = 1; paused = false; devBar && devBar._sync(); }
+      }
     }
   }
   function keyup(e) {
@@ -1042,4 +1105,11 @@
   skip.onclick = done;
   addEventListener('keydown', keys);
   addEventListener('keyup', keyup);
+
+  if (playTest) {
+    start.hidden = spin.hidden = go.hidden = skip.hidden = true;
+    go.disabled = skip.disabled = true;
+    load();
+    startDodge(true);
+  }
 })();

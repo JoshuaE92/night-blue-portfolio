@@ -42,6 +42,17 @@ test('escape skips the film', async ({ page }) => {
   await expect(box(page)).toHaveCount(0);
 });
 
+test('?launch=play jumps straight to playable mode with slow-mo controls', async ({ page, errors }) => {
+  await page.goto('/?launch=play&speed=0.5');
+  await expect(page.locator('#launch .ls-game')).toBeVisible({ timeout: 3000 });
+  await expect(page.locator('#launch .ls-dev')).toBeVisible();
+  await page.locator('#launch .ls-dev button[data-spd="0.25"]').click();
+  await expect(page.locator('#launch .ls-dev button[data-spd="0.25"]')).toHaveClass(/on/);
+  await page.keyboard.press('Escape');
+  await expect(box(page)).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test('?launch plays it again', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Escape');
