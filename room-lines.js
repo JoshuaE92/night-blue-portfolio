@@ -63,8 +63,8 @@ window.ROOM_LINES = {
     again: "Datathon headquarters.",
     badge: "Blue shirt. Director shirt.",
     back: "Next.js, React, and a lot of planning.",
-    paper: "100+ people. No pressure.",
-    print: "Knightalytics. UCF's first datathon, and I'm building the site.",
+    paper: "UCF's first one. No pressure.",
+    print: "Knightlytics. UCF's first datathon, and I'm building the site.",
     note: "Next.js, React, TypeScript. Good to know."
   },
   blackrock: {
