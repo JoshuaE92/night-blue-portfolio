@@ -139,12 +139,12 @@
     game.classList.remove('fade');
     game.hidden = false;
 
-    // 70 animated 3D warp star streaks
-    const stars = Array.from({ length: 72 }, () => ({
+    // 84 animated 3D warp star streaks (fast space cruise)
+    const stars = Array.from({ length: 84 }, () => ({
       x: (Math.random() - 0.5) * 9,
       y: (Math.random() - 0.5) * 5.2,
       z: 1 + Math.random() * 22,
-      s: 9 + Math.random() * 14
+      s: 18 + Math.random() * 26
     }));
 
     dodge = {
@@ -177,11 +177,11 @@
       d.rocks.push({
         x: d.playerX * 0.65,
         y: 0.08,
-        z: 25,
-        vz: 16.5,
+        z: 29,
+        vz: 21.5,
         r: 3.85,
         rx: 0.3, ry: 0.7, rz: 0.2,
-        vrx: 0.7, vry: 1.1, vrz: 0.4,
+        vrx: 0.85, vry: 1.3, vrz: 0.5,
         mesh: ROCK_MESHES[0],
         forced: true,
         passed: false
@@ -190,8 +190,8 @@
         d.rocks.push({
           x: d.playerX + ox,
           y: (idx ? -0.35 : 0.35),
-          z: 27 + idx * 1.5,
-          vz: 15.5,
+          z: 31 + idx * 1.5,
+          vz: 20.5,
           r: 1.4,
           rx: idx, ry: idx * 2, rz: 0,
           vrx: 1.4, vry: 1.8, vrz: 0.9,
@@ -219,27 +219,27 @@
     d.rocks.push({
       x,
       y: (Math.random() - 0.5) * 0.55,
-      z: 24 + Math.random() * 4,
-      vz: 11.2 + Math.min(d.t * 0.75, 5.2) + Math.random() * 1.5,
+      z: 28 + Math.random() * 4,
+      vz: 16.2 + Math.min(d.t * 0.95, 6.2) + Math.random() * 2.0,
       r,
       rx: Math.random() * 6, ry: Math.random() * 6, rz: Math.random() * 6,
-      vrx: (Math.random() - 0.5) * 2.8,
-      vry: (Math.random() - 0.5) * 2.8,
-      vrz: (Math.random() - 0.5) * 2.2,
+      vrx: (Math.random() - 0.5) * 3.0,
+      vry: (Math.random() - 0.5) * 3.0,
+      vrz: (Math.random() - 0.5) * 2.4,
       mesh: ROCK_MESHES[w % ROCK_MESHES.length],
       forced: false,
       passed: false
     });
 
     // Occasionally add a second flanking rock on later waves (keeping plenty of room to dodge)
-    if (w >= 3 && Math.random() < 0.55) {
+    if (w >= 4 && Math.random() < 0.3) {
       const dir = x >= 0 ? -1 : 1;
-      const fx = clamp(x + dir * (1.55 + Math.random() * 0.65), -MAX_X * 1.35, MAX_X * 1.35);
+      const fx = clamp(x + dir * (1.6 + Math.random() * 0.65), -MAX_X * 1.35, MAX_X * 1.35);
       d.rocks.push({
         x: fx,
         y: (Math.random() - 0.5) * 0.85,
-        z: 27 + Math.random() * 4,
-        vz: 11 + Math.min(d.t * 0.7, 4.5),
+        z: 31 + Math.random() * 4,
+        vz: 15.8 + Math.min(d.t * 0.9, 5.5),
         r: 0.45 + Math.random() * 0.22,
         rx: Math.random() * 6, ry: Math.random() * 6, rz: Math.random() * 6,
         vrx: (Math.random() - 0.5) * 2.5,
@@ -371,7 +371,7 @@
 
     // Smooth lateral steering + cockpit roll/banking
     const prevX = d.playerX;
-    d.playerX += (d.targetX - d.playerX) * (1 - Math.exp(-11.5 * dt));
+    d.playerX += (d.targetX - d.playerX) * (1 - Math.exp(-13.5 * dt));
     d.vx = (d.playerX - prevX) / dt;
     const targetBank = clamp(-d.vx * 0.055, -0.15, 0.15);
     d.bank += (targetBank - d.bank) * (1 - Math.exp(-10 * dt));
@@ -383,7 +383,7 @@
       spawnRock(d, true);
     } else if (!d.forcedSpawned && d.t >= d.nextSpawn) {
       spawnRock(d, false);
-      const gap = Math.max(0.36, 0.68 - d.t * 0.045);
+      const gap = Math.max(0.56, 0.96 - d.t * 0.05);
       d.nextSpawn = d.t + gap;
     }
 
@@ -451,13 +451,13 @@
     }
 
     // Warp speed streaks
-    ctx.strokeStyle = 'rgba(220, 234, 255, 0.55)';
-    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = 'rgba(226, 238, 255, 0.65)';
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
     for (const st of d.stars) {
       const x1 = W * 0.5 + ((st.x - d.playerX * 0.85) / st.z) * FOCAL;
       const y1 = H * 0.465 + (st.y / st.z) * FOCAL;
-      const z2 = st.z + 0.65;
+      const z2 = st.z + 1.15;
       const x2 = W * 0.5 + ((st.x - d.playerX * 0.85) / z2) * FOCAL;
       const y2 = H * 0.465 + (st.y / z2) * FOCAL;
       ctx.moveTo(x1, y1);
