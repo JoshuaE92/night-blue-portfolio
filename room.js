@@ -142,7 +142,7 @@
   look.innerHTML = '<button type="button" class="shut" aria-label="put it back">x</button><div class="held"></div><p class="cap"></p><div class="say"></div>';
   document.body.append(look);
   const held = look.querySelector('.held'), cap = look.querySelector('.cap'), talkHeld = talker(look.querySelector('.say'));
-  const key = el => ((el.querySelector('img') || {}).src || '').match(/-(\w+)\.webp/)?.[1];   // ucf-pond.webp = pond
+  const key = el => ((el.querySelector('img') || {}).src || '').match(/-(\w+)\.webp/)?.[1];   // ucf-paper.webp = paper
 
   // the dark part covers only the computer's screen. On smaller windows the side columns are inside the screen too, so then it is .cols
   function coverScreen() {

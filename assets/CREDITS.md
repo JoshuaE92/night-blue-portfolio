@@ -161,6 +161,8 @@ Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange
 - sticky notes: Pexels photo 6991809, Pexels License, recoloured, handwriting added
 - magnifying glass pointer: Pexels photo 17311366, Pexels License, cut out, recoloured
 - Institute for Simulation and Training logo (assets/logos/ist-ucf.png) and Institute of Artificial Intelligence logo (assets/logos/iai-ucf.png) on the badges: they belong to the University of Central Florida.
+- ucf-attention.webp: [Transformer diagram from "Attention Is All You Need"](https://commons.wikimedia.org/wiki/File:Attention_Is_All_You_Need_-_Encoder-decoder_Architecture.png) by Google, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: recoloured and made into a polaroid; the edited picture has the same license.
+- ucf-topology.webp: six frames of [Mug and Torus morph](https://commons.wikimedia.org/wiki/File:Mug_and_Torus_morph.gif) by Lucas Vieira (public domain), made into a photo print.
 - skill stickers (metil-swift, metil-ar, metil-ai): the Swift logo is from [Simple Icons](https://simpleicons.org) (CC0; Swift is a trademark of Apple Inc.). The box, scan and brain-circuit icons are from [Lucide](https://lucide.dev), [ISC license](https://lucide.dev/license), copyright Lucide Contributors. Printed on a sticker shape, worn and shaded.
 
 ## Home desktop test (assets/desk)

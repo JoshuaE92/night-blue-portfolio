@@ -41,8 +41,8 @@ window.ROOM_LINES = {
     badge: "Black shirt. This is serious science.",
     back: "Topology. Yes, the donut and coffee mug one.",
     paper: "How little data can you get away with? That's the whole question.",
-    print: "Campus at night. Kind of looks like a horror game.",
-    pond: "The reflecting pond. You only get to jump in once a year.",
+    topology: "One hole in the mug, one hole in the donut. Same thing.",
+    attention: "I read this one. Every chatbot you use started here.",
     note: "One percent. Is that enough?"
   },
   asa: {
