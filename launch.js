@@ -276,15 +276,46 @@
     fireBlaster();
   }
 
-  // UNIT-J body-part regions on the cockpit SYNC console (coords relative to drawImage(fg, -W/2-56, -270, W+112, 278))
-  // Base fg coords (1280x270 at y=450): convert (fx, fy) -> (fx - 640, fy - 720)
+  // UNIT-J body-part regions on cockpit-fg.webp (1280x270 at y=450) — tinted per-pixel on the 3D model only (no boxes)
   const BODY_PARTS = [
-    { id: 'HEAD',  label: 'HEAD HIT',  x: 547, y: 511, w: 25, h: 25 },
-    { id: 'CHEST', label: 'CHEST HIT', x: 543, y: 536, w: 30, h: 54 },
-    { id: 'L-ARM', label: 'L-ARM HIT', x: 525, y: 534, w: 20, h: 68 },
-    { id: 'R-ARM', label: 'R-ARM HIT', x: 571, y: 534, w: 19, h: 68 },
-    { id: 'LEGS',  label: 'LEGS HIT',  x: 528, y: 590, w: 58, h: 74 }
+    { id: 'HEAD',  label: 'HEAD HIT',  x: 547, y: 505, w: 24, h: 29 },
+    { id: 'CHEST', label: 'CHEST HIT', x: 546, y: 534, w: 26, h: 57 },
+    { id: 'L-ARM', label: 'L-ARM HIT', x: 522, y: 524, w: 24, h: 78 },
+    { id: 'R-ARM', label: 'R-ARM HIT', x: 572, y: 524, w: 22, h: 78 },
+    { id: 'LEGS',  label: 'LEGS HIT',  x: 524, y: 591, w: 66, h: 76 }
   ];
+  let redPartsCache = null;
+
+  function buildRedParts(fgImg) {
+    if (redPartsCache) return redPartsCache;
+    if (!fgImg || !fgImg.complete || !fgImg.naturalWidth) return null;
+    const out = {};
+    for (const p of BODY_PARTS) {
+      const c = document.createElement('canvas');
+      c.width = p.w; c.height = p.h;
+      const g = c.getContext('2d');
+      g.drawImage(fgImg, p.x, p.y - 450, p.w, p.h, 0, 0, p.w, p.h);
+      const id = g.getImageData(0, 0, p.w, p.h);
+      const d = id.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const luma = d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114;
+        if (luma < 24 || d[i + 3] < 20) {
+          d[i + 3] = 0;
+        } else {
+          // Recolor only the 3D robot armor pixels into shaded EVA crimson, keeping full 3D lighting detail
+          const k = clamp((luma - 20) / 170, 0, 1);
+          d[i]     = Math.round(clamp(78 + k * 172, 0, 255));
+          d[i + 1] = Math.round(clamp(16 + k * 46, 0, 255));
+          d[i + 2] = Math.round(clamp(16 + k * 42, 0, 255));
+          d[i + 3] = Math.round(clamp((luma - 20) * 14, 0, 255));
+        }
+      }
+      g.putImageData(id, 0, 0);
+      out[p.id] = c;
+    }
+    redPartsCache = out;
+    return out;
+  }
 
   function pickHitPart(d, rock) {
     const avail = BODY_PARTS.filter(p => !d.damagedParts.includes(p.id));
@@ -321,26 +352,18 @@
     const cw = w => w * sx;
     const ch = h => h * sy;
 
-    // 1. Tint each damaged body part RED directly on the UNIT-J robot diagram
-    const pulse = 0.72 + 0.28 * Math.sin(d.t * 14);
-    for (const pid of d.damagedParts) {
-      const p = BODY_PARTS.find(b => b.id === pid);
-      if (!p) continue;
-      const rx = cx(p.x), ry = cy(p.y), rw = cw(p.w), rh = ch(p.h);
+    // 1. Recolor ONLY the damaged 3D robot model pixels red (zero boxes or borders)
+    const parts = buildRedParts(imgs.fg);
+    if (parts) {
+      const pulse = 0.78 + 0.22 * Math.sin(d.t * 14);
       ctx.save();
-      // Multiply turns light-gray mech armor crimson while leaving the black console background black
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.fillStyle = '#ff2a24';
-      ctx.fillRect(rx, ry, rw, rh);
-      ctx.fillRect(rx, ry, rw, rh);
-      // Soft red glow + crisp EVA wireframe outline around the damaged part
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.fillStyle = `rgba(210, 44, 38, ${(0.28 * pulse).toFixed(3)})`;
-      ctx.fillRect(rx, ry, rw, rh);
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.strokeStyle = `rgba(224, 102, 92, ${(0.7 + 0.3 * pulse).toFixed(3)})`;
-      ctx.lineWidth = 1.6;
-      ctx.strokeRect(rx + 0.5, ry + 0.5, rw - 1, rh - 1);
+      ctx.globalAlpha = pulse;
+      for (const pid of d.damagedParts) {
+        const p = BODY_PARTS.find(b => b.id === pid);
+        const sprite = parts[pid];
+        if (!p || !sprite) continue;
+        ctx.drawImage(sprite, cx(p.x), cy(p.y), cw(p.w), ch(p.h));
+      }
       ctx.restore();
     }
 
