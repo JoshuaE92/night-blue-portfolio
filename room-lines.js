@@ -64,7 +64,6 @@ window.ROOM_LINES = {
     badge: "Blue shirt. Director shirt.",
     back: "Next.js, React, and a lot of planning.",
     paper: "UCF's first one. No pressure.",
-    print: "Knightlytics. UCF's first datathon, and I'm building the site.",
     nextjs: "The whole Knightlytics site runs on this.",
     react: "Every section of the site is its own little piece.",
     typescript: "It catches my typos before anyone else does.",
