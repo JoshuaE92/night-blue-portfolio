@@ -276,12 +276,116 @@
     fireBlaster();
   }
 
-  function applyHullHit(d) {
+  // UNIT-J body-part regions on the cockpit SYNC console (coords relative to drawImage(fg, -W/2-56, -270, W+112, 278))
+  // Base fg coords (1280x270 at y=450): convert (fx, fy) -> (fx - 640, fy - 720)
+  const BODY_PARTS = [
+    { id: 'HEAD',  label: 'HEAD HIT',  x: 547, y: 511, w: 25, h: 25 },
+    { id: 'CHEST', label: 'CHEST HIT', x: 543, y: 536, w: 30, h: 54 },
+    { id: 'L-ARM', label: 'L-ARM HIT', x: 525, y: 534, w: 20, h: 68 },
+    { id: 'R-ARM', label: 'R-ARM HIT', x: 571, y: 534, w: 19, h: 68 },
+    { id: 'LEGS',  label: 'LEGS HIT',  x: 528, y: 590, w: 58, h: 74 }
+  ];
+
+  function pickHitPart(d, rock) {
+    const avail = BODY_PARTS.filter(p => !d.damagedParts.includes(p.id));
+    if (!avail.length) return BODY_PARTS[0];
+    if (rock) {
+      const dx = rock.x - d.playerX;
+      const prefer = rock.y < -0.18 ? 'HEAD' : rock.y > 0.22 ? 'LEGS' : dx < -0.25 ? 'L-ARM' : dx > 0.25 ? 'R-ARM' : 'CHEST';
+      const match = avail.find(p => p.id === prefer);
+      if (match) return match;
+    }
+    return avail[Math.floor(Math.random() * avail.length)];
+  }
+
+  function applyHullHit(d, rock = null) {
     d.hp = Math.max(0, d.hp - 1);
-    d.hitFlash = 0.42;
+    d.targetSync = d.hp === 2 ? 67 : d.hp === 1 ? 33 : 0;
+    const part = pickHitPart(d, rock);
+    if (!d.damagedParts.includes(part.id)) d.damagedParts.push(part.id);
+    d.lastHitPart = part.label;
+    d.hitFlash = 0.48;
     d.invuln = 0.35;
     d.shake = 18;
     return d.hp <= 0;
+  }
+
+  function drawConsoleLive(d) {
+    // Only redraw the SYNC console screen once damaged (at 100% the baked cockpit-fg.webp is pixel-exact)
+    if (d.hp === d.maxHp && d.damagedParts.length === 0) return;
+
+    // Cockpit fg is drawn with slight horizontal stretch (W+112)/W = 1.0875, (278/270) = 1.0296
+    const sx = (W + 112) / W, sy = 278 / 270;
+    const cx = x => -W * 0.5 - 56 + x * sx;
+    const cy = y => -270 + (y - 450) * sy;
+    const cw = w => w * sx;
+    const ch = h => h * sy;
+
+    // 1. Tint each damaged body part RED directly on the UNIT-J robot diagram
+    const pulse = 0.72 + 0.28 * Math.sin(d.t * 14);
+    for (const pid of d.damagedParts) {
+      const p = BODY_PARTS.find(b => b.id === pid);
+      if (!p) continue;
+      const rx = cx(p.x), ry = cy(p.y), rw = cw(p.w), rh = ch(p.h);
+      ctx.save();
+      // Multiply turns light-gray mech armor crimson while leaving the black console background black
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = '#ff2a24';
+      ctx.fillRect(rx, ry, rw, rh);
+      ctx.fillRect(rx, ry, rw, rh);
+      // Soft red glow + crisp EVA wireframe outline around the damaged part
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = `rgba(210, 44, 38, ${(0.28 * pulse).toFixed(3)})`;
+      ctx.fillRect(rx, ry, rw, rh);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = `rgba(224, 102, 92, ${(0.7 + 0.3 * pulse).toFixed(3)})`;
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(rx + 0.5, ry + 0.5, rw - 1, rh - 1);
+      ctx.restore();
+    }
+
+    // 2. Overwrite the right half of the console with live SYNC % + damaged status
+    const px = cx(612), py = cy(492), pw = cw(166), ph = ch(166);
+    ctx.save();
+    ctx.fillStyle = '#04070c';
+    ctx.fillRect(px, py, pw, ph);
+
+    const pct = Math.max(0, Math.round(d.syncPct));
+    const critical = d.hp <= 1;
+    const numColor = (d.hitFlash > 0 || critical) ? PAL.redTx : PAL.amb;
+    const barColor = critical ? PAL.red : PAL.amb;
+
+    ctx.textAlign = 'start';
+    ctx.font = '32px VT323, monospace';
+    ctx.fillStyle = PAL.dim;
+    ctx.fillText('SYNC', cx(620), cy(525));
+
+    ctx.font = '74px VT323, monospace';
+    ctx.fillStyle = numColor;
+    ctx.fillText(pct + '%', cx(618), cy(584));
+
+    // SYNC bar matching inside.html's exact bar geometry
+    const bx = cx(620), by = cy(595), bw = cw(146), bh = ch(15);
+    ctx.fillStyle = PAL.trough;
+    ctx.fillRect(bx, by, bw, bh);
+    ctx.fillStyle = barColor;
+    ctx.fillRect(bx + 2, by + 2, Math.max(0, (bw - 4) * (pct / 100)), bh - 4);
+    ctx.strokeStyle = critical ? PAL.red : PAL.line;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(bx, by, bw, bh);
+
+    // Status line showing which body part took the hit
+    ctx.font = '28px VT323, monospace';
+    ctx.fillStyle = (d.hitFlash > 0 || critical) ? PAL.redTx : PAL.amb;
+    const statusTxt = critical && d.hitFlash <= 0 ? 'SYNC CRITICAL' : (d.lastHitPart || 'DAMAGED');
+    ctx.fillText(statusTxt, cx(620), cy(642));
+
+    // Subtle console CRT scanlines
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+    for (let sy2 = py; sy2 < py + ph; sy2 += 4) {
+      ctx.fillRect(px, sy2, pw, 1.5);
+    }
+    ctx.restore();
   }
 
   function mountDevBar() {
@@ -315,7 +419,9 @@
         if (!dodge.forcedSpawned) { dodge.forcedSpawned = true; spawnRock(dodge, true); }
       } else if (b.dataset.act === 'reset') {
         paused = false;
-        dodge.t = 0; dodge.hp = dodge.maxHp; dodge.dodged = 0; dodge.blasted = 0;
+        dodge.t = 0; dodge.hp = dodge.maxHp; dodge.syncPct = 100; dodge.targetSync = 100;
+        dodge.damagedParts.length = 0; dodge.lastHitPart = '';
+        dodge.dodged = 0; dodge.blasted = 0;
         dodge.hitFlash = 0; dodge.invuln = 0; dodge.deflectFlash = 0;
         dodge.forcedSpawned = false; dodge.wave = 0; dodge.nextSpawn = 0.22;
         dodge.rocks.length = 0; dodge.beams.length = 0; dodge.bursts.length = 0; dodge.shards.length = 0;
@@ -367,6 +473,10 @@
       shake: 0,
       hp: 3,
       maxHp: 3,
+      syncPct: 100,
+      targetSync: 100,
+      damagedParts: [],
+      lastHitPart: '',
       hitFlash: 0,
       invuln: 0,
       fireCd: 0,
@@ -604,6 +714,7 @@
     d.invuln = Math.max(0, d.invuln - dt);
     d.fireCd = Math.max(0, d.fireCd - rawDt);
     d.deflectFlash = Math.max(0, d.deflectFlash - dt);
+    d.syncPct += (d.targetSync - d.syncPct) * (1 - Math.exp(-10 * rawDt));
 
     // Update laser beams, explosion rings, and shattered rock shards
     for (let i = d.beams.length - 1; i >= 0; i--) {
@@ -663,7 +774,7 @@
           const dy = Math.abs(rock.y);
           if (dx < rock.r * 0.78 + 0.34 && dy < rock.r * 0.78 + 0.52) {
             d.rocks.splice(i, 1);
-            if (d.invuln <= 0 && applyHullHit(d)) {
+            if (d.invuln <= 0 && applyHullHit(d, rock)) {
               fatalHit = true; break;
             }
             continue;
@@ -821,13 +932,14 @@
       }
     }
 
-    // Cockpit foreground (SYNC 100% console + left/right robot arms) with subtle steering inertia
+    // Cockpit foreground (SYNC console + left/right robot arms) + live SYNC/body-damage overlay
     const fg = imgs.fg;
     if (fg && fg.complete && fg.naturalWidth) {
       ctx.save();
       ctx.translate(W * 0.5 + sxShake * 0.6 - d.playerX * 26, H + syShake * 0.6);
       ctx.rotate(d.bank * 0.32);
       ctx.drawImage(fg, -W * 0.5 - 56, -270, W + 112, 278);
+      drawConsoleLive(d);
       ctx.restore();
     }
 
@@ -861,8 +973,8 @@
       }
     }
 
-    // Top-center: UNIT-J mech OS terminal window (rebased to match LOOKOUT card + SYNC console)
-    const hudW = 340, hudH = 98, hudX = (W - hudW) * 0.5, hudY = 34;
+    // Top-center: sleek UNIT-J flight HUD (steering ruler only — SYNC + body damage live on the cockpit console!)
+    const hudW = 340, hudH = 62, hudX = (W - hudW) * 0.5, hudY = 34;
     const hdrH = 26;
     const danger = d.forcedSpawned || d.hitFlash > 0 || d.hp === 1;
     const barW = hudW - 28, barX = hudX + 14;
@@ -877,11 +989,11 @@
     if (d.forcedSpawned || d.hitFlash > 0) {
       drawHazardBar(hudX, hudY, hudW, hdrH, d.t * 48);
       ctx.fillStyle = PAL.redBg;
-      ctx.fillRect(hudX + 42, hudY + 2, hudW - 84, hdrH - 4);
+      ctx.fillRect(hudX + 34, hudY + 2, hudW - 68, hdrH - 4);
       ctx.font = '22px VT323, monospace';
       ctx.textAlign = 'center';
       ctx.fillStyle = PAL.redTx;
-      ctx.fillText(d.forcedSpawned ? 'IMPACT IMMINENT' : `HULL HIT // ${d.hp}/${d.maxHp}`, W * 0.5, hudY + 20);
+      ctx.fillText(d.forcedSpawned ? 'IMPACT IMMINENT' : `${d.lastHitPart || 'HIT'} // SYNC ${d.targetSync}%`, W * 0.5, hudY + 20);
     } else {
       ctx.fillStyle = d.hp === 1 ? PAL.red : PAL.hi;
       ctx.fillRect(hudX, hudY, hudW, hdrH);
@@ -897,7 +1009,7 @@
     }
 
     // Steering ruler track with crisp vector ticks
-    const trackY = hudY + 46;
+    const trackY = hudY + 44;
     ctx.strokeStyle = PAL.trough;
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -923,22 +1035,6 @@
     ctx.lineTo(pipX - 6, trackY);
     ctx.closePath();
     ctx.fill();
-
-    // 3-segment HULL integrity bar (exact SYNC console bar styling: #8fa6c9 border, #24344f trough, #a9c3ea / amber / EVA red fill)
-    ctx.textAlign = 'start';
-    ctx.font = '22px VT323, monospace';
-    ctx.fillStyle = d.hp === 1 ? PAL.redTx : PAL.dim;
-    ctx.fillText('HULL', barX, hudY + 83);
-    const segStart = barX + 48, segGap = 6, segW = (barW - 48 - segGap * 2) / 3, segH = 16, segY = hudY + 67;
-    const hpColor = d.hp === 3 ? PAL.hi : d.hp === 2 ? PAL.amb : (Math.floor(d.t * 8) % 2 ? PAL.red : PAL.redTx);
-    for (let i = 0; i < d.maxHp; i++) {
-      const sx = segStart + i * (segW + segGap);
-      ctx.fillStyle = i < d.hp ? hpColor : PAL.trough;
-      ctx.fillRect(sx, segY, segW, segH);
-      ctx.strokeStyle = i < d.hp ? (d.hp === 1 ? PAL.redTx : PAL.line) : '#3b4a66';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(sx, segY, segW, segH);
-    }
 
     // Subtle CRT scanlines over HUD panel (matching inside.html lines8)
     ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
