@@ -41,7 +41,7 @@ window.ROOM_LINES = {
     badge: "Black shirt. This is serious science.",
     back: "Topology. Yes, the donut and coffee mug one.",
     paper: "How little data can you get away with? That's the whole question.",
-    topology: "A bottle with no inside. Topology gets weird.",
+    heatmap: "The bright parts are what changed the most.",
     attention: "I read this one. Every chatbot you use started here.",
     note: "One percent. Is that enough?"
   },
