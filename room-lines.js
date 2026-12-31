@@ -45,7 +45,9 @@ window.ROOM_LINES = {
     attention: "I read this one. Every chatbot you use started here.",
     python: "All of the research code was Python.",
     matplotlib: "This is what drew the charts.",
-    dataviz: "Millions of numbers. One picture."
+    neurips: "Attention Is All You Need came out of this one.",
+    icml: "I read a lot of papers from here.",
+    iclr: "Still reading these, honestly."
   },
   asa: {
     go: "AmStat. So I'm running a whole datathon?",
