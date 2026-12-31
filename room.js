@@ -144,13 +144,31 @@
   const held = look.querySelector('.held'), cap = look.querySelector('.cap'), talkHeld = talker(look.querySelector('.say'));
   const key = el => ((el.querySelector('img') || {}).src || '').match(/-(\w+)\.webp/)?.[1];   // ucf-pond.webp = pond
 
+  // the dark part covers only the computer's screen. On smaller windows the side columns are inside the screen too, so then it is .cols
+  function coverScreen() {
+    const cols = wall.closest('.cols'), machine = wall.closest('.machine');
+    const inside = innerWidth > 760 && cols && machine && cols.offsetWidth < machine.offsetWidth;
+    const box = (inside ? cols : wall).getBoundingClientRect();
+    for (const k of ['left', 'top', 'width', 'height']) look.style[k] = box[k] + 'px';
+    return box;
+  }
+  let resize = () => {};
+  addEventListener('resize', () => { if (look.open) resize(); });
+  addEventListener('scroll', () => { if (look.open) coverScreen(); }, { passive: true });
   function open(paper) {
     const copy = document.createElement('div');
     const w = +paper.style.getPropertyValue('--w'), h = w * paper.offsetHeight / paper.offsetWidth;   // size in units
     copy.className = paper.className;
     copy.style.cssText = paper.style.cssText;
     copy.innerHTML = paper.innerHTML;
-    copy.style.setProperty('--u', Math.min(innerWidth * .86 / w, innerHeight * .7 / h, 3.8) + 'px');
+    const size = () => {
+      const box = coverScreen(), img = paper.querySelector('img'), pad = 56 / (img && img.naturalWidth || 1e9) * w;   // the pictures have 56px of empty edge for the shadow
+      const tall = h / w > 1.3 && box.width > box.height;                    // a tall paper gets the words next to it, so it can use the whole height
+      look.classList.toggle('tall', tall);
+      const u = Math.min(box.width * (tall ? .5 : .9) / (w - 2 * pad), (tall ? box.height * .93 : box.height - 130) / (h - 2 * pad), 3.8);
+      copy.style.setProperty('--u', u + 'px'); copy.style.margin = -pad * u + 'px';
+    };
+    size(); resize = size;
     held.replaceChildren(copy);
     cap.textContent = paper.dataset.cap || '';
     look.setAttribute('aria-label', paper.dataset.cap || paper.textContent.trim());

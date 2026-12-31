@@ -125,6 +125,14 @@
 .talk .all { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .wall .talk.say, .look .talk { position: absolute; left: 50%; right: auto; bottom: 8px; width: max-content; max-width: calc(100% - 60px); translate: -50% 0; }
 .look .talk { bottom: 18px; }
+/* something opened: the dark is only on the computer's screen (room.js gives it the size). A tall paper has its words on the right */
+.look { inset: auto; background: rgba(3,4,16,.84); backdrop-filter: blur(5px); }
+.look::backdrop { background: none; backdrop-filter: none; }
+.look[open]:not(.tall) { padding-bottom: 50px; box-sizing: border-box; gap: 12px; }
+.look.tall[open] { grid-template-columns: auto minmax(0, 250px); justify-content: center; gap: 14px 34px; }
+.look.tall .held { grid-row: span 2; }
+.look.tall .cap { align-self: end; padding: 0; }
+.look.tall .talk { position: relative; left: auto; bottom: auto; translate: none; align-self: start; height: auto; min-height: 40px; max-width: 100%; padding: 12px 0; line-height: 27px; }
 .what { position: absolute; z-index: 25; left: 0; bottom: 54px; margin: 0; padding: 1px 10px; background: #000c; color: #d4d5d8; font: 21px/22px "Loved by the King", cursive; pointer-events: none; }
 .what:empty { display: none; }
 .wall .go.back { bottom: 52px; }
