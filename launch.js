@@ -107,7 +107,7 @@
   const ROCK_MESHES = [101, 217, 389, 523, 733].map(makeRockMesh);
 
   // ---------- playable cockpit dodge minigame ----------
-  const MAX_X = 1.45;
+  const MAX_X = 1.85;
   const FOCAL = 620;
   let dodge = null;
 
@@ -116,7 +116,7 @@
     const rect = stage.getBoundingClientRect();
     if (!rect.width) return;
     const nx = clamp((e.clientX - rect.left) / rect.width, 0, 1);
-    dodge.targetX = (nx * 2 - 1) * MAX_X;
+    dodge.targetX = clamp((nx * 2 - 1) * 1.5, -1, 1) * MAX_X;
     dodge.moved = true;
   }
 
@@ -366,15 +366,15 @@
     d.t += dt;
 
     // Keyboard steering support alongside mouse/pointer
-    if (d.keys.l) { d.targetX = clamp(d.targetX - 2.9 * dt, -MAX_X, MAX_X); d.moved = true; }
-    if (d.keys.r) { d.targetX = clamp(d.targetX + 2.9 * dt, -MAX_X, MAX_X); d.moved = true; }
+    if (d.keys.l) { d.targetX = clamp(d.targetX - 4.6 * dt, -MAX_X, MAX_X); d.moved = true; }
+    if (d.keys.r) { d.targetX = clamp(d.targetX + 4.6 * dt, -MAX_X, MAX_X); d.moved = true; }
 
     // Smooth lateral steering + cockpit roll/banking
     const prevX = d.playerX;
-    d.playerX += (d.targetX - d.playerX) * (1 - Math.exp(-13.5 * dt));
+    d.playerX += (d.targetX - d.playerX) * (1 - Math.exp(-22 * dt));
     d.vx = (d.playerX - prevX) / dt;
-    const targetBank = clamp(-d.vx * 0.055, -0.15, 0.15);
-    d.bank += (targetBank - d.bank) * (1 - Math.exp(-10 * dt));
+    const targetBank = clamp(-d.vx * 0.085, -0.24, 0.24);
+    d.bank += (targetBank - d.bank) * (1 - Math.exp(-15 * dt));
     d.shake = Math.max(0, d.shake - dt * 18);
 
     // Spawn asteroids
@@ -444,10 +444,10 @@
 
     const bg = imgs.bg;
     if (bg && bg.complete && bg.naturalWidth) {
-      const panX = -d.playerX * 68;
-      ctx.drawImage(bg, -240 + panX, -135, W + 480, H + 270);
+      const panX = -d.playerX * 105;
+      ctx.drawImage(bg, -320 + panX, -180, W + 640, H + 360);
       ctx.fillStyle = 'rgba(3, 6, 14, 0.44)';
-      ctx.fillRect(-160, -160, W + 320, H + 320);
+      ctx.fillRect(-200, -200, W + 400, H + 400);
     }
 
     // Warp speed streaks
@@ -486,9 +486,9 @@
     const fg = imgs.fg;
     if (fg && fg.complete && fg.naturalWidth) {
       ctx.save();
-      ctx.translate(W * 0.5 + sxShake * 0.6 - d.playerX * 16, H + syShake * 0.6);
-      ctx.rotate(d.bank * 0.24);
-      ctx.drawImage(fg, -W * 0.5 - 24, -270, W + 48, 274);
+      ctx.translate(W * 0.5 + sxShake * 0.6 - d.playerX * 26, H + syShake * 0.6);
+      ctx.rotate(d.bank * 0.32);
+      ctx.drawImage(fg, -W * 0.5 - 56, -270, W + 112, 278);
       ctx.restore();
     }
 
