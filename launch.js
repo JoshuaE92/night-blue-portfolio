@@ -106,6 +106,68 @@
   }
   const ROCK_MESHES = [101, 217, 389, 523, 733].map(makeRockMesh);
 
+  // Mech OS palette (matched directly to docs/loading/v12/src/inside.html)
+  const PAL = {
+    bg: '#070c16',
+    trough: '#24344f',
+    line: '#8fa6c9',
+    hi: '#a9c3ea',
+    wht: '#e6eefb',
+    dim: '#a9b8cf',
+    amb: '#d89b48',
+    red: '#a32c29',
+    redTx: '#e0665c',
+    redBg: '#120506'
+  };
+
+  function drawHazardBar(x, y, w, h, offset) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    ctx.fillStyle = PAL.redBg;
+    ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = PAL.red;
+    for (let i = -2; i < w / 22 + 2; i++) {
+      const a = x + i * 22 + (offset % 22);
+      ctx.beginPath();
+      ctx.moveTo(a, y + h);
+      ctx.lineTo(a + h, y);
+      ctx.lineTo(a + h + 11, y);
+      ctx.lineTo(a + 11, y + h);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawMiniHex(x, y, r, label) {
+    ctx.save();
+    const hex = rad => {
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3;
+        const px = x + rad * Math.cos(a), py = y + rad * Math.sin(a);
+        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      }
+      ctx.closePath();
+    };
+    ctx.fillStyle = PAL.redBg;
+    hex(r); ctx.fill();
+    ctx.fillStyle = PAL.red;
+    hex(r - 3); ctx.fill();
+    ctx.strokeStyle = PAL.redBg;
+    ctx.lineWidth = 2;
+    hex(r - 8); ctx.stroke();
+    ctx.fillStyle = PAL.redBg;
+    ctx.fillRect(x - r * 0.72, y - 11, r * 1.44, 22);
+    ctx.font = '20px VT323, monospace';
+    ctx.fillStyle = PAL.redTx;
+    ctx.textAlign = 'center';
+    ctx.fillText(label, x, y + 6);
+    ctx.restore();
+  }
+
   // ---------- playable cockpit dodge minigame ----------
   const MAX_X = 1.85;
   const FOCAL = 620;
@@ -166,15 +228,15 @@
     if (lock) {
       const { rock, p } = lock;
       if (rock.forced) {
-        // Mega-asteroid shrugs off shots with sparks!
+        // Mega-asteroid shrugs off shots with amber-red sparks!
         d.deflectFlash = 0.35;
-        d.bursts.push({ x: tx, y: ty, r: 16, maxR: 75, life: 0.25, maxLife: 0.25, color: '#ff8a4c' });
+        d.bursts.push({ x: tx, y: ty, r: 14, maxR: 68, life: 0.24, maxLife: 0.24, color: PAL.amb });
         for (let i = 0; i < 10; i++) {
           const a = Math.random() * Math.PI * 2, sp = 140 + Math.random() * 240;
           d.shards.push({
             x: tx, y: ty, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
             size: 3 + Math.random() * 5, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 14,
-            life: 0.32, maxLife: 0.32, color: '#ffbe6b'
+            life: 0.3, maxLife: 0.3, color: i % 2 ? PAL.amb : PAL.redTx
           });
         }
       } else {
@@ -183,7 +245,7 @@
         if (idx !== -1) d.rocks.splice(idx, 1);
         d.blasted++;
         d.shake = Math.max(d.shake, 6.5);
-        d.bursts.push({ x: p.x, y: p.y, r: Math.max(12, p.r * 0.4), maxR: Math.max(58, p.r * 2.1), life: 0.34, maxLife: 0.34, color: '#8fd8ff' });
+        d.bursts.push({ x: p.x, y: p.y, r: Math.max(12, p.r * 0.4), maxR: Math.max(54, p.r * 1.95), life: 0.32, maxLife: 0.32, color: PAL.wht });
         const count = 10;
         for (let i = 0; i < count; i++) {
           const a = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
@@ -194,8 +256,8 @@
             vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
             size: Math.max(5, Math.min(20, p.r * (0.18 + Math.random() * 0.22))),
             rot: Math.random() * 6, vr: (Math.random() - 0.5) * 12,
-            life: 0.48 + Math.random() * 0.16, maxLife: 0.64,
-            color: i % 3 === 0 ? '#b7c7dc' : '#738094'
+            life: 0.46 + Math.random() * 0.16, maxLife: 0.62,
+            color: i % 3 === 0 ? '#b7c7dc' : '#6d7686'
           });
         }
       }
@@ -613,22 +675,40 @@
       ctx.restore();
     }
 
-    // Shattered rock shards + explosion rings (drawn in screen space before cockpit foreground)
+    // Shattered rock shards + anime octagonal shockwave & 4-point cross flash
     for (const b of d.bursts) {
       const k = 1 - b.life / b.maxLife;
       const rad = b.r + (b.maxR - b.r) * (1 - Math.pow(1 - k, 2));
       ctx.save();
       ctx.globalAlpha = Math.max(0, 1 - k);
       ctx.strokeStyle = b.color;
-      ctx.lineWidth = 3 * (1 - k) + 1;
+      ctx.lineWidth = 2.5 * (1 - k) + 1;
+      // Sharp octagonal vector ring (0px EVA/Gundam plotter aesthetic)
       ctx.beginPath();
-      ctx.arc(b.x, b.y, rad, 0, Math.PI * 2);
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 4 + Math.PI / 8;
+        const px = b.x + Math.cos(a) * rad, py = b.y + Math.sin(a) * rad;
+        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      }
+      ctx.closePath();
       ctx.stroke();
-      ctx.fillStyle = '#ffffff';
-      ctx.globalAlpha = Math.max(0, (1 - k * 2) * 0.6);
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, rad * 0.45, 0, Math.PI * 2);
-      ctx.fill();
+      // Sharp anime 4-point impact cross flare on early frames
+      if (k < 0.45) {
+        const fk = 1 - k / 0.45;
+        const fl = rad * 1.15;
+        ctx.fillStyle = PAL.wht;
+        ctx.globalAlpha = fk * 0.9;
+        ctx.beginPath();
+        ctx.moveTo(b.x - fl, b.y); ctx.lineTo(b.x, b.y - 5 * fk);
+        ctx.lineTo(b.x + fl, b.y); ctx.lineTo(b.x, b.y + 5 * fk);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(b.x, b.y - fl); ctx.lineTo(b.x + 5 * fk, b.y);
+        ctx.lineTo(b.x, b.y + fl); ctx.lineTo(b.x - 5 * fk, b.y);
+        ctx.closePath();
+        ctx.fill();
+      }
       ctx.restore();
     }
     for (const sh of d.shards) {
@@ -647,25 +727,40 @@
       ctx.restore();
     }
 
-    // Twin cockpit blaster beams converging on target
+    // Twin tapered 3D Gundam/EVA mech beams (steel-white core + #a9c6f2 bloom, stepped anime pulse)
     for (const bm of d.beams) {
-      const a = clamp(bm.life / bm.maxLife, 0, 1);
-      const origins = [[205 - d.playerX * 22, 610], [1075 - d.playerX * 22, 610]];
+      const raw = clamp(bm.life / bm.maxLife, 0, 1);
+      // Stepped 3-beat anime intensity rather than soft linear fade
+      const step = raw > 0.62 ? 1 : raw > 0.28 ? 0.68 : 0.34;
+      const origins = [[196 - d.playerX * 26, 616], [1084 - d.playerX * 26, 616]];
       for (const [ox, oy] of origins) {
+        const dx = bm.tx - ox, dy = bm.ty - oy;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const drawTaper = (w0, w1, fill) => {
+          ctx.fillStyle = fill;
+          ctx.beginPath();
+          ctx.moveTo(ox + nx * w0, oy + ny * w0);
+          ctx.lineTo(bm.tx + nx * w1, bm.ty + ny * w1);
+          ctx.lineTo(bm.tx - nx * w1, bm.ty - ny * w1);
+          ctx.lineTo(ox - nx * w0, oy - ny * w0);
+          ctx.closePath();
+          ctx.fill();
+        };
         ctx.save();
-        ctx.lineCap = 'round';
-        ctx.strokeStyle = bm.deflected ? `rgba(255, 146, 76, ${(a * 0.7).toFixed(3)})` : `rgba(88, 186, 255, ${(a * 0.75).toFixed(3)})`;
-        ctx.lineWidth = 10 * a;
-        ctx.beginPath();
-        ctx.moveTo(ox, oy);
-        ctx.lineTo(bm.tx, bm.ty);
-        ctx.stroke();
-        ctx.strokeStyle = `rgba(255, 255, 255, ${a.toFixed(3)})`;
-        ctx.lineWidth = 3.2 * a;
-        ctx.beginPath();
-        ctx.moveTo(ox, oy);
-        ctx.lineTo(bm.tx, bm.ty);
-        ctx.stroke();
+        ctx.globalCompositeOperation = 'lighter';
+        // Outer mech bloom (#a9c6f2 matching inside.html's head/slash glow, or amber on deflected armor)
+        drawTaper(18 * step, 3.5 * step, bm.deflected ? `rgba(216, 155, 72, ${(0.45 * step).toFixed(2)})` : `rgba(169, 198, 242, ${(0.48 * step).toFixed(2)})`);
+        // Mid beam body
+        drawTaper(9.5 * step, 2.0 * step, bm.deflected ? `rgba(240, 196, 118, ${(0.75 * step).toFixed(2)})` : `rgba(205, 225, 255, ${(0.78 * step).toFixed(2)})`);
+        // Hot crisp white core
+        drawTaper(4.2 * step, 0.9 * step, `rgba(255, 255, 255, ${step.toFixed(2)})`);
+        // Sharp muzzle flash cross at cannon origin on beat 1
+        if (raw > 0.55) {
+          ctx.fillStyle = 'rgba(223, 233, 248, 0.85)';
+          ctx.fillRect(ox - 26, oy - 2, 52, 4);
+          ctx.fillRect(ox - 2, oy - 18, 4, 36);
+        }
         ctx.restore();
       }
     }
@@ -698,115 +793,143 @@
       ctx.drawImage(cat, 884, 54, 270, 308);
     }
 
-    // Non-fatal hit flash overlay (red cockpit impact pulse)
+    // Non-fatal hit feedback: EVA crimson wash + snapping edge WARNING hexagons (foreshadows EMERGENCY)
     if (d.hitFlash > 0) {
-      const a = (d.hitFlash / 0.42) * 0.38;
-      ctx.fillStyle = `rgba(255, 62, 48, ${a.toFixed(3)})`;
+      const a = (d.hitFlash / 0.42) * 0.28;
+      ctx.fillStyle = `rgba(163, 44, 41, ${a.toFixed(3)})`;
       ctx.fillRect(0, 0, W, H);
+      if (Math.floor(d.hitFlash * 16) % 2 === 0 || d.hitFlash > 0.24) {
+        drawMiniHex(92, 270, 52, 'WARNING');
+        drawMiniHex(162, 355, 48, 'HIT');
+        drawMiniHex(1185, 435, 52, 'WARNING');
+      }
     }
 
-    // Top-center: steering reticle / lateral thruster bar + 3-hit hull health bar
-    const barW = 300, barX = (W - barW) * 0.5, barY = 58;
+    // Top-center: UNIT-J mech OS terminal window (rebased to match LOOKOUT card + SYNC console)
+    const hudW = 340, hudH = 98, hudX = (W - hudW) * 0.5, hudY = 34;
+    const hdrH = 26;
+    const danger = d.forcedSpawned || d.hitFlash > 0 || d.hp === 1;
+    const barW = hudW - 28, barX = hudX + 14;
     const normX = clamp(d.playerX / MAX_X, -1, 1);
-    const pipX = barX + barW * 0.5 + normX * (barW * 0.44);
+    const pipX = barX + barW * 0.5 + normX * (barW * 0.45);
 
-    ctx.fillStyle = 'rgba(6, 12, 24, 0.64)';
-    ctx.fillRect(barX - 18, barY - 22, barW + 36, 86);
-    ctx.strokeStyle = (d.forcedSpawned || d.hitFlash > 0 || d.hp === 1) ? 'rgba(255, 76, 60, 0.85)' : 'rgba(143, 192, 255, 0.45)';
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(barX - 18, barY - 22, barW + 36, 86);
+    // Solid black-navy backing + outer margin frame (exact catW style)
+    ctx.fillStyle = PAL.bg;
+    ctx.fillRect(hudX - 4, hudY - 4, hudW + 8, hudH + 8);
 
-    // Track line + center tick + ship chevron
-    ctx.strokeStyle = 'rgba(169, 195, 234, 0.4)';
+    // Inverted header strip (hazard stripes when in danger/impact, solid #a9c3ea in normal flight)
+    if (d.forcedSpawned || d.hitFlash > 0) {
+      drawHazardBar(hudX, hudY, hudW, hdrH, d.t * 48);
+      ctx.fillStyle = PAL.redBg;
+      ctx.fillRect(hudX + 42, hudY + 2, hudW - 84, hdrH - 4);
+      ctx.font = '22px VT323, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = PAL.redTx;
+      ctx.fillText(d.forcedSpawned ? 'IMPACT IMMINENT' : `HULL HIT // ${d.hp}/${d.maxHp}`, W * 0.5, hudY + 20);
+    } else {
+      ctx.fillStyle = d.hp === 1 ? PAL.red : PAL.hi;
+      ctx.fillRect(hudX, hudY, hudW, hdrH);
+      ctx.font = '22px VT323, monospace';
+      ctx.textAlign = 'start';
+      ctx.fillStyle = d.hp === 1 ? PAL.wht : '#0a1220';
+      const hdrText = d.deflectFlash > 0
+        ? 'ARMOR TOO THICK'
+        : (!d.moved || d.t < 2.6)
+          ? 'MOVE TO DODGE / CLICK TO BLAST'
+          : `UNIT-J  DODGED:${String(d.dodged).padStart(2, '0')}  HIT:${String(d.blasted).padStart(2, '0')}`;
+      ctx.fillText(hdrText, hudX + 9, hudY + 20);
+    }
+
+    // Steering ruler track with crisp vector ticks
+    const trackY = hudY + 46;
+    ctx.strokeStyle = PAL.trough;
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(barX, barY + 14);
-    ctx.lineTo(barX + barW, barY + 14);
-    ctx.moveTo(W * 0.5, barY + 8);
-    ctx.lineTo(W * 0.5, barY + 20);
+    ctx.moveTo(barX, trackY);
+    ctx.lineTo(barX + barW, trackY);
     ctx.stroke();
-
-    ctx.fillStyle = (d.forcedSpawned || d.hitFlash > 0) ? '#ff4c3c' : '#a9c3ea';
+    ctx.strokeStyle = PAL.line;
+    ctx.lineWidth = 1.2;
     ctx.beginPath();
-    ctx.moveTo(pipX, barY + 5);
-    ctx.lineTo(pipX + 8, barY + 14);
-    ctx.lineTo(pipX, barY + 23);
-    ctx.lineTo(pipX - 8, barY + 14);
+    for (let t = -4; t <= 4; t++) {
+      const tx = W * 0.5 + t * (barW * 0.1125);
+      const th = t === 0 ? 7 : 4;
+      ctx.moveTo(tx, trackY - th);
+      ctx.lineTo(tx, trackY + th);
+    }
+    ctx.stroke();
+    // Crisp square-diamond position marker
+    ctx.fillStyle = danger ? PAL.redTx : PAL.amb;
+    ctx.beginPath();
+    ctx.moveTo(pipX, trackY - 7);
+    ctx.lineTo(pipX + 6, trackY);
+    ctx.lineTo(pipX, trackY + 7);
+    ctx.lineTo(pipX - 6, trackY);
     ctx.closePath();
     ctx.fill();
 
-    // 3-segment HULL health bar
+    // 3-segment HULL integrity bar (exact SYNC console bar styling: #8fa6c9 border, #24344f trough, #a9c3ea / amber / EVA red fill)
     ctx.textAlign = 'start';
     ctx.font = '22px VT323, monospace';
-    ctx.fillStyle = d.hp === 1 ? '#ff6454' : '#a9b8cf';
-    ctx.fillText('HULL', barX, barY + 51);
-    const segStart = barX + 52, segGap = 8, segW = (barW - 52 - segGap * 2) / 3, segH = 14, segY = barY + 37;
-    const hpColor = d.hp === 3 ? '#8fd0ff' : d.hp === 2 ? '#f2b94b' : (Math.floor(d.t * 8) % 2 ? '#ff4c3c' : '#ff8a7a');
+    ctx.fillStyle = d.hp === 1 ? PAL.redTx : PAL.dim;
+    ctx.fillText('HULL', barX, hudY + 83);
+    const segStart = barX + 48, segGap = 6, segW = (barW - 48 - segGap * 2) / 3, segH = 16, segY = hudY + 67;
+    const hpColor = d.hp === 3 ? PAL.hi : d.hp === 2 ? PAL.amb : (Math.floor(d.t * 8) % 2 ? PAL.red : PAL.redTx);
     for (let i = 0; i < d.maxHp; i++) {
       const sx = segStart + i * (segW + segGap);
-      if (i < d.hp) {
-        ctx.fillStyle = hpColor;
-        ctx.fillRect(sx, segY, segW, segH);
-      } else {
-        ctx.fillStyle = 'rgba(255, 76, 60, 0.16)';
-        ctx.fillRect(sx, segY, segW, segH);
-      }
-      ctx.strokeStyle = i < d.hp ? 'rgba(255, 255, 255, 0.55)' : 'rgba(255, 76, 60, 0.45)';
-      ctx.lineWidth = 1.2;
+      ctx.fillStyle = i < d.hp ? hpColor : PAL.trough;
+      ctx.fillRect(sx, segY, segW, segH);
+      ctx.strokeStyle = i < d.hp ? (d.hp === 1 ? PAL.redTx : PAL.line) : '#3b4a66';
+      ctx.lineWidth = 1.5;
       ctx.strokeRect(sx, segY, segW, segH);
     }
 
-    ctx.textAlign = 'center';
-    ctx.font = '24px VT323, monospace';
-    if (d.deflectFlash > 0) {
-      ctx.fillStyle = '#ffae54';
-      ctx.fillText('NO EFFECT // TOO MASSIVE!', W * 0.5, barY - 2);
-    } else if (d.forcedSpawned) {
-      const blink = Math.floor(d.t * 10) % 2 === 0;
-      ctx.fillStyle = blink ? '#ff5444' : '#ffd26a';
-      ctx.fillText('!! IMPACT IMMINENT !!', W * 0.5, barY - 2);
-    } else if (d.hitFlash > 0) {
-      ctx.fillStyle = '#ff5c4c';
-      ctx.fillText(`HULL HIT! (${d.hp}/${d.maxHp})`, W * 0.5, barY - 2);
-    } else if (!d.moved || d.t < 2.6) {
-      ctx.fillStyle = '#e8f1ff';
-      ctx.fillText('MOVE TO DODGE  •  CLICK TO BLAST', W * 0.5, barY - 2);
-    } else {
-      ctx.fillStyle = '#a9c3ea';
-      ctx.fillText(`DODGED: ${String(d.dodged).padStart(2, '0')}   BLASTED: ${String(d.blasted).padStart(2, '0')}`, W * 0.5, barY - 2);
+    // Subtle CRT scanlines over HUD panel (matching inside.html lines8)
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+    for (let sy = hudY; sy < hudY + hudH; sy += 4) {
+      ctx.fillRect(hudX, sy, hudW, 1.5);
     }
-    ctx.textAlign = 'start';
+    // Crisp 2px outer border (0px radius)
+    ctx.strokeStyle = danger ? PAL.red : PAL.hi;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(hudX, hudY, hudW, hudH);
 
-    // Cockpit targeting crosshair + lock-on indicator
+    // EVA / Gundam vector-plotter targeting reticle + snapping lock-on brackets
     const lock = findLockedRock(d);
-    const cx = lock ? lock.p.x : d.mouseX;
-    const cy = lock ? lock.p.y : d.mouseY;
     ctx.save();
     if (lock) {
-      const lr = clamp(lock.p.r * 1.12, 22, 160);
-      ctx.strokeStyle = lock.rock.forced ? 'rgba(255, 92, 64, 0.9)' : 'rgba(110, 220, 255, 0.92)';
+      const lx = lock.p.x, ly = lock.p.y;
+      const lr = clamp(lock.p.r * 1.15, 20, 150);
+      const tk = clamp(lr * 0.34, 8, 22);
+      const lc = lock.rock.forced ? PAL.redTx : PAL.amb;
+      ctx.strokeStyle = lc;
       ctx.lineWidth = 2;
+      // Sharp 0px corner L-brackets snapped around target
       ctx.beginPath();
-      ctx.moveTo(cx, cy - lr); ctx.lineTo(cx + lr, cy);
-      ctx.lineTo(cx, cy + lr); ctx.lineTo(cx - lr, cy);
-      ctx.closePath();
+      ctx.moveTo(lx - lr, ly - lr + tk); ctx.lineTo(lx - lr, ly - lr); ctx.lineTo(lx - lr + tk, ly - lr);
+      ctx.moveTo(lx + lr - tk, ly - lr); ctx.lineTo(lx + lr, ly - lr); ctx.lineTo(lx + lr, ly - lr + tk);
+      ctx.moveTo(lx - lr, ly + lr - tk); ctx.lineTo(lx - lr, ly + lr); ctx.lineTo(lx - lr + tk, ly + lr);
+      ctx.moveTo(lx + lr - tk, ly + lr); ctx.lineTo(lx + lr, ly + lr); ctx.lineTo(lx + lr, ly + lr - tk);
       ctx.stroke();
-      ctx.font = '18px VT323, monospace';
-      ctx.fillStyle = lock.rock.forced ? '#ff8a6b' : '#8fe6ff';
+      // Target telemetry tag
+      const distM = Math.max(10, Math.round(lock.rock.z * 12));
+      ctx.font = '19px VT323, monospace';
+      ctx.fillStyle = lc;
       ctx.textAlign = 'center';
-      ctx.fillText(lock.rock.forced ? 'ARMOR' : 'LOCK', cx, cy - lr - 6);
+      ctx.fillText(lock.rock.forced ? `ARMOR // ${distM}M` : `LOCK // ${distM}M`, lx, ly - lr - 7);
     }
-    // Crisp aiming reticle at cursor
-    const mx = d.mouseX, my = d.mouseY, r0 = lock ? 11 : 14;
-    ctx.strokeStyle = lock ? '#8fe6ff' : 'rgba(216, 234, 255, 0.8)';
-    ctx.lineWidth = 1.8;
+    // Sharp square vector-plotter cursor crosshair (no rounded circle)
+    const mx = d.mouseX, my = d.mouseY, s0 = lock ? 10 : 13;
+    ctx.strokeStyle = lock ? PAL.amb : PAL.hi;
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(mx - s0, my - s0, s0 * 2, s0 * 2);
     ctx.beginPath();
-    ctx.arc(mx, my, r0, 0, Math.PI * 2);
-    ctx.moveTo(mx - r0 - 6, my); ctx.lineTo(mx - r0 + 3, my);
-    ctx.moveTo(mx + r0 - 3, my); ctx.lineTo(mx + r0 + 6, my);
-    ctx.moveTo(mx, my - r0 - 6); ctx.lineTo(mx, my - r0 + 3);
-    ctx.moveTo(mx, my + r0 - 3); ctx.lineTo(mx, my + r0 + 6);
+    ctx.moveTo(mx - s0 - 7, my); ctx.lineTo(mx - s0 + 2, my);
+    ctx.moveTo(mx + s0 - 2, my); ctx.lineTo(mx + s0 + 7, my);
+    ctx.moveTo(mx, my - s0 - 7); ctx.lineTo(mx, my - s0 + 2);
+    ctx.moveTo(mx, my + s0 - 2); ctx.lineTo(mx, my + s0 + 7);
     ctx.stroke();
-    ctx.fillStyle = lock ? '#ffffff' : '#8fd0ff';
+    ctx.fillStyle = lock ? PAL.wht : PAL.hi;
     ctx.fillRect(mx - 1.5, my - 1.5, 3, 3);
     ctx.restore();
 
