@@ -65,7 +65,10 @@ window.ROOM_LINES = {
     back: "Next.js, React, and a lot of planning.",
     paper: "UCF's first one. No pressure.",
     print: "Knightlytics. UCF's first datathon, and I'm building the site.",
-    note: "Next.js, React, TypeScript. Good to know."
+    nextjs: "The whole Knightlytics site runs on this.",
+    react: "Every section of the site is its own little piece.",
+    typescript: "It catches my typos before anyone else does.",
+    tailwind: "This is how the site gets its look."
   },
   blackrock: {
     go: "Wait, there's something under here... BlackRock. It's locked.",

@@ -166,6 +166,7 @@ Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange
 - research stickers (ucf-python, ucf-matplotlib, ucf-neurips, ucf-icml, ucf-iclr): Python logo from [Simple Icons](https://simpleicons.org) (CC0; Python is a trademark of the Python Software Foundation), recoloured. Matplotlib logo from [Matplotlib](https://matplotlib.org), colours muted. The conference symbols are from [NeurIPS](https://neurips.cc), [ICML](https://icml.cc) and [ICLR](https://iclr.cc) and belong to them, colours muted.
 - cats in the BNY cloud sketch (bny-cloud): drawn for this site, fan art inspired by Hachiware from Chiikawa by Nagano. Not official, not affiliated.
 - BNY stickers (bny-python, bny-gemini, bny-postgresql, bny-prometheus, bny-azure, bny-terraform): logos from [Simple Icons](https://simpleicons.org) (CC0), recoloured; each is a trademark of its owner. The shield on bny-waf is from [Lucide](https://lucide.dev) (ISC).
+- AmStat stickers (asa-nextjs, asa-react, asa-typescript, asa-tailwind): logos from [Simple Icons](https://simpleicons.org) (CC0), recoloured; each is a trademark of its owner.
 - skill stickers (metil-swift, metil-ar, metil-ai): the Swift logo is from [Simple Icons](https://simpleicons.org) (CC0; Swift is a trademark of Apple Inc.). The box, scan and brain-circuit icons are from [Lucide](https://lucide.dev), [ISC license](https://lucide.dev/license), copyright Lucide Contributors. Printed on a sticker shape, worn and shaded.
 
 ## Home desktop test (assets/desk)
