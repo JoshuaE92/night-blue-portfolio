@@ -22,6 +22,19 @@ test('launching always ends on the site', async ({ page }) => {
   await expect(page.locator('.frame')).not.toHaveAttribute('inert', '');
 });
 
+test('playable asteroid dodge appears, responds to mouse, and still lands on the site', async ({ page, errors }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /launch the robot/i }).click();
+  const canvas = page.locator('#launch .ls-game');
+  await expect(canvas).toBeVisible({ timeout: 14_000 });
+  await page.mouse.move(200, 360);
+  await page.waitForTimeout(600);
+  await page.mouse.move(1050, 360);
+  await expect(box(page)).toHaveCount(0, { timeout: 25_000 });
+  await expect(page.locator('.frame')).not.toHaveAttribute('inert', '');
+  expect(errors).toEqual([]);
+});
+
 test('escape skips the film', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /launch the robot/i }).click();
