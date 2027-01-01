@@ -15,7 +15,6 @@ window.ROOM_LINES = {
   },
   metil: {
     go: "Simulation and Training. Wait... the Department of Energy?",
-    again: "Simulation and Training again. The radiation is still fake.",
     paper: "Scan a room, plan a route, then walk through it.",
     route: "That's pretty cool.",
     print: "A whole house, sitting on a table.",
