@@ -176,7 +176,7 @@
   /* the page under the banner */
   .sel-cases .i-page { flex: 1; width: 100%; position: absolute; left: 0; right: 0; top: calc(152 * var(--u)); bottom: 0; box-sizing: border-box; padding: calc(14 * var(--u)) calc(20 * var(--u)) 0; display: flex; flex-direction: column; color: #161e2c; scrollbar-color: #6e7885 transparent; }
   .sel-cases .m-info .i-page :is(p, li) { color: inherit; }
-  .sel-cases .i-page .pd-cols { grid-template-columns: 1fr 1fr; gap: calc(22 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(18.5 * var(--u)); }
+  .sel-cases .i-page .pd-cols { grid-template-columns: 5fr 7fr; gap: calc(22 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(18.5 * var(--u)); }
   /* long text scrolls: the fade at the bottom shows there is more */
   .sel-cases .i-page { -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent); mask-image: linear-gradient(#000 calc(100% - 22px), transparent); }
   .sel-cases .i-page .proj-tags { flex: none; } .sel-cases .i-page .pd-cols { flex: none; }
