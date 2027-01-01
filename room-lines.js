@@ -62,8 +62,8 @@ window.ROOM_LINES = {
     tailwind: "This is how the site gets its look."
   },
   blackrock: {
-    go: "Wait, there's something under here... BlackRock. It's locked.",
-    again: "Still locked.",
+    go: "Wait, there's something under here...",
+    again: "Guess we'll have to wait and see.",
     note: "Guess we'll have to wait and see."
   }
 };
