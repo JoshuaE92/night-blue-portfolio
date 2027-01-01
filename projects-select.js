@@ -62,7 +62,7 @@
   }
 
   var sleeve, info, plate, inside;
-  info = make('div', 'm-info', '<button type="button" class="i-back" aria-label="back to all projects"></button><h3 class="i-name" tabindex="-1" aria-live="polite"></h3><p class="i-meta"></p>' +
+  info = make('div', 'm-info', '<div class="i-hero"></div><button type="button" class="i-back" aria-label="back to all projects"></button><h3 class="i-name" tabindex="-1" aria-live="polite"></h3><p class="i-meta"></p><p class="i-won"></p><div class="i-acts"></div>' +
     '<div class="i-page" role="region" aria-label="about this project" tabindex="0"></div>');
   info.inert = true;
   info.querySelector('.i-back').addEventListener('click', function () { openInfo(false); });
@@ -87,11 +87,11 @@
     stage.append.apply(stage, scenes);
     /* the frame that makes it its own app: a bar on top (what this is, where you are) and one below (what you can press) */
     var top = make('div', 'c-top', '<p class="t-name">Projects</p><p class="u-count"></p>');
-    var low = make('div', 'c-low', '<p class="h-pick h-side"><i>←</i><i>→</i> browse</p><p class="h-pick h-up"><i>↑</i><i>↓</i> browse</p><p class="h-pick"><i class="wide">enter</i> open</p><p class="h-read"><button type="button" class="k-prev" aria-label="previous project"></button><button type="button" class="k-next">next project</button></p><p class="h-read"><button type="button" class="k-back">back</button></p>');
+    var low = make('div', 'c-low', '<p class="h-pick h-side"><i>←</i><i>→</i> Browse</p><p class="h-pick h-up"><i>↑</i><i>↓</i> Browse</p><p class="h-pick"><i class="wide">enter</i> Open</p><p class="h-read"><button type="button" class="k-prev" aria-label="previous project"></button><button type="button" class="k-next">Next Project</button></p><p class="h-read"><button type="button" class="k-back">Back</button></p>');
     low.querySelectorAll('.h-pick').forEach(function (p) { p.setAttribute('aria-hidden', 'true'); });      /* only hints. the other three are real buttons */
     low.querySelector('.k-prev').addEventListener('click', function () { readNext(-1); });
     low.querySelector('.k-next').addEventListener('click', function () { readNext(1); });
-    low.querySelector('.k-back').addEventListener('click', function () { openInfo(false); });
+    low.querySelector('.k-back').addEventListener('click', goBack);
     stage.append(make('i', 'c-ground'), make('i', 'c-sign'), make('i', 'c-point'), ring, inside, info, low, plate, top);
   } else {
     box.dataset.way = grid.dataset.way || 'record';
@@ -145,7 +145,7 @@
 
   /* ---- from the cover into the info ---------------------------------
      select screen = a picture and a name. a click opens the project, and everything is on that one page:
-     picture and links, summary next to key features, what it's built with. it comes out of the card's own details (its <template>),
+     a banner with the name and buttons, summary next to key features, what it's built with. it comes out of the card's own details (its <template>),
      so nothing is written twice. how it opens is up to the css: data-way = record | zoom */
   function clean(t) { return t.replace(/^[^\w]+/, ''); }          /* drops the typed ◆ and » in front */
   function showCover() {
@@ -158,32 +158,45 @@
     var card = cards[now], page = info.querySelector('.i-page'), win = card.querySelector('.proj-win:not(.wip)');
     var more = card.querySelector('template.proj-more').content.cloneNode(true);
     info.querySelector('.i-name').textContent = card.querySelector('.proj-name').textContent;
-    info.querySelector('.i-meta').textContent = card.querySelector('.proj-meta').textContent + (win ? ' · won ' + win.title : '');
-    /* the picture, with a play button if there is a clip */
-    var big = make('div', 'i-big'), clip = card.querySelector('video.proj-clip');
-    big.appendChild(card.querySelector('.proj-media img').cloneNode());
+    info.querySelector('.i-meta').textContent = card.querySelector('.proj-meta').textContent;
+    info.querySelector('.i-won').textContent = win ? 'Winner: ' + win.title : '';
+    /* the banner: the project's wide art, with the name and the buttons on it */
+    art(info, card);
+    var acts = info.querySelector('.i-acts'), clip = card.querySelector('video.proj-clip');
+    stopClip();
+    acts.replaceChildren(more.querySelector('.pd-links'));
     if (clip) {
-      var play = make('button', 'i-play'); play.type = 'button'; play.setAttribute('aria-label', 'play the clip');
-      play.addEventListener('click', function () {
-        var v = document.createElement('video');
-        v.src = clip.getAttribute('src'); v.muted = v.loop = v.playsInline = true; v.controls = true;
-        big.replaceChildren(v); v.play().catch(function () {});
-      });
-      big.appendChild(play);
+      var play = make('button', 'i-play', 'Watch Clip'); play.type = 'button';
+      play.addEventListener('click', function () { playClip(clip.getAttribute('src'), play); });
+      acts.appendChild(play);
     }
-    var links = more.querySelector('.pd-links'), top = make('div', 'i-look');
-    links.querySelectorAll('a').forEach(function (a) { a.textContent = clean(a.textContent); });
-    top.append(big, links);
     var tools = more.querySelector('.proj-tags');
-    tools.prepend(make('span', 'i-built', 'built with'));
-    page.replaceChildren(top, more.querySelector('.pd-cols'), tools);
+    tools.prepend(make('span', 'i-built', 'Built With'));
+    page.replaceChildren(more.querySelector('.pd-cols'), tools);
     page.scrollTop = 0;
     page.classList.remove('in'); void page.offsetWidth; page.classList.add('in');
+  }
+  /* the clip plays in the banner, over the name. when it ends the banner comes back */
+  function playClip(src, button) {
+    var v = document.createElement('video');
+    v.src = src; v.muted = v.playsInline = v.controls = true; v.tabIndex = 0;
+    v.addEventListener('ended', function () { stopClip(); button.focus({ preventScroll: true }); });
+    info.querySelector('.i-hero').replaceChildren(v);
+    info.classList.add('playing');
+    v.focus({ preventScroll: true });
+    v.play().catch(function () {});
+  }
+  function stopClip() { info.classList.remove('playing'); info.querySelector('.i-hero').replaceChildren(); }
+  /* "back" and Esc: first out of the clip, then out of the project */
+  function goBack() {
+    if (!info.classList.contains('playing')) { openInfo(false); return; }
+    stopClip();
+    info.querySelector('.i-play').focus({ preventScroll: true });
   }
   function readNext(by) { go(now + by); fillInfo(); }      /* the next project, without closing this one */
   function openInfo(open) {
     if (open) fillInfo();
-    else info.querySelector('.i-page').replaceChildren();      /* also stops a clip that is playing */
+    else stopClip();
     box.classList.toggle('open', open);
     info.inert = !open; ring.inert = open;
     if (sleeve) sleeve.tabIndex = open ? -1 : 0;
@@ -208,7 +221,7 @@
     if (document.querySelector('dialog[open]') || e.metaKey || e.ctrlKey || e.altKey) return;
     if (at !== document.body && !box.contains(at)) return;
     if (box.classList.contains('open')) {
-      if (e.key === 'Escape') openInfo(false);
+      if (e.key === 'Escape') goBack();
       else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); readNext(e.key === 'ArrowLeft' ? -1 : 1); }
       return;
     }

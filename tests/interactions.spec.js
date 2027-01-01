@@ -144,17 +144,30 @@ test.describe('projects', () => {
     await page.locator('.sel-item.on').click();
     await expect(panel(page)).toHaveClass(/open/);
     const names = new Set();
-    for (let i = 0; i < 5; i++) {       // everything about a project is on one page: text, tools, at least one link
+    for (let i = 0; i < 5; i++) {       // everything about a project is on one page: text, tools, the GitHub link
       names.add(await page.locator('.i-name').textContent());
       await expect(page.locator('.i-page .pd-cols section')).toHaveCount(2);
       await expect(page.locator('.i-page .tag').first()).toBeVisible();
-      await expect(page.locator('.i-page .pd-links a').first()).toBeVisible();
+      await expect(page.locator('.i-acts a')).toHaveText('GitHub');
       await page.locator('.k-next').click();
     }
     expect(names.size).toBe(5);
     await page.keyboard.press('ArrowRight');      // the keys do the same as the button
     await expect(page.locator('.i-name')).not.toHaveText([...names][0]);
     await page.locator('.k-back').click();
+    await expect(panel(page)).not.toHaveClass(/open/);
+    expect(errors).toEqual([]);
+  });
+
+  test('the clip: plays over the page, back leaves the clip first and the project second', async ({ page, errors }) => {
+    await page.locator('.sel-item.on').click();
+    await page.locator('.i-play').click();
+    await expect(page.locator('.i-hero video')).toBeVisible();
+    await page.locator('.k-back').click();
+    await expect(page.locator('.i-hero video')).toHaveCount(0);
+    await expect(panel(page)).toHaveClass(/open/);
+    await expect(page.locator('.i-play')).toBeFocused();
+    await page.keyboard.press('Escape');
     await expect(panel(page)).not.toHaveClass(/open/);
     expect(errors).toEqual([]);
   });

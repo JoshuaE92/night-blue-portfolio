@@ -148,21 +148,39 @@
   .open .c-disc { animation: disc-in 1.5s cubic-bezier(.15, .6, .2, 1) .2s backwards; }        /* one slow turn, then it rests */
   @keyframes disc-in { from { transform: rotate(-200deg); } }
 
-  /* ---- reading: dark ink on the booklet's paper ---- */
-  .sel-cases .m-info { left: calc(34 * var(--u)); right: auto; width: calc(428 * var(--u)); height: calc(372 * var(--u)); margin-top: calc(-190 * var(--u)); transform: none; }
-  .sel-cases[data-case="box"] .m-info { left: calc(54 * var(--u)); width: calc(384 * var(--u)); }
+  /* ---- reading: the booklet's page. a banner with the project's wide art on top (name, event, award, buttons), then two columns, then the tools ---- */
+  .sel-cases .m-info { left: calc(10 * var(--u)); right: auto; width: calc(471 * var(--u)); height: calc(432 * var(--u)); margin-top: calc(-216 * var(--u)); transform: none; display: flex; flex-direction: column; align-items: flex-start; box-sizing: border-box; padding: calc(16 * var(--u)) calc(20 * var(--u)) 0; }
   .sel-cases.open .m-info { transition: opacity .25s .72s, visibility 0s .72s; }
-  .sel-cases .m-info :is(.i-name, .i-meta, .i-back, .i-page) { font-family: 'Varela Round', sans-serif; } .sel-cases .i-page .tag { font-family: inherit !important; }
-  .sel-cases .m-info .i-name { color: #101826; font-weight: 400; } .sel-cases .m-info .i-meta { color: #33517a; }
-  .sel-cases .i-page { color: #161e2c; font-size: calc(15 * var(--u)); line-height: 1.45; scrollbar-color: #6e7885 transparent; }
-  .sel-cases .m-info .i-page :is(p, li, b) { color: inherit; }
-  .sel-cases .i-page .pd-links a { color: #28497a; } .sel-cases .i-page .pd-links a:hover { color: #101826; }
-  .cols > .main .sel-cases .i-page .pd-cols h4 { color: #28497a; font-family: 'Varela Round', sans-serif; } .sel-cases .i-page .pd-cols li { background-image: url(assets/select/star-dark.webp); }
-  .sel-cases .m-info .i-built { color: #33517a; }
-  /* on paper the buttons are just printed words */
-  .sel-cases .i-back, .sel-cases .i-back:hover { width: auto; background: none; color: #33517a; font: calc(14 * var(--u)) / calc(34 * var(--u)) 'Varela Round', sans-serif; }
-  .sel-cases .i-back::before { content: '← back'; } .sel-cases .i-back:hover { color: #101826; }
-  .sel-cases :is(.m-info, .i-page) :focus-visible, .sel-cases .i-page:focus-visible { outline-color: #28497a; }
+  .sel-cases .m-info :is(.i-name, .i-meta, .i-won, .i-acts, .i-page, .tag, h4) { font-family: 'Varela Round', sans-serif; }
+  .sel-cases .i-back { display: none; }                          /* "back" is in the bar at the bottom */
+  .i-hero { position: absolute; left: 0; top: 0; right: 0; height: calc(152 * var(--u)); background: linear-gradient(90deg, #080c14 23%, rgba(8, 12, 20, .72) 45%, rgba(8, 12, 20, 0) 68%), var(--full) 100% 45% / 78% auto no-repeat #080c14; }
+  .i-hero video { display: block; width: 100%; height: 100%; object-fit: contain; border: 0; background: #080c14; }
+  .playing > :is(.i-name, .i-meta, .i-won, .i-acts) { visibility: hidden; }
+  .sel-cases .playing .i-hero { z-index: 1; height: 100%; }        /* a clip takes the whole page while it runs */
+  .sel-cases .m-info > :is(.i-name, .i-meta, .i-won, .i-acts) { position: relative; flex: none; }
+  .sel-cases .m-info .i-name { padding: 0; font-size: calc(30 * var(--u)); line-height: calc(36 * var(--u)); font-weight: 400; color: #f4f8ff; }
+  .sel-cases .m-info :is(.i-meta, .i-won) { font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); font-weight: 400; color: #c5d3e6; }
+  .sel-cases .m-info .i-won { color: #f4f8ff; }
+  .sel-cases .m-info .i-won:not(:empty)::before { content: ''; display: inline-block; width: calc(13 * var(--u)); height: calc(13 * var(--u)); margin-right: calc(6 * var(--u)); vertical-align: -6%; background: url(assets/select/star.webp) 0 0 / 100% 100%; }
+  /* the buttons are the same metal plates as the rest of the select screen */
+  .i-acts { display: flex; gap: calc(8 * var(--u)); height: calc(36 * var(--u)); position: absolute !important; left: calc(20 * var(--u)); top: calc(103 * var(--u)); }
+  .cols > .main .sel-cases .i-acts :is(a, button) { display: flex; align-items: center; gap: calc(7 * var(--u)); box-sizing: border-box; height: calc(36 * var(--u)); min-height: 0; margin: 0; padding: 0 calc(6 * var(--u)); border: calc(8 * var(--u)) solid transparent; border-image: url(assets/select/tab-on.webp) 16 fill; background: none; color: #101826; font: calc(15 * var(--u)) / 1 'Varela Round', sans-serif; text-decoration: none; text-shadow: none; white-space: nowrap; cursor: pointer; }
+  .cols > .main .sel-cases .i-acts .i-play { border-image-source: url(assets/select/tab.webp); color: #e6eefb; }
+  .cols > .main .sel-cases .i-acts :is(a, button):hover { border-image-source: url(assets/select/tab-hot.webp); color: #fff; }
+  .i-acts a::before, .i-play::before { content: ''; width: calc(18 * var(--u)); height: calc(18 * var(--u)); background: url(assets/select/github.svg) 50% 50% / 125% no-repeat; }
+  .i-acts a:hover::before { filter: invert(1) brightness(2); }
+  .i-play::before { width: calc(8 * var(--u)); height: calc(14 * var(--u)); background: url(assets/select/cases/tri-right.webp) 0 0 / 100% 100%; }
+  .sel-cases .i-acts :focus-visible, .i-hero video:focus-visible { outline: 2px solid #c5d3e6; outline-offset: 2px; }
+  /* the page under the banner */
+  .sel-cases .i-page { flex: 1; width: 100%; position: absolute; left: 0; right: 0; top: calc(152 * var(--u)); bottom: 0; box-sizing: border-box; padding: calc(14 * var(--u)) calc(20 * var(--u)) 0; display: flex; flex-direction: column; color: #161e2c; scrollbar-color: #6e7885 transparent; }
+  .sel-cases .m-info .i-page :is(p, li) { color: inherit; }
+  .sel-cases .i-page .pd-cols { grid-template-columns: 1fr 1fr; gap: calc(22 * var(--u)); font-size: calc(14.5 * var(--u)); line-height: calc(19.5 * var(--u)); }
+  .cols > .main .sel-cases .i-page .pd-cols h4 { margin: 0 0 calc(7 * var(--u)); padding: 0 0 calc(4 * var(--u)); border-bottom: 1px solid #8fa3bf; color: #1f3d68; font-size: calc(17 * var(--u)); line-height: calc(22 * var(--u)); font-weight: 400; }
+  .sel-cases .i-page .pd-cols li { padding-left: calc(17 * var(--u)); background: url(assets/select/star-dark.webp) 0 calc(4 * var(--u)) / calc(11 * var(--u)) no-repeat; }
+  .cols > .main .sel-cases .sel-list .i-page .proj-tags, .cols > .main .sel-list.sel-cases .i-page .proj-tags { margin: auto calc(-14 * var(--u)) calc(14 * var(--u)) 0; padding-top: calc(10 * var(--u)); gap: calc(5 * var(--u)) calc(4 * var(--u)); }
+  .cols > .main .sel-list.sel-cases .i-page .tag { padding: 0 calc(3 * var(--u)); font: calc(13 * var(--u)) / calc(18 * var(--u)) 'Varela Round', sans-serif; }
+  .sel-cases .i-built { margin-right: calc(3 * var(--u)); font-size: calc(13.5 * var(--u)); line-height: calc(24 * var(--u)); color: #1f3d68; }
+  .sel-cases .i-page:focus-visible, .sel-cases .i-name:focus-visible { outline-color: #28497a; }
 }
 @media (prefers-reduced-motion: reduce) { .sel-cases, .sel-cases * , .sel-cases *::after { animation: none !important; transition: none !important; } }
 
@@ -179,15 +197,16 @@
   .c-open .c-lid { display: none; }
   .c-open .c-tray { left: 0; width: 100%; background: none; }
   .sel-cases[data-case="cd"] .c-disc { left: calc(50% - 125 * var(--u)); top: calc(10 * var(--u)); width: calc(250 * var(--u)); height: calc(250 * var(--u)); }
-  .sel-cases .m-info { left: 0; right: 0; top: calc(150 * var(--u)); bottom: 50px; width: auto; height: auto; margin: 0; box-sizing: border-box; padding: 14px 16px 6px; border-radius: 12px 12px 0 0; background: #ece7d8 url(assets/wall/paper.webp) 50% 0 / cover; transform: translateY(110%); transition: transform .3s ease-in, visibility 0s .3s; opacity: 1; }
+  .sel-cases .m-info { left: 0; right: 0; top: calc(122 * var(--u)); bottom: 50px; width: auto; height: auto; margin: 0; padding: 14px 16px 0; overflow: hidden; border-radius: 12px 12px 0 0; background: #ece7d8 url(assets/wall/paper.webp) 50% 0 / cover; transform: translateY(110%); transition: transform .3s ease-in, visibility 0s .3s; opacity: 1; }
   .sel-cases.open .m-info { transform: none; transition: transform .42s cubic-bezier(.2, .8, .25, 1), visibility 0s; }
-  .sel-cases .m-info .i-back { display: none; }                 /* "back" is in the bar at the bottom */
-  .sel-cases .m-info .i-name { padding: 0; font-size: 25px; line-height: 30px; }
-  .sel-cases .m-info .i-meta { font-size: 13px; line-height: 18px; }
-  .cols > .main .sel-cases .i-page .pd-links a { display: block; min-height: 0; margin: 0; padding: 0; font-size: 15px; line-height: 44px; white-space: nowrap; } .i-look { grid-template-columns: minmax(0, 1fr) max-content; gap: 14px; margin: 8px 0; } .m-info .i-built { font-size: 14px; } .i-page .pd-links { grid-template-columns: max-content; }
+  .i-hero { height: 172px; } .sel-cases .m-info .i-won { max-width: 190px; text-wrap: balance; } .sel-cases .i-built { font-size: 14px; line-height: 24px; }
+  .sel-cases .m-info .i-name { font-size: 26px; line-height: 32px; } .sel-cases .m-info :is(.i-meta, .i-won) { font-size: 14px; line-height: 20px; } .sel-cases .m-info .i-won::before { width: 13px; height: 13px; margin-right: 6px; }
+  .i-acts { height: 44px; margin-top: 0; position: absolute !important; left: 16px; top: 116px; gap: 8px; }
+  .cols > .main .sel-cases .i-acts :is(a, button) { height: 44px; padding: 0 8px; border-width: 9px; gap: 7px; font-size: 15px; } .i-acts a::before { width: 18px; height: 18px; } .i-play::before { width: 8px; height: 14px; }
+  .cols > .main .sel-list.sel-cases .i-page .tag { padding: 0 4px; font-size: 13px; line-height: 19px; }
   .cols > .main [data-room="world"] .u-blurb { padding: 0 48px; font-size: 14px; line-height: 19px; text-wrap: balance; }
-  .i-page .pd-cols { grid-template-columns: minmax(0, 1fr); gap: 12px; font-size: 15px; line-height: 21px; } .cols > .main .i-page .pd-cols h4 { font-size: 15px; line-height: 22px; } .i-page .pd-cols li { padding-left: 18px; background-size: 11px; background-position: 0 5px; }
-  .sel-cases .i-page { font-size: 15px; line-height: 1.45; }
+  .sel-cases .i-page { margin-top: 0; position: absolute; left: 0; right: 0; top: 172px; bottom: 0; width: auto; box-sizing: border-box; padding: 14px 16px 0; }
+  .sel-cases .i-page .pd-cols { grid-template-columns: minmax(0, 1fr); gap: 16px; font-size: 15px; line-height: 21px; } .cols > .main .sel-cases .i-page .pd-cols h4 { margin-bottom: 7px; font-size: 17px; line-height: 23px; } .sel-cases .i-page .pd-cols li { padding-left: 18px; background-size: 11px; background-position: 0 5px; }
   .sel-cases .c-low { height: 50px; padding: 0 12px; }
   .cols > .main .sel-cases .c-low p { font-size: 15px; line-height: 44px; }
   .c-low .h-read button { height: 44px; padding-left: 40px; background-size: 32px; } .c-low .k-prev { width: 44px; margin-right: 6px; } .c-low .k-back { padding-left: 58px; background-size: 51px 32px; }
