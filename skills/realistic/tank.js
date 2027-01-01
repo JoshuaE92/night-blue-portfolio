@@ -52,33 +52,43 @@
     return TOP + high[i] + (high[i + 1] - high[i]) * (p - i) + (calm.matches ? 0 : Math.sin(x * .021 + now * 1.5) * 1.1 + Math.sin(x * .047 - now * 2.1) * .6 + Math.sin(x * .009 - now * .8) * 1.2);
   }
 
-  let eager = false; $('play').onclick = () => { eager = true; askTilt(); };   // PLAY clicked before the fish are painted: remember it
+  addEventListener('pointerdown', askTilt, { once: true });   // iOS tilt permission needs a tap
 
   // ---------- pictures ----------
-  const load = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => { console.error('missing picture', src); res(canvas(1, 1)); }; i.src = src; });
+  const imgCache = {};
+  const load = src => imgCache[src] || (imgCache[src] = new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => { console.error('missing picture', src); res(canvas(1, 1)); }; i.src = src; }));
+  const label = n => window.LABEL?.[n] || n;                   // python -> Python
   const slug = n => n.replace(/\W+/g, '-');
   const names = ['plant-red', 'plant-green', 'plant-fern', 'plant-vallis', 'wood', 'rocks', 'shell', 'gravel', 'lift-rock'];
   const kinds = [...new Set(CRITTERS.map(c => c.kind))];
-  const IMG = {};
+  const IMG = { paw: canvas(1, 1) };
+  // Load paw in the background (465 KB, only needed if someone taps the glass or seashell)
+  load('../paw.png').then(i => IMG.paw = i);
+  const reveal = () => { document.documentElement.classList.add('ready'); if (self !== top) frameElement?.classList.add('ready'); };
+  const revealFallback = setTimeout(reveal, 3500);
   await Promise.all([
     ...names.map(async n => IMG[n] = await load(`img/${n}.webp`)),
     ...FISH.map(async f => IMG[f.name] = await load(`img/${f.photo || slug(f.name)}.webp`)),
     ...kinds.map(async n => IMG[n] = await load(`img/${n}.webp`)),
-    load('../paw.png').then(i => IMG.paw = i),
     document.fonts.load('600 16px "Pixelify Sans"'),
   ]);
 
   // each fish wears its skill's colors and logo (dress.js). two copies, because a flipped photo would mirror the logo. ?plain = the original photos
-  // painting them all takes about a third of a second, and the whole site stands still while javascript works. so: one fish, let the browser draw, next fish
-  const PAIR = {}, breathe = () => new Promise(ok => requestAnimationFrame(ok));
-  for (const { name: n, kind } of [...FISH, ...CRITTERS]) {
-    const img = IMG[kind || n];
-    PAIR[n] = [img, img];
-    if (qs.has('plain')) continue;
-    for (const back of [0, 1]) { PAIR[n][back] = dressFish(img, n, !!back); await breathe(); }
+  // dress only what is visible on frame 1 right away so the tank appears seamlessly, then dress the rest in the background (1 per frame) or on demand
+  const PAIR = {}, dressed = new Set(), meta = new Map();
+  for (const d of [...FISH, ...CRITTERS]) { const img = IMG[d.kind || d.name]; PAIR[d.name] = [img, img]; meta.set(d.name, d); }
+  let fish = [], tiny = null;
+  function dressOne(name, back) {
+    if (qs.has('plain')) return;
+    const key = name + ':' + back;
+    if (dressed.has(key)) return;
+    dressed.add(key);
+    const d = meta.get(name); if (!d) return;
+    const painted = dressFish(IMG[d.kind || name], name, !!back);
+    PAIR[name][back] = painted;
+    if (d.kind) tiny?.update(name, back, painted);
+    else { const f = fish.find(o => o.name === name); if (f) { if (back) f.back = painted; else f.img = painted; } }
   }
-
-  document.querySelectorAll('#title > img').forEach((el, i) => el.src = PAIR[['python', 'swift'][i]][i].toDataURL?.() || el.src);   // the title fish are dressed too
 
   // ---------- world: 960 wide on a computer, 560 wide on a phone ----------
   let W = 960, H = 430, S = 1, dpr = 1, floor = 340, k = 1, scene = null, glass = null;
@@ -86,7 +96,7 @@
   const LEN = { 1: 104, 2: 138, 3: 186, 4: 256 };            // fish length by number of uses (4 or more = the biggest)
   const FAT = { language: 1, framework: 1.06, tool: 1.16 };   // loaches are thin, so give them some length
   const BACK = .3;                                             // depth: 1 = right behind the glass, BACK = far, smaller and bluer
-  const fish = FISH.map((d, i) => ({
+  fish = FISH.map((d, i) => ({
     ...d, i, img: PAIR[d.name][0], back: PAIR[d.name][1], x: 0, y: 0, vx: 0, vy: 0, dir: i % 2 ? 1 : -1, face: i % 2 ? 1 : -1,
     z: BACK, front: false, at: 'off', free: false, age: rnd(0, 40), layAge: 0, pop: 0, phase: rnd(0, 6), pace: rnd(.8, 1.2), fed: rnd(.3, .6),
     tx: 0, ty: 0, wait: 0, fear: 0, tilt: 0, bite: 0, tagY: null,
@@ -94,7 +104,7 @@
   const len = f => LEN[Math.min(4, f.uses.length)] * FAT[f.type] * k * (.6 + .4 * f.z) * (1 + .22 * f.pop);
   const tall = f => len(f) * f.img.height / f.img.width;
 
-  const tiny = makeCritters({ get W() { return W; }, get H() { return H; }, get px() { return S * dpr; }, ctx, shadow: (...a) => shadow(...a) }, IMG, PAIR);
+  tiny = makeCritters({ get W() { return W; }, get H() { return H; }, get px() { return S * dpr; }, ctx, shadow: (...a) => shadow(...a), ensure: dressOne }, IMG, PAIR);
 
   function resize() {
     const r = cv.getBoundingClientRect(); if (!r.width) return;
@@ -193,6 +203,7 @@
   // Bend: cut the photo into thin upright strips, slide each up/down on a wave that grows toward the
   // tail, and squeeze the tail strips a bit, because a real tail swings toward and away from you.
   function bend(f, L, px) {
+    dressOne(f.name, f.face < 0 ? 1 : 0);
     const w = Math.max(8, Math.round(L * px)), h = Math.round(w * f.img.height / f.img.width), pad = Math.round(h * .12);
     const n = Math.min(60, Math.ceil(w / 4)), iw = f.img.width, ih = f.img.height;
     const speed = Math.hypot(f.vx, f.vy), amp = calm.matches ? .008 : .016 + clamp(speed / 160, 0, 1) * .026;
@@ -351,21 +362,21 @@
     for (const f of fish) f.tag = null;
     for (const f of fish.filter(f => f.at !== 'off' && (f.z > .6 || f === over)).sort((a, b) => a.y - b.y)) {   // only the front fish wear their names, the rest show theirs when you point at them
       ctx.globalAlpha = f === over ? 1 : clamp((f.z - .6) * 4, 0, 1);
-      const w = ctx.measureText(f.name).width + 8, x = clamp(f.x, w / 2 + 4, W - w / 2 - 4);
+      const w = ctx.measureText(label(f.name)).width + 8, x = clamp(f.x, w / 2 + 4, W - w / 2 - 4);
       let y = Math.min(f.y + tall(f) * (f.type === 'tool' ? .52 : .47) + size * .55, H - size * .7);
       const clash = v => v > H - size * .6 || boxes.some(b => Math.abs(b.x - x) < (b.w + w) / 2 && Math.abs(b.y - v) < size * 1.1);
       for (const n of [0, 1, -1, 2, -2, 3, -3, 4, -4]) if (!clash(y + n * size * .6)) { y += n * size * .6; break; }
       f.tagY = f.tagY == null || Math.abs(f.tagY - y) > 60 ? y : f.tagY + (y - f.tagY) * .35; if (clash(f.tagY)) f.tagY = y; y = f.tagY;
       boxes.push({ x, y, w }); f.tag = { x, y, w, h: size * 1.3 };
-      ctx.lineWidth = size * .34; ctx.strokeStyle = '#071038'; ctx.strokeText(f.name, x, y); ctx.fillStyle = f === picked ? '#ffd23c' : '#fff'; ctx.fillText(f.name, x, y);
+      ctx.lineWidth = size * .34; ctx.strokeStyle = '#071038'; ctx.strokeText(label(f.name), x, y); ctx.fillStyle = f === picked ? '#ffd23c' : '#fff'; ctx.fillText(label(f.name), x, y);
     }
     ctx.globalAlpha = 1; const s2 = Math.max(13, 12 / S); ctx.font = `500 ${s2}px "Pixelify Sans", sans-serif`;   // smaller names for the little ones
     for (const c of tiny.all) if (tiny.out(c) && (c.under || c === over || c === held)) {
-      const w = ctx.measureText(c.name).width + 6, x = clamp(c.x, w / 2 + 16, W - w / 2 - 16); let y = Math.min(c.y + tiny.h(c) / 2 + s2 * .5, H - s2 * .6);
+      const w = ctx.measureText(label(c.name)).width + 6, x = clamp(c.x, w / 2 + 16, W - w / 2 - 16); let y = Math.min(c.y + tiny.h(c) / 2 + s2 * .5, H - s2 * .6);
       const clash = v => v > H - s2 * .5 || boxes.some(b => Math.abs(b.x - x) < (b.w + w) / 2 && Math.abs(b.y - v) < s2 * 1.15);
       for (const n of [0, -1, 1, -2, 2, -3, -4, -5]) if (!clash(y + n * s2 * .6)) { y += n * s2 * .6; break; }
       c.tagY = c.tagY == null || Math.abs(c.tagY - y) > 40 ? y : c.tagY + (y - c.tagY) * .35; if (clash(c.tagY)) c.tagY = y; y = c.tagY; boxes.push({ x, y, w });
-      ctx.lineWidth = s2 * .34; ctx.strokeStyle = '#071038'; ctx.strokeText(c.name, x, y); ctx.fillStyle = c === held ? '#ffd23c' : '#d5ecff'; ctx.fillText(c.name, x, y);
+      ctx.lineWidth = s2 * .34; ctx.strokeStyle = '#071038'; ctx.strokeText(label(c.name), x, y); ctx.fillStyle = c === held ? '#ffd23c' : '#d5ecff'; ctx.fillText(label(c.name), x, y);
     }
   }
   function drawPaw() {
@@ -405,11 +416,11 @@
     ctx.drawImage(glass, 0, 0, W, H);
     if (W > 900) { ctx.beginPath(); for (let x = 12; x <= W - 12; x += 12) ctx.lineTo(x, surface(x)); ctx.lineWidth = 2.6; ctx.strokeStyle = '#f4fdff'; ctx.stroke(); }
     if (paw) drawPaw();
-    if (title.hidden && !picked) tags();
+    if (!picked) tags();
   }
 
   // ---------- panel ----------
-  const card = $('card'), title = $('title');
+  const card = $('card');
   const fedBar = () => { const b = card.querySelector('i'); if (b) b.style.width = picked.fed * 100 + '%'; };
   // Park the fish and its card side by side in the middle of the tank (stacked on a phone).
   function seatCard() {
@@ -429,7 +440,7 @@
     if (f && f.at !== 'in') bring(f);
     picked = f; card.hidden = !f; card.textContent = ''; if (!f) return;
     const add = (tag, text, to = card) => { const e = document.createElement(tag); e.textContent = text; to.append(e); return e; };
-    add('h2', f.name); add('p', `${f.type} · used in ${f.uses.length} place${f.uses.length > 1 ? 's' : ''}`);
+    add('h2', label(f.name)); add('p', `${f.type} · used in ${f.uses.length} place${f.uses.length > 1 ? 's' : ''}`);
     add('p', 'spotted in').className = 'lead'; const ul = add('ul', ''); for (const u of f.uses) add('li', u, ul);
     const fed = add('div', 'fed'); fed.id = 'fed'; add('i', '', add('span', '', fed));
     f.side = f.x < W / 2 ? 1 : -1; pop(); seatCard(); fedBar();
@@ -450,6 +461,7 @@
   let over = null;                                            // what the mouse is pointing at
   const tinyAt = (x, y, f) => { const c = tiny.at(x, y); return c && (c.under || c === held || !f) ? c : null; };   // fish swim in front of the little ones
   cv.addEventListener('pointerdown', e => {
+    if (bags.open) return bags.slide(false);                   // the bags are out: a tap only puts them away
     const [x, y] = mouse = spot(e), f = fishAt(x, y);
     if (picked) return pick(f && f !== picked ? f : null);     // a card is open: another fish switches, anything else closes it
     if (onShell(x, y)) return strike(x);
@@ -466,7 +478,7 @@
   document.documentElement.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { mouse = null; if (watcher) aim(watcher); } });
   cv.addEventListener('pointermove', e => { const [x, y] = spot(e), f = fishAt(x, y); over = tiny.over = tinyAt(x, y, f) || f || null; cv.style.cursor = over || onShell(x, y) || tiny.onRock(x, y) ? 'pointer' : 'default'; });
   cv.addEventListener('pointerleave', () => { over = tiny.over = null; });
-  addEventListener('keydown', e => { if (e.key === 'Escape') pick(null); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') bags.open ? bags.slide(false) : pick(null); });
   // The sticker on the glass does exactly what it warns you about.
   const sticker = $('sticker');
   sticker.onclick = () => {
@@ -474,25 +486,34 @@
     sticker.classList.remove('tapped'); sticker.offsetWidth; sticker.classList.add('tapped');
   };
   $('feed').onclick = feed;
-  $('menu').onclick = () => { pick(null); title.hidden = false; $('game').inert = true; $('play').focus(); };
-  $('play').onclick = () => { askTilt(); title.hidden = true; $('game').inert = false; $('feed').focus({ focusVisible: false }); };
-  if (eager) requestAnimationFrame(() => $('play').click());
-  // The exhibit sign: every creature in the tank. Lit = out right now. A click calls it to the front.
-  const plate = (o, label, go) => { const b = document.createElement('button'); b.textContent = o.name; b.setAttribute('aria-label', `${o.name}, ${label}`); b.onclick = go; $('sign').append(b); return b; };
-  const plates = [...fish].sort((a, b) => b.uses.length - a.uses.length).map(f => [f, plate(f, `fish, ${f.uses.length} use${f.uses.length > 1 ? 's' : ''}`, () => pick(f))]);
-  const lights = () => { for (const [o, b] of plates) { b.classList.toggle('on', o.kind ? tiny.out(o) : o.at === 'in'); b.classList.toggle('sel', o === picked || o === held); } };
-  for (const c of tiny.all) plates.push([c, plate(c, c.kind, () => { pick(null); if (!c.under || tiny.rock.open) return poke(c); tiny.lift(); calling = setTimeout(() => poke(c), 1800); })]);
+  // See all: every skill in its own plastic bag (bags.js). A click on a bag calls that fish to the front of the tank.
+  const bags = makeBags({
+    IMG, label, calm, plain: qs.has('plain'), list: [...[...fish].sort((a, b) => b.uses.length - a.uses.length), ...tiny.all],
+    about: o => o.kind || `fish, ${o.uses.length} use${o.uses.length > 1 ? 's' : ''}`,
+    go(o) { if (!o.kind) return pick(o); pick(null); if (!o.under || tiny.rock.open) return poke(o); tiny.lift(); calling = setTimeout(() => poke(o), 1800); },
+  });
   { const b = document.createElement('button'); b.textContent = 'lift the rock'; b.onclick = () => tiny.lift(); $('list').append(b); }
   { const b = document.createElement('button'); b.textContent = 'poke the seashell'; b.onclick = () => strike(W * .36); $('list').append(b); }
 
-  resize(); scatterStart(); pick(null); setInterval(lights, 200); lights();
+  resize(); scatterStart(); bags.layout(); pick(null);
+  // Dress only the visible starters before frame 1 so the reveal is instant and complete
+  for (const f of fish) if (f.at === 'in') dressOne(f.name, f.face < 0 ? 1 : 0);
+  for (const c of tiny.all) if (c.on) dressOne(c.name, c.kind !== 'crab' && c.face < 0 ? 1 : 0);
+  draw();
+  clearTimeout(revealFallback);
+  requestAnimationFrame(reveal);
+  // Dress the remaining off-screen fish and reverse sides 1 per frame in the background
+  const rest = [];
+  for (const d of [...FISH, ...CRITTERS]) for (const back of [0, 1]) if (!dressed.has(d.name + ':' + back)) rest.push([d.name, back]);
+  (function warm() {
+    while (rest.length) { const [n, b] = rest.shift(); if (!dressed.has(n + ':' + b)) { dressOne(n, b); break; } }
+    if (rest.length) requestAnimationFrame(warm);
+  })();
   new ResizeObserver(resize).observe(cv);
-  $('game').inert = true;
-  if (qs.has('play') || qs.has('paw')) { title.hidden = true; $('game').inert = false; }
   if (qs.has('paw')) setTimeout(() => strike(W / 2), 1000);
 
   let last = performance.now();
-  const loop = t => { const dt = Math.max(0, Math.min(.05, (t - last) / 1000)); last = t; step(dt); draw(); requestAnimationFrame(loop); };
+  const loop = t => { const dt = Math.max(0, Math.min(.05, (t - last) / 1000)); last = t; step(dt); draw(); bags.paint(now); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
-  window.TANK = { tiny, poke, get watcher() { return watcher?.name; }, fish, step, draw, feed, pick, strike, get W() { return W; }, get H() { return H; }, run(s) { for (let i = 0; i < s * 60; i++) step(1 / 60); draw(); } };
+  window.TANK = { tiny, bags, poke, get watcher() { return watcher?.name; }, fish, step, draw, feed, pick, strike, get W() { return W; }, get H() { return H; }, run(s) { for (let i = 0; i < s * 60; i++) step(1 / 60); draw(); } };
 })();

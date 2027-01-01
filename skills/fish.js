@@ -11,7 +11,6 @@ window.FISH = [
   { name: 'three.js',    type: 'framework', uses: ['Pay Pals'] },
   { name: 'sqlalchemy',  type: 'tool',      uses: ['TroyGPT'] },
   // photo = which fish picture to borrow (dress.js recolors it)
-  { name: 'gemini',      type: 'tool',      uses: ['Slay the Choir', 'BNY'], photo: 'postgresql' },
   { name: 'swiftui',     type: 'framework', uses: ['Scan to Plan', 'IST @ UCF'], photo: 'react' },
   { name: 'arkit',       type: 'framework', uses: ['Scan to Plan', 'IST @ UCF'], photo: 'fastapi' },
   { name: 'realitykit',  type: 'framework', uses: ['Scan to Plan', 'IST @ UCF'], photo: 'next-js' },
@@ -38,3 +37,11 @@ window.CRITTERS = [
   { name: 'rag',          kind: 'crab',     under: [.075, 10] },
   { name: 'express',      kind: 'shrimp',   under: [.20, 6] },
 ];
+
+// How each name is written on its plate. The names above stay lowercase because the code looks things up by them.
+window.LABEL = {
+  python: 'Python', react: 'React', typescript: 'TypeScript', swift: 'Swift', fastapi: 'FastAPI', 'next.js': 'Next.js', postgresql: 'PostgreSQL', mongodb: 'MongoDB',
+  'three.js': 'Three.js', sqlalchemy: 'SQLAlchemy', swiftui: 'SwiftUI', arkit: 'ARKit', realitykit: 'RealityKit', javascript: 'JavaScript', html: 'HTML', css: 'CSS',
+  c: 'C', prometheus: 'Prometheus', tailwind: 'Tailwind', java: 'Java', firebase: 'Firebase', figma: 'Figma', flask: 'Flask', 'node.js': 'Node.js', azure: 'Azure',
+  'scikit-learn': 'scikit-learn', docker: 'Docker', git: 'Git', rag: 'RAG', express: 'Express',
+};

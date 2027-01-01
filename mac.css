@@ -46,7 +46,7 @@
   /* the 88x31 buttons are stickers on the chin, between the badge and the power light */
   .machine > .buttons { position: absolute; right: 14px; bottom: -49px; margin: 0; padding: 0; border: 0; background: none; }
 
-  body:not([data-casing]) .cols { height: max(373px, calc(100vh - 397px)); }
+  body:not([data-casing]) .cols { height: max(373px, calc(var(--tall, 100vh) - 397px)); }
 
   .skills-page #tank { min-height: 340px; }
 }
@@ -59,7 +59,7 @@
     grid-template-rows: minmax(0, 1fr);        /* row = the glass height, never the taller side columns */
   }
   body:not([data-casing]) .cols > .main { background: url(assets/dock/clouds.webp) 0 -52px; }
-  body:not([data-casing]) .cols > aside { width: 180px; margin-top: -98px; height: calc(100vh - 336px); }
+  body:not([data-casing]) .cols > aside { width: 180px; margin-top: -98px; height: calc(var(--tall, 100vh) - 336px); }
   body:not([data-casing]) .cols > aside.side { justify-self: end; margin-top: -58px; height: auto; align-self: start; }   /* only as tall as the log: the iPod sits right under it */
 }
 /* small laptops: a slightly narrower case, so the iPod doesn't touch the name banner */
@@ -81,7 +81,7 @@
 
   body:not([data-casing]) .topnav { position: absolute; z-index: 7; top: 0; left: 0; right: 0; height: max(var(--top), 14px); background: none; }
   /* 345 = everything on the page that is not the screen (name banner, plastic) */
-  body:not([data-casing]) .cols { margin-top: var(--top); height: calc(max(425px, 100vh - 345px) - var(--top)); background-position: 0 calc(-1 * var(--top)); }
+  body:not([data-casing]) .cols { margin-top: var(--top); height: calc(max(425px, var(--tall, 100vh) - 345px) - var(--top)); background-position: 0 calc(-1 * var(--top)); }
 
   body:not([data-casing]) .topnav .tabs {
     position: absolute; z-index: 3; top: 0; left: 50%; width: 330px; height: 43px; margin-left: -165px;

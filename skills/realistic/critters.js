@@ -16,6 +16,11 @@ window.makeCritters = (T, IMG, pair) => {
   // Far copies: shrunk (so they go soft when drawn big again) and tinted with water. Cheaper than a live blur, and works in every browser.
   const far = im => { const s = Math.min(1, 84 / im.width), c = document.createElement('canvas'); c.width = Math.max(1, im.width * s); c.height = Math.max(1, im.height * s); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .26; g.fillStyle = '#1560c8'; g.fillRect(0, 0, c.width, c.height); return c; };
   for (const c of all) if (!c.under) { c.farImg = far(c.img); c.farBack = far(c.back); }
+  function update(name, back, img) {
+    const c = all.find(o => o.name === name); if (!c) return;
+    if (back) { c.back = img; if (!c.under) c.farBack = far(img); }
+    else { c.img = img; if (!c.under) c.farImg = far(img); }
+  }
 
   // Taking turns: one seahorse, one starfish and two walkers are out, the rest wait behind the plants and driftwood.
   const groups = [[1, c => c.kind === 'seahorse'], [2, c => WALK[c.kind]], [1, c => c.kind === 'starfish']].map(([n, is]) => ({ n, list: all.filter(c => !c.under && is(c)).sort(() => Math.random() - .5) }));
@@ -69,6 +74,7 @@ window.makeCritters = (T, IMG, pair) => {
   function draw(c, now, calm) {                                // a far copy first, then the sharp photo fades in over it when you point at it
     if (c.show < .02) return;
     const flip = c.kind !== 'crab' && c.face < 0, g = T.ctx;
+    T.ensure?.(c.name, flip ? 1 : 0);
     if (c.sharp < 1) { g.globalAlpha = c.show; body(c, flip ? c.farBack : c.farImg, now, calm); }
     if (c.sharp > 0) { g.globalAlpha = c.show * c.sharp; body(c, flip ? c.back : c.img, now, calm); }
     g.globalAlpha = 1;
@@ -109,6 +115,6 @@ window.makeCritters = (T, IMG, pair) => {
   }
   const at = (x, y) => all.filter(c => out(c) && ((x - c.x) / (w(c) * .5 + 9)) ** 2 + ((y - c.y) / (h(c) * .5 + 9)) ** 2 < 1.1).pop();
   const onRock = (x, y) => Math.abs(x - rx()) < ROCK.w * .46 * fit() && y > foot() - ROCK.w * .46 * fit() - rock.up * 60 && y < foot() + 6;
-  const api = { all, rock, w, h, out, place, lift, scare, show, step, paint, at, onRock, over: null };
+  const api = { all, rock, w, h, out, place, lift, scare, show, step, paint, at, onRock, update, over: null };
   return api;
 };

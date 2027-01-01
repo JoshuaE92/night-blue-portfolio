@@ -496,7 +496,7 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
     /* a little above the iPod. --pod is the iPod's width and the max() its top edge, both the same as in .ipod-widget.
        then up by: the headphone plug and some air (75), the sign's own height (.658 of its width), and where it sat before (64) */
     --pod: clamp(142px, calc((100vw - 893px) / 2 - 140px), 200px);
-    top: max(0px, max(410px, 100vh - var(--pod) * 1.703 - 45px) - 75px - var(--w) * .658 - 64px); } }
+    top: max(0px, max(410px, var(--tall, 100vh) - var(--pod) * 1.703 - 45px) - 75px - var(--w) * .658 - 64px); } }
 @keyframes sign-float { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .road-sign { animation: none; } }
 
@@ -612,7 +612,7 @@ hr.dots { border: 0; border-top: 1px dotted #fff; margin: 10px 0; }
     grid-template-columns: 180px minmax(0, 1fr) 180px;
     gap: 20px;
   }
-  .cd { margin-left: 237px; top: min(250px, 100vh - 440px); }   /* half hidden: its middle sits on the right edge of the computer. on short windows it moves up, so .cd-wrap never cuts its bottom off */
+  .cd { margin-left: 237px; top: min(250px, var(--tall, 100vh) - 440px); }   /* half hidden: its middle sits on the right edge of the computer. on short windows it moves up, so .cd-wrap never cuts its bottom off */
 }
 
 /* ============================================================
@@ -993,7 +993,7 @@ body:not([data-casing]) .topnav { background: none; backdrop-filter: none; }
     --pod: clamp(142px, calc((100vw - 893px) / 2 - 140px), 200px);   /* the gap beside the computer, minus room for the CD */
     --edge: calc(clamp(836px, 100vw - 632px, 930px) / 2 + 6px);      /* middle of the page to the side of the computer: half of .frame in mac.css, plus a sliver */
     position: absolute; left: calc(50% + var(--edge)); margin: 0; width: var(--pod);
-    top: max(410px, 100vh - var(--pod) * 1.703 - 45px);              /* its foot a little lower than the computer's, never under the update log */
+    top: max(410px, var(--tall, 100vh) - var(--pod) * 1.703 - 45px);              /* its foot a little lower than the computer's, never under the update log */
     display: flex; flex-direction: column-reverse;                   /* the drag bar goes below, the headphone jack needs the top */
   }
   .ipod-widget .ipw-top { border: 1px solid #5a8cff; border-top: 0; border-radius: 0 0 8px 8px; }
@@ -1541,7 +1541,8 @@ p.proj-tech-h { margin: 6px 0 0; font: 15px 'VT323', monospace; letter-spacing: 
 /* ============ SKILLS PAGE: the aquarium (skills.html, skills/) ============ */
 .tank-box { display: flex; flex-direction: column; }
 .tank-box .bar a { float: right; font-size: 12px; }
-#tank { flex: 1; display: block; width: 100%; min-height: 360px; border: 0; opacity: 0; transition: opacity .15s; }
+#tank { flex: 1; display: block; width: 100%; min-height: 360px; border: 0; opacity: 0; transition: opacity .22s ease-out; }
+@media (min-width: 761px) { body.skills-page { --tall: min(100vh, 945px); } }   /* big monitors: the computer stops growing here, so the tank stays wider than tall. the iPod and the CD follow */
 #tank.ready { opacity: 1; }   /* hidden until it has loaded: you see the box's stone texture meanwhile, not a black screen */
 .main > .tank-box { background: #2a2160 url(skills/realistic/img/stone.webp) 0 0 / 256px; }
 @media (max-width: 760px) {

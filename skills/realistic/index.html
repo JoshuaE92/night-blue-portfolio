@@ -15,18 +15,17 @@ body {
 }
 /* the tank fills whatever space it gets: stone hood on top, thin stone rim round the glass */
 #stage {
-  --bar: clamp(46px, 6.6cqw, 78px); container-type: size; position: relative; overflow: hidden;
+  --bar: clamp(46px, 6.6cqw, 78px); container-type: size; position: relative; overflow: clip;
   flex: 1; min-height: 0; width: min(100%, calc((100vh - 20px) * 2.5));
   border: 2px solid; border-color: #9a92e8 #15102e #15102e #9a92e8;
 }
-#game { position: absolute; inset: 0; display: grid; grid-template-rows: var(--bar) 1fr auto; padding: 0 10px 12px; background: url(img/stone.webp) 0 0 / 256px; }
+#game { position: absolute; inset: 0; display: grid; grid-template-rows: var(--bar) 1fr auto; padding: 0 10px; background: url(img/stone.webp) 0 0 / 256px; }
 .stone { background: url(img/stone.webp) 0 0 / 256px; position: relative; display: flex; align-items: center; }
 .stone::after { content: ''; position: absolute; inset: 0; pointer-events: none;
   box-shadow: inset 2px 2px 0 #a9a0f5aa, inset -2px -2px 0 #0d0826cc, inset 0 0 18px #0d082699; }
 .lbl { color: #fff; font-weight: 700; paint-order: stroke; -webkit-text-stroke: 5px #0b0722; }
 #top { margin: 0 -10px; padding: 0 16px; gap: 14px; }
 #top h1 { font-size: calc(var(--bar) * .44); color: #ffd84a; letter-spacing: .02em; flex: 1; white-space: nowrap; }
-#top p { font-size: calc(var(--bar) * .27); font-weight: 500; -webkit-text-stroke-width: 4px; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 .shell { width: calc(var(--bar) * 1.16); height: calc(var(--bar) * .98); background: center / 100% 100% no-repeat; display: grid; place-items: end center;
   padding-bottom: calc(var(--bar) * .1); z-index: 1; font-size: calc(var(--bar) * .28); }
@@ -34,9 +33,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .shell:active { transform: translateY(2px); filter: brightness(.85); }
 button:focus-visible { outline: 3px solid #ffe45c; outline-offset: -2px; }
 #feed { background-image: url(img/btn-green.webp); }
-#menu { background-image: url(img/btn-purple.webp); }
 .tankbox { min-height: 0; overflow: hidden; position: relative; border: 2px solid; border-color: #0a0720 #8f86e0 #8f86e0 #0a0720; }
-#tank { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #1273dc; touch-action: manipulation; }
+#tank { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: linear-gradient(#2aa4f0, #0f80ee 30%, #0a45b8); touch-action: manipulation; }
 /* old pet shop sticker on the outside of the glass (baked by tools/sticker.py). tapping it calls the cat */
 #sticker { position: absolute; right: 2.6%; top: 13%; width: clamp(150px, 28cqw, 400px); padding: 0; transform: rotate(2.5deg); }
 #sticker img { display: block; width: 100%; height: auto; }
@@ -56,43 +54,33 @@ button:focus-visible { outline: 3px solid #ffe45c; outline-offset: -2px; }
 #fed { display: flex; align-items: center; gap: 8px; font-size: .85em; color: #cfc8ff; }
 #fed span { flex: 1; height: 8px; background: #fff; border: 1px solid #0a0618; border-radius: 6px; overflow: hidden; }
 #fed i { display: block; height: 100%; width: 0; background: linear-gradient(#ffe98a, #c79110); transition: width .4s; }
-/* the exhibit sign: every creature in the tank. lit = out right now */
-#sign { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2px; margin: 4px 0 -8px; padding: 2px 6px 3px; background: linear-gradient(#0d0826cc, #0d0826cc), url(img/stone.webp) 0 0 / 256px; border: 2px solid; border-color: #a9a0f5 #15102e #15102e #a9a0f5; font-size: clamp(13px, 1.5cqw, 17px); line-height: 1.15; }
-#sign h2 { padding: 1px 6px; font-size: 1em; font-weight: 600; color: #ffd84a; }
-#sign h2 small { font-size: .85em; font-weight: 400; color: #b9b1f2; }
-#sign button { padding: 1px 6px; color: #a199dd; white-space: nowrap; }
-#sign button.on { color: #fff; }
-#sign button:hover, #sign button.sel { color: #ffd84a; }
-@media (min-width: 621px), (orientation: landscape) { #sign small { display: none; } }
-/* title screen: --u keeps it in proportion in both wide and tall windows */
-#title { --u: min(1cqw, 1.9cqh); position: absolute; inset: 0; display: grid; place-items: center; background: #02061e66; z-index: 5; }
-#title > img { position: absolute; width: calc(27 * var(--u)); z-index: 1; left: 5cqw; bottom: 8cqh; transform: rotate(-9deg); filter: drop-shadow(4px 7px 5px #0008); pointer-events: none; }
-#title > img + img { width: calc(21 * var(--u)); left: auto; right: 6cqw; bottom: auto; top: 14cqh; transform: rotate(8deg); }
-#title[hidden] { display: none; }
-.plaque { width: calc(62 * var(--u)); padding: calc(3 * var(--u)) calc(3 * var(--u)) calc(2 * var(--u)); flex-direction: column; gap: calc(1 * var(--u)); text-align: center; border-radius: calc(2.4 * var(--u));
-  overflow: hidden; border: 3px solid #0a0618; box-shadow: 0 1cqw 3cqw #000a; }
-.plaque::after { border-radius: calc(2 * var(--u)); }
-.plaque h2 { font-size: calc(8.6 * var(--u)); line-height: .95; color: #ffd84a; -webkit-text-stroke: 9px #0b0722; }
-.plaque p { font-size: calc(2.6 * var(--u)); }
-#play { width: calc(20 * var(--u)); height: calc(17 * var(--u)); font-size: calc(4.8 * var(--u)); padding-bottom: calc(2.4 * var(--u)); background-image: url(img/btn-teal.webp); }
+/* the stone ledge under the glass, with one button: it brings down the rack with every skill in its own bag (bags.js) */
+#ledge { display: grid; place-items: center; padding: 7px 0 8px; }
+#see-all { padding: .42em 1.3em .46em; color: #ffd84a; font-size: clamp(16px, 2.3cqw, 21px); font-weight: 400; min-width: 12.5em; line-height: 1.1; background: linear-gradient(#0d0826cc, #0d0826cc), url(img/stone.webp) 0 0 / 256px; border: 2px solid; border-color: #a9a0f5 #15102e #15102e #a9a0f5; }
+#see-all:hover { color: #fff; } #see-all:active { border-color: #15102e #a9a0f5 #a9a0f5 #15102e; }
+#rack { position: absolute; inset: 0; overflow: hidden auto; background: #06153ce0; transform: translateY(-102%); visibility: hidden; transition: transform .5s cubic-bezier(.3, .9, .3, 1), visibility 0s .5s; scrollbar-width: thin; scrollbar-color: #8f9bc4 #141a3c; }
+#rack.open { transform: none; visibility: visible; transition-delay: 0s; }
+#sign { position: relative; }
+#hooks { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+#sign button { position: absolute; padding: 0; border-radius: 10px; }
+#sign button:focus-visible, #see-all:focus-visible { outline-color: #b9cdf5; }
+#back { background-image: url(img/btn-green.webp); } .shell[hidden] { display: none; }
 .foot { font-size: 10px; color: #6d74a8; text-align: center; line-height: 1.2; }
 .foot a { color: #8f97d8; }
 /* inside skills.html the page around the tank already has the credits link, so the tank gets the whole height */
-.plaque .tilt { display: none; }
+html:not(.framed) #stage { opacity: 0; transition: opacity .22s ease-out; }
+html.ready #stage { opacity: 1; }
 .framed body { padding: 0; }
 .framed #stage { width: min(100%, 250vh); }
 .framed .foot { display: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-@media (prefers-reduced-motion: reduce) { #card, #sticker.tapped { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #card, #sticker.tapped { animation: none; } #rack { transition: none; } }
 @media (max-width: 620px) and (orientation: portrait) {
-  #tank { touch-action: pan-y; } .plaque .tilt { display: block; color: #ffd84a; }
+  #tank { touch-action: pan-y; }
   #stage { --bar: 56px; } #sticker { top: 7.5%; }
-  #game { padding: 0 6px 8px; } #top { margin: 0 -6px; padding: 0 9px; gap: 8px; }
-  #top h1 { font-size: 21px; } #top p { display: none; } .shell { font-size: 16px; }
-  #sign { flex-flow: column wrap; align-content: flex-start; justify-content: flex-start; height: 128px; overflow-x: auto; position: relative; margin-bottom: -2px; padding-top: 28px; font-size: 15px; } #sign h2 { position: absolute; left: 10px; top: 5px; flex: none; } #sign button { height: 30px; text-align: left; }
-  .plaque { width: 88%; padding: 26px 14px 18px; } .plaque h2 { font-size: 46px; } .plaque p { font-size: 16px; max-width: 220px; }
-  #title > img { bottom: 7%; left: 2%; width: 45cqw; } #title > img + img { top: 9%; right: 3%; width: 36cqw; }
-  #play { width: 128px; height: 110px; font-size: 28px; padding-bottom: 15px; }
+  #game { padding: 0 6px; } #top { margin: 0 -6px; padding: 0 9px; gap: 8px; }
+  #top h1 { font-size: 21px; } .shell { font-size: 16px; }
+  #see-all { min-height: 44px; font-size: 18px; }
 }
 </style>
 </head>
@@ -101,35 +89,26 @@ button:focus-visible { outline: 3px solid #ffe45c; outline-offset: -2px; }
   <div id="game">
     <div id="top" class="stone">
       <h1 class="lbl">Skill Aquarium</h1>
-      <p class="lbl">bigger = used more. try the rock</p>
       <button id="feed" class="shell"><span class="lbl">FEED</span></button>
-      <button id="menu" class="shell"><span class="lbl">MENU</span></button>
+      <button id="back" class="shell" aria-label="Back to the tank" hidden><span class="lbl">BACK</span></button>
     </div>
     <div class="tankbox">
       <canvas id="tank" aria-label="An aquarium where every fish is a skill. Bigger fish were used in more projects and jobs. Smaller skills are sea creatures, and some hide under a rock."></canvas>
       <button id="sticker"><img src="img/sticker.webp" width="987" height="318" alt="Worn sticker: please do not tap the glass, tapping scares the fish"></button>
       <div id="card" role="status" hidden></div>
+      <div id="rack"><nav id="sign" aria-label="Skills"><canvas id="hooks" aria-hidden="true"></canvas></nav></div>
     </div>
-    <nav id="sign" aria-label="Every skill in the tank"><h2>In this tank: <small>tap a name, swipe for more</small></h2></nav>
-  </div>
-  <div id="title">
-    <img src="img/python.webp" alt=""><img src="img/swift.webp" alt="">
-    <div class="stone plaque">
-      <h2 class="lbl">Skill<br>Aquarium</h2>
-      <p class="lbl">every fish is a skill.<br>the more I use it, the bigger it grows</p>
-      <p class="lbl tilt">tilt your phone, the water moves</p>
-      <button id="play" class="shell"><span class="lbl">PLAY</span></button>
-    </div>
+    <div id="ledge"><button id="see-all" aria-expanded="false" aria-controls="rack">Click to see all</button></div>
   </div>
 </div>
 <nav class="sr" id="list" aria-label="Tank extras"></nav>
 <p class="foot"><a href="CREDITS.md">credits</a></p>
-<script src="../fish.js?v=3"></script>
+<script src="../fish.js?v=5"></script>
 <script src="../logos.js"></script>
 <script src="dress.js?v=2"></script>
-<script src="critters.js"></script>
-<script src="tank.js?v=6"></script>
-<script>/* inside skills.html: tell the page "ready" once the start screen is drawn, without waiting for every fish */
-if (self !== top) { const i = new Image(); i.src = 'img/stone.webp'; i.decode().catch(() => {}).then(() => requestAnimationFrame(() => frameElement?.classList.add('ready'))); }</script>
+<script src="critters.js?v=2"></script>
+<script src="bags.js?v=4"></script>
+<script src="tank.js?v=12"></script>
+<noscript><style>#stage { opacity: 1 !important; }</style></noscript>
 </body>
 </html>

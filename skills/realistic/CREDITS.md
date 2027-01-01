@@ -23,6 +23,8 @@ All pictures were edited (cut out, resized, recoloured, sharpened) and saved wit
 | `rocks` | Poly Haven [rock_moss_set_01](https://polyhaven.com/a/rock_moss_set_01) | Poly Haven | CC0 | recoloured |
 | `shell` | Poly Haven [lambis_shell](https://polyhaven.com/a/lambis_shell) | Poly Haven | CC0 | brightened |
 | `gravel` | Poly Haven [ganges_river_pebbles](https://polyhaven.com/a/ganges_river_pebbles) | Poly Haven | CC0 | laid in perspective, lightened |
+| `bag-1`, `bag-2`, `bag-3`, `tag` | [pet shop goldfish bags, Tsuen Wan, May 2024 (12)](https://commons.wikimedia.org/w/index.php?curid=148607786) | GYSMwo Yao srhoo | CC0 | bags cut out, their fish removed, made see-through and tinted blue; price sticker straightened and blanked |
+| `wire` | [pet shop goldfish bags, Tsuen Wan, May 2024 (22)](https://commons.wikimedia.org/w/index.php?curid=148607800) | GYSMwo Yao srhoo | CC0 | cropped to one rail |
 | `../paw.png` | [A white paw, Polydactyl cat.jpg](https://commons.wikimedia.org/wiki/File:A_white_paw,_Polydactyl_cat.jpg) | Bobjgalindo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | see `../PAW-CREDIT.md` |
 
 `stone`, `sticker` and the three shell buttons (`btn-*`) are original, generated with code. The Poly Haven items are renders of scanned real objects, not photos.

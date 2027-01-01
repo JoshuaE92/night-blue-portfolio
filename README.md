@@ -110,7 +110,11 @@ This took the most tries of anything, 17 versions.
 
 **Didn't work:** all 28 at once. It was too cluttered.
 
-**Won:** it works like an exhibit. They take turns, and a sign under the glass calls anyone to the front.
+**Then:** a sign under the glass listed every name. It worked, but it read like a menu, not like part of a fish tank.
+
+**Also didn't work:** a steel drawer with little windows (you could not tell what it was), and a fish bag hung on the glass as the button (it was in the way).
+
+**Won:** they take turns in the tank, and one button under the glass shows all 30, each in its own tied plastic bag like at a goldfish market. Pick a bag and that fish comes to the front. The bags are real photos.
 
 ## Projects
 The biggest thing for me here was showing information in a way that's actually fun, or cool. I was just thinking about it and it kind of came to me: what if it was like a video game library? Or books on a shelf? That's where the whole idea came from.

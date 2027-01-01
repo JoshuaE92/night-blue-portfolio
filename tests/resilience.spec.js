@@ -87,8 +87,8 @@ test.describe('slow song lookup', () => {
 test('one fish photo fails to load: the aquarium still plays', async ({ page }) => {
   await page.route('**/img/python.webp', r => r.abort());
   await page.goto('skills/realistic/');
-  await page.locator('#play').click();
-  await expect(page.locator('#title')).toBeHidden({ timeout: 4000 });
+  await expect(page.locator('#see-all')).toBeVisible({ timeout: 4000 });
+  await page.locator('#feed').click();
 });
 
 test('no pictures at all: the name and the text are still there', async ({ page }) => {

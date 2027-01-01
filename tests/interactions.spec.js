@@ -224,17 +224,21 @@ test.describe('projects', () => {
 });
 
 test.describe('aquarium', () => {
-  test('play, feed a lot, call every creature, tap the glass', async ({ page, errors }) => {
+  test('feed a lot, call every creature, tap the glass', async ({ page, errors }) => {
     test.slow(!!process.env.CI, 'GitHub has no graphics card, so the moving water draws slowly there');   // 3x the time, same checks
     await page.goto('skills.html');
     const tank = page.frameLocator('#tank');
-    await tank.locator('#play').dblclick();
+    await expect(tank.locator('#see-all')).toBeVisible({ timeout: 6000 });
     for (let i = 0; i < 20; i++) await tank.locator('#feed').click();
-    for (const plate of await tank.locator('#sign button').all()) await plate.click();
+    for (const [i, bag] of (await tank.locator('#sign button').all()).entries()) {   // picking one puts the bags away, so take them out again each time
+      await tank.locator('#see-all').click();
+      await expect(tank.locator('#back')).toBeVisible();
+      await bag.click();
+      await expect(tank.locator('#back'), `bag ${i} left the rack open`).toBeHidden();
+    }
+    expect(await tank.locator('#stage').evaluate(s => s.scrollTop), 'the tank scrolled away').toBe(0);
     await page.keyboard.press('Escape');
     await tank.locator('#sticker').click({ force: true });     // it wobbles, so it is never "still"
-    await tank.locator('#menu').click();
-    await expect(tank.locator('#title')).toBeVisible();
     expect(errors).toEqual([]);
   });
 });

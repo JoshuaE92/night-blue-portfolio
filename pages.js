@@ -152,7 +152,7 @@
     '/experience': ['room-small.webp', 'cat.webp?v=5', 'grain.webp', 'worn/asa-paper-back.webp?v=3', 'brush-black.png?v=1'].map(f => R + f),
     '/projects': ['paypals', 'slaythechoir', 'troygpt', 'scantoplan', 'portfolio'].flatMap(n => [`${C}cd-${n}.webp`, `${C}cd-${n}-spine.webp`, `${C}world-${n}.webp`, `assets/select/covers/${n}.webp`])
       .concat(['edge-cd', 'open-cd-tray', 'open-cd-lid'].map(n => `${C}${n}.webp`)),
-    '/skills': ['stone', 'btn-teal', 'btn-green', 'btn-purple', 'python', 'swift', 'plant-green', 'plant-red', 'gravel', 'wood'].map(n => `${T}${n}.webp`),
+    '/skills': ['stone', 'btn-green', 'python', 'swift', 'plant-green', 'plant-red', 'gravel', 'wood'].map(n => `${T}${n}.webp`),
     '/': ['assets/panels/bar.png'], '/desk': [], '/credits': [], '/guestbook': [],
   };
   const saving = navigator.connection?.saveData, big = matchMedia('(min-width: 761px)').matches;   // no pictures on phones, nothing at all when the visitor saves data
