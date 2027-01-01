@@ -42,7 +42,7 @@ window.ROOM_LINES = {
     waf: "SQL injection? Not past this.",
     spring: "My team from the spring. Big day, so we dressed up.",
     fall: "Back for round two, huh?",
-    cloud: "Everything has to get past the WAF first."
+    cloud: "Well, that's one way to see it."
   },
   ucf: {
     go: "UCF, Institute of Artificial Intelligence. This is the research one.",
