@@ -9,9 +9,8 @@ window.ROOM_LINES = {
     done: "That's everything... for now."
   },
   cat: {
-    ears: "He heard that.",
-    tail: "That means stop. I think.",
-    stare: "He's judging me."                                  // you clicked too many times
+    pets: ["Tickle, tickle.", "So soft.", "That means stop. I think."],
+    stare: "Okay, okay, my bad."                               // you clicked too many times
   },
   metil: {
     go: "Simulation and Training. Wait... the Department of Energy?",

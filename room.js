@@ -231,7 +231,8 @@
     stare: [[3, 120], [4, 120], [6, 420], [16, 100], [17, 130], [18, 130], [19, 120], [10, 3200],      // tail, ears up, then only the head: back, side (17), three quarters (18), a bit too far (19), the face
             [18, 130], [17, 130], [16, 110], [6, 420], [4, 120], [3, 120]]                               // and back the same way
   };
-  const TOO_MANY = 4, FORGETS = 5000;                          // this many clicks, each within 5 seconds of the last one = he has had enough
+  const PETS = SAYS.pets || [SAYS.ears, SAYS.tail].filter(Boolean);
+  const TOO_MANY = PETS.length + 1, FORGETS = 5000;          // one click per line, then he has had enough
   let catTimer, doing, breaths = 0, pets = 0, lastPet = 0;
   const frame = f => { cat.style.backgroundPosition = `${f % 4 / 3 * 100}% ${(f >> 2) / 4 * 100}%`; cat.dataset.f = f; };
   function play(name, i = 0) {
@@ -248,9 +249,10 @@
     const now = Date.now();
     pets = now - lastPet < FORGETS ? pets + 1 : 1;
     lastPet = now;
-    const does = pets >= TOO_MANY ? 'stare' : pets % 2 ? 'ears' : 'tail';
+    const does = pets >= TOO_MANY ? 'stare' : pets === PETS.length ? 'tail' : 'ears';
+    const line = does === 'stare' ? SAYS.stare : PETS[pets - 1];
     if (does === 'stare') pets = 0;
-    play(does); talk(SAYS[does]);
+    play(does); talk(line);
   });
   if (calm) frame(0); else play('sleep');
 
