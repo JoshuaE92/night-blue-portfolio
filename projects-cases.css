@@ -187,6 +187,18 @@
   .sel-cases .i-built { margin-right: calc(3 * var(--u)); font-size: calc(13.5 * var(--u)); line-height: calc(24 * var(--u)); color: #1f3d68; }
   .sel-cases .i-page:focus-visible, .sel-cases .i-name:focus-visible { outline-color: #28497a; }
 }
+/* going back, on a computer: the words go first, the lid shuts while the case flies home, and it lands exactly on its own cover in the row.
+   only then the two swap, so you never see a gap or a jump. opening starts from that same spot */
+@media (min-width: 761px) {
+  [data-room="world"] .c-open { transform-origin: 75% 50%; }
+  [data-room="world"]:not(.open) .c-open { transform: translate(calc(-391.3 * var(--u)), calc(-10.5 * var(--u))) perspective(calc(900 * var(--u))) rotateY(12deg) scale(.5595); transition: transform .56s cubic-bezier(.45, .05, .2, 1) .05s, opacity .12s .62s, visibility 0s .74s; }
+  [data-room="world"]:not(.open) .c-lid { transition: transform .46s cubic-bezier(.45, .05, .3, 1) .05s; }
+  .sel-cases[data-room="world"]:not(.open) .m-info { transition: opacity .13s, visibility 0s .13s; }
+  .sel-cases.sel-list[data-room="world"]:not(.open) .sel-ring { transition: opacity .4s .2s; }
+  [data-room="world"]:not(.open) .c-under { transition: opacity .3s .35s, visibility 0s; }
+  [data-room="world"] .sel-item.on .c-case { transition: visibility 0s .6s; } [data-room="world"] .sel-item.on .c-floor { transition: opacity .25s .5s; }
+  [data-room="world"].open .sel-item.on .c-case { visibility: hidden; transition: visibility 0s .12s; } [data-room="world"].open .sel-item.on .c-floor { visibility: visible; opacity: 0; transition: opacity .12s; }
+}
 @media (prefers-reduced-motion: reduce) { .sel-cases, .sel-cases * , .sel-cases *::after { animation: none !important; transition: none !important; } }
 
 /* ---- phones: one big case, the next ones peek in from the sides, swipe to flip through (that is how the first iPhone did it).
