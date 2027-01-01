@@ -27,7 +27,7 @@ window.ROOM_LINES = {
     ai: "It looks at the scan and tells you what's in there."
   },
   bny: {
-    go: "BNY. A really old bank with a lot of servers.",
+    go: "BNY, Bank of New York..?",
     again: "Back to the bank.",
     badge: "Teal shirt. Very corporate of me.",
     back: "Gemini and Python. The agents live here.",
