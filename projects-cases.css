@@ -182,7 +182,7 @@
   .sel-cases .m-info .i-back { display: none; }                 /* "back" is in the bar at the bottom */
   .sel-cases .m-info .i-name { padding: 0; font-size: 25px; line-height: 30px; }
   .sel-cases .m-info .i-meta { font-size: 13px; line-height: 18px; }
-  .cols > .main .sel-cases .i-page .pd-links a { display: block; min-height: 0; padding: 0; font-size: 16px; line-height: 44px; white-space: nowrap; } .i-look { grid-template-columns: 1fr auto; gap: 14px; margin: 8px 0; } .m-info .i-built { font-size: 14px; }
+  .cols > .main .sel-cases .i-page .pd-links a { display: block; min-height: 0; margin: 0; padding: 0; font-size: 15px; line-height: 44px; white-space: nowrap; } .i-look { grid-template-columns: minmax(0, 1fr) max-content; gap: 14px; margin: 8px 0; } .m-info .i-built { font-size: 14px; }
   .sel-cases .i-page { font-size: 15px; line-height: 1.45; }
   .sel-cases .c-low { height: 50px; padding: 0 12px; }
   .cols > .main .sel-cases .c-low p { font-size: 15px; line-height: 44px; }
