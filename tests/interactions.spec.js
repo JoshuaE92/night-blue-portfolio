@@ -132,6 +132,25 @@ test.describe('experience room', () => {
     await expect(page.locator('dialog.look')).toBeHidden();
     expect(errors).toEqual([]);
   });
+
+  test('hover label shows on the whole board, never after clicking into a job', async ({ page, errors }) => {
+    const what = page.locator('.wall .what');
+    await page.locator('.spot[data-org=bny] .badge').hover();
+    await expect(what).toBeVisible();
+    await expect(what).not.toBeEmpty();
+    await page.locator('.spot[data-org=bny] .badge').click();
+    await expect(wall(page)).toHaveAttribute('data-at', 'bny');
+    await expect(what).toBeHidden();
+    await page.locator('.spot[data-org=bny] .pap').first().hover();
+    await expect(what).toBeHidden();
+    await page.locator('.go.next').hover();
+    await expect(what).toBeHidden();
+    await page.keyboard.press('Escape');
+    await expect(wall(page)).not.toHaveAttribute('data-at');
+    await page.locator('.spot[data-org=bny] .badge').hover();
+    await expect(what).toBeVisible();
+    expect(errors).toEqual([]);
+  });
 });
 
 test.describe('projects', () => {

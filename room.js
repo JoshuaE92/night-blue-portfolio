@@ -116,20 +116,17 @@
   wall.querySelector('.go.next').addEventListener('click', () => step(1));
   wall.querySelector('.go.back').addEventListener('click', () => go(-1));
 
-  /* ---- the name of the thing under the magnifying glass, on a small tag above the bar ---- */
+  /* ---- the name of the thing under the magnifying glass, on a small tag above the bar (only from far away) ---- */
   const what = document.createElement('p');
   what.className = 'what'; what.setAttribute('aria-hidden', 'true');
   wall.append(what);
   function tell(el) {
+    if (at() >= 0) { what.textContent = ''; return; }
     if (el && el.closest('.cat')) { what.textContent = 'The cat'; return; }
-    const badge = el && el.closest('.badge'), paper = el && el.closest('.pap'), arrow = el && el.closest('.go');
-    const here = spots[at()], spot = el && el.closest('.spot');
+    const spot = el && el.closest('.spot');
     what.textContent =
-      arrow ? arrow.getAttribute('aria-label') :
-      at() !== secret && el && (el.closest('.hot') || spot === spots[secret]) ? 'Is something under there?' :
-      spot && spot !== here ? spot.dataset.name :
-      paper ? paper.dataset.cap || 'A note' :
-      badge ? 'Turn over the badge' : '';
+      el && (el.closest('.hot') || spot === spots[secret]) ? 'Is something under there?' :
+      spot ? spot.dataset.name : '';
   }
   wall.addEventListener('pointerover', e => tell(e.target));
   wall.addEventListener('focusin', e => tell(e.target));
