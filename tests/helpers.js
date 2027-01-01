@@ -46,6 +46,11 @@ const test = base.extend({
   context: async ({ context, mock }, use) => {
     await mockOutside(context, mock);
     if (!mock.firstVisit) await context.addInitScript(() => { try { localStorage.setItem('launched', '1'); } catch (e) {} });   // no loading screen
+    // the tests use your real Chrome, so a click on "email me" would open the Mail app on this computer. never let it through
+    await context.addInitScript(() => ['click', 'auxclick'].forEach(type => window.addEventListener(type, e => {
+      const a = e.composedPath().find(el => el.tagName === 'A');
+      if (a && /^(mailto|tel|sms|facetime):/i.test(a.href)) e.preventDefault();
+    }, true)));
     context.on('page', p => p.opener().then(o => o && p.close()).catch(() => {}));   // close pop-ups
     await use(context);
   },
