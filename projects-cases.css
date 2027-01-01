@@ -151,22 +151,13 @@
   .sel-cases .m-info { left: calc(34 * var(--u)); right: auto; width: calc(428 * var(--u)); height: calc(353 * var(--u)); margin-top: calc(-175 * var(--u)); transform: none; }
   .sel-cases[data-case="box"] .m-info { left: calc(54 * var(--u)); width: calc(384 * var(--u)); }
   .sel-cases.open .m-info { transition: opacity .25s .72s, visibility 0s .72s; }
-  .sel-cases .m-info :is(.i-name, .i-meta, .i-back, .i-page, .i-tabs button) { font-family: 'Varela Round', sans-serif; } .sel-cases .i-page .tag { font-family: inherit !important; }
+  .sel-cases .m-info :is(.i-name, .i-meta, .i-back, .i-page) { font-family: 'Varela Round', sans-serif; } .sel-cases .i-page .tag { font-family: inherit !important; }
   .sel-cases .m-info .i-name { color: #101826; font-weight: 400; } .sel-cases .m-info .i-meta { color: #33517a; }
   .sel-cases .i-page { color: #161e2c; font-size: calc(15 * var(--u)); line-height: 1.45; scrollbar-color: #6e7885 transparent; }
   .sel-cases .m-info .i-page :is(p, li, b) { color: inherit; }
-  .sel-cases .i-page li { font-size: calc(14.4 * var(--u)); line-height: 1.42; }
-  .sel-cases .i-page .pd-links a { color: #28497a; }
-  .sel-cases .i-go, .sel-cases .i-go:hover, .sel-cases .i-go:active { width: auto; margin-left: 0; padding: 0; background: none; color: #28497a; font: calc(17 * var(--u)) / calc(34 * var(--u)) 'Varela Round', sans-serif; text-decoration: underline; text-underline-offset: calc(4 * var(--u)); }
-  .sel-cases .i-go::after { content: ' →'; } .sel-cases .i-go:hover { color: #101826; }
-  .sel-cases .i-page li { background: url(assets/select/star-dark.webp) 0 calc(5 * var(--u)) / calc(10 * var(--u)) no-repeat; }
-  .sel-cases[data-case="box"] .i-page li { font-size: calc(13.9 * var(--u)); line-height: 1.4; }
-  .sel-cases .m-info .pd-cap { color: #33517a; }
+  .sel-cases .i-page .pd-links a { color: #28497a; } .sel-cases .i-page .pd-links a:hover { color: #101826; }
+  .sel-cases .m-info .i-built { color: #33517a; }
   /* on paper the buttons are just printed words */
-  .sel-cases .i-tabs { gap: calc(20 * var(--u)); margin: calc(14 * var(--u)) 0 calc(16 * var(--u)); }
-  .sel-cases .i-tabs button, .sel-cases .i-tabs button:hover, .sel-cases .i-tabs button[aria-selected="true"] { width: auto; height: calc(26 * var(--u)); padding: 0; background: none; color: #4d5b70; font-size: calc(14 * var(--u)); border-bottom: calc(2 * var(--u)) solid transparent; }
-  .sel-cases .i-tabs button:hover { color: #101826; }
-  .sel-cases .i-tabs button[aria-selected="true"] { color: #101826; border-color: #3c5a80; }
   .sel-cases .i-back, .sel-cases .i-back:hover { width: auto; background: none; color: #33517a; font: calc(14 * var(--u)) / calc(34 * var(--u)) 'Varela Round', sans-serif; }
   .sel-cases .i-back::before { content: '← back'; } .sel-cases .i-back:hover { color: #101826; }
   .sel-cases :is(.m-info, .i-page) :focus-visible, .sel-cases .i-page:focus-visible { outline-color: #28497a; }
@@ -191,13 +182,8 @@
   .sel-cases .m-info .i-back { display: none; }                 /* "back" is in the bar at the bottom */
   .sel-cases .m-info .i-name { padding: 0; font-size: 25px; line-height: 30px; }
   .sel-cases .m-info .i-meta { font-size: 13px; line-height: 18px; }
-  .sel-cases .i-tabs { gap: 4px; margin: 6px -16px 8px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
-  .sel-cases .i-tabs button, .sel-cases .i-tabs button:hover, .sel-cases .i-tabs button[aria-selected="true"] { height: 44px; padding: 0 7px; font-size: 14px; border-bottom-width: 2px; }
-  .sel-cases .i-page, .sel-cases .i-page li { font-size: 15px; line-height: 1.45; }
-  .sel-cases .i-page .i-lead { font-size: 19px; }
-  .sel-cases .i-page li { padding-left: 18px; background-size: 11px; background-position: 0 6px; }
-  .sel-cases .i-page li + li { margin-top: 8px; }
-  .sel-cases .i-go, .sel-cases .i-go:hover, .sel-cases .i-go:active { height: 44px; font-size: 17px; line-height: 44px; text-underline-offset: 4px; }
+  .cols > .main .sel-cases .i-page .pd-links a { display: block; min-height: 0; padding: 0; font-size: 16px; line-height: 44px; white-space: nowrap; } .i-look { grid-template-columns: 1fr auto; gap: 14px; margin: 8px 0; } .m-info .i-built { font-size: 14px; }
+  .sel-cases .i-page { font-size: 15px; line-height: 1.45; }
   .sel-cases .c-low { height: 50px; padding: 0 12px; }
   .cols > .main .sel-cases .c-low p { font-size: 15px; line-height: 44px; }
   .c-low .h-read button { height: 44px; padding-left: 40px; background-size: 32px; } .c-low .k-prev { width: 44px; margin-right: 6px; } .c-low .k-back { padding-left: 58px; background-size: 51px 32px; }

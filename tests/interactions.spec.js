@@ -138,15 +138,22 @@ test.describe('projects', () => {
   test.beforeEach(async ({ page }) => { await page.goto('projects.html'); });
   const panel = page => page.locator('.sel');
 
-  test('browse fast, open, read every section, close', async ({ page, errors }) => {
+  test('browse fast, open, step through every project, close', async ({ page, errors }) => {
     for (let i = 0; i < 12; i++) await page.locator('.c-next').click();
     await page.keyboard.press('ArrowRight');
     await page.locator('.sel-item.on').click();
     await expect(panel(page)).toHaveClass(/open/);
-    for (const tab of await page.getByRole('tab').all()) {
-      await tab.click();
-      await expect(page.getByRole('tabpanel')).not.toBeEmpty();
+    const names = new Set();
+    for (let i = 0; i < 5; i++) {       // everything about a project is on one page: text, tools, at least one link
+      names.add(await page.locator('.i-name').textContent());
+      await expect(page.locator('.i-page .pd-about')).not.toBeEmpty();
+      await expect(page.locator('.i-page .tag').first()).toBeVisible();
+      await expect(page.locator('.i-page .pd-links a').first()).toBeVisible();
+      await page.locator('.k-next').click();
     }
+    expect(names.size).toBe(5);
+    await page.keyboard.press('ArrowRight');      // the keys do the same as the button
+    await expect(page.locator('.i-name')).not.toHaveText([...names][0]);
     await page.locator('.k-back').click();
     await expect(panel(page)).not.toHaveClass(/open/);
     expect(errors).toEqual([]);

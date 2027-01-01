@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="panels.css?v=6">
 <link rel="stylesheet" href="phone.css?v=7">
 <link rel="stylesheet" href="projects-select.css?v=2">
-<link rel="stylesheet" href="projects-machine.css?v=2">
-<link rel="stylesheet" href="projects-cases.css?v=21">
+<link rel="stylesheet" href="projects-machine.css?v=3">
+<link rel="stylesheet" href="projects-cases.css?v=22">
 <!-- the big pictures every page needs: ask for them first -->
 <link rel="preload" as="image" href="assets/bg/picture-hubble-starfield.webp">
 <link rel="preload" as="image" href="assets/mac/shell.webp">
@@ -109,15 +109,9 @@
         </div>
       </div>
       <template class="proj-more">
-        <div class="pd-cols">
-          <section><h4>◆ summary</h4><p>won <b>Capital One Best Financial Hack</b> at SwampHacks 2026. a gamified financial prediction market where friends track and wager on each other's AI-generated financial goals.</p><p>i engineered the frontend-to-backend architecture, from the React screens down to the database.</p></section>
-          <section><h4>◆ key features</h4><ul><li>frontend-to-backend architecture: React UI, FastAPI backend, MongoDB schemas turning Nessie API transaction data into financial metrics.</li><li>Three.js 3D visualizations embedded in a type-safe React + TypeScript app.</li></ul></section>
-        </div>
-        <h4>◆ tech &amp; skills</h4>
+        <div class="pd-about"><p>a prediction game where friends bet on whether each other will hit their money goals. ai writes the goals.</p><p>i connected all of it, from the React screens to the database.</p></div>
         <div class="proj-tags"><span class="tag">typescript</span><span class="tag">react</span><span class="tag">three.js</span><span class="tag">fastapi</span><span class="tag">mongodb</span></div>
-        
-        <h4>◆ links</h4>
-        <p class="pd-links"><a href="https://pay-pals.up.railway.app/" target="_blank" rel="noopener">» play it live</a><a href="https://devpost.com/software/project-c1nomzfei7a0" target="_blank" rel="noopener">» devpost</a><a href="https://github.com/GridGxly/PayPals" target="_blank" rel="noopener">» github</a></p>
+        <p class="pd-links"><a href="https://pay-pals.up.railway.app/" target="_blank" rel="noopener">» play it live</a><a href="https://github.com/GridGxly/PayPals" target="_blank" rel="noopener">» see the code</a></p>
       </template>
     </article>
     <article class="box tab proj-card" data-cover="assets/select/covers/slaythechoir.webp">
@@ -134,19 +128,9 @@
         </div>
       </div>
       <template class="proj-more">
-        <div class="pd-cols">
-          <section><h4>◆ summary</h4><p>a slay the spire style roguelike where <b>every card is a sight-reading exercise</b>. you play it on your real instrument into the mic: hit the notes and the card lands, miss them and the choir sings back.</p><p>i worked on the backend, with Tarun, Ralph and Vepaul.</p></section>
-          <section><h4>◆ key features</h4><ul><li>pick trumpet, clarinet, sax, flute or french horn; every card is transposed to your instrument's key.</li><li>chords, rhythms and scales graded live note by note with pitch detection + the Web Audio API. clear 80% and the card hits.</li><li>6 acts, 18 villains with ElevenLabs voices that taunt you.</li><li>Gemini coaching, saves + leaderboard on MongoDB Atlas.</li></ul></section>
-        </div>
-        <h4>◆ tech &amp; skills</h4>
+        <div class="pd-about"><p>a card game you play with your real instrument. every card is a short piece of sheet music: hit the notes into your mic and the card lands, miss them and the choir hits back.</p><p>i did the backend, with Tarun, Ralph and Vepaul.</p></div>
         <div class="proj-tags"><span class="tag">typescript</span><span class="tag">next.js</span><span class="tag">react</span><span class="tag">web audio</span><span class="tag">mongodb</span><span class="tag">elevenlabs</span><span class="tag">gemini</span></div>
-        <div class="shot-row">
-          <img src="assets/projects/slaythechoir/tile-instrument.jpg" alt="picking an instrument in the showroom">
-          <img src="assets/projects/slaythechoir/tile-climb.jpg" alt="the spire map with its villains">
-          <img src="assets/projects/slaythechoir/tile-play.jpg" alt="a chord card graded live on the staff, 86% accuracy">
-        </div>
-        <h4>◆ links</h4>
-        <p class="pd-links"><a href="https://slaythechoir.club/" target="_blank" rel="noopener">» play it live</a><a href="https://devpost.com/software/slaythechoir" target="_blank" rel="noopener">» devpost</a><a href="https://github.com/GridGxly/SlayTheChoir" target="_blank" rel="noopener">» github</a><a href="https://www.youtube.com/watch?v=rBND0AHqjGE&amp;t=1s" target="_blank" rel="noopener">» demo video</a></p>
+        <p class="pd-links"><a href="https://slaythechoir.club/" target="_blank" rel="noopener">» play it live</a><a href="https://www.youtube.com/watch?v=rBND0AHqjGE&amp;t=1s" target="_blank" rel="noopener">» watch the demo</a><a href="https://github.com/GridGxly/SlayTheChoir" target="_blank" rel="noopener">» see the code</a></p>
       </template>
     </article>
     <article class="box tab proj-card" data-cover="assets/select/covers/troygpt.webp">
@@ -163,22 +147,16 @@
         </div>
       </div>
       <template class="proj-more">
-        <div class="pd-cols">
-          <section><h4>◆ summary</h4><p>talk your way past the guards of Troy. convince three guards your giant wooden horse is a harmless gift, while a hidden conviction meter tracks how much they trust you.</p><p>my first personal project, and the fun part is the memory: lie to a guard today and he still remembers it tomorrow.</p></section>
-          <section><h4>◆ key features</h4><ul><li>every guard remembers you across days, and grows more suspicious each time you try something.</li><li>a hidden conviction meter decides whether the horse gets in.</li><li>you just talk to them: the guards answer in character and the game reads their mood.</li><li>under the hood: FastAPI + Groq, NPC memory in PostgreSQL/SQLAlchemy, deployed on Render + Neon with per-IP rate limiting.</li></ul></section>
-        </div>
-        <h4>◆ tech &amp; skills</h4>
+        <div class="pd-about"><p>talk three ai guards into letting your giant wooden horse inside Troy. lie if you want, but they remember: what you say today can come back tomorrow.</p></div>
         <div class="proj-tags"><span class="tag">python</span><span class="tag">fastapi</span><span class="tag">postgresql</span><span class="tag">sqlalchemy</span><span class="tag">groq</span></div>
-        
-        <h4>◆ links</h4>
-        <p class="pd-links"><a href="https://troygpt.onrender.com" target="_blank" rel="noopener">» play it live</a><a href="https://github.com/JoshuaE92/TroyGPT" target="_blank" rel="noopener">» github</a></p>
+        <p class="pd-links"><a href="https://troygpt.onrender.com" target="_blank" rel="noopener">» play it live</a><a href="https://github.com/JoshuaE92/TroyGPT" target="_blank" rel="noopener">» see the code</a></p>
       </template>
     </article>
     <article class="box tab proj-card" data-cover="assets/select/covers/scantoplan.webp">
       <div class="bar"><span class="jp" lang="ja">制作</span>✧ 04</div>
       <div class="inner proj-body">
         <div class="proj-media fig"><img src="assets/projects/scantoplan/fig_route.png" alt="floor plan of a scanned room with a simulated radiation heat map and a planned route"><span class="proj-win wip">in progress</span><h3 class="proj-name">Scan to Plan</h3></div>
-        <p class="proj-meta">Dec 2026 – present · UCF IST</p>
+        <p class="proj-meta">Dec 2026 – present · UCF</p>
         <p class="proj-blurb">the doe needs safer ways into hazardous spaces. scan the room with an iphone, then plan the way through it together in ar.</p>
         <p class="proj-tech-h">&lt;/&gt; tech</p>
         <div class="proj-tags"><span class="tag">swift</span><span class="tag">swiftui</span><span class="tag">realitykit</span><span class="tag more">+2</span></div>
@@ -188,20 +166,9 @@
         </div>
       </div>
       <template class="proj-more">
-        <div class="pd-cols">
-          <section><h4>◆ summary</h4><p>the DOE has a problem: people need to plan how to move through hazardous environments before anyone walks in. scan to plan lets you scan a room with an iPhone, then plan and review the route together, collaborating on the same room in AR.</p><p>solo project at UCF's Institute for Simulation and Training (DOE/NNSA problem statements). radiation is simulated.</p></section>
-          <section><h4>◆ key features</h4><ul><li>in-app room scan with RoomPlan.</li><li>Workspace (AR planning) and Walkthrough (life-size, joystick walking with collision).</li><li>heat map, route line with an objective flag, and a simulated dosimeter.</li><li>equipment fit at life size, with collision and door fit, plus tap-to-measure.</li></ul></section>
-        </div>
-        <h4>◆ tech &amp; skills</h4>
+        <div class="pd-about"><p>plan a route through a hazardous room before anyone goes in. scan it with an iphone, see simulated radiation as a heat map, then test the route in ar.</p><p>solo project for a US Department of Energy problem.</p></div>
         <div class="proj-tags"><span class="tag">swift</span><span class="tag">swiftui</span><span class="tag">realitykit</span><span class="tag">arkit</span><span class="tag">roomplan</span></div>
-        <div class="shot-row fig">
-          <img src="assets/projects/scantoplan/fig_model.png" alt="floor plan of the scanned room model">
-          <img src="assets/projects/scantoplan/fig_layers.png" alt="the same floor plan with tag pins">
-          <img src="assets/projects/scantoplan/heatmap_check.png" alt="a house test scan with the walking path and objects">
-        </div>
-        <p class="small pd-cap">early figures from the scan + planner. app screenshots soon.</p>
-        <h4>◆ links</h4>
-        <p class="pd-links"><a href="https://github.com/JoshuaE92/scan-to-plan-" target="_blank" rel="noopener">» github</a></p>
+        <p class="pd-links"><a href="https://github.com/JoshuaE92/scan-to-plan-" target="_blank" rel="noopener">» see the code</a></p>
       </template>
     </article>
     <article class="box tab proj-card" data-cover="assets/select/covers/portfolio.webp">
@@ -218,15 +185,9 @@
         </div>
       </div>
       <template class="proj-more">
-        <div class="pd-cols">
-          <section><h4>◆ summary</h4><p>the site you're looking at. a hand-built early-internet portfolio: night-blue palette, pixel fonts, and a machine-style frame with an old-computer screen inside.</p><p>plain HTML, CSS and vanilla JS. no framework, no build step.</p></section>
-          <section><h4>◆ key features</h4><ul><li>a working iPod widget showing what i'm listening to (ListenBrainz).</li><li>a commit pet that gets fed by my GitHub contributions, updated by a GitHub Action.</li><li>an update log built from this repo's git history.</li><li>an Evangelion-style reveal when you scroll to the bottom.</li></ul></section>
-        </div>
-        <h4>◆ tech &amp; skills</h4>
+        <div class="pd-about"><p>the site you're on, built by hand to feel like the early internet.</p><p>the ipod shows what i'm listening to, and the pet gets fed when i push code to GitHub.</p></div>
         <div class="proj-tags"><span class="tag">html</span><span class="tag">css</span><span class="tag">javascript</span><span class="tag">python</span><span class="tag">github actions</span></div>
-        
-        <h4>◆ links</h4>
-        <p class="pd-links"><a href="https://github.com/JoshuaE92/night-blue-portfolio" target="_blank" rel="noopener">» github</a></p>
+        <p class="pd-links"><a href="https://github.com/JoshuaE92/night-blue-portfolio" target="_blank" rel="noopener">» see the code</a></p>
       </template>
     </article>
   </div>
@@ -321,7 +282,7 @@
 <script src="name.js"></script>
 <script src="update-log.js?v=4"></script>
 <script src="project-details.js"></script>
-<script src="projects-select.js?v=14"></script>
+<script src="projects-select.js?v=15"></script>
 <script src="pages.js?v=7"></script>
 </body>
 </html>

@@ -62,8 +62,8 @@
   }
 
   var sleeve, info, plate, inside;
-  info = make('div', 'm-info', '<button type="button" class="i-back" aria-label="back to all projects"></button><h3 class="i-name" tabindex="-1"></h3><p class="i-meta"></p>' +
-    '<div class="i-tabs" role="tablist"></div><div class="i-page" role="tabpanel" tabindex="0"></div><a class="i-go" target="_blank" rel="noopener"></a>');
+  info = make('div', 'm-info', '<button type="button" class="i-back" aria-label="back to all projects"></button><h3 class="i-name" tabindex="-1" aria-live="polite"></h3><p class="i-meta"></p>' +
+    '<div class="i-page" role="region" aria-label="about this project" tabindex="0"></div>');
   info.inert = true;
   info.querySelector('.i-back').addEventListener('click', function () { openInfo(false); });
   function arrow(to, cls, by, label) {
@@ -87,10 +87,10 @@
     stage.append.apply(stage, scenes);
     /* the frame that makes it its own app: a bar on top (what this is, where you are) and one below (what you can press) */
     var top = make('div', 'c-top', '<p class="t-name">Projects</p><p class="u-count"></p>');
-    var low = make('div', 'c-low', '<p class="h-pick h-side"><i>←</i><i>→</i> browse</p><p class="h-pick h-up"><i>↑</i><i>↓</i> browse</p><p class="h-pick"><i class="wide">enter</i> open</p><p class="h-read"><button type="button" class="k-prev" aria-label="previous section"></button><button type="button" class="k-next">next section</button></p><p class="h-read"><button type="button" class="k-back">back</button></p>');
+    var low = make('div', 'c-low', '<p class="h-pick h-side"><i>←</i><i>→</i> browse</p><p class="h-pick h-up"><i>↑</i><i>↓</i> browse</p><p class="h-pick"><i class="wide">enter</i> open</p><p class="h-read"><button type="button" class="k-prev" aria-label="previous project"></button><button type="button" class="k-next">next project</button></p><p class="h-read"><button type="button" class="k-back">back</button></p>');
     low.querySelectorAll('.h-pick').forEach(function (p) { p.setAttribute('aria-hidden', 'true'); });      /* only hints. the other three are real buttons */
-    low.querySelector('.k-prev').addEventListener('click', function () { info.step(-1); });
-    low.querySelector('.k-next').addEventListener('click', function () { info.step(1); });
+    low.querySelector('.k-prev').addEventListener('click', function () { readNext(-1); });
+    low.querySelector('.k-next').addEventListener('click', function () { readNext(1); });
     low.querySelector('.k-back').addEventListener('click', function () { openInfo(false); });
     stage.append(make('i', 'c-ground'), make('i', 'c-sign'), make('i', 'c-point'), ring, inside, info, low, plate, top);
   } else {
@@ -143,8 +143,8 @@
   }
 
   /* ---- from the cover into the info ---------------------------------
-     select screen = a picture and a name. a click opens the project, and even then it shows
-     one section at a time. the sections are cut out of the card's own details (its <template>),
+     select screen = a picture and a name. a click opens the project, and everything is on that one page:
+     see it, open it, what it is, what it's built with. it comes out of the card's own details (its <template>),
      so nothing is written twice. how it opens is up to the css: data-way = record | zoom */
   function clean(t) { return t.replace(/^[^\w]+/, ''); }          /* drops the typed ◆ and » in front */
   function showCover() {
@@ -153,25 +153,14 @@
     sleeve.setAttribute('aria-label', 'open ' + card.querySelector('.proj-name').textContent);
     img.classList.remove('in'); void img.offsetWidth; img.classList.add('in');       /* start the little slide again */
   }
-  function sections(card) {
-    var more = card.querySelector('template.proj-more').content.cloneNode(true), out = [];
-    function after(word) {                  /* what follows the heading that contains this word */
-      var h = Array.from(more.querySelectorAll('h4')).find(function (x) { return x.textContent.indexOf(word) > -1; });
-      var got = [];
-      for (var e = h && h.nextElementSibling; e && e.tagName !== 'H4'; e = e.nextElementSibling) got.push(e);
-      return got;
-    }
-    function add(label, nodes) { if (nodes.length) out.push({ label: label, nodes: nodes }); }
-    var main = card.querySelector('a.pbtn'), links = after('links'), shots = more.querySelector('.shot-row'), cap = more.querySelector('.pd-cap');
-    links.forEach(function (p) { p.querySelectorAll('a').forEach(function (a) { a.textContent = clean(a.textContent); if (main && a.href === main.href) a.remove(); }); });   /* the main link already has the big button */
-    links = links.filter(function (p) { return p.querySelector('a'); });
-    var lead = make('p', 'i-lead'); lead.textContent = card.querySelector('.proj-blurb').textContent;
-    add('in short', [lead]);
-    add('the idea', after('summary'));
-    add('features', after('features'));
-    add('built with', after('tech').filter(function (e) { return e.matches('.proj-tags'); }).concat(links));
-    var look = make('div', 'i-look'), big = make('div', 'i-big'), pic = card.querySelector('.proj-media img').cloneNode(), clip = card.querySelector('video.proj-clip');
-    big.appendChild(pic); look.appendChild(big);
+  function fillInfo() {
+    var card = cards[now], page = info.querySelector('.i-page'), win = card.querySelector('.proj-win:not(.wip)');
+    var more = card.querySelector('template.proj-more').content.cloneNode(true);
+    info.querySelector('.i-name').textContent = card.querySelector('.proj-name').textContent;
+    info.querySelector('.i-meta').textContent = card.querySelector('.proj-meta').textContent + (win ? ' · won ' + win.title : '');
+    /* the picture, with a play button if there is a clip */
+    var big = make('div', 'i-big'), clip = card.querySelector('video.proj-clip');
+    big.appendChild(card.querySelector('.proj-media img').cloneNode());
     if (clip) {
       var play = make('button', 'i-play'); play.type = 'button'; play.setAttribute('aria-label', 'play the clip');
       play.addEventListener('click', function () {
@@ -181,43 +170,16 @@
       });
       big.appendChild(play);
     }
-    if (shots) {
-      var row = make('div', 'i-thumbs');
-      [pic].concat(Array.from(shots.querySelectorAll('img'))).forEach(function (im) {
-        var b = make('button'); b.type = 'button'; b.setAttribute('aria-label', 'show: ' + im.alt); b.appendChild(im.cloneNode());
-        b.addEventListener('click', function () { big.replaceChildren(im.cloneNode()); });
-        row.appendChild(b);
-      });
-      look.appendChild(row);
-    }
-    if (cap) look.appendChild(cap);
-    add('see it', [look]);
-    return out;
+    var links = more.querySelector('.pd-links'), top = make('div', 'i-look');
+    links.querySelectorAll('a').forEach(function (a) { a.textContent = clean(a.textContent); });
+    top.append(big, links);
+    var tools = more.querySelector('.proj-tags');
+    tools.prepend(make('span', 'i-built', 'built with'));
+    page.replaceChildren(top, more.querySelector('.pd-about'), tools);
+    page.scrollTop = 0;
+    page.classList.remove('in'); void page.offsetWidth; page.classList.add('in');
   }
-  function fillInfo() {
-    var card = cards[now], tabs = info.querySelector('.i-tabs'), page = info.querySelector('.i-page'), list = sections(card);
-    info.querySelector('.i-name').textContent = card.querySelector('.proj-name').textContent;
-    var win = card.querySelector('.proj-win'), meta = info.querySelector('.i-meta');
-    meta.textContent = card.querySelector('.proj-meta').textContent + (win ? ' · ' + clean(win.textContent.trim()) : '');
-    var link = card.querySelector('a.pbtn'), out = info.querySelector('.i-go');
-    out.hidden = !link;
-    if (link) { out.href = link.href; out.textContent = clean(link.textContent); }
-    function show(i, focus) {
-      Array.from(tabs.children).forEach(function (t, k) { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
-      page.replaceChildren.apply(page, list[i].nodes); page.scrollTop = 0;
-      page.setAttribute('aria-label', list[i].label);
-      page.classList.remove('in'); void page.offsetWidth; page.classList.add('in');
-      info.dataset.at = i;
-      if (focus) tabs.children[i].focus({ preventScroll: true });
-    }
-    tabs.replaceChildren.apply(tabs, list.map(function (sec, i) {
-      var t = make('button'); t.type = 'button'; t.setAttribute('role', 'tab'); t.textContent = sec.label;
-      t.addEventListener('click', function () { show(i); });
-      return t;
-    }));
-    info.step = function (by) { show((+info.dataset.at + by + list.length) % list.length, true); };
-    show(0);
-  }
+  function readNext(by) { go(now + by); fillInfo(); }      /* the next project, without closing this one */
   function openInfo(open) {
     if (open) fillInfo();
     else info.querySelector('.i-page').replaceChildren();      /* also stops a clip that is playing */
@@ -246,7 +208,7 @@
     if (at !== document.body && !box.contains(at)) return;
     if (box.classList.contains('open')) {
       if (e.key === 'Escape') openInfo(false);
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); info.step(e.key === 'ArrowLeft' ? -1 : 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); readNext(e.key === 'ArrowLeft' ? -1 : 1); }
       return;
     }
     if (e.key === 'Enter' && at === document.body) { openInfo(true); return; }
