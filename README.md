@@ -133,7 +133,7 @@ Then I saw the CDs, the way iTunes used to do it, and that was basically what I 
 
 From there it was mostly me trying to design the UI around it. I tried a moving wave, bars on the top and bottom, a metal strip like iTunes. Every time, it looked better when I took it off. Simple is better.
 
-**It's not done yet.** Once I'm done with the design of everything, I need to go back and decide on the content. I might end up shortening almost all of it, if it turns out I don't need as much. And I still need to design it for mobile.
+Then I had to decide on the content. An opened project used to have five tabs, and that was too many clicks. I looked at how [azizu.dev](https://azizu.dev/projects) splits it up: a summary, the key features, what it's built with, and the links. So now it's all one page. I also reworded every project to say what it is first, then the technical parts.
 
 ## Experience
 **First version:** work badges hanging on lanyards that you flip over. I loved them, but they didn't fit the rest of the site.
