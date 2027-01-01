@@ -41,7 +41,7 @@ window.ROOM_LINES = {
     terraform: "You write the servers down, and it builds them.",
     waf: "SQL injection? Not past this.",
     spring: "My team from the spring. Big day, so we dressed up.",
-    fall: "My team from the fall. Same room, new project.",
+    fall: "Back for round two, huh?",
     cloud: "Everything has to get past the WAF first."
   },
   ucf: {
