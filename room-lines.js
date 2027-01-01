@@ -36,7 +36,7 @@ window.ROOM_LINES = {
     gemini: "The brain inside both agents.",
     postgresql: "Where the agents keep what they know.",
     prometheus: "It watches the servers. My agent watches it.",
-    infra: "Same bank, new job. This time I kept the bad requests out.",
+    infra: "The cloud? How'd you get up there?",
     azure: "The cloud all of it runs on.",
     terraform: "You write the servers down, and it builds them.",
     waf: "SQL injection? Not past this.",
