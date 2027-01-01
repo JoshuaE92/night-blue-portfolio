@@ -17,7 +17,7 @@ window.ROOM_LINES = {
     go: "Simulation and Training. Wait... the Department of Energy?",
     paper: "Scan a room, plan a route, then walk through it.",
     route: "That's pretty cool.",
-    print: "A whole house, sitting on a table.",
+    print: "A little more useful than Pokémon GO.",
     robot: "He lives in the app. He helps you plan.",
     swift: "The whole app is written in this.",
     ar: "The plan shows up right on top of the real room.",
