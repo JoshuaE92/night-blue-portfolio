@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="phone.css?v=7">
 <link rel="stylesheet" href="projects-select.css?v=2">
 <link rel="stylesheet" href="projects-machine.css?v=5">
-<link rel="stylesheet" href="projects-cases.css?v=25">
+<link rel="stylesheet" href="projects-cases.css?v=26">
 <!-- the big pictures every page needs: ask for them first -->
 <link rel="preload" as="image" href="assets/bg/picture-hubble-starfield.webp">
 <link rel="preload" as="image" href="assets/mac/shell.webp">
@@ -102,7 +102,7 @@
         <p class="proj-meta">SwampHacks 2026</p>
         <p class="proj-blurb">A game where friends bet on each other's money goals.</p>
         <p class="proj-tech-h">&lt;/&gt; Tech</p>
-        <div class="proj-tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Three.js</span><span class="tag more">+2</span></div>
+        <div class="proj-tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Three.js</span><span class="tag more">+4</span></div>
         <div class="proj-foot">
           <button type="button" class="pbtn proj-open" aria-haspopup="dialog">View Details</button>
           <a class="pbtn lit" href="https://github.com/GridGxly/PayPals" target="_blank" rel="noopener">GitHub</a>
@@ -110,11 +110,11 @@
       </div>
       <template class="proj-more">
         <div class="pd-cols">
-          <section><h4>Summary</h4><p>Friends bet on each other's money goals, written by AI.</p><p>I connected all of it, from the React screens to the database.</p></section>
-          <section><h4>Key Features</h4><ul><li>Turns bank data from the Nessie API into money stats.</li><li>3D graphics built into the app with Three.js.</li></ul></section>
+          <section><h4>Summary</h4><p>Pay Pals is a social betting game where friends predict who will hit their money goals. It reads sample bank data from Capital One's Nessie API, and Gemini turns it into a spending profile and goals for the group.</p><p>I worked on the React frontend, on a team of four.</p></section>
+          <section><h4>Key Features</h4><ul><li>Bet Solana tokens or real-life favors instead of cash.</li><li>Gemini gives every player a title based on their spending, like “The Coffee Connoisseur.”</li><li>Private lobbies, so you only play with friends you invite.</li><li>3D visuals made with Three.js.</li></ul></section>
         </div>
-        <div class="proj-tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Three.js</span><span class="tag">FastAPI</span><span class="tag">MongoDB</span></div>
-        <p class="pd-links"><a href="https://github.com/GridGxly/PayPals" target="_blank" rel="noopener">GitHub</a></p>
+        <div class="proj-tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Three.js</span><span class="tag">FastAPI</span><span class="tag">MongoDB</span><span class="tag">Gemini</span><span class="tag">Solana</span></div>
+        <p class="pd-links"><a href="https://github.com/GridGxly/PayPals" target="_blank" rel="noopener">GitHub</a><a href="https://devpost.com/software/project-c1nomzfei7a0" target="_blank" rel="noopener">Devpost</a></p>
       </template>
     </article>
     <article class="box tab proj-card" data-cover="assets/select/covers/slaythechoir.webp">
@@ -132,11 +132,11 @@
       </div>
       <template class="proj-more">
         <div class="pd-cols">
-          <section><h4>Summary</h4><p>Every card is a short piece of sheet music. Hit the notes into your mic and the card lands. Miss, and the Choir hits back.</p><p>I did the backend, with Tarun, Ralph and Vepaul.</p></section>
-          <section><h4>Key Features</h4><ul><li>Grades every note live.</li><li>5 instruments to pick from.</li><li>6 acts, 18 villains with voices.</li><li>AI coaching, saves and a leaderboard.</li></ul></section>
+          <section><h4>Summary</h4><p>Slay the Choir is a card game inspired by Slay the Spire, played with a real instrument. Every card is a short piece of sheet music you play into your mic: score 80% to land the card, or miss and the villain hits back.</p><p>I did the backend, on a team with Tarun, Ralph and Vepaul.</p></section>
+          <section><h4>Key Features</h4><ul><li>Live music evaluation: every note is graded for pitch and timing.</li><li>Works with six instruments, from trumpet to flute.</li><li>Multiplayer duets: two players, two parts, played back together.</li><li>Six acts of villains who mock your actual mistakes out loud.</li><li>AI mentors turn the notes you miss into practice.</li></ul></section>
         </div>
         <div class="proj-tags"><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Web Audio</span><span class="tag">MongoDB</span><span class="tag">ElevenLabs</span><span class="tag">Gemini</span></div>
-        <p class="pd-links"><a href="https://github.com/GridGxly/SlayTheChoir" target="_blank" rel="noopener">GitHub</a></p>
+        <p class="pd-links"><a href="https://github.com/GridGxly/SlayTheChoir" target="_blank" rel="noopener">GitHub</a><a href="https://devpost.com/software/slaythechoir" target="_blank" rel="noopener">Devpost</a></p>
       </template>
     </article>
     <article class="box tab proj-card" data-cover="assets/select/covers/troygpt.webp">
@@ -154,11 +154,11 @@
       </div>
       <template class="proj-more">
         <div class="pd-cols">
-          <section><h4>Summary</h4><p>Convince three AI guards that your giant wooden horse is a harmless gift. Lie if you want, but they'll remember it tomorrow.</p></section>
-          <section><h4>Key Features</h4><ul><li>Guards get more suspicious every time you try something.</li><li>A hidden meter tracks how much they trust you.</li><li>They answer in character, and the game reads their mood.</li></ul></section>
+          <section><h4>Summary</h4><p>TroyGPT is an AI persuasion game. You're at the gates of Troy with a giant wooden horse, up against three guards you have to talk into letting it in. A hidden meter tracks how much they believe you: fill it and the gate opens, empty it and you're turned away.</p><p>I built it solo.</p></section>
+          <section><h4>Key Features</h4><ul><li>Persistent memory: you get three days per guard, and they remember what you said.</li><li>Guards catch contradictions in your story and call you out on them.</li><li>Three guards with their own personalities, each harder to fool.</li><li>At the end, a captain breaks down where you slipped up.</li></ul></section>
         </div>
         <div class="proj-tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">SQLAlchemy</span><span class="tag">Groq</span></div>
-        <p class="pd-links"><a href="https://github.com/JoshuaE92/TroyGPT" target="_blank" rel="noopener">GitHub</a></p>
+        <p class="pd-links"><a href="https://github.com/JoshuaE92/TroyGPT" target="_blank" rel="noopener">GitHub</a><a href="https://devpost.com/software/troygpt" target="_blank" rel="noopener">Devpost</a></p>
       </template>
     </article>
     <article class="box tab proj-card" data-cover="assets/select/covers/scantoplan.webp">
@@ -176,8 +176,8 @@
       </div>
       <template class="proj-more">
         <div class="pd-cols">
-          <section><h4>Summary</h4><p>Plan a route through a hazardous room before anyone goes in: scan it with an iPhone, then test the route in AR.</p><p>Solo project for a US Department of Energy problem.</p></section>
-          <section><h4>Key Features</h4><ul><li>Heat map of simulated radiation.</li><li>Walk the scanned room at life size.</li><li>Check if equipment fits, even through the door.</li><li>Tap to measure.</li></ul></section>
+          <section><h4>Summary</h4><p>Scan to Plan is an iPhone app for planning a route through a hazardous room before anyone walks in. You scan the room with the phone's LiDAR, then open the 3D model in AR and test your route against a heat map of simulated radiation.</p><p>I built it solo at UCF's Institute for Simulation and Training, for a problem from the US Department of Energy.</p></section>
+          <section><h4>Key Features</h4><ul><li>Finds the route with the lowest dose, and warns you when a plan goes over the limit.</li><li>See the room as a tabletop model, or walk it at life size.</li><li>Measure the room and check if equipment fits, even through the door.</li><li>Share the plan live with a teammate.</li></ul></section>
         </div>
         <div class="proj-tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">RealityKit</span><span class="tag">ARKit</span><span class="tag">RoomPlan</span></div>
         <p class="pd-links"><a href="https://github.com/JoshuaE92/scan-to-plan-" target="_blank" rel="noopener">GitHub</a></p>
@@ -188,7 +188,7 @@
       <div class="inner proj-body">
         <div class="proj-media"><img src="assets/projects/portfolio/home.jpg" alt="the home page of this portfolio"><h3 class="proj-name">This Portfolio</h3></div>
         <p class="proj-meta">Dec 2026 – present</p>
-        <p class="proj-blurb">The site you're on, built like the early internet.</p>
+        <p class="proj-blurb">The site you're on, inspired by the early internet.</p>
         <p class="proj-tech-h">&lt;/&gt; Tech</p>
         <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag more">+2</span></div>
         <div class="proj-foot">
@@ -198,8 +198,8 @@
       </div>
       <template class="proj-more">
         <div class="pd-cols">
-          <section><h4>Summary</h4><p>A portfolio built by hand to feel like the early internet. No framework, no build step.</p></section>
-          <section><h4>Key Features</h4><ul><li>An iPod that shows what I'm listening to.</li><li>A pet that gets fed by my GitHub activity.</li><li>An update log built from its git history.</li></ul></section>
+          <section><h4>Summary</h4><p>This is a portfolio inspired by the early internet, when personal sites actually felt personal. It draws from Neocities pages like papiermachelover and velvetblue, the cockpits in Evangelion and Gundam, and the way iTunes used to flip through albums.</p></section>
+          <section><h4>Key Features</h4><ul><li>An iPod that shows what I'm listening to.</li><li>A pet that gets fed by my GitHub activity.</li><li>An update log built from the site's git history.</li></ul></section>
         </div>
         <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">GitHub Actions</span></div>
         <p class="pd-links"><a href="https://github.com/JoshuaE92/night-blue-portfolio" target="_blank" rel="noopener">GitHub</a></p>

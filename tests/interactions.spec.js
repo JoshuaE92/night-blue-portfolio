@@ -148,7 +148,7 @@ test.describe('projects', () => {
       names.add(await page.locator('.i-name').textContent());
       await expect(page.locator('.i-page .pd-cols section')).toHaveCount(2);
       await expect(page.locator('.i-page .tag').first()).toBeVisible();
-      await expect(page.locator('.i-acts a')).toHaveText('GitHub');
+      await expect(page.locator('.i-acts a').first()).toHaveText('GitHub');
       await page.locator('.k-next').click();
     }
     expect(names.size).toBe(5);
