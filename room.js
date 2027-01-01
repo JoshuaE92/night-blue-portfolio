@@ -136,9 +136,9 @@
   /* ---- reading: a copy of the paper with a bigger --u, so the writing stays sharp instead of stretching ---- */
   const look = document.createElement('dialog');
   look.className = 'look';
-  look.innerHTML = '<button type="button" class="shut" aria-label="put it back">x</button><div class="held"></div><p class="cap"></p><div class="say"></div>';
+  look.innerHTML = '<button type="button" class="shut" aria-label="put it back">x</button><div class="held"></div><div class="say"></div>';
   document.body.append(look);
-  const held = look.querySelector('.held'), cap = look.querySelector('.cap'), talkHeld = talker(look.querySelector('.say'));
+  const held = look.querySelector('.held'), talkHeld = talker(look.querySelector('.say'));
   const key = el => ((el.querySelector('img') || {}).src || '').match(/-(\w+)\.webp/)?.[1];   // ucf-paper.webp = paper
 
   // the dark part covers only the computer's screen. On smaller windows the side columns are inside the screen too, so then it is .cols
@@ -167,7 +167,6 @@
     };
     size(); resize = size;
     held.replaceChildren(copy);
-    cap.textContent = paper.dataset.cap || '';
     look.setAttribute('aria-label', paper.dataset.cap || paper.textContent.trim());
     look.showModal();
     const org = paper.closest('.spot').dataset.org, line = (LINES[org] || {})[key(paper)];
@@ -190,7 +189,7 @@
     talk(spot.querySelector('.bslot').classList.contains('flipped') ? l.back : l.badge);
   }
   wall.addEventListener('click', e => {
-    const spot = e.target.closest('.spot') || nearest(e), paper = e.target.closest('.pap');
+    const spot = e.target.closest('.spot') || nearest(e), paper = e.target.closest('.pap:not(.deco)');
     if (!spot) return;
     if (e.target.closest('.hot') && at() !== secret) return go(secret);   // the loose corner: flip it up
     if (spots.indexOf(spot) !== at()) go(spots.indexOf(spot));   // not there yet: walk over

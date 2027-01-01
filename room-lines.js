@@ -19,7 +19,7 @@ window.ROOM_LINES = {
     badge: "Face first. It's the yellow shirt one.",
     back: "Swift, mostly. It all runs on an iPhone.",
     paper: "Scan a room, plan a route, then walk through it. That's pretty cool.",
-    route: "Red means radiation. I would not stand there.",
+    route: "That's pretty cool.",
     print: "A whole house, sitting on a table.",
     robot: "He lives in the app. He helps you plan.",
     swift: "The whole app is written in this.",

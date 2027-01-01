@@ -96,8 +96,10 @@ test.describe('experience room', () => {
     test(`walk to ${org}, read a paper, step back`, async ({ page, errors }) => {
       await page.locator(`.spot[data-org=${org}] .badge`).click();
       await expect(wall(page)).toHaveAttribute('data-at', org);
-      await page.locator(`.spot[data-org=${org}] .pap:not(.topsheet)`).first().click();
+      const target = org === 'asa' ? '.spot[data-org=asa] .pap.topsheet > img' : `.spot[data-org=${org}] .pap:not(.deco)`;
+      await page.locator(target).first().click();
       await expect(page.locator('dialog.look')).toBeVisible();
+      await expect(page.locator('dialog.look .cap')).toHaveCount(0);
       await page.keyboard.press('Escape');
       await expect(page.locator('dialog.look')).toBeHidden();
       await expect(wall(page)).toHaveAttribute('data-at', org);     // one Escape = one step
@@ -149,6 +151,14 @@ test.describe('experience room', () => {
     await expect(wall(page)).not.toHaveAttribute('data-at');
     await page.locator('.spot[data-org=bny] .badge').hover();
     await expect(what).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test('stickers are decorative and do not open the popup', async ({ page, errors }) => {
+    await page.locator('.spot[data-org=metil] .badge').click();
+    await expect(wall(page)).toHaveAttribute('data-at', 'metil');
+    await page.locator('.spot[data-org=metil] .pap.deco').first().click({ force: true });
+    await expect(page.locator('dialog.look')).toBeHidden();
     expect(errors).toEqual([]);
   });
 });

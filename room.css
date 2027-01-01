@@ -101,12 +101,15 @@
    3. the thing under the glass gets a thin pale edge */
 .wall { --look: image-set(url(assets/room/glass-small.png) 1x, url(assets/room/glass-small@2x.png) 2x) 14 13; }
 .wall, .wall .spot, .wall .spot.here { cursor: default; }
-.wall .pap, .wall .badge, .wall .here .badge { cursor: var(--look), zoom-in; }
+.wall .pap:not(.deco), .wall .badge, .wall .here .badge { cursor: var(--look), zoom-in; }
+.wall .pap.deco { cursor: default; }
+.wall .spot.here .pap.deco { pointer-events: none; }
+.wall .pap.deco:hover { transform: rotate(var(--r)); filter: none; }
 .wall .go { cursor: pointer; }
 @keyframes breathe { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.28); } }
 .wall:not(.knows) .spot:first-child { animation: breathe 6s ease-in-out 3s infinite; }
 .wall:not([data-at]) .spot:is(:hover, :focus-within:has(:focus-visible)),
-.wall .spot.here :is(.pap.worn, .badge):is(:hover, :focus-visible) {
+.wall .spot.here :is(.pap.worn:not(.deco), .badge):is(:hover, :focus-visible) {
   animation: none; filter: brightness(1.2) drop-shadow(0 0 1px #dfe8ff) drop-shadow(0 0 2px rgba(190,210,255,.6));
 }
 @media (prefers-reduced-motion: reduce) { .wall .spot { animation: none !important; } }
@@ -130,9 +133,7 @@
 .look::backdrop { background: none; backdrop-filter: none; }
 .look[open]:not(.tall) { padding-bottom: 50px; box-sizing: border-box; gap: 12px; }
 .look.tall[open] { grid-template-columns: auto minmax(0, 250px); justify-content: center; gap: 14px 34px; }
-.look.tall .held { grid-row: span 2; }
-.look.tall .cap { align-self: end; padding: 0; }
-.look.tall .talk { position: relative; left: auto; bottom: auto; translate: none; align-self: start; height: auto; min-height: 40px; max-width: 100%; padding: 12px 0; line-height: 27px; }
+.look.tall .talk { position: relative; left: auto; bottom: auto; translate: none; align-self: center; height: auto; min-height: 40px; max-width: 100%; padding: 12px 0; line-height: 27px; }
 .what { position: absolute; z-index: 25; left: 0; bottom: 54px; margin: 0; padding: 1px 10px; background: #000c; color: #d4d5d8; font: 21px/22px "Loved by the King", cursive; pointer-events: none; }
 .what:empty { display: none; }
 .wall .go.back { bottom: 52px; }
