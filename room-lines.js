@@ -59,7 +59,7 @@ window.ROOM_LINES = {
     go: "AmStat. So I'm running a whole datathon?",
     again: "Datathon headquarters.",
     badge: "Blue shirt. Director shirt.",
-    paper: "UCF's first one. No pressure.",
+    paper: "Busy guy.",
     nextjs: "The whole Knightlytics site runs on this.",
     react: "Every section of the site is its own little piece.",
     typescript: "It catches my typos before anyone else does.",

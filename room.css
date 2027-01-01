@@ -87,7 +87,7 @@
   transform: rotateX(calc((var(--wind) * (3 + var(--i)) + var(--lift) * 5 + 7 * sin(var(--lift) * 180deg)) * 1deg)); }
 .flap > .bend { top: 0; transform: rotateX(calc((var(--wind) * 3 + var(--lift) * 140) * 1deg)); }
 .leaf { position: absolute; inset: 0 0 calc(var(--p) * -1.5); backface-visibility: hidden; pointer-events: auto;
-  background: url(assets/room/worn/asa-paper.webp?v=13) 0 calc(var(--p) * (-200 - 123.25 * var(--i))) / calc(var(--p) * 736) calc(var(--p) * 1186) no-repeat; }
+  background: url(assets/room/worn/asa-paper.webp?v=18) 0 calc(var(--p) * (-200 - 123.25 * var(--i))) / calc(var(--p) * 736) calc(var(--p) * 1186) no-repeat; }
 .leaf.under { inset: 0 0 calc(var(--p) * -1.5); transform: rotateX(180deg);
   background: url(assets/room/worn/asa-paper-back.webp?v=3) 0 calc(var(--p) * (-861.25 + 123.25 * var(--i))) / calc(var(--p) * 736) calc(var(--p) * 986) no-repeat; }
 @keyframes gust { 0%, 66%, 100% { --wind: 0; } 71% { --wind: .45; } 75% { --wind: .3; } 81% { --wind: 1; } 86% { --wind: .55; } 90% { --wind: .8; } }
