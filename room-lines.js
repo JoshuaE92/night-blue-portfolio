@@ -35,7 +35,7 @@ window.ROOM_LINES = {
     azure: "The cloud all of it runs on.",
     terraform: "You write the servers down, and it builds them.",
     waf: "SQL injection? Not past this.",
-    spring: "My team from the spring. Big day, so we dressed up.",
+    spring: "Say cheese!",
     fall: "Back for round two, huh?",
     cloud: "Well, that's one way to see it."
   },
