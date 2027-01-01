@@ -159,6 +159,20 @@ test.describe('projects', () => {
     expect(errors).toEqual([]);
   });
 
+  test('back with Esc: no outline box on the cover until the keys move', async ({ page, errors }) => {
+    const line = () => page.locator('.sel-item.on').evaluate(el => getComputedStyle(el).outlineStyle);
+    await page.locator('.sel-item.on').click();
+    await expect(panel(page)).toHaveClass(/open/);
+    await page.keyboard.press('Escape');
+    await expect(panel(page)).not.toHaveClass(/open/);
+    await expect(page.locator('.sel-item.on')).toBeFocused();
+    expect(await line()).toBe('none');
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('.sel-item.on')).toBeFocused();
+    expect(await line()).toBe('solid');
+    expect(errors).toEqual([]);
+  });
+
   test('the clip: plays over the page, back leaves the clip first and the project second', async ({ page, errors }) => {
     await page.locator('.sel-item.on').click();
     await page.locator('.i-play').click();

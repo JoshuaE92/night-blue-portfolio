@@ -201,6 +201,7 @@
     info.inert = !open; ring.inert = open;
     if (sleeve) sleeve.tabIndex = open ? -1 : 0;
     if (plate) plate.inert = open;
+    box.classList.toggle('quiet', !open);      /* back in the row: no outline until a key is used to move */
     if (open) focusName(); else items[now].focus({ preventScroll: true });
   }
   /* a hidden thing can't take the focus, and the panel stays hidden until the case has opened. so try now, and again when it shows */
@@ -215,6 +216,7 @@
     });
   }
   /* ---- keys and scrolling ---- */
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') box.classList.remove('quiet'); }, true);
   document.addEventListener('keydown', function (e) {
     if (!box.isConnected) return;          /* another page is on right now */
     var at = document.activeElement;

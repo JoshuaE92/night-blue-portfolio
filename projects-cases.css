@@ -199,6 +199,8 @@
   [data-room="world"] .sel-item.on .c-case { transition: visibility 0s .6s; } [data-room="world"] .sel-item.on .c-floor { transition: opacity .25s .5s; }
   [data-room="world"].open .sel-item.on .c-case { visibility: hidden; transition: visibility 0s .12s; } [data-room="world"].open .sel-item.on .c-floor { visibility: visible; opacity: 0; transition: opacity .12s; }
 }
+/* just back from a project: the cover keeps the focus but shows no box until the keys move again */
+.sel-cases.sel-list.quiet .sel-item:focus-visible { outline: none; }
 @media (prefers-reduced-motion: reduce) { .sel-cases, .sel-cases * , .sel-cases *::after { animation: none !important; transition: none !important; } }
 
 /* ---- phones: one big case, the next ones peek in from the sides, swipe to flip through (that is how the first iPhone did it).
