@@ -233,7 +233,7 @@
   };
   const PETS = SAYS.pets || [SAYS.ears, SAYS.tail].filter(Boolean);
   const TOO_MANY = PETS.length + 1, FORGETS = 5000;          // one click per line, then he has had enough
-  let catTimer, doing, breaths = 0, pets = 0, lastPet = 0;
+  let catTimer, stareTalk, doing, breaths = 0, pets = 0, lastPet = 0;
   const frame = f => { cat.style.backgroundPosition = `${f % 4 / 3 * 100}% ${(f >> 2) / 4 * 100}%`; cat.dataset.f = f; };
   function play(name, i = 0) {
     clearTimeout(catTimer);
@@ -246,13 +246,16 @@
   }
   cat.firstElementChild.addEventListener('click', () => {
     if (doing === 'stare') return;                            // no rushing him
+    clearTimeout(stareTalk);
     const now = Date.now();
     pets = now - lastPet < FORGETS ? pets + 1 : 1;
     lastPet = now;
     const does = pets >= TOO_MANY ? 'stare' : pets === PETS.length ? 'tail' : 'ears';
     const line = does === 'stare' ? SAYS.stare : PETS[pets - 1];
     if (does === 'stare') pets = 0;
-    play(does); talk(line);
+    play(does);
+    if (does === 'stare') { talk(''); stareTalk = setTimeout(() => { if (at() < 0) talk(line); }, 1140); }
+    else talk(line);
   });
   if (calm) frame(0); else play('sleep');
 
