@@ -17,7 +17,6 @@ window.ROOM_LINES = {
     go: "Simulation and Training. Wait... the Department of Energy?",
     again: "Simulation and Training again. The radiation is still fake.",
     badge: "Face first. It's the yellow shirt one.",
-    back: "Swift, mostly. It all runs on an iPhone.",
     paper: "Scan a room, plan a route, then walk through it.",
     route: "That's pretty cool.",
     print: "A whole house, sitting on a table.",
@@ -30,7 +29,6 @@ window.ROOM_LINES = {
     go: "BNY, Bank of New York..?",
     again: "Back to the bank.",
     badge: "Teal shirt. Very corporate of me.",
-    back: "Gemini and Python. The agents live here.",
     swe: "Two agents. One finds the problem, one finds the cause.",
     python: "Both agents are written in this.",
     gemini: "The brain inside both agents.",
@@ -61,7 +59,6 @@ window.ROOM_LINES = {
     go: "AmStat. So I'm running a whole datathon?",
     again: "Datathon headquarters.",
     badge: "Blue shirt. Director shirt.",
-    back: "Next.js, React, and a lot of planning.",
     paper: "UCF's first one. No pressure.",
     nextjs: "The whole Knightlytics site runs on this.",
     react: "Every section of the site is its own little piece.",
@@ -72,7 +69,6 @@ window.ROOM_LINES = {
     go: "Wait, there's something under here... BlackRock. It's locked.",
     again: "Still locked.",
     badge: "Who is that? ...Oh. It's me.",
-    back: "Nothing here yet either.",
     note: "Summer 2027. Guess I'll come back for this one."
   }
 };
