@@ -16,7 +16,6 @@ window.ROOM_LINES = {
   metil: {
     go: "Simulation and Training. Wait... the Department of Energy?",
     again: "Simulation and Training again. The radiation is still fake.",
-    badge: "Face first. It's the yellow shirt one.",
     paper: "Scan a room, plan a route, then walk through it.",
     route: "That's pretty cool.",
     print: "A whole house, sitting on a table.",
@@ -28,7 +27,6 @@ window.ROOM_LINES = {
   bny: {
     go: "BNY, Bank of New York..?",
     again: "Back to the bank.",
-    badge: "Teal shirt. Very corporate of me.",
     swe: "Two agents. One finds the problem, one finds the cause.",
     python: "Both agents are written in this.",
     gemini: "The brain inside both agents.",
@@ -45,7 +43,6 @@ window.ROOM_LINES = {
   ucf: {
     go: "UCF, Institute of Artificial Intelligence. This is the research one.",
     again: "More research? More research.",
-    badge: "Black shirt. This is serious science.",
     paper: "Continual fine-tuning... what's that?",
     heatmap: "Fine-tuning changes some attention heads a lot more than others.",
     attention: "So this is where all the AI slop comes from.",
@@ -58,7 +55,6 @@ window.ROOM_LINES = {
   asa: {
     go: "AmStat. So I'm running a whole datathon?",
     again: "Datathon headquarters.",
-    badge: "Blue shirt. Director shirt.",
     paper: "Busy guy.",
     nextjs: "The whole Knightlytics site runs on this.",
     react: "Every section of the site is its own little piece.",
@@ -68,7 +64,6 @@ window.ROOM_LINES = {
   blackrock: {
     go: "Wait, there's something under here... BlackRock. It's locked.",
     again: "Still locked.",
-    badge: "Who is that? ...Oh. It's me.",
     note: "Guess we'll have to wait and see."
   }
 };
