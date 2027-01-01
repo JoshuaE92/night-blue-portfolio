@@ -124,6 +124,7 @@
    The color is a light grey: pure white on black looked flat and harsh, old paper was too yellow */
 @font-face { font-family: "Loved by the King"; src: url(assets/fonts/lovedbytheking.woff2) format("woff2"); font-display: swap; }
 .talk.say, .look .talk { box-sizing: border-box; display: grid; place-items: center; height: 40px; margin: 0; padding: 0 12px; background: none; border: 0 solid transparent; border-width: 0 36px; border-image: url(assets/room/brush-black.png?v=1) 0 240 fill / 0 70px / 5px 34px stretch; color: #d4d5d8; font: 400 28px/20px "Loved by the King", cursive; letter-spacing: .02em; text-align: center; text-wrap: balance; }
+.talk[hidden] { display: none; }
 .talk .later { opacity: 0; }
 .talk .all { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .wall .talk.say, .look .talk { position: absolute; left: 50%; right: auto; bottom: 8px; width: max-content; max-width: calc(100% - 60px); translate: -50% 0; }

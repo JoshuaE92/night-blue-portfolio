@@ -64,8 +64,10 @@
     const show = n => { now.textContent = line.slice(0, n); later.textContent = line.slice(n); };
     el.addEventListener('click', e => { e.stopPropagation(); clearInterval(timer); show(line.length); });      // impatient? click the bar
     return text => {
-      if (!text) return;
-      line = text; clearInterval(timer);
+      clearInterval(timer);
+      el.hidden = !text;
+      if (!text) { line = ''; show(0); all.textContent = ''; return; }
+      line = text;
       all.textContent = text;                                                    // screen readers get the whole line at once
       if (calm) return show(line.length);
       let n = 0; show(0);
@@ -108,7 +110,7 @@
     tell();
     clearTimeout(nudge); wall.classList.add('knows');         // you got it: the hint light can stop
     const org = i < 0 ? 'room' : spots[i].dataset.org, l = LINES[org] || {};
-    talk(i < 0 ? (been.size === spots.length ? l.done : l.back) : been.has(org) ? (l.again || l.go) : l.go);
+    talk(i < 0 ? (been.size === spots.length ? l.done : l.back) : '');
     if (i >= 0) been.add(org);
   }
   const step = d => go((at() + d + spots.length) % spots.length);
