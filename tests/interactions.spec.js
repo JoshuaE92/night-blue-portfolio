@@ -146,7 +146,7 @@ test.describe('projects', () => {
     const names = new Set();
     for (let i = 0; i < 5; i++) {       // everything about a project is on one page: text, tools, at least one link
       names.add(await page.locator('.i-name').textContent());
-      await expect(page.locator('.i-page .pd-about')).not.toBeEmpty();
+      await expect(page.locator('.i-page .pd-cols section')).toHaveCount(2);
       await expect(page.locator('.i-page .tag').first()).toBeVisible();
       await expect(page.locator('.i-page .pd-links a').first()).toBeVisible();
       await page.locator('.k-next').click();

@@ -75,9 +75,9 @@
   if (flow) {
     box.dataset.case = grid.dataset.case || 'cd';
     box.dataset.room = grid.dataset.room || 'world';
-    /* under the cases: two lines of text and a thin scroll bar, nothing else. then the opened case: lid (its inside is the booklet you read) + tray with the disc */
-    plate = make('div', 'c-under', '<p class="u-name" aria-live="polite"></p><p class="u-meta"></p><div class="c-bar"><input type="range" min="0" step="1" aria-label="project"></div>');
-    var bar = plate.lastChild, scrub = bar.firstChild;
+    /* under the cases: name, where it's from, one sentence and a thin scroll bar, nothing else. then the opened case: lid (its inside is the booklet you read) + tray with the disc */
+    plate = make('div', 'c-under', '<p class="u-name" aria-live="polite"></p><p class="u-meta"></p><p class="u-blurb"></p><div class="c-bar"><input type="range" min="0" step="1" aria-label="project"></div>');
+    var bar = plate.querySelector('.c-bar'), scrub = bar.firstChild;
     scrub.max = n - 1;
     scrub.addEventListener('input', function () { go(+scrub.value); });
     arrow(bar, 'c-prev', -1, 'previous project'); arrow(bar, 'c-next', 1, 'next project');
@@ -135,6 +135,7 @@
       var win = cards[now].querySelector('.proj-win');
       plate.querySelector('.u-name').textContent = cards[now].querySelector('.proj-name').textContent;
       plate.querySelector('.u-meta').textContent = cards[now].querySelector('.proj-meta').textContent + (win ? ' · ' + clean(win.textContent.trim()) : '');
+      plate.querySelector('.u-blurb').textContent = cards[now].querySelector('.proj-blurb').textContent;
       top.querySelector('.u-count').textContent = (now + 1) + ' of ' + n;
       scenes.forEach(function (s, k) { s.classList.toggle('on', k === now); });
       scrub.value = now;
@@ -144,7 +145,7 @@
 
   /* ---- from the cover into the info ---------------------------------
      select screen = a picture and a name. a click opens the project, and everything is on that one page:
-     see it, open it, what it is, what it's built with. it comes out of the card's own details (its <template>),
+     picture and links, summary next to key features, what it's built with. it comes out of the card's own details (its <template>),
      so nothing is written twice. how it opens is up to the css: data-way = record | zoom */
   function clean(t) { return t.replace(/^[^\w]+/, ''); }          /* drops the typed ◆ and » in front */
   function showCover() {
@@ -175,7 +176,7 @@
     top.append(big, links);
     var tools = more.querySelector('.proj-tags');
     tools.prepend(make('span', 'i-built', 'built with'));
-    page.replaceChildren(top, more.querySelector('.pd-about'), tools);
+    page.replaceChildren(top, more.querySelector('.pd-cols'), tools);
     page.scrollTop = 0;
     page.classList.remove('in'); void page.offsetWidth; page.classList.add('in');
   }
