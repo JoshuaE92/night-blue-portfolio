@@ -75,14 +75,15 @@ def save(name, x, top, peak=.7, rate='64k'):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', str(len(x)), '-i', '-', '-map_metadata', '-1', '-c:a', 'libmp3lame', '-b:a', rate, str(OUT / f'{name}.mp3')],
                    input=x.T.astype(np.float32).tobytes(), check=True)
 
-def whoosh():
+def whoosh(low=36, bright=210):
+    # low: its note in Hz. bright: how far up the overtones reach, which is what makes it sound high or deep
     # a blade of light swung past you, low and short: the hum bends up as it comes and down as it leaves (lightsaber: a projector motor plus a TV's buzz)
     global rng
     main, rng = rng, np.random.default_rng(3)                               # its own dice, so tuning it never changes the other sounds
     t = T(.5)
-    hz = smooth(t, (0, 54), (.12, 74), (.3, 58), (.5, 54)); top = smooth(t, (0, 150), (.12, 560), (.3, 260), (.5, 150))
-    blade = np.tanh(2.2 * hum(t, hz, top, 18, .7)) * (1 + .2 * np.sin(2 * np.pi * 27 * t))
-    swing = air(t, smooth(t, (0, 150), (.12, 520), (.3, 200), (.5, 140)), .55)
+    hz = smooth(t, (0, low), (.12, low * 1.3), (.3, low * 1.06), (.5, low)); top = smooth(t, (0, bright * .5), (.12, bright), (.3, bright * .6), (.5, bright * .5))
+    blade = np.tanh(1.5 * hum(t, hz, top, 12, .7))
+    swing = air(t, smooth(t, (0, bright * .5), (.12, bright), (.3, bright * .6), (.5, bright * .5)), .5)
     x = blade * smooth(t, (0, 0), (.1, 1), (.26, .35), (.46, 0), (.5, 0)) + .45 * swing * smooth(t, (0, 0), (.11, 1), (.3, .08), (.42, 0), (.5, 0))
     x = room(x, .08, .15); rng = main
     return x
@@ -148,7 +149,7 @@ NOTES = [110, 164.8, 220, 246.9]      # A E A B: open, not happy and not sad. th
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     rng.uniform(size=36); rng.standard_normal(55125); rng.standard_normal(55125); rng.standard_normal(int(.35 * 3 * SR))      # the first whoosh's dice rolls: keeps the sounds below as they are
-    save('whoosh', whoosh(), 1600)
+    save('whoosh', whoosh(), 500)
     for n in (1, 2, 3): save(f'glitch{n}', glitch(1.1, .8), 2000 if n == 2 else 1400)
     for n in (1, 2): save(f'poke{n}', glitch(.6, 0), 1600)
     save('boot', boot(), 5500, .7, '96k')
