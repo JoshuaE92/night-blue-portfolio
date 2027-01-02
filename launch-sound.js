@@ -24,7 +24,7 @@ window.launchSound = (() => {
     impact: [
       [0, 'loop', { name: null, fade: .03 }], [0, 'crash', { vol: 1 }], [0, 'boom', { vol: 1 }], [.06, 'hull', { vol: .7 }],
       [.5, 'alarm', { vol: .16, len: 2.05 }],
-      [.55, 'blip', { vol: .5, pan: -.5 }], [1.05, 'blip', { vol: .5 }], [1.5, 'blip', { vol: .5, pan: .5 }],                // the three windows
+      [.55, 'blip', { vol: .5 }], [1.45, 'blip2', { vol: .45 }],                                       // he says: never mind. then: the plan
       [2.6, 'notice', { vol: .4, rate: .85 }], [2.65, 'loop', { name: 'cockpit', vol: .14 }],                              // new stop
       [3.7, 'dash', { vol: .6 }], [3.7, 'thruster', { vol: .6, rate: 1.25 }],
       [4.4, 'loop', { name: null, fade: .05 }], [4.4, 'thud', { vol: 1 }], [4.42, 'clamp', { vol: .5, rate: .8 }], [5.5, 'tube', { vol: .2 }]],       // lands as the homepage, the old screen turns on

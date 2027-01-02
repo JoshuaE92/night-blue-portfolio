@@ -60,7 +60,7 @@
     if (!impact.src) { impact.preload = 'auto'; impact.src = A + 'impact.mp4'; }
     snd.load();
     loadImg('fg', A + 'cockpit-fg.webp');
-    loadImg('cat', A + 'lookout-clear.webp');
+    if (document.fonts) document.fonts.load('20px Achron').catch(() => {});
     loadImg('bg', 'assets/bg/picture-hubble-starfield.webp');
   };
   addEventListener('load', () => state === 'menu' && load());
@@ -131,6 +131,65 @@
     redBg: '#120506'
   };
 
+  // Achron like the rest of the loading screen. sizes are the film's, which were set in a narrower font, so they come out at two thirds
+  const type = z => { ctx.font = `${z * .66}px Achron, monospace`; if ('wordSpacing' in ctx) ctx.wordSpacing = -.16 * .66 * z + 'px'; };
+  const fitType = (text, z, room) => { do type(z--); while (z > 12 && ctx.measureText(text).width > room); };
+
+  // the start screen's shape: a thin line, two cut corners, two small notches
+  function plate(x, y, w, h, c = 14) {
+    ctx.beginPath();
+    [[c, 0], [w * .56, 0], [w * .56 + 4, 4], [w, 4], [w, h - c], [w - c, h], [w * .46, h], [w * .46 - 4, h - 4], [0, h - 4], [0, c]].forEach(([a, b]) => ctx.lineTo(x + a, y + b));
+    ctx.closePath();
+  }
+
+  // ---------- his window: the one-eyed robot flies alone, so everything said in here is him ----------
+  const SAY = {
+    HEAD: 'OW. MY HEAD.', CHEST: 'OW. MY CHEST.', 'L-ARM': 'I NEED THAT ARM.', 'R-ARM': 'I NEED THAT ARM.', LEGS: 'I NEED THOSE LEGS.'
+  };
+  const newFace = () => ({ text: 'COAST CLEAR', at: -9, x: 0, y: 0, lid: 1, blink: 1.6, spin: .1, buzz: 0, cut: 1, said: {} });
+  function say(d, text, once) {
+    const f = d.face;
+    if (once) { if (f.said[once]) return; f.said[once] = true; }
+    f.text = text; f.at = d.t;
+  }
+  function moveFace(d, dt) {
+    const f = d.face;
+    let near = null;
+    for (const k of d.rocks) if (k.z > .8 && k.z < 20 && (!near || k.z < near.z)) near = k;
+    if (near && near.z < 13 && !near.forced) say(d, 'MOSTLY CLEAR', 'first');
+    // he watches the nearest rock. his window hangs on the right, so a rock in the middle is to his left
+    const p = near && rockScreenPos(near, d.playerX, d.bank);
+    let tx = p ? clamp((p.x - 1020) / 620, -.85, .85) : Math.sin(d.t * 1.3) * .5, ty = p ? clamp((p.y - 170) / 420, -.5, .5) : 0;
+    const k = 1 - Math.exp(-9 * dt);
+    f.x += (tx - f.x) * k; f.y += (ty - f.y) * k;
+    f.spin += dt * .22; f.buzz = Math.max(0, f.buzz - dt * 1.6);
+    f.blink -= dt;
+    if (f.blink < -.16) f.blink = 1.8 + Math.random() * 2.6;
+    f.lid = f.blink < 0 ? Math.abs(f.blink + .08) / .08 : 1;
+  }
+  function drawFace(d) {
+    const x = 889, y = 60, w = 262, h = 274, ih = 222, f = d.face, hurt = d.hitFlash > 0 || d.forcedSpawned;
+    const line = hurt ? '#d9a3a0' : PAL.dim;
+    ctx.save();
+    plate(x, y, w, h, 22); ctx.fillStyle = PAL.bg; ctx.fill();
+    ctx.save(); ctx.clip();
+    const q = ctx.createRadialGradient(x + w / 2, y + ih / 2 + 7, 10, x + w / 2, y + ih / 2 + 7, w * .7);
+    q.addColorStop(0, hurt ? '#3a1a1e' : '#1c2a41'); q.addColorStop(1, PAL.bg);
+    ctx.fillStyle = q; ctx.fillRect(x, y, w, ih);
+    if (window.launchEye) for (let i = 0; i < 2; i++) launchEye.draw(ctx, x + w / 2, y + ih / 2 + 7, 116, { lookX: f.x, lookY: f.y, lid: f.lid, pupil: hurt ? 1.35 : 1, spin: f.spin, t: d.t, buzz: f.buzz, seed: Math.floor(d.t / .05), scratch: f.cut });      // twice: his lines are thin, and this is small
+    ctx.fillStyle = 'rgba(3, 6, 14, .28)';
+    for (let i = 0; i < ih; i += 4) ctx.fillRect(x, y + i, w, 1.5);
+    ctx.fillStyle = line;
+    ctx.beginPath(); ctx.moveTo(x + w - 50, y); ctx.lineTo(x + w - 22, y); ctx.lineTo(x + w - 40, y + 30); ctx.lineTo(x + w - 68, y + 30); ctx.fill();
+    ctx.globalAlpha = .55; ctx.fillRect(x, y + ih, w, 2);
+    ctx.restore();
+    ctx.textAlign = 'start'; ctx.fillStyle = PAL.wht;
+    fitType(f.text, 32, w - 36);
+    ctx.fillText(f.text.slice(0, Math.ceil(clamp((d.t - f.at) / .3, 0, 1) * f.text.length)), x + 18, y + ih + 32);
+    plate(x, y, w, h, 22); ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.stroke();
+    ctx.restore();
+  }
+
   function drawHazardBar(x, y, w, h, offset) {
     ctx.save();
     ctx.beginPath();
@@ -172,7 +231,7 @@
     hex(r - 8); ctx.stroke();
     ctx.fillStyle = PAL.redBg;
     ctx.fillRect(x - r * 0.72, y - 11, r * 1.44, 22);
-    ctx.font = '20px VT323, monospace';
+    type(20);
     ctx.fillStyle = PAL.redTx;
     ctx.textAlign = 'center';
     ctx.fillText(label, x, y + 6);
@@ -258,9 +317,11 @@
         const idx = d.rocks.indexOf(rock);
         if (idx !== -1) d.rocks.splice(idx, 1);
         d.blasted++;
+        say(d, 'GOOD SHOT.', 'shot');
         snd.play(Math.random() < .5 ? 'rock' : 'rock2', { vol: Math.min(.8, .35 + p.r / 160), pan, rate: 1.15 - Math.min(.4, p.r / 300) });      // bigger on screen: louder and lower
         d.shake = Math.max(d.shake, 6.5);
-        d.bursts.push({ x: p.x, y: p.y, r: Math.max(12, p.r * 0.4), maxR: Math.max(54, p.r * 1.95), life: 0.32, maxLife: 0.32, color: PAL.wht });
+        d.bursts.push({ x: p.x, y: p.y, r: Math.max(12, p.r * 0.4), maxR: Math.max(54, p.r * 1.7), life: 0.55, maxLife: 0.55, color: PAL.amb,
+          puffs: Array.from({ length: 7 }, (_, i) => ({ a: i * .9 + Math.random() * .6, far: .25 + Math.random() * .6, size: .26 + Math.random() * .2, wait: Math.random() * .16 })) });
         const count = 10;
         for (let i = 0; i < count; i++) {
           const a = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
@@ -272,7 +333,7 @@
             size: Math.max(5, Math.min(20, p.r * (0.18 + Math.random() * 0.22))),
             rot: Math.random() * 6, vr: (Math.random() - 0.5) * 12,
             life: 0.46 + Math.random() * 0.16, maxLife: 0.62,
-            color: i % 3 === 0 ? '#b7c7dc' : '#6d7686'
+            color: tone(i % 3 === 0 ? 1 : i % 3 === 1 ? .6 : .4)
           });
         }
       }
@@ -347,6 +408,8 @@
     if (!d.damagedParts.includes(part.id)) d.damagedParts.push(part.id);
     d.lastHitPart = part.label;
     d.hitFlash = 0.48;
+    d.face.buzz = .8; d.face.cut++;
+    say(d, SAY[part.id]);
     d.invuln = 0.35;
     d.shake = 18;
     if (d.hp > 0) { snd.play('hull', { vol: .9 }); snd.play('thud', { vol: .8 }); snd.play('alarm', { vol: .1, len: .5 }); }      // the last one is the film's
@@ -391,11 +454,11 @@
     const barColor = critical ? PAL.red : PAL.amb;
 
     ctx.textAlign = 'start';
-    ctx.font = '32px VT323, monospace';
+    type(32);
     ctx.fillStyle = PAL.dim;
     ctx.fillText('SYNC', cx(620), cy(525));
 
-    ctx.font = '74px VT323, monospace';
+    type(74);
     ctx.fillStyle = numColor;
     ctx.fillText(pct + '%', cx(618), cy(584));
 
@@ -410,7 +473,7 @@
     ctx.strokeRect(bx, by, bw, bh);
 
     // Status line showing which body part took the hit
-    ctx.font = '28px VT323, monospace';
+    type(28);
     ctx.fillStyle = (d.hitFlash > 0 || critical) ? PAL.redTx : PAL.amb;
     const statusTxt = critical && d.hitFlash <= 0 ? 'SYNC CRITICAL' : (d.lastHitPart || 'DAMAGED');
     ctx.fillText(statusTxt, cx(620), cy(642));
@@ -529,7 +592,8 @@
       beams: [],
       bursts: [],
       shards: [],
-      keys: { l: false, r: false }
+      keys: { l: false, r: false },
+      face: newFace()
     };
 
     addEventListener('pointermove', onPointer);
@@ -619,6 +683,13 @@
     }
   }
 
+  // five flat steps, navy in the shadow to off-white in the light: the robot's own paint
+  const TONES = [[24, 33, 52], [51, 65, 90], [92, 106, 130], [150, 161, 180], [214, 219, 228]], HAZE = [38, 54, 84];
+  const tone = (shade, far = 0) => {
+    const c = TONES[shade < .3 ? 0 : shade < .48 ? 1 : shade < .68 ? 2 : shade < .9 ? 3 : 4];
+    return `rgb(${c.map((v, i) => Math.round(v + (HAZE[i] - v) * far)).join()})`;
+  };
+
   function drawRock(rock, playerX) {
     const { verts, faces } = rock.mesh;
     const cx = Math.cos(rock.rx), sx = Math.sin(rock.rx);
@@ -668,18 +739,25 @@
     }
     tris.sort((p, q) => q.z - p.z);
 
+    // drawn like a cel: a dark ink line around the whole rock, then flat steps of light. far away it fades into the blue
+    const far = clamp((rzOff - 9) / 22, 0, .75);
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#05080f';
+    ctx.lineWidth = clamp(r * FOCAL / Math.max(.5, rzOff) * .07, 1.5, 9);
+    ctx.beginPath();
+    for (const { a, b, c } of tris) { ctx.moveTo(a[3], a[4]); ctx.lineTo(b[3], b[4]); ctx.lineTo(c[3], c[4]); ctx.closePath(); }
+    ctx.stroke();
+
     for (let i = 0; i < tris.length; i++) {
       const { a, b, c, shade } = tris[i];
-      const cr = Math.round(clamp(108 * shade + 14, 24, 205));
-      const cg = Math.round(clamp(118 * shade + 16, 28, 215));
-      const cb = Math.round(clamp(134 * shade + 20, 36, 232));
-      ctx.fillStyle = `rgb(${cr},${cg},${cb})`;
+      ctx.fillStyle = ctx.strokeStyle = tone(shade, far);
       ctx.beginPath();
       ctx.moveTo(a[3], a[4]);
       ctx.lineTo(b[3], b[4]);
       ctx.lineTo(c[3], c[4]);
       ctx.closePath();
       ctx.fill();
+      ctx.lineWidth = .8; ctx.stroke();      // closes the hairline gaps between faces
     }
 
     // Threat reticle around asteroids on a collision trajectory
@@ -690,7 +768,7 @@
     if (threat && screenR > 10 && screenR < 420) {
       const pad = Math.max(10, screenR * 1.15);
       const tk = Math.max(8, Math.min(22, pad * 0.35));
-      ctx.strokeStyle = rock.forced ? 'rgba(255, 72, 58, 0.92)' : (rzOff < 6.5 ? 'rgba(255, 92, 74, 0.82)' : 'rgba(240, 178, 86, 0.65)');
+      ctx.strokeStyle = rock.forced ? 'rgba(224, 102, 92, 0.92)' : (rzOff < 6.5 ? 'rgba(224, 102, 92, 0.82)' : 'rgba(216, 155, 72, 0.6)');
       ctx.lineWidth = rock.forced ? 3 : 2;
       const x0 = screenX - pad, x1 = screenX + pad, y0 = screenY - pad, y1 = screenY + pad;
       ctx.beginPath();
@@ -775,6 +853,7 @@
       d.forcedSpawned = true;
       snd.play('alarm', { vol: .12, len: 1 });
       spawnRock(d, true);
+      say(d, d.blasted ? `${d.blasted} DOWN. ONE BIG ONE LEFT.` : 'OK. THAT ONE IS BIG.');
     } else if (!d.forcedSpawned && d.t >= d.nextSpawn) {
       spawnRock(d, false);
       const gap = Math.max(0.56, 0.96 - d.t * 0.05);
@@ -824,6 +903,8 @@
         if (rock.z < 0.2) d.rocks.splice(i, 1);
       }
     }
+
+    moveFace(d, dt);
 
     // ---------- render ----------
     ctx.save();
@@ -881,38 +962,34 @@
 
     // Shattered rock shards + anime octagonal shockwave & 4-point cross flash
     for (const b of d.bursts) {
-      const k = 1 - b.life / b.maxLife;
-      const rad = b.r + (b.maxR - b.r) * (1 - Math.pow(1 - k, 2));
+      const k = 1 - b.life / b.maxLife, out = 1 - Math.pow(1 - k, 3), rad = b.r + (b.maxR - b.r) * out;
+      const blob = (x, y, r, turn) => {
+        ctx.beginPath();
+        for (let i = 0; i < 9; i++) { const a = turn + i * Math.PI * 2 / 9, q = r * (i % 2 ? .84 : 1); ctx.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); }
+        ctx.closePath(); ctx.fill();
+      };
       ctx.save();
-      ctx.globalAlpha = Math.max(0, 1 - k);
-      ctx.strokeStyle = b.color;
-      ctx.lineWidth = 2.5 * (1 - k) + 1;
-      // Sharp octagonal vector ring (0px EVA/Gundam plotter aesthetic)
-      ctx.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const a = (i * Math.PI) / 4 + Math.PI / 8;
-        const px = b.x + Math.cos(a) * rad, py = b.y + Math.sin(a) * rad;
-        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      // smoke that grows, then burns away from the inside: three flat colors, no blur
+      if (b.puffs) for (const [layer, scale] of [['#18212f', 1.12], ['#46546c', 1], ['#a3b0c4', .62]]) {
+        ctx.fillStyle = layer;
+        for (const u of b.puffs) {
+          const q = clamp((k - u.wait) / (1 - u.wait), 0, 1);
+          const size = b.maxR * u.size * scale * Math.min(1, q * 5) * (1 - Math.pow(q, 2.2));
+          if (size > 1) blob(b.x + Math.cos(u.a) * rad * u.far - (scale < 1 ? size * .25 : 0), b.y + Math.sin(u.a) * rad * u.far - (scale < 1 ? size * .3 : 0), size, u.a + k);
+        }
       }
-      ctx.closePath();
-      ctx.stroke();
-      // Sharp anime 4-point impact cross flare on early frames
-      if (k < 0.45) {
-        const fk = 1 - k / 0.45;
-        const fl = rad * 1.15;
-        ctx.fillStyle = PAL.wht;
-        ctx.globalAlpha = fk * 0.9;
+      // the first beats: a white-hot core and a thin four-point flare
+      if (k < .32) {
+        const fk = 1 - k / .32, fl = b.maxR * 1.25 * (.5 + .5 * fk);
+        ctx.fillStyle = b.color; blob(b.x, b.y, b.maxR * .62 * fk, k * 3);
+        ctx.fillStyle = PAL.wht; blob(b.x, b.y, b.maxR * .42 * fk, 1 - k * 3);
         ctx.beginPath();
-        ctx.moveTo(b.x - fl, b.y); ctx.lineTo(b.x, b.y - 5 * fk);
-        ctx.lineTo(b.x + fl, b.y); ctx.lineTo(b.x, b.y + 5 * fk);
-        ctx.closePath();
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(b.x, b.y - fl); ctx.lineTo(b.x + 5 * fk, b.y);
-        ctx.lineTo(b.x, b.y + fl); ctx.lineTo(b.x - 5 * fk, b.y);
-        ctx.closePath();
-        ctx.fill();
+        for (const [x, y] of [[fl, 0], [4, 4], [0, fl * .6], [-4, 4], [-fl, 0], [-4, -4], [0, -fl * .6], [4, -4]]) ctx.lineTo(b.x + x * (Math.abs(x) === 4 ? fk : 1), b.y + y * (Math.abs(y) === 4 ? fk : 1));
+        ctx.closePath(); ctx.fill();
       }
+      ctx.globalAlpha = (1 - k) * .7;
+      ctx.strokeStyle = b.color; ctx.lineWidth = 3 * (1 - k) + .5;
+      ctx.beginPath(); ctx.ellipse(b.x, b.y, rad * 1.35, rad * .5, -.3, 0, Math.PI * 2); ctx.stroke();      // one flat shock ring, tilted
       ctx.restore();
     }
     for (const sh of d.shards) {
@@ -985,18 +1062,15 @@
     ctx.translate(sxShake * 0.4, syShake * 0.4);
 
     // Top-left: NEXT STOP / THE MOON
-    ctx.font = '26px VT323, monospace';
+    type(26);
     ctx.fillStyle = '#a9b8cf';
     ctx.fillText('NEXT STOP', 90, 96);
-    ctx.font = '56px VT323, monospace';
+    type(56);
     ctx.fillStyle = '#ffffff';
     ctx.fillText('THE MOON', 90, 146);
 
-    // Top-right: LOOKOUT: COAST CLEAR (ironically staying up while you dodge!)
-    const cat = imgs.cat;
-    if (cat && cat.complete && cat.naturalWidth) {
-      ctx.drawImage(cat, 884, 54, 270, 308);
-    }
+    // Top-right: him
+    drawFace(d);
 
     // Non-fatal hit feedback: EVA crimson wash + snapping edge WARNING hexagons (foreshadows EMERGENCY)
     if (d.hitFlash > 0) {
@@ -1011,8 +1085,8 @@
     }
 
     // Top-center: sleek UNIT-J flight HUD (steering ruler only — SYNC + body damage live on the cockpit console!)
-    const hudW = 340, hudH = 62, hudX = (W - hudW) * 0.5, hudY = 34;
-    const hdrH = 26;
+    const hudW = 420, hudH = 66, hudX = (W - hudW) * 0.5, hudY = 34;
+    const hdrH = 30;
     const danger = d.forcedSpawned || d.hitFlash > 0 || d.hp === 1;
     const barW = hudW - 28, barX = hudX + 14;
     const normX = clamp(d.playerX / MAX_X, -1, 1);
@@ -1020,33 +1094,38 @@
 
     // Solid black-navy backing + outer margin frame (exact catW style)
     ctx.fillStyle = PAL.bg;
-    ctx.fillRect(hudX - 4, hudY - 4, hudW + 8, hudH + 8);
+    plate(hudX, hudY, hudW, hudH); ctx.fill();
+    ctx.save(); plate(hudX, hudY, hudW, hudH); ctx.clip();
 
     // Inverted header strip (hazard stripes when in danger/impact, solid #a9c3ea in normal flight)
     if (d.forcedSpawned || d.hitFlash > 0) {
       drawHazardBar(hudX, hudY, hudW, hdrH, d.t * 48);
       ctx.fillStyle = PAL.redBg;
       ctx.fillRect(hudX + 34, hudY + 2, hudW - 68, hdrH - 4);
-      ctx.font = '22px VT323, monospace';
+      type(22);
       ctx.textAlign = 'center';
       ctx.fillStyle = PAL.redTx;
-      ctx.fillText(d.forcedSpawned ? 'IMPACT IMMINENT' : `${d.lastHitPart || 'HIT'} // SYNC ${d.targetSync}%`, W * 0.5, hudY + 20);
+      ctx.fillText(d.forcedSpawned ? 'IMPACT IMMINENT' : `${d.lastHitPart || 'HIT'} // SYNC ${d.targetSync}%`, W * 0.5, hudY + 21);
     } else {
-      ctx.fillStyle = d.hp === 1 ? PAL.red : PAL.hi;
-      ctx.fillRect(hudX, hudY, hudW, hdrH);
-      ctx.font = '22px VT323, monospace';
+      // one thick slash on the right, like every window in the film
+      ctx.fillStyle = d.hp === 1 ? PAL.redTx : PAL.dim;
+      const ex = hudX + hudW - 22;
+      ctx.beginPath(); ctx.moveTo(ex, hudY); ctx.lineTo(ex - 26, hudY); ctx.lineTo(ex - 42, hudY + hdrH); ctx.lineTo(ex - 16, hudY + hdrH); ctx.fill();
+      ctx.globalAlpha = .55; ctx.fillRect(hudX, hudY + hdrH, hudW, 1.5); ctx.globalAlpha = 1;
+      type(22);
       ctx.textAlign = 'start';
-      ctx.fillStyle = d.hp === 1 ? PAL.wht : '#0a1220';
+      ctx.fillStyle = PAL.wht;
       const hdrText = d.deflectFlash > 0
         ? 'ARMOR TOO THICK'
         : (!d.moved || d.t < 2.6)
           ? 'MOVE TO DODGE / CLICK TO BLAST'
-          : `UNIT-J  DODGED:${String(d.dodged).padStart(2, '0')}  HIT:${String(d.blasted).padStart(2, '0')}`;
-      ctx.fillText(hdrText, hudX + 9, hudY + 20);
+          : `DODGED ${String(d.dodged).padStart(2, '0')}   HIT ${String(d.blasted).padStart(2, '0')}`;
+      fitType(hdrText, 30, hudW - 84);
+      ctx.fillText(hdrText, hudX + 18, hudY + 22);
     }
 
     // Steering ruler track with crisp vector ticks
-    const trackY = hudY + 44;
+    const trackY = hudY + 47;
     ctx.strokeStyle = PAL.trough;
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -1078,10 +1157,11 @@
     for (let sy = hudY; sy < hudY + hudH; sy += 4) {
       ctx.fillRect(hudX, sy, hudW, 1.5);
     }
-    // Crisp 2px outer border (0px radius)
-    ctx.strokeStyle = danger ? PAL.red : PAL.hi;
+    ctx.restore();
+    plate(hudX, hudY, hudW, hudH);
+    ctx.strokeStyle = danger ? PAL.redTx : PAL.dim;
     ctx.lineWidth = 2;
-    ctx.strokeRect(hudX, hudY, hudW, hudH);
+    ctx.stroke();
 
     // EVA / Gundam vector-plotter targeting reticle + snapping lock-on brackets
     const lock = findLockedRock(d);
@@ -1102,7 +1182,7 @@
       ctx.stroke();
       // Target telemetry tag
       const distM = Math.max(10, Math.round(lock.rock.z * 12));
-      ctx.font = '19px VT323, monospace';
+      type(25);
       ctx.fillStyle = lc;
       ctx.textAlign = 'center';
       ctx.fillText(lock.rock.forced ? `ARMOR // ${distM}M` : `LOCK // ${distM}M`, lx, ly - lr - 7);
