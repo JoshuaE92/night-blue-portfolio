@@ -1,7 +1,7 @@
 // The start screen: the robot's camera eye in the dark, one glowing line, two choices. launch.js runs it, launch-screen.js makes it look like a screen.
 // From Barbatos' start-up: the single line, and the lines and circle that open after you press. From Signalis: the wire shape, and the
 // tenth-of-a-second breaks with long calm gaps. From NieR: the thin line under the words, and letters that come apart.
-// The eye is ours: the orb turns by itself, the eye in it follows the mouse, blinks, looks around when nothing happens, and turns into the J.O.S.H. emblem's ring.
+// The eye is ours: a cage that turns by itself, and an orb inside that follows the mouse, blinks, looks around when nothing happens, and turns into the J.O.S.H. emblem's ring.
 
 window.launchStart = (screen, box) => {
   const { g, W, H } = screen;
@@ -33,7 +33,7 @@ window.launchStart = (screen, box) => {
   })();
   const typedLine = t => { if (calm) return LINE; let s = ''; for (const [at, str] of typing) if (t >= at) s = str; return s; };
 
-  // the wire shape in the eye: an icosahedron with its twin (a dodecahedron) around it
+  // the two wire shapes: an icosahedron (the orb the eye sits on) inside its twin, a dodecahedron (the cage around it)
   const F = (1 + Math.sqrt(5)) / 2, unit = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
   const ico = [], dod = [];
   for (const a of [-1, 1]) for (const b of [-F, F]) { ico.push([0, a, b], [a, b, 0], [b, 0, a]); dod.push([0, a / F, b], [a / F, b, 0], [b, 0, a / F]); }
@@ -44,7 +44,9 @@ window.launchStart = (screen, box) => {
     p.forEach((a, i) => p.slice(i + 1).forEach(b => dist(a, b) < edge && out.push([a.map(x => x * size), b.map(x => x * size)])));
     return out;
   };
-  const SHAPE = [...wires(dod, 1), ...wires(ico, .74)];
+  const CAGE = wires(dod, 84), BALL = 56;
+  // the orb is turned so one of its corners points straight at you: the eye sits there and the wires run out from it
+  const tip = Math.atan2(1, F), ORB = wires(ico.map(([x, y, z]) => [x, y * Math.cos(tip) - z * Math.sin(tip), y * Math.sin(tip) + z * Math.cos(tip)]), BALL);
 
   // ---------- what it is doing right now ----------
   let pick = 0, raf = 0, last = performance.now();
@@ -57,7 +59,7 @@ window.launchStart = (screen, box) => {
   let seed = 1, seedAt = 0;
 
   const clock = () => (performance.now() - born) / 1000;
-  const aim = (x, y) => { const dx = x - EX, dy = y - EY, d = Math.hypot(dx, dy) || 1, far = Math.min(1, d / 380); eye.tx = dx / d * far; eye.ty = dy / d * far; };
+  const aim = (x, y) => { const dx = x - EX, dy = y - EY, d = Math.hypot(dx, dy) || 1, far = Math.min(1, d / 320); eye.tx = dx / d * far; eye.ty = dy / d * far; };
   const say = (text, t) => { if (voice.text !== text) { voice.text = text; voice.from = t; } };
   const move = e => {
     const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
@@ -76,7 +78,7 @@ window.launchStart = (screen, box) => {
     }
     eye.x = ease(eye.x, eye.tx, 16); eye.y = ease(eye.y, eye.ty, 16);      // quick, so it locks on
     eye.pupil = ease(eye.pupil, pick === 1 ? 1.5 : pick === 2 ? .75 : 1, 7);
-    eye.spin += dt * (pick === 1 ? .55 : .22);      // the orb. nothing to do with where the eye looks
+    eye.spin += dt * (pick === 1 ? .55 : .22);      // the cage. nothing to do with where the eye looks
     // blinking: down and up in about a sixth of a second, sometimes twice
     if (t > eye.blink + .17) { eye.twice = !eye.twice && Math.random() < .25; eye.blink = t + (eye.twice ? .08 : any(2.2, 6.5)); }
     const shut = t > eye.blink ? Math.sin(clamp((t - eye.blink) / .17) * Math.PI) : 0;
@@ -113,12 +115,12 @@ window.launchStart = (screen, box) => {
     g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); g.globalAlpha = 1;
   }
 
-  // The orb turns in 3D at its own pace and never reacts to you. Only the eye in the middle does: it sits on a ball, so the further it
-  // looks to a side the narrower it gets, like a real eye seen at an angle. Blinking closes the eye, not the orb.
+  // Two parts. The cage outside turns at its own pace and never reacts to you. The orb inside is the eye's body: it turns toward what it
+  // looks at, with the eye fixed to its front, so the eye gets narrower to the side like a real one. Blinking closes the eye, not the orb.
   // grow: 1 is normal, bigger while it opens into the emblem
   function drawEye(t, a = 1, grow = 1) {
     if (a <= 0) return;
-    const here = a * (calm ? 1 : ramp(.1, .7, t)), IRIS = 30, LID = 33;
+    const here = a * (calm ? 1 : ramp(.1, .7, t)), IRIS = 26, LID = 29;
     g.save(); g.translate(EX, EY); g.scale(grow, grow);
     // the small marks around it turn slowly, like a lens finding focus
     g.strokeStyle = DIM;
@@ -127,22 +129,36 @@ window.launchStart = (screen, box) => {
       g.globalAlpha = here * (big ? .9 : .4); g.lineWidth = big ? 2.4 : 1.3;
       seg(Math.cos(q) * (ER - 7), Math.sin(q) * (ER - 7), Math.cos(q) * (ER - (big ? 19 : 13)), Math.sin(q) * (ER - (big ? 19 : 13)));
     }
-    const cy = Math.cos(eye.spin), sy = Math.sin(eye.spin), ct = Math.cos(.35), st = Math.sin(.35);
-    const put = ([x, y, z]) => { const x1 = x * cy + z * sy, z1 = z * cy - x * sy; return [x1 * 80, (y * ct - z1 * st) * 80, y * st + z1 * ct]; };
-    g.strokeStyle = BLU;
-    SHAPE.forEach(([p, q]) => {
-      const A = put(p), B = put(q), near = clamp((A[2] + B[2]) / 4 + .5);
-      g.globalAlpha = here * mix(.1, .85, near); g.lineWidth = mix(1, 1.9, near);
+    const far = Math.min(1, Math.hypot(eye.x, eye.y)), turn = far * .95, way = Math.atan2(eye.y, eye.x), ux = Math.cos(way), uy = Math.sin(way), c = Math.cos(turn), d = Math.sin(turn);
+    const ox = ux * far * 9, oy = uy * far * 9;                             // it also leans a little that way
+    const lines = (list, size, put, from, to, front) => list.forEach(([p, q]) => {
+      const A = put(p), B = put(q), z = (A[2] + B[2]) / 2 / size;
+      if (front !== undefined && front !== z > 0) return;
+      const near = clamp(z * .55 + .5); g.globalAlpha = here * mix(from, to, near); g.lineWidth = mix(1, 2, near);
       seg(A[0], A[1], B[0], B[1]);
     });
+    const cy = Math.cos(eye.spin), sy = Math.sin(eye.spin), ct = Math.cos(.35), st = Math.sin(.35);
+    const cage = ([x, y, z]) => { const x1 = x * cy + z * sy, z1 = z * cy - x * sy; return [x1, y * ct - z1 * st, y * st + z1 * ct]; };
+    const orb = ([x, y, z]) => { const a = x * ux + y * uy, b = y * ux - x * uy, a1 = a * c + z * d; return [ox + a1 * ux - b * uy, oy + a1 * uy + b * ux, z * c - a * d]; };
+    // back of the cage, then the orb in front of it, then the front of the cage
+    g.strokeStyle = BLU; lines(CAGE, 84, cage, .12, .5, false);
+    g.globalAlpha = .75; g.fillStyle = '#000'; g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(ox, oy, BALL - 3, 0, 7); g.fill(); g.globalCompositeOperation = 'source-over';
+    const round = g.createRadialGradient(ox + ux * d * 40, oy + uy * d * 40, 0, ox, oy, BALL);
+    round.addColorStop(0, 'rgba(110,145,200,.3)'); round.addColorStop(1, 'rgba(110,145,200,.04)');
+    g.globalAlpha = here; g.fillStyle = round; g.beginPath(); g.arc(ox, oy, BALL - 2, 0, 7); g.fill();
+    lines(ORB, BALL, orb, 0, 1);
+    lines(CAGE, 84, cage, .12, .5, true);
 
     // the eye
-    const lid = clamp(eye.lid), gap = Math.max(.01, lid) * LID, far = Math.hypot(eye.x, eye.y), turn = Math.min(1, far) * .9, way = Math.atan2(eye.y, eye.x);
-    const px = Math.cos(way) * Math.sin(turn) * 46, py = Math.sin(way) * Math.sin(turn) * 46, r = 15 * eye.pupil * (1 + .04 * Math.sin(t * 1.9)), R = Math.max(IRIS, r + 8);
+    const lid = clamp(eye.lid), gap = Math.max(.01, lid) * LID;
+    const px = ox + ux * d * 46, py = oy + uy * d * 46, r = 13 * eye.pupil * (1 + .04 * Math.sin(t * 1.9)), R = Math.max(IRIS, r + 8);
     const disc = z => { g.beginPath(); g.ellipse(px, py, z * Math.cos(turn), z, way, 0, 7); };
-    const clear = z => { g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; disc(z); g.fill(); g.globalCompositeOperation = 'source-over'; };
-    clear(R + 4);
-    g.save(); g.beginPath(); g.ellipse(px, py, Math.max(LID, R + 3), gap * Math.max(1, (R + 3) / LID), 0, 0, 7); g.clip();
+    const clear = z => { g.globalAlpha = 1; g.fillStyle = '#000'; g.globalCompositeOperation = 'destination-out'; disc(z); g.fill(); g.globalCompositeOperation = 'source-over'; };
+    // the lids lie on the orb too, so they tilt with the eye
+    const lids = (w, h) => { const m = g.getTransform(); g.translate(px, py); g.rotate(way); g.scale(c, 1); g.rotate(-way); g.beginPath(); g.ellipse(0, 0, w, h, 0, 0, 7); g.setTransform(m); };
+    clear(R + 3);
+    if (lid < .98) { g.globalAlpha = here * .34; g.fillStyle = BLU; disc(R + 1); g.fill(); g.globalAlpha = 1; g.fillStyle = '#000'; g.globalCompositeOperation = 'destination-out'; lids(Math.min(LID, R + 1), gap); g.fill(); g.globalCompositeOperation = 'source-over'; }
+    g.save(); lids(Math.max(LID, R + 3), gap * Math.max(1, (R + 3) / LID)); g.clip();
     const shine = g.createRadialGradient(px, py, 0, px, py, R);
     shine.addColorStop(0, 'rgba(169,195,234,.5)'); shine.addColorStop(1, 'rgba(110,145,200,.08)');
     g.globalAlpha = a; g.fillStyle = shine; disc(R); g.fill();
@@ -155,7 +171,7 @@ window.launchStart = (screen, box) => {
     if (lid < .98) {
       const shut = 1 - clamp(lid / .25);
       g.globalAlpha = a * mix(.7 * clamp((1 - lid) * 6), 1, shut); g.strokeStyle = shut > 0 ? WHT : BLU; g.lineWidth = mix(1.8, 2.8, shut);
-      g.beginPath(); g.ellipse(px, py, LID * (calm ? 1 : ramp(0, .35, t)), gap, 0, 0, 7); g.stroke();
+      lids((R + 1) * (calm ? 1 : ramp(0, .35, t)), gap); g.stroke();
     }
     g.restore(); g.globalAlpha = 1;
   }
