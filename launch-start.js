@@ -21,6 +21,8 @@ window.launchStart = (screen, box) => {
     'The moon won\'t wait. Neither will I.', "Let's see who blinks first.", 'I lost. Now press something.', 'I\'ve crossed galaxies faster than this.',
     'Fine. Take your time. I\'ll just float here.', 'Still here? Good. So am I.'];
   const BACK = ['I\'m fine. Keep moving.', 'You saw nothing.', 'That was the wiring. Not me.', 'And I\'m back. Did you choose?'];      // after he buzzes out
+  const POKED = ['Yo. Hands off the lens.', 'Can we get to actual work?', 'I\'m a pilot\'s partner, not a doorbell.', 'Touch the wings. Not me.', 'You done? We got a launch.',
+    'Bro. That\'s my eye.', 'Do I poke you at work?', 'Okay. Now I\'m a little mad.'];      // when you touch him
   const SLIPS = ['It is dark in here', 'Is someone there?', 'Please press a key'];      // what it says when it breaks for a moment
 
   const clamp = x => Math.min(1, Math.max(0, x));
@@ -54,6 +56,8 @@ window.launchStart = (screen, box) => {
   const glitch = { at: 9, from: -9, until: 0, slip: '', back: 0, scratch: 1 };
   // he goes with the glitch, for longer than the screen does: he breaks into squares along a scratch, holds a moment, and comes back together
   const OUT = .4, HOLD = .8, IN = 1.3, buzz = t => { const q = t - glitch.from; return q < 0 || q > IN ? 0 : q < HOLD ? ramp(0, OUT, q) : 1 - ramp(HOLD, IN, q); };
+  // touching him: a smaller, quicker glitch that is only his, and he complains
+  const poke = { from: -9, n: 0 }, jolt = t => { const q = t - poke.from; return q < 0 || q > .6 ? 0 : .6 * (q < .2 ? ramp(0, .06, q) : 1 - ramp(.2, .6, q)); };
   let seed = 1, seedAt = 0;
 
   const clock = () => (performance.now() - born) / 1000;
@@ -64,6 +68,18 @@ window.launchStart = (screen, box) => {
     eye.mouse = clock(); aim(x, y); light.tx = mix(EX, x, .45); light.ty = mix(330, y, .45);
   };
   if (!calm) addEventListener('pointermove', move);
+  const onHim = e => { const r = box.getBoundingClientRect(); return Math.hypot((e.clientX - r.left) / r.width * W - EX, (e.clientY - r.top) / r.height * H - EY) < ER; };
+  const touch = e => {
+    if (!onHim(e) || opened) return;
+    const t = clock();
+    if (!buzz(t)) glitch.scratch = 1 + Math.floor(Math.random() * 97);
+    poke.from = t; eye.pupil = .6; eye.blink = t + .25; eye.twice = false;
+    voice.text = ''; say(POKED[poke.n++ % POKED.length], t); voice.next = t + 6;
+  };
+  let opened = false;
+  addEventListener('pointerdown', touch);
+  const keep = e => { if (!opened && e.detail && onHim(e)) e.stopPropagation(); };      // a click on the dark starts the show (launch.js). a click on him must not
+  addEventListener('click', keep, true);
 
   function live(t, dt) {
     const ease = (from, to, speed) => mix(from, to, 1 - Math.exp(-dt * speed));
@@ -129,7 +145,7 @@ window.launchStart = (screen, box) => {
   // launch-eye.js draws him. grow: 1 is normal, bigger while he opens into the emblem
   function drawEye(t, a = 1, grow = 1) {
     launchEye.draw(g, EX, EY, ER * grow, { lookX: eye.x, lookY: eye.y, lid: eye.lid, pupil: eye.pupil, spin: eye.spin, t, alpha: a,
-      here: calm ? 1 : ramp(.1, .7, t), shutWide: calm ? 1 : ramp(0, .35, t), buzz: buzz(t), seed: shake(t), scratch: glitch.scratch });
+      here: calm ? 1 : ramp(.1, .7, t), shutWide: calm ? 1 : ramp(0, .35, t), buzz: Math.max(buzz(t), calm ? 0 : jolt(t)), seed: shake(t), scratch: glitch.scratch });
   }
 
   function prompt(t, a, slip) {
@@ -211,7 +227,7 @@ window.launchStart = (screen, box) => {
 
   function draw(t, dt) {
     live(t, dt);
-    if (calm) say(pick ? ON_PICK[pick][0] : '', t);
+    if (calm && (pick || t - poke.from > 4)) say(pick ? ON_PICK[pick][0] : '', t);
     const broken = t < glitch.until;
     screen.clear();
     const ink = inked || t > 3 ? 1 : 0;
@@ -229,7 +245,7 @@ window.launchStart = (screen, box) => {
   const OPEN = 1.75;
   function open(t, to) {
     const now = clock(), e = ramp(.2, .7, t), go = ramp(1.1, 1.7, t), gone = 1 - ramp(.18, .42, t), out = ramp(.28, .8, t), fade = 1 - ramp(1, 1.4, t);
-    glitch.from = -9;
+    opened = true; glitch.from = poke.from = -9;
     if (!calm) { eye.lid = mix(eye.lid, 1.06, .3); eye.x *= .85; eye.y *= .85; eye.pupil = mix(eye.pupil, 2.1, .12); eye.spin += .03; }
     screen.clear();
     drawEye(now, 1 - ramp(.25, .62, t), 1 + e * .9);
@@ -255,6 +271,6 @@ window.launchStart = (screen, box) => {
     screen.show({ heat: mix(.2, .34, k), gx: mix(light.x, 580, k), gy: mix(light.y, 360, k) });
   }
 
-  const stop = () => { cancelAnimationFrame(raf); removeEventListener('pointermove', move); };
+  const stop = () => { cancelAnimationFrame(raf); removeEventListener('pointermove', move); removeEventListener('pointerdown', touch); removeEventListener('click', keep, true); };
   return { look: n => { pick = n; }, open, OPEN, stop };
 };
