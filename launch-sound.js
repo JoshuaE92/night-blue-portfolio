@@ -10,7 +10,7 @@
 //   launchSound.stop()                everything fades out
 window.launchSound = (() => {
   const A = 'assets/launch/sound/';
-  const FILES = ['f-legs', 'f-chest', 'f-arms', 'f-head', 'f-eyes', 'f-screens', 'f-doors', 'clamp', 'click', 'hull', 'thud', 'boom', 'crash', 'rock', 'rock2', 'shot', 'thruster', 'dash', 'cockpit'];
+  const FILES = ['f-legs', 'f-chest', 'f-arms', 'f-head', 'f-eyes', 'f-screens', 'f-doors', 'clamp', 'click', 'hull', 'thud', 'boom', 'crash', 'rock', 'rock2', 'shot', 'thruster', 'dash', 'alarm', 'cockpit'];
   // the start screen and the J.O.S.H. loading (tools/launch_start_sounds.py makes these)
   const FIRST = ['whoosh', 'glitch1', 'glitch2', 'glitch3', 'poke1', 'poke2', 'boot', 'plate', 'type', 'load1', 'load2', 'load3', 'load4', 'lock'];
   const LOOP_A = .5, LOOP_B = 3.5;      // the loop files hold the same 3 seconds twice
@@ -25,7 +25,7 @@ window.launchSound = (() => {
       [7.29, 'loop', { name: 'cockpit', vol: .2 }], [7.84, 'load2', { vol: .3, pan: .5 }]],                               // space is almost silent. "coast clear"
     impact: [
       [0, 'loop', { name: null, fade: .03 }], [0, 'crash', { vol: 1 }], [0, 'boom', { vol: 1 }], [.06, 'hull', { vol: .7 }],
-      [.5, 'alarm', { vol: .16, len: 2.05 }],
+      [.5, 'alarm', { vol: .5, len: 2.05 }],
       [.55, 'load1', { vol: .4 }], [1.45, 'load3', { vol: .4 }],                                         // he says: never mind. then: the plan
       [2.6, 'load2', { vol: .4 }], [2.65, 'loop', { name: 'cockpit', vol: .14 }],                              // new stop
       [3.7, 'dash', { vol: .6 }], [3.7, 'thruster', { vol: .6, rate: 1.25 }],
@@ -47,14 +47,10 @@ window.launchSound = (() => {
     return g;
   }
 
-  // two sounds are made here instead of played from a file
+  // one sound is made here instead of played from a file, and one is a file that repeats
   const MADE = {
-    alarm(ctx, to, t, { len = 2 }) {      // an old two-tone cockpit buzzer
-      const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      o.type = 'square'; f.type = 'lowpass'; f.frequency.value = 1500;
-      g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(1, t + .03); g.gain.setValueAtTime(1, t + len - .08); g.gain.linearRampToValueAtTime(.0001, t + len);
-      for (let k = 0; k * .25 < len; k++) o.frequency.setValueAtTime(k % 2 ? 466 : 622, t + k * .25);
-      o.connect(f); f.connect(g); g.connect(to); o.start(t); o.stop(t + len);
+    alarm(ctx, to, t, { len = 2 }) {      // a low, calm horn: the same soft pulse every .8 s, for about len seconds
+      for (let at = 0; buf.alarm && at < len; at += .8) { const s = ctx.createBufferSource(); s.buffer = buf.alarm; s.connect(to); s.start(t + at); }
     },
     tube(ctx, to, t) {      // an old screen turning on: a thump and a thin whine
       for (const [a, b, v, d] of [[140, 45, 1, .18], [5200, 7400, .12, .7]]) {

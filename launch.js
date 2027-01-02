@@ -426,7 +426,7 @@
     say(d, SAY[part.id]);
     d.invuln = 0.35;
     d.shake = 18;
-    if (d.hp > 0) { snd.play('hull', { vol: .9 }); snd.play('thud', { vol: .8 }); snd.play('alarm', { vol: .1, len: .5 }); }      // the last one is the film's
+    if (d.hp > 0) { snd.play('hull', { vol: .9 }); snd.play('thud', { vol: .8 }); snd.play('alarm', { vol: .32, len: .5 }); }      // the last one is the film's
     return d.hp <= 0;
   }
 
@@ -865,7 +865,7 @@
     // Spawn asteroids
     if (!endless && !d.forcedSpawned && d.t >= FORCED_AT) {
       d.forcedSpawned = true;
-      snd.play('alarm', { vol: .12, len: 1 });
+      snd.play('alarm', { vol: .36, len: 1 });
       spawnRock(d, true);
       say(d, d.blasted ? `${d.blasted} DOWN. NOW THIS?` : 'OK. THAT ONE IS BIG.');
     } else if (!d.forcedSpawned && d.t >= d.nextSpawn) {
