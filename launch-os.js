@@ -11,6 +11,11 @@ window.launchOS = (screen, robot, film, end, start) => {
     ['S', 'YSTEM', '//MAIN POWER STEADY'], ['H', 'UMANOIDS', '//PILOT CONFIRMED']];
   // seconds: screen opens, emblem and name, name moves up, words light up one by one, letters join
   const T = { name: .3, head: 1.75, rows: 2.2, word: .46, join: 4.25, out: 5.7 };
+  // what you hear, on the same clock. under it all runs 'boot' (launch.js starts it at the press): a machine waking up
+  const CUES = [[T.name, 'plate', { vol: .5 }], [T.head + .1, 'type', { vol: .3 }],
+    ...ROWS.map((_, i) => [T.rows + i * T.word, 'load' + (i + 1), { vol: .85 }]),      // each word brings its own low note, and they stay
+    [T.join, 'lock', { vol: .9 }], [T.join + .5, 'type', { vol: .3 }]];                // the letters land .42 s in, all four notes at once
+  const hear = t => { while (CUES.length && CUES[0][0] <= t) { const [at, name, o] = CUES.shift(); if (t - at < .15 && window.launchSound) launchSound.play(name, o); } };
   const CX = 990, CY = 350, R = 262;
 
   const clamp = x => Math.min(1, Math.max(0, x));
@@ -108,6 +113,7 @@ window.launchOS = (screen, robot, film, end, start) => {
     raf = requestAnimationFrame(tick);
     t = Math.max(0, (now - t0) / 1000 - before);
     if (!cut) { const early = (now - t0) / 1000; early < before ? start.open(early, { x: CX, y: CY, r: R }) : draw(t); }
+    if (!leaving) hear(t);
     if (!leaving && t >= T.out) leave();
     if (leaving && film.currentTime >= MENU) {
       cut = (film.currentTime - MENU) / CUT;

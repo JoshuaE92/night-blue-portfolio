@@ -1,14 +1,18 @@
-// The loading screen's sound. Browsers only allow sound after a click or a key, so nothing plays until start() runs from one.
+// The loading screen's sound. Browsers only allow sound after a click or a key, so nothing plays before the visitor's first one.
 // launch.js says what happens (play, loop, follow); this file knows how it sounds. If it never loads, the film just stays silent.
 //
-//   launchSound.start(stage)          first click: wake the sound up and show the sound button
+//   launchSound.ready(stage)          the start screen is up: show the sound button, and wake up at the first click or key
+//   launchSound.start(stage)          the show starts: get everything, and M turns the sound on and off
 //   launchSound.play(name, { vol, rate, pan })
-//   launchSound.loop(name, vol)       one at a time; loop(null) fades it out
+//                                     one: 'word' = a new sound with the same word fades the old one out
+//   launchSound.loop(name, vol)       one at a time; loop(null) fades it out. 'boot' is a long rise that plays once
 //   launchSound.follow(video, 'launch' | 'impact')      plays that film's sounds at their moments
 //   launchSound.stop()                everything fades out
 window.launchSound = (() => {
   const A = 'assets/launch/sound/';
   const FILES = ['servo', 'clamp', 'click', 'hull', 'thud', 'boom', 'crash', 'rock', 'rock2', 'shot', 'door', 'thruster', 'field', 'blip', 'blip2', 'notice', 'dash', 'cockpit', 'computer'];
+  // the start screen and the J.O.S.H. loading (tools/launch_start_sounds.py makes these)
+  const FIRST = ['whoosh', 'glitch1', 'glitch2', 'glitch3', 'poke1', 'poke2', 'boot', 'plate', 'type', 'load1', 'load2', 'load3', 'load4', 'lock'];
   const LOOP_A = .5, LOOP_B = 3.5;      // the loop files hold the same 3 seconds twice
 
   // [second in the film, sound, settings]. the film has to be quiet in places, or nothing feels big
@@ -30,13 +34,13 @@ window.launchSound = (() => {
       [4.4, 'loop', { name: null, fade: .05 }], [4.4, 'thud', { vol: 1 }], [4.42, 'clamp', { vol: .5, rate: .8 }], [5.5, 'tube', { vol: .2 }]],       // lands as the homepage, the old screen turns on
   };
 
-  let ac = null, out = null, bed = null, watching = 0, button = null, late = false, raw = null;
+  let ac = null, out = null, bed = null, watching = 0, button = null, late = false, menu = false, started = false, woke = 0;
   let muted = false;
   try { muted = localStorage.getItem('launch-sound') === 'off'; } catch (e) {}
-  const buf = {};
+  const buf = {}, raw = {}, last = {};
 
-  // the files are fetched early and unpacked after the first click
-  const load = () => raw || (raw = FILES.map(n => [n, fetch(`${A}${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)]));
+  // the files are fetched early and unpacked once there is something to play them with
+  const load = (names = FILES) => names.map(n => [n, raw[n] ||= fetch(`${A}${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)]);
 
   function wire(ctx) {      // everything goes through one volume and a limiter, so stacked sounds can't clip
     const g = ctx.createGain(), c = ctx.createDynamicsCompressor();
@@ -79,14 +83,16 @@ window.launchSound = (() => {
     if (!buf[name]) return;
     const s = ctx.createBufferSource();
     s.buffer = buf[name]; s.playbackRate.value = o.rate || 1; s.connect(g); s.start(t);
+    if (o.one) { if (last[o.one]) last[o.one].gain.setTargetAtTime(0, t, .05); last[o.one] = g; }
   }
 
   function bedOn(ctx, to, name, vol, t) {
     if (!buf[name]) return null;
     const s = ctx.createBufferSource(), g = ctx.createGain();
-    s.buffer = buf[name]; s.loop = true; s.loopStart = LOOP_A; s.loopEnd = LOOP_B;
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .35);
-    s.connect(g); g.connect(to); s.start(t, LOOP_A);
+    const once = name === 'boot';
+    s.buffer = buf[name]; s.loop = !once; s.loopStart = LOOP_A; s.loopEnd = LOOP_B;
+    g.gain.setValueAtTime(once ? vol : 0, t); g.gain.linearRampToValueAtTime(vol, t + .35);
+    s.connect(g); g.connect(to); s.start(t, once ? 0 : LOOP_A);
     return { s, g, vol };
   }
   function bedOff(b, t, fade) {
@@ -121,7 +127,8 @@ window.launchSound = (() => {
     tick();
   }
 
-  function label() { button.textContent = muted ? 'Sound off' : 'Sound on'; button.setAttribute('aria-pressed', String(!muted)); }
+  const awake = () => ac && ac.state === 'running';
+  function label() { button.textContent = muted ? 'Sound off' : menu && !awake() ? 'Click for sound' : 'Sound on'; button.setAttribute('aria-pressed', String(!muted)); }
   function toggle() {
     muted = !muted;
     try { localStorage.setItem('launch-sound', muted ? 'off' : 'on'); } catch (e) {}
@@ -130,32 +137,47 @@ window.launchSound = (() => {
   }
   function onKey(e) { if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat) { e.preventDefault(); e.stopPropagation(); toggle(); } }
 
-  function start(stage) {
+  function unpack(names) {
+    load(names).forEach(([n, p]) => p.then(b => b && ac && !buf[n] && ac.decodeAudioData(b.slice(0))).then(d => {
+      if (!d) return;
+      buf[n] = d; release();
+      if (want && want.name === n && !bed) loop(want.name, want.vol);      // asked for before it was unpacked
+    }).catch(() => {}));
+  }
+
+  // the browser lets the sound out at a click or a key. some browsers allow it right away
+  function wake() { if (ac && ac.state !== 'running') { woke = performance.now(); ac.resume().catch(() => {}); } }
+
+  function ready(stage) {
     if (ac || late) return;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     late = true;
     ac = new AC(); out = wire(ac); if (muted) out.gain.value = 0;
-    ac.resume().then(release, () => {});
-    load().forEach(([n, p]) => p.then(b => b && ac && ac.decodeAudioData(b)).then(d => {
-      if (!d) return;
-      buf[n] = d; release();
-      if (want && want.name === n && !bed) loop(want.name, want.vol);      // asked for before it was unpacked
-    }).catch(() => {}));
+    ac.onstatechange = () => { if (!ac) return; release(); label(); };
+    unpack(FIRST);
+    addEventListener('pointerdown', wake, true); addEventListener('keydown', wake, true);
     button = document.createElement('button');
     button.type = 'button'; button.className = 'ls-sound'; button.title = 'Press M';
     button.style.cssText = 'position:absolute;right:1.6%;bottom:2.4%;z-index:6;padding:.5em 1.5em .5em 1em;border:0;background:#1b2a45;color:#c3d2e8;font:max(10px,.95vw)/1.2 Achron,monospace;word-spacing:-.16em;text-transform:uppercase;cursor:pointer;clip-path:polygon(0 0,100% 0,calc(100% - .9em) 100%,0 100%)';
-    label();
+    menu = true; label();
     button.addEventListener('pointerdown', e => e.stopPropagation());      // not a shot in the game
-    button.addEventListener('click', e => { e.stopPropagation(); toggle(); button.blur(); });
+    button.addEventListener('click', e => { e.stopPropagation(); if (muted || performance.now() - woke > 600) toggle(); button.blur(); });      // the click that woke it up doesn't also turn it off
     button.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); });
     stage.append(button);
-    addEventListener('keydown', onKey, true);
+  }
+
+  function start(stage) {
+    ready(stage);
+    if (!ac || started) return;
+    started = true; menu = false; label();
+    wake(); unpack(FILES);
+    addEventListener('keydown', onKey, true);      // not on the start screen: there M is "any key" too
   }
 
   function stop() {
     cancelAnimationFrame(watching);
-    removeEventListener('keydown', onKey, true);
+    removeEventListener('keydown', onKey, true); removeEventListener('pointerdown', wake, true); removeEventListener('keydown', wake, true);
     if (!ac) return;
     const a = ac;
     out.gain.setTargetAtTime(0, a.currentTime, .12);
@@ -176,5 +198,5 @@ window.launchSound = (() => {
     return ctx.startRendering();
   }
 
-  return { load, start, play, loop, follow, stop, render };
+  return { load, ready, start, play, loop, follow, stop, render };
 })();

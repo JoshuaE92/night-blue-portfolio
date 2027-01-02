@@ -209,3 +209,4 @@ Sounds, `assets/launch/sound/`, both packs CC0, slowed down, cut and leveled wit
 - [Sci-Fi Sounds](https://kenney.nl/assets/sci-fi-sounds) by Kenney: motors, clamps, doors, explosions, lasers, engine and computer hum
 - [50 CC0 Sci-Fi SFX](https://opengameart.org/content/50-cc0-sci-fi-sfx) by rubberduck: blips, notice, dash
 - the eyes, the alarm and the old screen turning on are made by `launch-sound.js`
+- the start screen and the J.O.S.H. loading (whoosh, glitch, poke, boot, plate, load, lock, type) are made from nothing by `tools/launch_start_sounds.py`

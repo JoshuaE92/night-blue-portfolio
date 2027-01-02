@@ -29,7 +29,7 @@
   const osc = $('.ls-os'), next = $('.ls-next');
   const ctx = game.getContext('2d');
   // sound is extra: without launch-sound.js everything below still works, silently
-  const snd = window.launchSound || { load() {}, start() {}, play() {}, loop() {}, follow() {}, stop() {} };
+  const snd = window.launchSound || { load() {}, ready() {}, start() {}, play() {}, loop() {}, follow() {}, stop() {} };
   const quiet = v => v.play().catch(() => {});
   let state = 'menu', wait, raf = 0, os = null, devBar = null;
   let timeScale = playTest ? initSpeed : 1, paused = false, endless = playTest;
@@ -38,7 +38,12 @@
   const first = screen && launchStart(screen, stage);
   if (first) stage.classList.add('drawn');
   osc.addEventListener('webglcontextlost', () => stage.classList.remove('drawn'));
-  const show = n => { [go, skip].forEach((b, i) => b.classList.toggle('lit', i + 1 === n)); if (first) first.look(n); };
+  let lit = 0;
+  const show = n => {
+    if (n && n !== lit) snd.play('whoosh', { vol: .6, rate: n === 1 ? 1 : .92, pan: n === 1 ? -.3 : .3, one: 'wing' });      // each wing from its own side
+    lit = n;
+    [go, skip].forEach((b, i) => b.classList.toggle('lit', i + 1 === n)); if (first) first.look(n);
+  };
   quiet(spin);      // the robot in the J.O.S.H. emblem
 
   // nothing behind the loading screen can be clicked, tabbed to or read out until it is gone
@@ -1285,8 +1290,7 @@
     if (state !== 'menu') return;
     state = 'os';
     snd.start(stage);
-    snd.play('notice', { vol: .35 });
-    snd.loop('computer', .16);
+    if (window.launchOS && first) snd.loop('boot', .6);
     go.hidden = skip.hidden = true;
     go.disabled = skip.disabled = true;
     load();
@@ -1369,6 +1373,8 @@
   skip.onclick = done;
   addEventListener('keydown', keys);
   addEventListener('keyup', keyup);
+
+  if (!playTest) snd.ready(stage);
 
   if (playTest) {
     osc.hidden = go.hidden = skip.hidden = true;

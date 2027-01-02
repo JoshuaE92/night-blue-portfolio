@@ -60,6 +60,7 @@ window.launchStart = (screen, box) => {
   const poke = { from: -9, n: 0 }, jolt = t => { const q = t - poke.from; return q < 0 || q > .6 ? 0 : .6 * (q < .2 ? ramp(0, .06, q) : 1 - ramp(.2, .6, q)); };
   let seed = 1, seedAt = 0;
 
+  const hear = (name, o) => window.launchSound && launchSound.play(name, o);
   const clock = () => (performance.now() - born) / 1000;
   const aim = (x, y) => { const dx = x - EX, dy = y - EY, d = Math.hypot(dx, dy) || 1, far = Math.min(1, d / 320); eye.tx = dx / d * far; eye.ty = dy / d * far; };
   const say = (text, t) => { if (voice.text !== text) { voice.text = text; voice.from = t; } };
@@ -73,6 +74,7 @@ window.launchStart = (screen, box) => {
     if (!onHim(e) || opened) return;
     const t = clock();
     if (!buzz(t)) glitch.scratch = 1 + Math.floor(Math.random() * 97);
+    if (!calm) hear('poke' + (1 + poke.n % 2), { vol: .55, one: 'glitch' });
     poke.from = t; eye.pupil = .6; eye.blink = t + .25; eye.twice = false;
     voice.text = ''; say(POKED[poke.n++ % POKED.length], t); voice.next = t + 6;
   };
@@ -126,6 +128,7 @@ window.launchStart = (screen, box) => {
       glitch.from = t; glitch.until = t + any(.1, .16); glitch.back = t + HOLD; glitch.scratch = 1 + Math.floor(Math.random() * 97);
       glitch.slip = Math.random() < .4 ? SLIPS[Math.floor(Math.random() * SLIPS.length)] : '';
       glitch.at = t + IN + any(5, 10);
+      hear('glitch' + (1 + Math.floor(Math.random() * 3)), { vol: .35, one: 'glitch' });      // quieter than touching him: nobody asked for this one
     }
     if (glitch.back && t > glitch.back) { glitch.back = 0; glitch.until = t + .08; glitch.slip = ''; }
     if (glitch.from > 0 && t > glitch.from + IN) {
