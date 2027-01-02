@@ -19,7 +19,11 @@ window.launchStart = (screen, box) => {
   const ramp = (a, b, t) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
   const mix = (a, b, x) => a + (b - a) * x;
   const any = (a, b) => a + Math.random() * (b - a);
-  const term = z => `${z}px VT323, monospace`;
+  // Achron, always in capitals. its spaces are very wide, so they are pulled in a little
+  const type = z => { g.font = `${z}px Achron, monospace`; if ('wordSpacing' in g) g.wordSpacing = -.16 * z + 'px'; };
+  const caps = s => s.toUpperCase();
+  let inked = false;                                                        // no words until the lettering is here (or 3 seconds have passed)
+  document.fonts.load('20px Achron').catch(() => {}).then(() => { inked = true; });
   const spaced = n => { if ('letterSpacing' in g) g.letterSpacing = n + 'px'; };
 
   // the line is typed the way a person types: uneven, with one slip that gets fixed
@@ -174,9 +178,9 @@ window.launchStart = (screen, box) => {
   }
 
   function prompt(t, a, slip) {
-    const s = slip || typedLine(t);
-    g.globalAlpha = a; g.font = term(47); g.fillStyle = WHT; spaced(3);
-    const x = EX - g.measureText(slip || LINE).width / 2;
+    const s = caps(slip || typedLine(t));
+    g.globalAlpha = a; type(34); g.fillStyle = WHT; spaced(1.5);
+    const x = EX - g.measureText(caps(slip || LINE)).width / 2;
     g.fillText(s, x, 432);
     if (calm || t % 1.06 < .6 || (t > 1 && t < typing[typing.length - 1][0])) g.fillRect(x + g.measureText(s).width + 5, 426, 20, 5);
     spaced(0); g.globalAlpha = 1;
@@ -196,7 +200,7 @@ window.launchStart = (screen, box) => {
     PICKS.forEach(([label, x, y, w, h], i) => {
       const lit = pick === i + 1, dx = (i ? 1 : -1) * leave * 150;
       g.globalAlpha = a * (calm ? 1 : ramp(.25 + i * .12, .6 + i * .12, t));
-      g.font = term(32); g.textAlign = 'center';
+      type(21); g.textAlign = 'center';
       // the one you point at lights up from inside, with a mark on each side
       const A = g.globalAlpha;
       if (lit) {
@@ -204,7 +208,7 @@ window.launchStart = (screen, box) => {
         g.fillRect(x + dx + 12, y + h / 2 - 5, 5, 10); g.fillRect(x + dx + w - 17, y + h / 2 - 5, 5, 10);
       }
       g.strokeStyle = lit ? WHT : i ? '#4a6490' : '#7f9cc9'; g.lineWidth = lit ? 2.4 : 1.8; g.strokeRect(x + dx, y, w, h);
-      g.fillStyle = lit || !i ? WHT : BLU; g.fillText(label, x + dx + w / 2, y + 38);
+      g.fillStyle = lit || !i ? WHT : BLU; g.fillText(caps(label), x + dx + w / 2, y + 34);
       g.textAlign = 'left';
     });
     g.globalAlpha = 1;
@@ -213,9 +217,10 @@ window.launchStart = (screen, box) => {
   function speak(t, a) {
     if (!voice.text) return;
     const n = Math.floor((t - voice.from) * 38);
-    g.font = term(25); g.fillStyle = BLU;
+    type(19); g.fillStyle = BLU;
     g.globalAlpha = a * (pick ? .9 : .9 * (1 - ramp(3.7, 4.2, t - voice.from)));
-    g.fillText(calm ? voice.text : voice.text.slice(0, n), EX - g.measureText(voice.text).width / 2, 656);
+    const all = caps(voice.text);
+    g.fillText(calm ? all : all.slice(0, n), EX - g.measureText(all).width / 2, 656);
     g.globalAlpha = 1;
   }
 
@@ -227,7 +232,8 @@ window.launchStart = (screen, box) => {
     if (calm) say(ON_PICK[pick], t);
     const broken = t < glitch.until;
     screen.clear();
-    drawEye(t); prompt(t, 1, broken && t > 4 ? glitch.slip : ''); underline(t, 1); picks(t, 1); speak(t, 1);
+    const ink = inked || t > 3 ? 1 : 0;
+    drawEye(t); prompt(t, ink, broken && t > 4 ? glitch.slip : ''); underline(t, 1); picks(t, ink); speak(t, ink);
     screen.show({ heat: .2 + .012 * Math.sin(t * 1.3), gx: light.x, gy: light.y, hit: broken ? .85 : 0, seed: shake(t) });
   }
 
@@ -258,8 +264,8 @@ window.launchStart = (screen, box) => {
         [230, 490].forEach(y => seg(x1, y, x2, y)); seg(x2, mix(360, 230, out), x2, mix(360, 490, out));
         seg(EX + a * 205, 360, EX + a * mix(205, 640, out), 360); seg(EX + a * 395, mix(360, 230, out), EX + a * 395, mix(360, 490, out));
       });
-      g.globalAlpha = fade; g.font = term(44); g.fillStyle = WHT; spaced(3);
-      g.fillText('Oh, hi.'.slice(0, Math.max(0, Math.floor((t - .42) * 28))), EX - g.measureText('Oh, hi.').width / 2, 373);
+      g.globalAlpha = fade; type(36); g.fillStyle = WHT; spaced(1.5);
+      g.fillText('OH, HI.'.slice(0, Math.max(0, Math.floor((t - .42) * 28))), EX - g.measureText('OH, HI.').width / 2, 373);
       spaced(0); g.globalAlpha = 1;
     }
     const k = ramp(.3, 1.6, t);

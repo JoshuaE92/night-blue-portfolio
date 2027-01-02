@@ -16,7 +16,7 @@ window.launchOS = (screen, robot, film, end, start) => {
   const clamp = x => Math.min(1, Math.max(0, x));
   const ramp = (a, b, t) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
   const mix = (a, b, x) => a + (b - a) * x;
-  const wide = z => `700 ${z}px Goldman, VT323, monospace`, term = z => `${z}px VT323, monospace`;
+  const wide = z => `${z * 1.15}px Achron, monospace`, term = z => `${z * .78}px Achron, monospace`;      // one font: big words, small lines
   const text = (s, x, y, font, color, a = 1) => {
     if (a <= 0 || !s) return;
     g.globalAlpha = a; g.font = font; g.fillStyle = color; g.fillText(s, x, y); g.globalAlpha = 1;
@@ -57,6 +57,7 @@ window.launchOS = (screen, robot, film, end, start) => {
 
   function draw(t) {
     screen.clear();
+    if ('wordSpacing' in g) g.wordSpacing = '0px';      // the start screen pulls its spaces in
     const big = ramp(T.name, .7, t) * (1 - ramp(T.head - .15, T.head + .2, t)), join = ramp(T.join, T.join + .45, t);
     const heat = .34 + .5 * Math.max(big, join * (1 - .4 * ramp(T.join + .5, T.out, t)));
 
@@ -74,7 +75,7 @@ window.launchOS = (screen, robot, film, end, start) => {
     // J / O / S / H: the words are there but faint, then each one loads
     if (t > T.head + .2) {
       const inn = ramp(T.head + .2, T.rows, t), out = 1 - ramp(T.join - .1, T.join + .15, t);
-      const jf = wide(122), gap = 10; let jx = 64;
+      const jf = wide(146), gap = 10; let jx = 64;
       ROWS.forEach(([c, rest, note], i) => {
         const at = T.rows + i * T.word, lit = ramp(at, at + .1, t), y = 236 + i * 92;
         const tx = jx; jx += width(c + '.', jf) + gap;
@@ -83,7 +84,7 @@ window.launchOS = (screen, robot, film, end, start) => {
         if (i === 2) text('FOR', 146 + width(rest, wide(50)) + 20, y, wide(22), BLU, mix(.38, 1, lit) * inn * out);
         text(typed(note, t, at + .1, 70), 148, y + 28, term(25), BLU, .9 * out);
         // the letter itself never leaves: it flies from the column into the name
-        const e = ramp(T.join + i * .04, T.join + .4 + i * .04, t), z = mix(72, 122, e);
+        const e = ramp(T.join + i * .04, T.join + .4 + i * .04, t), z = mix(72, 146, e);
         text(c, mix(72, tx, e), mix(y, 400, e), wide(z), lit > .5 || e ? WHT : BLU, mix(.7, 1, lit) * inn);
         text('.', tx + width(c, jf), 400, jf, WHT, ramp(T.join + .4, T.join + .55, t));
       });
