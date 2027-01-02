@@ -53,7 +53,6 @@ window.launchStart = (screen, box) => {
   const born = last;
   const eye = { x: 0, y: 0, tx: 0, ty: 0, lid: calm ? 1 : 0, pupil: 1, open: 1, spin: 0, mouse: -9, wander: 3, blink: 4, twice: false };
   const light = { x: EX, y: 330 };
-  const pulse = { at: 0, every: 2.6 };
   const voice = { text: '', from: 0, next: 8, n: 0 };
   const glitch = { at: 6.5, until: 0, slip: '', again: false };
   let seed = 1, seedAt = 0;
@@ -86,8 +85,6 @@ window.launchStart = (screen, box) => {
     eye.lid = ramp(.35, .95, t) * eye.open * (1 - shut);
 
     light.x = ease(light.x, light.tx || EX, 2.5); light.y = ease(light.y, light.ty || 330, 2.5);
-    pulse.every = ease(pulse.every, pick === 1 ? 1.15 : pick === 2 ? 3.6 : 2.6, 3);
-    pulse.at = (pulse.at + dt / pulse.every) % 1;
 
     // talking to itself when nothing happens
     if (pick) { say(ON_PICK[pick], t); voice.next = t + 7; }
@@ -185,18 +182,13 @@ window.launchStart = (screen, box) => {
     spaced(0); g.globalAlpha = 1;
   }
 
-  // the thin line, with a heartbeat running along it. it speeds up when you point at Start
-  function heartbeat(t, a) {
-    const open = calm ? 1 : ramp(.5, 1.2, t), mid = (LX0 + LX1) / 2, half = (LX1 - LX0) / 2 * open, head = mix(LX0 - 40, LX1 + 150, pulse.at);
-    const beat = u => u < -1 || u > 1 ? 0 : -Math.sin(u * Math.PI * 2.5) * Math.pow(1 - Math.abs(u), 1.3);
-    g.strokeStyle = BLU; g.lineWidth = 1.8; g.lineJoin = 'round';
-    let px = mid - half, py = LY;
-    for (let x = px + 3; x <= mid + half; x += 3) {
-      const edge = clamp((half - Math.abs(x - mid)) / 60), y = LY + (calm ? 0 : beat((x - head) / 26) * 15 * edge), behind = head - x;
-      g.globalAlpha = a * edge * (calm ? .5 : .3 + .7 * (behind > -26 ? Math.exp(-Math.max(0, behind) / 90) : 0));
-      seg(px, py, x, y); px = x; py = y;
-    }
-    g.globalAlpha = 1;
+  // the thin line under the words, drawn outward from the middle. it fades at both ends
+  function underline(t, a) {
+    const mid = (LX0 + LX1) / 2, half = (LX1 - LX0) / 2 * (calm ? 1 : ramp(.5, 1.2, t));
+    if (half < 1) return;
+    const fade = g.createLinearGradient(mid - half, 0, mid + half, 0);
+    [[0, 0], [.12, .5], [.88, .5], [1, 0]].forEach(([at, v]) => fade.addColorStop(at, `rgba(169,195,234,${v})`));
+    g.globalAlpha = a; g.strokeStyle = fade; g.lineWidth = 1.8; seg(mid - half, LY, mid + half, LY); g.globalAlpha = 1;
   }
 
   // leave: 0 to 1, the two boxes slide apart
@@ -235,7 +227,7 @@ window.launchStart = (screen, box) => {
     if (calm) say(ON_PICK[pick], t);
     const broken = t < glitch.until;
     screen.clear();
-    drawEye(t); prompt(t, 1, broken && t > 4 ? glitch.slip : ''); heartbeat(t, 1); picks(t, 1); speak(t, 1);
+    drawEye(t); prompt(t, 1, broken && t > 4 ? glitch.slip : ''); underline(t, 1); picks(t, 1); speak(t, 1);
     screen.show({ heat: .2 + .012 * Math.sin(t * 1.3), gx: light.x, gy: light.y, hit: broken ? .85 : 0, seed: shake(t) });
   }
 
@@ -252,7 +244,7 @@ window.launchStart = (screen, box) => {
     if (!calm) { eye.lid = mix(eye.lid, 1.06, .3); eye.x *= .85; eye.y *= .85; eye.pupil = mix(eye.pupil, 2.1, .12); eye.spin += .03; }
     screen.clear();
     drawEye(now, 1 - ramp(.25, .62, t), 1 + e * .9);
-    prompt(99, gone); heartbeat(99, gone); picks(99, gone, ramp(.15, .42, t));
+    prompt(99, gone); underline(99, gone); picks(99, gone, ramp(.15, .42, t));
     const cx = mix(EX, to.x, go), cy = mix(mix(EY, 360, e), to.y, go), r = mix(mix(ER, 196, e), to.r, go);
     if (t > .15) ring(cx, cy, r, mix(2, 4, go), ramp(.15, .3, t));
     if (out > 0 && fade > 0) {
