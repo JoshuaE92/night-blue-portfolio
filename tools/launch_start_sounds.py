@@ -112,6 +112,8 @@ def boot():
         wind = air(t, smooth(t, (0, 160), (.5, 420), (1.5, 240), (6.4, 700), (8, 260), (10.5, 180)), .7)
         x = motor * smooth(t, (0, 0), (.35, .34), (2, .36), (6.4, .9), (7.6, .6), (10.5, 0))
         x += wind * smooth(t, (0, 0), (.45, .3), (1.5, .08), (6.3, .3), (7.4, .1), (10.5, 0))
+        sheen = air(t, smooth(t, (0, 1300), (2, 1500), (6.4, 3000), (8, 1600), (10.5, 1200)), .3)      # the turbine's shine, climbing with it
+        x += sheen * smooth(t, (0, 0), (1.8, 0), (3, .05), (6.3, .13), (7.6, .03), (10.5, 0))
         sides.append(x)
     x = np.array(sides); hit = thump(.9, 110, 42); knock = filt(rng.standard_normal(3000), [150, 700], 'band') * np.exp(-np.arange(3000) / 500)
     switch = relay(1.8)
@@ -144,7 +146,7 @@ NOTES = [110, 164.8, 220, 246.9]      # A E A B: open, not happy and not sad. th
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     save('whoosh', whoosh(), 4200)
-    for n in (1, 2, 3): save(f'glitch{n}', glitch(1.1, .8), 1400)
+    for n in (1, 2, 3): save(f'glitch{n}', glitch(1.1, .8), 2000 if n == 2 else 1400)
     for n in (1, 2): save(f'poke{n}', glitch(.6, 0), 1600)
     save('boot', boot(), 5500, .7, '96k')
     for n, (hz, chars) in enumerate(zip(NOTES, (4, 8, 5, 8)), 1): save(f'load{n}', letter(hz, chars), 6000)
