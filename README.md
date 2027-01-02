@@ -23,9 +23,13 @@ How each part ended up the way it is: what I was looking at, what I tried, and w
 
 **Didn't work:** building the robot part by part. Opening your eyes after you already clicked a button. Lifting your head twice. Looking around at the arms right after a cut that already showed them.
 
-**Won:** the terminal, with the choice inside it: launch the robot, or go straight to the site. If you launch, every body part gets a split screen, you and the robot moving together. You are headed for the moon, the lookout cat says the coast is clear, and you crash land here by mistake.
+**Won:** the terminal, with the choice inside it: launch the robot, or go straight to the site. If you launch, every body part gets a split screen, you and the robot moving together. You are headed for the moon, the one-eyed robot says the coast is clear, and you crash land here by mistake.
 
-**Still to do:** sound, a version for phones, and maybe drawn cats. It asks once. [Play it again](https://jestime.dev/?launch).
+**Later, color and sound.** The film looked all blue even where the paint was grey, because the lamps were blue too. White lamps fixed most of it. The paint follows the Gundam Mk-II (white and dark blue, a little brass and brick) in muted [Nord](https://www.nordtheme.com/docs/colors-and-palettes) colors. The sounds are slowed-down motors, clamps and cockpit buzzers, with near silence in space so the crash feels big.
+
+**Didn't work:** three cats with jobs in the cockpit. Once the one-eyed robot was the one flying, they made no sense. Now there is one window and only he talks, in the asteroid game too, where he watches the nearest rock and complains when he gets hit.
+
+**Still to do:** a version for phones. It asks once. [Play it again](https://jestime.dev/?launch).
 
 ## The layout
 **Looking at:** [papiermachelover](https://papiermachelover.neocities.org/home) for the machine in the middle, [velvetblue](https://velvetblue.neocities.org) for the black, blue and white, [petrapixel](https://petrapixel.neocities.org) for calm columns, and [warak](https://warak.neocities.org) for the spinning CD.
