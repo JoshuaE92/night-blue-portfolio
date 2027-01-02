@@ -1,19 +1,26 @@
 // The start screen: the robot's camera eye in the dark, one glowing line, two choices. launch.js runs it, launch-screen.js makes it look like a screen.
 // From Barbatos' start-up: the single line, and the lines and circle that open after you press. From Signalis: the wire shape, and the
 // tenth-of-a-second breaks with long calm gaps. From NieR: the thin line under the words, and letters that come apart.
-// The eye is ours: a cage that turns by itself, and an orb inside that follows the mouse, blinks, looks around when nothing happens, and turns into the J.O.S.H. emblem's ring.
+// The eye is ours (launch-eye.js draws it): it follows the mouse, blinks, looks around when nothing happens, hurries you up, and turns into the J.O.S.H. emblem's ring.
 
 window.launchStart = (screen, box) => {
+  if (!window.launchEye) return null;                                       // no eye, no show: launch.js uses the plain buttons
   const { g, W, H } = screen;
-  const WHT = '#e6eefb', BLU = '#a9c3ea', DIM = '#7f93b5';
+  const WHT = '#e6eefb', BLU = '#a9c3ea';
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;      // /?launch can still bring someone here: no glitch, no moving around
   const EX = 640, EY = 222, ER = 112;                                       // the eye
   const LINE = 'Press any key to start', LX0 = 372, LX1 = 908, LY = 462;
   // the two choices are a pair of wings: Start is the left one, Skip the right one. WY is the top of the big feather, MID how far its words
   // sit from the middle of the screen. launch.css cuts the real buttons to the same shape
   const PICKS = [['Start', -1], ['Skip to the site', 1]], WY = 540, MID = 141, lift = [0, 0];
-  const ON_PICK = ['', 'Ready when you are. It takes about 30 seconds.', "That's okay. I'll be here."];
-  const IDLE = ['No rush.', 'Any key works. Even that one.', "Let's see who blinks first.", 'I lost.', 'Still here. You too, I see.'];
+  // He is the pilot's partner: tough, in a hurry, on your side. He pushes you to choose, he never makes fun of you.
+  const ON_PICK = [[], ['Now we\'re talking. 30 seconds. Strap in.', 'Good. That one takes 30 seconds.', 'Yes. Press it. 30 seconds, tops.'],
+    ['Skip it? I already warmed up the robot.', 'The quiet way in. Fine. I\'ll allow it.', 'Go on, then. I\'ll fly it myself.']];
+  const TORN = 'Left. Right. Left. Commit, pilot.';                         // when you keep going back and forth
+  const IDLE = ['Pilot. We\'re on a schedule.', 'Any key works. Even that one.', 'No rush. That was a lie. Rush.', 'Left wing or right wing. Your call.',
+    'The moon won\'t wait. Neither will I.', "Let's see who blinks first.", 'I lost. Now press something.', 'I\'ve crossed galaxies faster than this.',
+    'Fine. Take your time. I\'ll just float here.', 'Still here? Good. So am I.'];
+  const BACK = ['I\'m fine. Keep moving.', 'You saw nothing.', 'That was the wiring. Not me.', 'And I\'m back. Did you choose?'];      // after he buzzes out
   const SLIPS = ['It is dark in here', 'Is someone there?', 'Please press a key'];      // what it says when it breaks for a moment
 
   const clamp = x => Math.min(1, Math.max(0, x));
@@ -38,28 +45,15 @@ window.launchStart = (screen, box) => {
   })();
   const typedLine = t => { if (calm) return LINE; let s = ''; for (const [at, str] of typing) if (t >= at) s = str; return s; };
 
-  // the two wire shapes: an icosahedron (the orb the eye sits on) inside its twin, a dodecahedron (the cage around it)
-  const F = (1 + Math.sqrt(5)) / 2, unit = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
-  const ico = [], dod = [];
-  for (const a of [-1, 1]) for (const b of [-F, F]) { ico.push([0, a, b], [a, b, 0], [b, 0, a]); dod.push([0, a / F, b], [a / F, b, 0], [b, 0, a / F]); }
-  for (const a of [-1, 1]) for (const b of [-1, 1]) for (const c of [-1, 1]) dod.push([a, b, c]);
-  const wires = (pts, size) => {
-    const p = pts.map(unit), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), out = [];
-    const edge = Math.min(...p.slice(1).map(q => dist(p[0], q))) * 1.05;
-    p.forEach((a, i) => p.slice(i + 1).forEach(b => dist(a, b) < edge && out.push([a.map(x => x * size), b.map(x => x * size)])));
-    return out;
-  };
-  const CAGE = wires(dod, 84), BALL = 56;
-  // the orb is turned so one of its corners points straight at you: the eye sits there and the wires run out from it
-  const tip = Math.atan2(1, F), ORB = wires(ico.map(([x, y, z]) => [x, y * Math.cos(tip) - z * Math.sin(tip), y * Math.sin(tip) + z * Math.cos(tip)]), BALL);
-
   // ---------- what it is doing right now ----------
   let pick = 0, raf = 0, last = performance.now();
   const born = last;
   const eye = { x: 0, y: 0, tx: 0, ty: 0, lid: calm ? 1 : 0, pupil: 1, open: 1, spin: 0, mouse: -9, wander: 3, blink: 4, twice: false };
   const light = { x: EX, y: 330 };
-  const voice = { text: '', from: 0, next: 8, n: 0 };
-  const glitch = { at: 6.5, until: 0, slip: '', again: false };
+  const voice = { text: '', from: 0, next: 5, n: 0, picked: 0, count: [0, 0, 0], swaps: [], roll: -9 };
+  const glitch = { at: 9, from: -9, until: 0, slip: '', back: 0 };
+  // he goes with the glitch, for longer than the screen does: buzzes out, is gone for a moment, buzzes back in
+  const OUT = .4, GONE = .8, IN = 1.3, buzz = t => { const q = t - glitch.from; return q < 0 || q > IN ? 0 : q < GONE ? ramp(0, OUT, q) : 1 - ramp(GONE, IN, q); };
   let seed = 1, seedAt = 0;
 
   const clock = () => (performance.now() - born) / 1000;
@@ -76,6 +70,7 @@ window.launchStart = (screen, box) => {
     if (calm) return;
     // where it looks: the choice you are on, then the mouse, then around the room
     if (pick) { aim(EX + PICKS[pick - 1][1] * MID, WY + 22); }
+    else if (t - voice.roll < 1) { const q = Math.PI * (1 + (t - voice.roll) * 1.9); eye.tx = Math.cos(q) * .85; eye.ty = Math.sin(q) * .85; }      // rolls his eye
     else if (t - eye.mouse > 3.5 && t > eye.wander) {
       Math.random() < .35 ? aim(EX, EY) : aim(EX + any(-420, 420), EY + any(-160, 330));
       eye.wander = t + any(.7, 2.6);
@@ -92,21 +87,34 @@ window.launchStart = (screen, box) => {
 
     light.x = ease(light.x, light.tx || EX, 2.5); light.y = ease(light.y, light.ty || 330, 2.5);
 
-    // talking to itself when nothing happens
-    if (pick) { say(ON_PICK[pick], t); voice.next = t + 7; }
-    else if (ON_PICK.includes(voice.text)) say('', t);
-    else if (t > voice.next) {
+    // pointing at a wing gets an answer. going back and forth gets a different one
+    if (pick !== voice.picked) {
+      voice.picked = pick;
+      if (pick) {
+        voice.swaps = [...voice.swaps, t].filter(at => t - at < 5);
+        const torn = voice.swaps.length > 3; if (torn) voice.swaps = [];
+        say(torn ? TORN : ON_PICK[pick][voice.count[pick]++ % 3], t);
+      } else say('', t);
+      voice.next = t + 5;
+    }
+    // waiting: he hurries you up
+    else if (!pick && t > voice.next && !buzz(t)) {
       const line = IDLE[voice.n++ % IDLE.length]; say(line, t);
-      if (line === 'I lost.') eye.blink = t - .01;
-      voice.next = t + (line.startsWith("Let's") ? 4.6 : any(10, 15));
-    } else if (voice.text && t - voice.from > 4.2) say('', t);
+      if (line.startsWith('I lost')) eye.blink = t - .01;
+      if (line.startsWith('Fine')) voice.roll = t + .5;
+      voice.next = t + (line.startsWith("Let's") ? 4.6 : any(7, 10));
+    } else if (!pick && voice.text && t - voice.from > 4.2) say('', t);
 
-    // the whole screen breaks: a tenth of a second, then calm for a while. now and then a second one right after
+    // the whole screen breaks for a tenth of a second, and he drops out with it. a smaller break when he comes back
     if (t > glitch.at) {
-      glitch.until = t + any(.09, .15);
+      glitch.from = t; glitch.until = t + any(.1, .16); glitch.back = t + GONE;
       glitch.slip = Math.random() < .4 ? SLIPS[Math.floor(Math.random() * SLIPS.length)] : '';
-      glitch.again = !glitch.again && Math.random() < .3;
-      glitch.at = t + (glitch.again ? any(.55, .9) : any(4, 9));
+      glitch.at = t + IN + any(5, 10);
+    }
+    if (glitch.back && t > glitch.back) { glitch.back = 0; glitch.until = t + .08; glitch.slip = ''; }
+    if (glitch.from > 0 && t > glitch.from + IN) {
+      glitch.from = -9; eye.blink = t; eye.twice = false; eye.pupil = 1.5;      // shakes it off: a blink, and a wide eye that settles
+      if (!pick && Math.random() < .6) { say(BACK[glitch.n = ((glitch.n ?? -1) + 1) % BACK.length], t); voice.next = t + any(6, 8); }
     }
   }
 
@@ -118,65 +126,10 @@ window.launchStart = (screen, box) => {
     g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); g.globalAlpha = 1;
   }
 
-  // Two parts. The cage outside turns at its own pace and never reacts to you. The orb inside is the eye's body: it turns toward what it
-  // looks at, with the eye fixed to its front, so the eye gets narrower to the side like a real one. Blinking closes the eye, not the orb.
-  // grow: 1 is normal, bigger while it opens into the emblem
+  // launch-eye.js draws him. grow: 1 is normal, bigger while he opens into the emblem
   function drawEye(t, a = 1, grow = 1) {
-    if (a <= 0) return;
-    const here = a * (calm ? 1 : ramp(.1, .7, t)), IRIS = 26, LID = 29;
-    g.save(); g.translate(EX, EY); g.scale(grow, grow);
-    // the small marks around it turn slowly, like a lens finding focus
-    g.strokeStyle = DIM;
-    for (let n = 0; n < 60; n++) {
-      const q = n * Math.PI / 30 + eye.spin * .35, big = n % 15 === 0;
-      g.globalAlpha = here * (big ? .9 : .4); g.lineWidth = big ? 2.4 : 1.3;
-      seg(Math.cos(q) * (ER - 7), Math.sin(q) * (ER - 7), Math.cos(q) * (ER - (big ? 19 : 13)), Math.sin(q) * (ER - (big ? 19 : 13)));
-    }
-    const far = Math.min(1, Math.hypot(eye.x, eye.y)), turn = far * .95, way = Math.atan2(eye.y, eye.x), ux = Math.cos(way), uy = Math.sin(way), c = Math.cos(turn), d = Math.sin(turn);
-    const ox = ux * far * 9, oy = uy * far * 9;                             // it also leans a little that way
-    const lines = (list, size, put, from, to, front) => list.forEach(([p, q]) => {
-      const A = put(p), B = put(q), z = (A[2] + B[2]) / 2 / size;
-      if (front !== undefined && front !== z > 0) return;
-      const near = clamp(z * .55 + .5); g.globalAlpha = here * mix(from, to, near); g.lineWidth = mix(1, 2, near);
-      seg(A[0], A[1], B[0], B[1]);
-    });
-    const cy = Math.cos(eye.spin), sy = Math.sin(eye.spin), ct = Math.cos(.35), st = Math.sin(.35);
-    const cage = ([x, y, z]) => { const x1 = x * cy + z * sy, z1 = z * cy - x * sy; return [x1, y * ct - z1 * st, y * st + z1 * ct]; };
-    const orb = ([x, y, z]) => { const a = x * ux + y * uy, b = y * ux - x * uy, a1 = a * c + z * d; return [ox + a1 * ux - b * uy, oy + a1 * uy + b * ux, z * c - a * d]; };
-    // back of the cage, then the orb in front of it, then the front of the cage
-    g.strokeStyle = BLU; lines(CAGE, 84, cage, .12, .5, false);
-    g.globalAlpha = .75; g.fillStyle = '#000'; g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(ox, oy, BALL - 3, 0, 7); g.fill(); g.globalCompositeOperation = 'source-over';
-    const round = g.createRadialGradient(ox + ux * d * 40, oy + uy * d * 40, 0, ox, oy, BALL);
-    round.addColorStop(0, 'rgba(110,145,200,.3)'); round.addColorStop(1, 'rgba(110,145,200,.04)');
-    g.globalAlpha = here; g.fillStyle = round; g.beginPath(); g.arc(ox, oy, BALL - 2, 0, 7); g.fill();
-    lines(ORB, BALL, orb, 0, 1);
-    lines(CAGE, 84, cage, .12, .5, true);
-
-    // the eye
-    const lid = clamp(eye.lid), gap = Math.max(.01, lid) * LID;
-    const px = ox + ux * d * 46, py = oy + uy * d * 46, r = 13 * eye.pupil * (1 + .04 * Math.sin(t * 1.9)), R = Math.max(IRIS, r + 8);
-    const disc = z => { g.beginPath(); g.ellipse(px, py, z * Math.cos(turn), z, way, 0, 7); };
-    const clear = z => { g.globalAlpha = 1; g.fillStyle = '#000'; g.globalCompositeOperation = 'destination-out'; disc(z); g.fill(); g.globalCompositeOperation = 'source-over'; };
-    // the lids lie on the orb too, so they tilt with the eye
-    const lids = (w, h) => { const m = g.getTransform(); g.translate(px, py); g.rotate(way); g.scale(c, 1); g.rotate(-way); g.beginPath(); g.ellipse(0, 0, w, h, 0, 0, 7); g.setTransform(m); };
-    clear(R + 3);
-    if (lid < .98) { g.globalAlpha = here * .34; g.fillStyle = BLU; disc(R + 1); g.fill(); g.globalAlpha = 1; g.fillStyle = '#000'; g.globalCompositeOperation = 'destination-out'; lids(Math.min(LID, R + 1), gap); g.fill(); g.globalCompositeOperation = 'source-over'; }
-    g.save(); lids(Math.max(LID, R + 3), gap * Math.max(1, (R + 3) / LID)); g.clip();
-    const shine = g.createRadialGradient(px, py, 0, px, py, R);
-    shine.addColorStop(0, 'rgba(169,195,234,.5)'); shine.addColorStop(1, 'rgba(110,145,200,.08)');
-    g.globalAlpha = a; g.fillStyle = shine; disc(R); g.fill();
-    g.globalAlpha = a * .75; g.strokeStyle = BLU; g.lineWidth = 1.6; disc(R); g.stroke();
-    clear(r);
-    g.globalAlpha = a; g.strokeStyle = WHT; g.lineWidth = 2.8; disc(r); g.stroke();
-    g.fillStyle = WHT; g.beginPath(); g.arc(px - r * .3, py - r * .34, 3.8, 0, 7); g.fill();
-    g.restore();
-    // the edge of the lids. shut, it is a line of light
-    if (lid < .98) {
-      const shut = 1 - clamp(lid / .25);
-      g.globalAlpha = a * mix(.7 * clamp((1 - lid) * 6), 1, shut); g.strokeStyle = shut > 0 ? WHT : BLU; g.lineWidth = mix(1.8, 2.8, shut);
-      lids((R + 1) * (calm ? 1 : ramp(0, .35, t)), gap); g.stroke();
-    }
-    g.restore(); g.globalAlpha = 1;
+    launchEye.draw(g, EX, EY, ER * grow, { lookX: eye.x, lookY: eye.y, lid: eye.lid, pupil: eye.pupil, spin: eye.spin, t, alpha: a,
+      here: calm ? 1 : ramp(.1, .7, t), shutWide: calm ? 1 : ramp(0, .35, t), buzz: buzz(t), seed: shake(t) });
   }
 
   function prompt(t, a, slip) {
@@ -258,7 +211,7 @@ window.launchStart = (screen, box) => {
 
   function draw(t, dt) {
     live(t, dt);
-    if (calm) say(ON_PICK[pick], t);
+    if (calm) say(pick ? ON_PICK[pick][0] : '', t);
     const broken = t < glitch.until;
     screen.clear();
     const ink = inked || t > 3 ? 1 : 0;
@@ -276,6 +229,7 @@ window.launchStart = (screen, box) => {
   const OPEN = 1.75;
   function open(t, to) {
     const now = clock(), e = ramp(.2, .7, t), go = ramp(1.1, 1.7, t), gone = 1 - ramp(.18, .42, t), out = ramp(.28, .8, t), fade = 1 - ramp(1, 1.4, t);
+    glitch.from = -9;
     if (!calm) { eye.lid = mix(eye.lid, 1.06, .3); eye.x *= .85; eye.y *= .85; eye.pupil = mix(eye.pupil, 2.1, .12); eye.spin += .03; }
     screen.clear();
     drawEye(now, 1 - ramp(.25, .62, t), 1 + e * .9);
