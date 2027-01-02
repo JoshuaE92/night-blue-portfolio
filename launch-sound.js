@@ -10,7 +10,7 @@
 //   launchSound.stop()                everything fades out
 window.launchSound = (() => {
   const A = 'assets/launch/sound/';
-  const FILES = ['servo', 'clamp', 'click', 'hull', 'thud', 'boom', 'crash', 'rock', 'rock2', 'shot', 'door', 'thruster', 'field', 'blip', 'blip2', 'notice', 'dash', 'cockpit', 'computer'];
+  const FILES = ['f-legs', 'f-chest', 'f-arms', 'f-head', 'f-eyes', 'f-screens', 'f-doors', 'clamp', 'click', 'hull', 'thud', 'boom', 'crash', 'rock', 'rock2', 'shot', 'thruster', 'dash', 'cockpit'];
   // the start screen and the J.O.S.H. loading (tools/launch_start_sounds.py makes these)
   const FIRST = ['whoosh', 'glitch1', 'glitch2', 'glitch3', 'poke1', 'poke2', 'boot', 'plate', 'type', 'load1', 'load2', 'load3', 'load4', 'lock'];
   const LOOP_A = .5, LOOP_B = 3.5;      // the loop files hold the same 3 seconds twice
@@ -18,18 +18,16 @@ window.launchSound = (() => {
   // [second in the film, sound, settings]. the film has to be quiet in places, or nothing feels big
   const CUES = {
     launch: [
-      [.09, 'servo', { vol: .5, pan: .4 }], [.42, 'clamp', { vol: .9 }], [.42, 'thud', { vol: .8 }],                       // legs lock
-      [.79, 'servo', { vol: .5, rate: 1.1, pan: .4 }], [1.12, 'clamp', { vol: .85, rate: 1.12 }], [1.12, 'thud', { vol: .6 }],      // chest shuts
-      [1.49, 'servo', { vol: .4, rate: 1.3, pan: .4 }], [1.72, 'click', { vol: .35, rate: 1.5 }], [1.82, 'click', { vol: .4, rate: 1.35 }], [1.92, 'click', { vol: .5, rate: 1.2 }], [2.04, 'clamp', { vol: .7, rate: 1.4 }],      // the fist closes
-      [2.6, 'servo', { vol: .35, rate: .7, pan: .4 }], [3.91, 'eyes', { vol: .5 }], [3.91, 'field', { vol: .4 }],            // head up, a breath of nothing, then the eyes
-      [4.39, 'loop', { name: 'computer', vol: .22 }], [4.45, 'blip', { vol: .35 }], [4.74, 'blip2', { vol: .3, pan: -.5 }], [4.89, 'blip2', { vol: .3, rate: 1.15, pan: .5 }], [5.09, 'blip', { vol: .25, rate: .9 }],      // the walls light up
-      [5.79, 'door', { vol: .75 }], [5.79, 'thud', { vol: .5 }], [6.39, 'thruster', { vol: .8 }],                          // doors, go
-      [7.29, 'loop', { name: 'cockpit', vol: .2 }], [7.84, 'notice', { vol: .35, pan: .5 }]],                             // space is almost silent. "coast clear"
+      // one finished, layered file per moment (tools/launch_film_sounds.py), each with its loading bar inside
+      [.09, 'f-legs', { vol: .68 }], [.79, 'f-chest', { vol: .6 }], [1.49, 'f-arms', { vol: .6 }],
+      [2.5, 'f-head', { vol: .36 }], [3.91, 'f-eyes', { vol: .9 }],                                                         // the motors stop, a breath of nothing, then the eyes
+      [4.39, 'f-screens', { vol: .36 }], [5.79, 'f-doors', { vol: .65 }], [6.39, 'thruster', { vol: .8 }],                  // the walls light up, doors, go
+      [7.29, 'loop', { name: 'cockpit', vol: .2 }], [7.84, 'load2', { vol: .3, pan: .5 }]],                               // space is almost silent. "coast clear"
     impact: [
       [0, 'loop', { name: null, fade: .03 }], [0, 'crash', { vol: 1 }], [0, 'boom', { vol: 1 }], [.06, 'hull', { vol: .7 }],
       [.5, 'alarm', { vol: .16, len: 2.05 }],
-      [.55, 'blip', { vol: .5 }], [1.45, 'blip2', { vol: .45 }],                                       // he says: never mind. then: the plan
-      [2.6, 'notice', { vol: .4, rate: .85 }], [2.65, 'loop', { name: 'cockpit', vol: .14 }],                              // new stop
+      [.55, 'load1', { vol: .4 }], [1.45, 'load3', { vol: .4 }],                                         // he says: never mind. then: the plan
+      [2.6, 'load2', { vol: .4 }], [2.65, 'loop', { name: 'cockpit', vol: .14 }],                              // new stop
       [3.7, 'dash', { vol: .6 }], [3.7, 'thruster', { vol: .6, rate: 1.25 }],
       [4.4, 'loop', { name: null, fade: .05 }], [4.4, 'thud', { vol: 1 }], [4.42, 'clamp', { vol: .5, rate: .8 }], [5.5, 'tube', { vol: .2 }]],       // lands as the homepage, the old screen turns on
   };
@@ -49,16 +47,8 @@ window.launchSound = (() => {
     return g;
   }
 
-  // three sounds are made here instead of played from a file
+  // two sounds are made here instead of played from a file
   const MADE = {
-    eyes(ctx, to, t) {      // a mono-eye coming on: two tones that slide up and ring
-      for (const [f, v] of [[520, .5], [1044, .25]]) {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.frequency.setValueAtTime(f * .5, t); o.frequency.exponentialRampToValueAtTime(f, t + .09);
-        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .05); g.gain.exponentialRampToValueAtTime(.0001, t + .9);
-        o.connect(g); g.connect(to); o.start(t); o.stop(t + 1);
-      }
-    },
     alarm(ctx, to, t, { len = 2 }) {      // an old two-tone cockpit buzzer
       const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
       o.type = 'square'; f.type = 'lowpass'; f.frequency.value = 1500;
@@ -192,7 +182,7 @@ window.launchSound = (() => {
   // one film's sound as a finished buffer: for checking levels and making preview files (tools only)
   async function render(film, len) {
     const ctx = new OfflineAudioContext(2, Math.ceil(len * 44100), 44100), to = wire(ctx);
-    await Promise.all(load().map(async ([n, p]) => { const b = await p; if (b) buf[n] = await ctx.decodeAudioData(b.slice(0)); }));
+    await Promise.all(load([...FIRST, ...FILES]).map(async ([n, p]) => { const b = await p; if (b) buf[n] = await ctx.decodeAudioData(b.slice(0)); }));
     let b = null;
     for (const [at, name, o] of CUES[film]) {
       if (name !== 'loop') { sound(ctx, to, name, o, at); continue; }
