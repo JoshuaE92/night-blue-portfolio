@@ -19,15 +19,18 @@
     <video class="ls-impact" muted playsinline preload="none" hidden></video>
     <video class="ls-start" src="${A}start.mp4" muted playsinline autoplay></video>
     <canvas class="ls-game" width="${W}" height="${H}" hidden></canvas>
+    <canvas class="ls-os" hidden></canvas>
+    <button type="button" class="ls-next" aria-label="The robot's operating system is loading. Skip to the launch" hidden></button>
     <button type="button" class="ls-go" aria-label="Launch the robot. Full intro, interactive asteroid dodge"></button>
     <button type="button" class="ls-skip" aria-label="Go to the site. No intro, opens right away"></button></div>`;
 
   const $ = s => box.querySelector(s);
   const stage = $('.ls-stage'), go = $('.ls-go'), skip = $('.ls-skip');
   const film = $('.ls-film'), impact = $('.ls-impact'), start = $('.ls-start'), spin = $('.ls-spin'), game = $('.ls-game');
+  const osc = $('.ls-os'), next = $('.ls-next');
   const ctx = game.getContext('2d');
   const quiet = v => v.play().catch(() => {});
-  let state = 'menu', wait, raf = 0, devBar = null;
+  let state = 'menu', wait, raf = 0, os = null, devBar = null;
   let timeScale = playTest ? initSpeed : 1, paused = false, endless = playTest;
 
   const show = n => [0, 1, 2].forEach(i => { $('.ls-m' + i).hidden = i !== n; });
@@ -1159,6 +1162,7 @@
   function done() {
     if (state === 'gone') return;
     state = 'gone';
+    if (os) os.stop();
     clearTimeout(wait);
     stopDodgeListeners();
     try { localStorage.setItem('launched', '1'); } catch (e) {}
@@ -1176,10 +1180,30 @@
 
   function launch() {
     if (state !== 'menu') return;
-    state = 'film-pre';
+    state = 'os';
     menu(); show(1);
     go.hidden = skip.hidden = true;
     go.disabled = skip.disabled = true;
+    load();
+    if (!window.launchOS) { playFilm(); return; }        // launch-os.js never came: straight to the film
+    osc.hidden = next.hidden = false;
+    spin.hidden = true;
+    next.focus({ preventScroll: true });
+    film.onerror = done;
+    os = launchOS(osc, spin, film, ok => {
+      osc.hidden = next.hidden = true;
+      if (state !== 'os') return;
+      if (!ok) { done(); return; }
+      state = 'film-pre';
+      box.focus();
+      film.onended = done;
+      raf = requestAnimationFrame(watchPreFilm);
+    });
+    next.onclick = os.skip;
+  }
+
+  function playFilm() {
+    state = 'film-pre';
     box.focus();
     film.onplaying = () => {
       clearTimeout(wait);

@@ -16,15 +16,18 @@ test('first visit asks, "go to the site" opens it, and it does not ask again', a
 });
 
 test('launching always ends on the site', async ({ page }) => {
+  test.setTimeout(60_000);       // the one test that sits through all of it
   await page.goto('/');
   await page.getByRole('button', { name: /launch the robot/i }).click();
-  await expect(box(page)).toHaveCount(0, { timeout: 27_000 });
+  await expect(box(page)).toHaveCount(0, { timeout: 45_000 });
   await expect(page.locator('.frame')).not.toHaveAttribute('inert', '');
 });
 
 test('playable asteroid dodge appears, responds to mouse, and still lands on the site', async ({ page, errors }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /launch the robot/i }).click();
+  await page.waitForTimeout(600);
+  await page.getByRole('button', { name: /skip to the launch/i }).click();
   const canvas = page.locator('#launch .ls-game');
   await expect(canvas).toBeVisible({ timeout: 14_000 });
   await page.mouse.move(200, 360);
@@ -33,6 +36,25 @@ test('playable asteroid dodge appears, responds to mouse, and still lands on the
   await expect(box(page)).toHaveCount(0, { timeout: 25_000 });
   await expect(page.locator('.frame')).not.toHaveAttribute('inert', '');
   expect(errors).toEqual([]);
+});
+
+test('the operating system loads first, and a click skips it to the film', async ({ page, errors }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /launch the robot/i }).dblclick();
+  const os = page.locator('#launch .ls-os');
+  await page.waitForTimeout(1200);
+  await expect(os).toBeVisible();                   // the double-click did not skip it
+  await page.getByRole('button', { name: /skip to the launch/i }).click();
+  await expect(os).toBeHidden({ timeout: 2500 });
+  await expect(page.locator('#launch .ls-film')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('without launch-os.js it goes straight to the film', async ({ page }) => {
+  await page.route('**/launch-os.js*', r => r.abort());
+  await page.goto('/');
+  await page.getByRole('button', { name: /launch the robot/i }).click();
+  await expect(page.locator('#launch .ls-film')).toBeVisible({ timeout: 5000 });
 });
 
 test('escape skips the film', async ({ page }) => {
