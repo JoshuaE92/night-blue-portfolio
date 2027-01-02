@@ -1,10 +1,7 @@
 // The robot's operating system starting up: plays between "launch the robot" and the film (launch.js calls it).
 // Motion from the Gundam SEED boot screen (big initials, each word lights up in turn, the full name lands last).
 // Look from Barbatos' start-up (round emblem, type, name, number, then lines load in under it).
-// the wide lettering. only fetched when the loading screen is really showing
-if (document.documentElement.classList.contains('launching')) {
-  new FontFace('Goldman', 'url(assets/fonts/goldman-bold.ttf)', { weight: '700' }).load().then(f => document.fonts.add(f)).catch(() => {});
-}
+// Lettering: Symtext, the closest free match to Barbatos' (loaded by launch.css, the boot menu uses it too).
 
 window.launchOS = (canvas, robot, film, end) => {
   const g = canvas.getContext('2d'), W = 1280, H = 720;
@@ -21,16 +18,16 @@ window.launchOS = (canvas, robot, film, end) => {
   const clamp = x => Math.min(1, Math.max(0, x));
   const ramp = (a, b, t) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
   const mix = (a, b, x) => a + (b - a) * x;
-  const wide = z => `700 ${z}px Goldman, VT323, monospace`, term = z => `${z}px VT323, monospace`;
+  const wide = z => `${z}px Symtext, VT323, monospace`, X = 1.12;   // X: a bit wider than drawn, like Barbatos'
   const text = (s, x, y, font, color, glow = 0, a = 1) => {
     if (a <= 0 || !s) return;
     g.globalAlpha = a; g.font = font; g.fillStyle = color;
     g.shadowColor = '#5f8fd6'; g.shadowBlur = glow * k;
-    g.fillText(s, x, y);
+    g.save(); g.translate(x, y); g.scale(X, 1); g.fillText(s, 0, 0); g.restore();
     g.shadowBlur = 0; g.globalAlpha = 1;
   };
   const typed = (s, t, at, speed = 45) => s.slice(0, Math.max(0, Math.floor((t - at) * speed)));
-  const width = (s, font) => { g.font = font; return g.measureText(s).width; };
+  const width = (s, font) => { g.font = font; return g.measureText(s).width * X; };
 
   function emblem(t) {
     const on = ramp(.3, 1, t), lit = i => ramp(T.rows + i * T.word, T.rows + i * T.word + .25, t);
@@ -99,18 +96,18 @@ window.launchOS = (canvas, robot, film, end) => {
         text(rest, 146, y, wide(50), DIM, 0, .38 * inn * out * (t < at + .03 ? 1 : 0));
         text(typed(rest, t, at, 34), 146, y, wide(50), WHT, 16, out);
         if (i === 2) text('FOR', 146 + width(rest, wide(50)) + 20, y, wide(22), BLU, 6, mix(.38, 1, lit) * inn * out);
-        text(typed(note, t, at + .1, 70), 148, y + 28, term(25), BLU, 4, .9 * out);
+        text(typed(note, t, at + .1, 70), 148, y + 28, wide(19), BLU, 4, .9 * out);
         // the letter itself never leaves: it flies from the column into the name
         const e = ramp(T.join + i * .04, T.join + .4 + i * .04, t), z = mix(72, 122, e);
         text(c, mix(72, tx, e), mix(y, 400, e), wide(z), lit > .5 || e ? WHT : BLU, mix(10 + 10 * lit, 34, e), mix(.7, 1, lit) * inn);
         text('.', tx + width(c, jf), 400, jf, WHT, 24, ramp(T.join + .4, T.join + .55, t));
       });
-      text(typed('OPERATING SYSTEM LOADED', t, T.join + .5, 60), 72, 462, term(44), AMB, 0);
+      text(typed('OPERATING SYSTEM LOADED', t, T.join + .5, 60), 72, 462, wide(31), AMB, 0);
     }
 
     const blink = Math.floor(t * 4) % 2 === 0;
-    if (t > T.head && t < T.join + .5) { text('LOADING', 540, 664, wide(26), WHT, 10); if (blink) { g.fillStyle = BLU; g.fillRect(672, 646, 14, 18); } }
-    text('CLICK TO SKIP', 72, 664, term(28), DIM, 0, ramp(.5, .8, t));
+    if (t > T.head && t < T.join + .5) { text('LOADING', 540, 664, wide(26), WHT, 10); if (blink) { g.fillStyle = BLU; g.fillRect(552 + width('LOADING', wide(26)), 646, 14, 18); } }
+    text('CLICK TO SKIP', 72, 664, wide(19), DIM, 0, ramp(.5, .8, t));
 
     // old screen: thin lines and darker corners
     g.fillStyle = 'rgba(0,0,0,.16)'; for (let y = 0; y < H; y += 4) g.fillRect(0, y, W, 1.6);

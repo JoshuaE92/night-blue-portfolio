@@ -12,18 +12,22 @@
   const playTest = qs.get('launch') === 'play' || qs.has('play');
   const initSpeed = Math.min(2, Math.max(0.1, parseFloat(qs.get('speed')) || 1));
 
+  // the boot menu: real text, typed in by launch.css
+  const CHECK = [['Unit', 'Unit-J'], ['Memory', '640K OK'], ['Main power', 'OK'], ['Joint motors', 'OK'], ['Cameras', 'OK'], ['Pilot', 'Detected'], ['Operating system', 'Not loaded']];
   box.innerHTML = `<div class="ls-stage">
     <div class="ls-blue"></div>
-    <div class="ls-bios"><img class="ls-m0" src="${A}menu0.jpg" alt=""><img class="ls-m1" src="${A}menu1.jpg" alt="" hidden><img class="ls-m2" src="${A}menu2.jpg" alt="" hidden>
+    <div class="ls-bios">
+      <div class="ls-text" aria-hidden="true"><svg viewBox="0 0 29 26"><path d="M0 0h14v12H0zM15 0h14v12H15zM0 14h7v12H0zM8 14h13v12H8z"/></svg><h2>Wackintosh BIOS v1.0</h2><p>Hardware check</p>
+      <dl>${CHECK.map(([a, b], i) => `<dt style="--i:${i}">${a} ...</dt><dd style="--i:${i}">${b}</dd>`).join('')}</dl></div>
     <video class="ls-spin" src="${A}spin.mp4" muted loop playsinline preload="auto"></video>
-    <video class="ls-start" src="${A}start.mp4" muted playsinline autoplay></video></div>
+    <video class="ls-start" src="${A}robot-on.mp4" muted playsinline autoplay></video></div>
     <video class="ls-film" muted playsinline preload="none" hidden></video>
     <video class="ls-impact" muted playsinline preload="none" hidden></video>
     <canvas class="ls-game" width="${W}" height="${H}" hidden></canvas>
     <canvas class="ls-os" hidden></canvas>
     <button type="button" class="ls-next" aria-label="The robot's operating system is loading. Skip to the launch" hidden></button>
-    <button type="button" class="ls-go" aria-label="Launch the robot. Full intro, interactive asteroid dodge"></button>
-    <button type="button" class="ls-skip" aria-label="Go to the site. No intro, opens right away"></button></div>`;
+    <button type="button" class="ls-go" aria-label="Launch the robot. Full intro, interactive asteroid dodge"><b>Launch the robot</b><small>Full intro, 25 seconds</small></button>
+    <button type="button" class="ls-skip" aria-label="Go to the site. No intro, opens right away"><b>Go to the site</b><small>No intro, opens right away</small></button></div>`;
 
   const $ = s => box.querySelector(s);
   const stage = $('.ls-stage'), go = $('.ls-go'), skip = $('.ls-skip');
@@ -34,8 +38,8 @@
   let state = 'menu', wait, raf = 0, os = null, devBar = null;
   let timeScale = playTest ? initSpeed : 1, paused = false, endless = playTest;
 
-  const show = n => [0, 1, 2].forEach(i => { $('.ls-m' + i).hidden = i !== n; });
-  const menu = () => { if (start.hidden) return; start.hidden = true; quiet(spin); };
+  const show = n => [go, skip].forEach((b, i) => b.classList.toggle('lit', i + 1 === n));
+  const menu = () => { if (start.hidden) return; start.hidden = true; stage.classList.add('ready'); quiet(spin); };
   start.onended = start.onerror = menu;
   start.play().catch(menu);
 

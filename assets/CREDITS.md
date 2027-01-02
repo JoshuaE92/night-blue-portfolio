@@ -141,6 +141,7 @@ Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange
 - metal, paint, plastic and dirt surfaces: [ambientCG](https://ambientcg.com) (Metal009, Metal032, Metal046B, PaintedMetal006, Plastic013A, SurfaceImperfections013), CC0. Edited: recoloured, cut into parts, lit
 - light on the metal: "Studio Small 09", [Poly Haven](https://polyhaven.com/a/studio_small_09), CC0
 - Goldman and Chakra Petch fonts, and the DSEG7 number font: SIL Open Font License, licences in `assets/fonts/`
+- loading screen lettering: Symtext by Neale Davidson, [Pixel Sagas](http://www.pixelsagas.com), free for personal, non-commercial use, licence in `assets/fonts/symtext-LICENSE.txt`
 - the shapes, the record and the background: made for this site
 - covers (assets/select/covers/), all recoloured and cut out:
   - paypals: ["Gold stater"](https://www.metmuseum.org/art/collection/search/330140), The Metropolitan Museum of Art, CC0
