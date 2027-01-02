@@ -203,8 +203,9 @@ Real asteroid photos, cut out, outlines eased, evened out and toned dark gray. F
 ## Loading screen (assets/launch/)
 Start screen and J.O.S.H. lettering: Achron by Gostaf Norista, [Fontesk](https://fontesk.com/achron-font/), free for personal and commercial projects, file unchanged, licence in `assets/fonts/achron-LICENSE.pdf`.
 
-The film was made in three.js. The cat photos in it are cropped, tinted and drawn over with lines. The two CC BY-SA photos keep that licence as they appear in the film.
-- the lookout cat: photo by Magnus Bråth, CC BY 2.0, [source](https://www.flickr.com/photos/38867588@N05/5390274881)
-- the screaming cat: photo by Pancakeman88, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Blini58673737.jpg)
-- the cat on its break: photo by VSerebrenikov, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Cat_eating_bulgur.jpg)
-- the cat with glasses: photo by ~Pawsitive~Candie_N, CC BY 2.0, [source](https://www.flickr.com/photos/66301564@N00/5116423086)
+The film was made in three.js. Everyone in it is drawn for this site. Colors: [Nord](https://www.nordtheme.com/docs/colors-and-palettes) by Arctic Ice Studio and Sven Greb (MIT), darkened.
+
+Sounds, `assets/launch/sound/`, both packs CC0, slowed down, cut and leveled with `tools/launch-sounds.sh`:
+- [Sci-Fi Sounds](https://kenney.nl/assets/sci-fi-sounds) by Kenney: motors, clamps, doors, explosions, lasers, engine and computer hum
+- [50 CC0 Sci-Fi SFX](https://opengameart.org/content/50-cc0-sci-fi-sfx) by rubberduck: blips, notice, dash
+- the eyes, the alarm and the old screen turning on are made by `launch-sound.js`

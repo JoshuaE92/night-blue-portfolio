@@ -56,10 +56,10 @@
     imgs[k] = i;
   };
   const load = () => {
-    if (!film.src) { film.preload = 'auto'; film.src = A + 'launch.mp4'; }
-    if (!impact.src) { impact.preload = 'auto'; impact.src = A + 'impact.mp4'; }
+    if (!film.src) { film.preload = 'auto'; film.src = A + 'launch.mp4?v=2'; }
+    if (!impact.src) { impact.preload = 'auto'; impact.src = A + 'impact.mp4?v=2'; }
     snd.load();
-    loadImg('fg', A + 'cockpit-fg.webp');
+    loadImg('fg', A + 'cockpit-fg.webp?v=2');
     if (document.fonts) document.fonts.load('20px Achron').catch(() => {});
     loadImg('bg', 'assets/bg/picture-hubble-starfield.webp');
   };
@@ -82,7 +82,7 @@
       [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
       [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]
     ];
-    // 1x subdivision -> 42 verts, 80 crisp low-poly faces
+    // split twice: 162 corners, 320 flat faces, enough for craters to read when a rock fills the glass
     const verts = baseV.map(v => v.slice());
     const midCache = new Map();
     const mid = (a, b) => {
@@ -96,11 +96,15 @@
       midCache.set(k, idx);
       return idx;
     };
-    const faces = [];
-    for (const [a, b, c] of baseF) {
+    let faces = baseF;
+    for (let n = 0; n < 2; n++) faces = faces.flatMap(([a, b, c]) => {
       const ab = mid(a, b), bc = mid(b, c), ca = mid(c, a);
-      faces.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]);
-    }
+      return [[a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]];
+    });
+    const pits = Array.from({ length: 6 }, () => {
+      const z = rnd() * 2 - 1, a = rnd() * 6.283, q = Math.sqrt(1 - z * z);
+      return [q * Math.cos(a), q * Math.sin(a), z, .3 + rnd() * .28];      // a direction, and how wide
+    });
     const p1 = rnd() * 6, p2 = rnd() * 6, p3 = rnd() * 6;
     const sx = 1.08 + rnd() * 0.25, sy = 0.85 + rnd() * 0.22, sz = 0.85 + rnd() * 0.22;
     for (const v of verts) {
@@ -108,7 +112,12 @@
       const n = 0.16 * Math.sin(x * 3.2 + p1) * Math.sin(y * 2.9 + p2)
               + 0.10 * Math.sin(y * 5.8 + z * 5.1 + p3)
               + 0.05 * Math.cos(x * 9.5 + z * 8.2);
-      const q = 1 + n;
+      let q = 1 + n + (rnd() - .5) * .05;
+      for (const [a, b, c, wide] of pits) {
+        const far = Math.acos(clamp(x * a + y * b + z * c, -1, 1)) / wide;
+        if (far < 1) q -= wide * .42 * (1 - far * far);      // a bowl
+        else if (far < 1.35) q += .03;                       // and its rim
+      }
       v[0] = x * q * sx;
       v[1] = y * q * sy;
       v[2] = z * q * sz;
@@ -853,7 +862,7 @@
       d.forcedSpawned = true;
       snd.play('alarm', { vol: .12, len: 1 });
       spawnRock(d, true);
-      say(d, d.blasted ? `${d.blasted} DOWN. ONE BIG ONE LEFT.` : 'OK. THAT ONE IS BIG.');
+      say(d, d.blasted ? `${d.blasted} DOWN. NOW THIS?` : 'OK. THAT ONE IS BIG.');
     } else if (!d.forcedSpawned && d.t >= d.nextSpawn) {
       spawnRock(d, false);
       const gap = Math.max(0.56, 0.96 - d.t * 0.05);
@@ -1120,7 +1129,7 @@
         : (!d.moved || d.t < 2.6)
           ? 'MOVE TO DODGE / CLICK TO BLAST'
           : `DODGED ${String(d.dodged).padStart(2, '0')}   HIT ${String(d.blasted).padStart(2, '0')}`;
-      fitType(hdrText, 30, hudW - 84);
+      fitType(hdrText, 30, hudW - 98);
       ctx.fillText(hdrText, hudX + 18, hudY + 22);
     }
 
