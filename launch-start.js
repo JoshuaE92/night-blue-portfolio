@@ -51,9 +51,9 @@ window.launchStart = (screen, box) => {
   const eye = { x: 0, y: 0, tx: 0, ty: 0, lid: calm ? 1 : 0, pupil: 1, open: 1, spin: 0, mouse: -9, wander: 3, blink: 4, twice: false };
   const light = { x: EX, y: 330 };
   const voice = { text: '', from: 0, next: 5, n: 0, picked: 0, count: [0, 0, 0], swaps: [], roll: -9 };
-  const glitch = { at: 9, from: -9, until: 0, slip: '', back: 0 };
-  // he goes with the glitch, for longer than the screen does: buzzes out, is gone for a moment, buzzes back in
-  const OUT = .4, GONE = .8, IN = 1.3, buzz = t => { const q = t - glitch.from; return q < 0 || q > IN ? 0 : q < GONE ? ramp(0, OUT, q) : 1 - ramp(GONE, IN, q); };
+  const glitch = { at: 9, from: -9, until: 0, slip: '', back: 0, scratch: 1 };
+  // he goes with the glitch, for longer than the screen does: a scratch pulls him out of shape, holds him a moment, and he comes back together
+  const OUT = .4, HOLD = .8, IN = 1.3, buzz = t => { const q = t - glitch.from; return q < 0 || q > IN ? 0 : q < HOLD ? ramp(0, OUT, q) : 1 - ramp(HOLD, IN, q); };
   let seed = 1, seedAt = 0;
 
   const clock = () => (performance.now() - born) / 1000;
@@ -105,9 +105,9 @@ window.launchStart = (screen, box) => {
       voice.next = t + (line.startsWith("Let's") ? 4.6 : any(7, 10));
     } else if (!pick && voice.text && t - voice.from > 4.2) say('', t);
 
-    // the whole screen breaks for a tenth of a second, and he drops out with it. a smaller break when he comes back
+    // the whole screen breaks for a tenth of a second, and he gets scratched with it. a smaller break when he comes back
     if (t > glitch.at) {
-      glitch.from = t; glitch.until = t + any(.1, .16); glitch.back = t + GONE;
+      glitch.from = t; glitch.until = t + any(.1, .16); glitch.back = t + HOLD; glitch.scratch = 1 + Math.floor(Math.random() * 97);
       glitch.slip = Math.random() < .4 ? SLIPS[Math.floor(Math.random() * SLIPS.length)] : '';
       glitch.at = t + IN + any(5, 10);
     }
@@ -129,7 +129,7 @@ window.launchStart = (screen, box) => {
   // launch-eye.js draws him. grow: 1 is normal, bigger while he opens into the emblem
   function drawEye(t, a = 1, grow = 1) {
     launchEye.draw(g, EX, EY, ER * grow, { lookX: eye.x, lookY: eye.y, lid: eye.lid, pupil: eye.pupil, spin: eye.spin, t, alpha: a,
-      here: calm ? 1 : ramp(.1, .7, t), shutWide: calm ? 1 : ramp(0, .35, t), buzz: buzz(t), seed: shake(t) });
+      here: calm ? 1 : ramp(.1, .7, t), shutWide: calm ? 1 : ramp(0, .35, t), buzz: buzz(t), seed: shake(t), scratch: glitch.scratch });
   }
 
   function prompt(t, a, slip) {

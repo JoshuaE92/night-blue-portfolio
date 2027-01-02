@@ -1,11 +1,12 @@
 // Him: the robot's one eye. A cage that turns by itself, and an orb inside that looks at things and blinks.
 // One drawing, used everywhere he shows up. It only draws; whoever calls it decides where he looks and when he blinks.
 //
-//   launchEye.draw(g, x, y, r, { lookX, lookY, lid, pupil, spin, buzz, seed, alpha })
+//   launchEye.draw(g, x, y, r, { lookX, lookY, lid, pupil, spin, buzz, seed, scratch, alpha })
 //
 // x, y, r: his middle and his outer edge, on any 2D canvas, over any background
 // lookX, lookY: -1 to 1, together no longer than 1    lid: 0 shut, 1 open    pupil: 1 is normal    spin: the cage's angle, keep adding to it
-// buzz: 0 is fine, 1 is gone: he tears into strips and drops out    seed: change it about every .05 seconds while he buzzes
+// buzz: 0 is fine, 1 is the worst: a big scratch pulls him sideways and some of him drains away, but he is always still there
+// seed: change it about every .05 seconds while he buzzes    scratch: any number, where the scratch runs. a new one for every glitch
 
 window.launchEye = (() => {
   const WHT = '#e6eefb', BLU = '#a9c3ea', DIM = '#7f93b5', ER = 112, IRIS = 26, LID = 29, HALF = 126;      // he is drawn 112 big, then scaled
@@ -92,29 +93,41 @@ window.launchEye = (() => {
   const rnd = (n, seed) => { const v = Math.sin(n * 91.7 + seed * 13.1) * 4375.5; return v - Math.floor(v); };
 
   function draw(to, x, y, r, look = {}) {
-    const { buzz = 0, seed = 1, alpha = 1 } = look, size = r / ER, m = to.getTransform();
+    const { buzz = 0, seed = 1, scratch = 1, alpha = 1 } = look, tilt = buzz > 0 ? mix(-.3, -.12, rnd(6, scratch)) : 0, size = r / ER, m = to.getTransform();
     if (alpha <= 0) return;
     const sharp = Math.min(4, Math.ceil(Math.hypot(m.a, m.b) * size * 2) / 2), px = Math.round(HALF * 2 * sharp);
     if (sheet.width !== px) sheet.width = sheet.height = px;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, px, px); g.setTransform(sharp, 0, 0, sharp, px / 2, px / 2);
-    paint(look);
+    g.rotate(-tilt);                                                        // the scratch runs at a slant: he is drawn turned, then turned back
+    paint(look); g.rotate(tilt);
     to.save(); to.translate(x, y); to.scale(size, size);
     if (buzz <= 0) { to.globalAlpha = alpha; to.drawImage(sheet, -HALF, -HALF, HALF * 2, HALF * 2); to.restore(); return; }
-    // buzzing: uneven strips slide sideways, and more and more of them go missing
-    for (let v = 0, n = 0; v < HALF * 2; n++) {
-      const h = Math.min(HALF * 2 - v, 3 + rnd(n, seed) * 13), gone = rnd(n + 40, seed) < buzz * 1.15 - .1, off = (rnd(n + 80, seed) - .5) * 190 * buzz * buzz;
-      if (!gone) {
-        const row = [0, v * sharp, px, h * sharp];
-        to.globalAlpha = alpha * .35; to.drawImage(sheet, ...row, -HALF - off * .6 - 7 * buzz, v - HALF, HALF * 2, h);      // a faint copy, the other way
-        to.globalAlpha = alpha * mix(1, .6, buzz); to.drawImage(sheet, ...row, -HALF + off, v - HALF, HALF * 2, h);
-      }
-      v += h;
+    // buzzing: one big scratch runs through him and pulls him sideways. Every row is stretched, not cut loose: the side away from the pull
+    // stays where it is, so all his lines still meet. Everything here follows `scratch`, so it grows and heals in place; `seed` only makes it tremble
+    const way = rnd(1, scratch) < .5 ? -1 : 1, mid = (rnd(2, scratch) < .5 ? -1 : 1) * mix(16, 34, rnd(3, scratch)), pull = buzz * (62 + (rnd(4, seed) - .5) * 14);
+    const near = v => Math.exp(-Math.abs(v - mid) / 24), STEP = 3;
+    // parts of him drain away in small blocks, first along the scratch, and fill back in the same order. the eye itself keeps its light
+    g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000';
+    for (let v = -HALF, n = 0; v < HALF; v += STEP * 2) for (let u = -HALF; u < HALF; u += 14, n++) {
+      const lost = clamp((buzz * mix(.3, .8, near(v)) - rnd(n + 200, scratch)) * 5) * (Math.hypot(u + 7, v) < 40 ? .3 : .88);
+      if (lost > 0) { g.globalAlpha = lost; g.fillRect(u, v, 14, STEP * 2); }
     }
-    // what is left of the signal: a few short dashes where he was
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    to.rotate(tilt);
+    for (let v = -HALF, n = 0; v < HALF; v += STEP, n++) {
+      const k = near(v), far = Math.round(pull * k / 3) * 3 + (rnd(n, seed) < .12 ? 5 * buzz : 0), row = [0, (v + HALF) * sharp, px, STEP * sharp];
+      const put = d => to.drawImage(sheet, ...row, way > 0 ? -HALF : -HALF - d, v, HALF * 2 + d, STEP);
+      to.globalAlpha = alpha * .3 * buzz * k; put(far * 1.5);                       // a faint trail, pulled further
+      to.globalAlpha = alpha * mix(1, .88, buzz); put(far);
+    }
+    // the scratch: a thin line of light, brightest in the middle, and a few loose bits of him on the side he is pulled to
+    const shine = to.createLinearGradient(-130, 0, 130, 0);
+    [[0, 0], [.5, .8], [1, 0]].forEach(([at, v]) => shine.addColorStop(at, `rgba(169,195,234,${v})`));
+    to.globalAlpha = alpha * buzz * mix(.6, 1, rnd(5, seed)); to.fillStyle = shine; to.fillRect(-130 * buzz + way * 20, mid - .8, 260 * buzz, 1.6);
     to.fillStyle = BLU;
-    for (let n = 0; n < 9; n++) {
-      to.globalAlpha = alpha * buzz * mix(.15, .6, rnd(n + 120, seed));
-      to.fillRect((rnd(n + 140, seed) - .5) * 190, (rnd(n + 160, seed) - .5) * 170, 6 + rnd(n + 180, seed) * 46, 1.6);
+    for (let n = 0; n < 8; n++) {
+      to.globalAlpha = alpha * buzz * mix(.2, .6, rnd(n + 120, seed));
+      to.fillRect(way * (70 + buzz * (10 + rnd(n + 140, scratch) * 62)), mid + (rnd(n + 160, scratch) - .5) * 52, 3 + rnd(n + 180, scratch) * 11, 2);
     }
     to.restore();
   }
