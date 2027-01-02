@@ -31,6 +31,8 @@ How each part ended up the way it is: what I was looking at, what I tried, and w
 
 **Later, sound on the start screen.** The first sounds were too beepy. Measured against real robot start-ups (Barbatos, Strike Freedom), the difference was clear: theirs are mostly deep bass, mine was nearly all beep. Now a heavy switch flips, a hum climbs, and every word of J.O.S.H. lands with its own low note. Pointing at a button got three rounds, each one deeper, and the deepest won.
 
+**Later, sound in the launch film.** The arms and legs squealed: most of the motor sound sat above 6,000 Hz. Now every moment is a few real recordings, slowed down and layered: a garage door and train cars for the legs, a rifle bolt for the fingers, a stadium light switch for the eyes. The first try cut so much that steel sounded like wood, so the second put the middle back.
+
 **Still to do:** a version for phones. It asks once. [Play it again](https://jestime.dev/?launch).
 
 ## The layout
