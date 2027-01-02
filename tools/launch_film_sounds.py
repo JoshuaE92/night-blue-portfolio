@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Layers the launch film's sounds (before the robot leaves the dock) out of real recordings, all CC0 (list: assets/CREDITS.md).
-One finished file per moment: f-legs, f-chest, f-arms, f-head, f-eyes, f-screens, f-doors. launch-sound.js plays each at its start.
+One finished file per moment: f-legs, f-chest, f-arms, f-head, f-eyes, f-screens, f-doors, and the alarm. launch-sound.js plays each at its start.
 Every moment has the same three parts: something moves (motor), something lands (thump + latch), and the hangar answers (room).
 The recordings are slowed down, so they sound as big as the robot. The loading bar is a low hum that fills up, with relays clacking.
 Times in here are seconds after the moment's own start; the comments give the second in the film.
@@ -95,6 +95,12 @@ def doors():                                                # 5.79: the hangar o
     go = smooth(t, (0, 0), (.12, 1), (.8, .8), (1.9, 0)); m.put(roll * go, .04, .8, -.15); m.put(deep * go, .04, .6, .15)
     m.save('f-doors', .22, .6, 3800, .75)
 
+def alarm():                                                # the asteroid hit: one blast, launch-sound.js repeats it
+    # danger without a beep: a factory buzzer that rattles, with a destroyer's gun warning horn under it for weight
+    m = Mix(.95); on = smooth(T(.5), (0, 0), (.01, 1), (.465, .95), (.5, 0)); n = len(on)
+    m.put(cut('9-alarm-c', 0, 1, .9, 2300, 70)[:n] * on, 0, 1); m.put(cut('9-alarm-a', 0, 1.05, .9, 1600, 70)[:n] * on, 0, .3)
+    m.save('alarm', .14, .4, 2600, .75)
+
 if __name__ == '__main__':
     kit.OUT.mkdir(parents=True, exist_ok=True)
-    for make in (legs, chest, arms, head, eyes, screens, doors): make()
+    for make in (legs, chest, arms, head, eyes, screens, doors, alarm): make()

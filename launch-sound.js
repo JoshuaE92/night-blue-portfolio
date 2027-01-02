@@ -49,8 +49,8 @@ window.launchSound = (() => {
 
   // one sound is made here instead of played from a file, and one is a file that repeats
   const MADE = {
-    alarm(ctx, to, t, { len = 2 }) {      // a low, calm horn: the same soft pulse every .8 s, for about len seconds
-      for (let at = 0; buf.alarm && at < len; at += .8) { const s = ctx.createBufferSource(); s.buffer = buf.alarm; s.connect(to); s.start(t + at); }
+    alarm(ctx, to, t, { len = 2 }) {      // battle stations: the same rattling blast every .72 s, for about len seconds
+      for (let at = 0; buf.alarm && at < len; at += .72) { const s = ctx.createBufferSource(); s.buffer = buf.alarm; s.connect(to); s.start(t + at); }
     },
     tube(ctx, to, t) {      // an old screen turning on: a thump and a thin whine
       for (const [a, b, v, d] of [[140, 45, 1, .18], [5200, 7400, .12, .7]]) {

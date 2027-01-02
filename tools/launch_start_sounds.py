@@ -145,15 +145,6 @@ def plate():
     add(x, air(T(.9), curve(T(.9), (0, 600), (.9, 180)), .6) * np.exp(-T(.9) / .18), 0, .3)
     return room(x, .3, .5)
 
-def alarm():
-    # one pulse of a calm warning: a ship's horn through a steel wall. it swells instead of snapping on. launch-sound.js repeats it
-    global rng
-    main, rng = rng, np.random.default_rng(5)
-    t = T(1.15); x = np.zeros(len(t)); top = smooth(t, (0, 250), (.16, 900), (.45, 600), (1.15, 250))
-    for hz, v in ((110, 1), (164.8, .6)): x += v * np.tanh(1.4 * hum(t, np.full(len(t), hz), top, 10, .9))      # A and E, like the reactor and the first two words
-    x = room(x * smooth(t, (0, 0), (.1, 1), (.38, .8), (.62, .12), (1, 0), (1.15, 0)), .25, .4); rng = main
-    return x
-
 NOTES = [110, 164.8, 220, 246.9]      # A E A B: open, not happy and not sad. the reactor's own note is A too
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
@@ -164,4 +155,3 @@ if __name__ == '__main__':
     save('boot', boot(), 5500, .7, '96k')
     for n, (hz, chars) in enumerate(zip(NOTES, (4, 8, 5, 8)), 1): save(f'load{n}', letter(hz, chars), 6000)
     save('lock', lock(), 6000); save('plate', plate(), 5500); save('type', ticks(.4, 30), 3500, .5)
-    save('alarm', alarm(), 1800)
