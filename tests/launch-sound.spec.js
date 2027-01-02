@@ -58,3 +58,12 @@ test('skipping the loading stops the word sounds', async ({ page }) => {
   await page.waitForTimeout(4500);
   expect((await names(page)).filter(n => /^load\d$/.test(n))).toHaveLength(0);
 });
+
+test('a click just beside the sound button does not start the show', async ({ page }) => {
+  await page.goto('/');
+  const b = await button(page).locator('span').boundingBox();
+  for (const [x, y] of [[b.x - 20, b.y + b.height / 2], [b.x + b.width - 1, b.y + b.height - 1], [b.x + 20, b.y - 10], [b.x + 20, b.y + b.height + 4]]) {
+    await page.mouse.click(x, y);
+    await expect(page.locator('.ls-go')).toBeVisible();
+  }
+});

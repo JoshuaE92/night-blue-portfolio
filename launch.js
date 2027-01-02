@@ -40,7 +40,7 @@
   osc.addEventListener('webglcontextlost', () => stage.classList.remove('drawn'));
   let lit = 0;
   const show = n => {
-    if (n && n !== lit) snd.play('whoosh', { vol: .6, rate: n === 1 ? 1 : .92, pan: n === 1 ? -.3 : .3, one: 'wing' });      // each wing from its own side
+    if (n && n !== lit) snd.play('whoosh', { vol: .45, one: 'wing' });
     lit = n;
     [go, skip].forEach((b, i) => b.classList.toggle('lit', i + 1 === n)); if (first) first.look(n);
   };

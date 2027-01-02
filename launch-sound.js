@@ -34,7 +34,7 @@ window.launchSound = (() => {
       [4.4, 'loop', { name: null, fade: .05 }], [4.4, 'thud', { vol: 1 }], [4.42, 'clamp', { vol: .5, rate: .8 }], [5.5, 'tube', { vol: .2 }]],       // lands as the homepage, the old screen turns on
   };
 
-  let ac = null, out = null, bed = null, watching = 0, button = null, late = false, menu = false, started = false, woke = 0;
+  let ac = null, out = null, bed = null, watching = 0, button = null, face = null, late = false, menu = false, started = false, woke = 0;
   let muted = false;
   try { muted = localStorage.getItem('launch-sound') === 'off'; } catch (e) {}
   const buf = {}, raw = {}, last = {};
@@ -128,7 +128,7 @@ window.launchSound = (() => {
   }
 
   const awake = () => ac && ac.state === 'running';
-  function label() { button.textContent = muted ? 'Sound off' : menu && !awake() ? 'Click for sound' : 'Sound on'; button.setAttribute('aria-pressed', String(!muted)); }
+  function label() { face.textContent = muted ? 'Sound off' : menu && !awake() ? 'Click for sound' : 'Sound on'; button.setAttribute('aria-pressed', String(!muted)); }
   function toggle() {
     muted = !muted;
     try { localStorage.setItem('launch-sound', muted ? 'off' : 'on'); } catch (e) {}
@@ -159,7 +159,11 @@ window.launchSound = (() => {
     addEventListener('pointerdown', wake, true); addEventListener('keydown', wake, true);
     button = document.createElement('button');
     button.type = 'button'; button.className = 'ls-sound'; button.title = 'Press M';
-    button.style.cssText = 'position:absolute;right:1.6%;bottom:2.4%;z-index:6;padding:.5em 1.5em .5em 1em;border:0;background:#1b2a45;color:#c3d2e8;font:max(10px,.95vw)/1.2 Achron,monospace;word-spacing:-.16em;text-transform:uppercase;cursor:pointer;clip-path:polygon(0 0,100% 0,calc(100% - .9em) 100%,0 100%)';
+    // the button is bigger than what you see, out to the corner: a click that just misses must not start the show
+    button.style.cssText = 'position:absolute;right:0;bottom:0;z-index:6;padding:2.4% 1.6% 1.35% 5%;border:0;background:none;cursor:pointer;font:max(10px,.95vw)/1.2 Achron,monospace';
+    face = document.createElement('span');
+    face.style.cssText = 'display:block;padding:.5em 1.5em .5em 1em;background:#1b2a45;color:#c3d2e8;word-spacing:-.16em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - .9em) 100%,0 100%)';
+    button.append(face);
     menu = true; label();
     button.addEventListener('pointerdown', e => e.stopPropagation());      // not a shot in the game
     button.addEventListener('click', e => { e.stopPropagation(); if (muted || performance.now() - woke > 600) toggle(); button.blur(); });      // the click that woke it up doesn't also turn it off
