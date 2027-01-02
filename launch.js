@@ -28,6 +28,8 @@
   const film = $('.ls-film'), impact = $('.ls-impact'), spin = $('.ls-spin'), game = $('.ls-game');
   const osc = $('.ls-os'), next = $('.ls-next');
   const ctx = game.getContext('2d');
+  // sound is extra: without launch-sound.js everything below still works, silently
+  const snd = window.launchSound || { load() {}, start() {}, play() {}, loop() {}, follow() {}, stop() {} };
   const quiet = v => v.play().catch(() => {});
   let state = 'menu', wait, raf = 0, os = null, devBar = null;
   let timeScale = playTest ? initSpeed : 1, paused = false, endless = playTest;
@@ -56,6 +58,7 @@
   const load = () => {
     if (!film.src) { film.preload = 'auto'; film.src = A + 'launch.mp4'; }
     if (!impact.src) { impact.preload = 'auto'; impact.src = A + 'impact.mp4'; }
+    snd.load();
     loadImg('fg', A + 'cockpit-fg.webp');
     loadImg('cat', A + 'lookout-clear.webp');
     loadImg('bg', 'assets/bg/picture-hubble-starfield.webp');
@@ -231,6 +234,8 @@
     const lock = findLockedRock(d);
     const tx = lock ? lock.p.x : d.mouseX;
     const ty = lock ? lock.p.y : d.mouseY;
+    const pan = Math.max(-.7, Math.min(.7, tx / W * 2 - 1));
+    snd.play('shot', { vol: .3, pan, rate: .94 + Math.random() * .12 });
     d.beams.push({ tx, ty, life: 0.16, maxLife: 0.16, deflected: !!(lock && lock.rock.forced) });
 
     if (lock) {
@@ -238,6 +243,7 @@
       if (rock.forced) {
         // Mega-asteroid shrugs off shots with amber-red sparks!
         d.deflectFlash = 0.35;
+        snd.play('click', { vol: .4, pan, rate: 1.5 });
         d.bursts.push({ x: tx, y: ty, r: 14, maxR: 68, life: 0.24, maxLife: 0.24, color: PAL.amb });
         for (let i = 0; i < 10; i++) {
           const a = Math.random() * Math.PI * 2, sp = 140 + Math.random() * 240;
@@ -252,6 +258,7 @@
         const idx = d.rocks.indexOf(rock);
         if (idx !== -1) d.rocks.splice(idx, 1);
         d.blasted++;
+        snd.play(Math.random() < .5 ? 'rock' : 'rock2', { vol: Math.min(.8, .35 + p.r / 160), pan, rate: 1.15 - Math.min(.4, p.r / 300) });      // bigger on screen: louder and lower
         d.shake = Math.max(d.shake, 6.5);
         d.bursts.push({ x: p.x, y: p.y, r: Math.max(12, p.r * 0.4), maxR: Math.max(54, p.r * 1.95), life: 0.32, maxLife: 0.32, color: PAL.wht });
         const count = 10;
@@ -342,6 +349,7 @@
     d.hitFlash = 0.48;
     d.invuln = 0.35;
     d.shake = 18;
+    if (d.hp > 0) { snd.play('hull', { vol: .9 }); snd.play('thud', { vol: .8 }); snd.play('alarm', { vol: .1, len: .5 }); }      // the last one is the film's
     return d.hp <= 0;
   }
 
@@ -463,6 +471,7 @@
   function startDodge(direct = false) {
     if (!direct && state !== 'film-pre') return;
     state = 'dodge';
+    snd.loop('cockpit', .2);
     clearTimeout(wait);
 
     // Grab current video frame so frame 0 of the canvas matches launch.mp4 seamlessly
@@ -764,6 +773,7 @@
     // Spawn asteroids
     if (!endless && !d.forcedSpawned && d.t >= FORCED_AT) {
       d.forcedSpawned = true;
+      snd.play('alarm', { vol: .12, len: 1 });
       spawnRock(d, true);
     } else if (!d.forcedSpawned && d.t >= d.nextSpawn) {
       spawnRock(d, false);
@@ -808,7 +818,7 @@
           } else if (!rock.passed) {
             rock.passed = true;
             d.dodged++;
-            if (dx < rock.r + 0.95) d.shake = Math.max(d.shake, 5.5);
+            if (dx < rock.r + 0.95) { d.shake = Math.max(d.shake, 5.5); snd.play('dash', { vol: .22, rate: 1.7, pan: rock.x < d.playerX ? -.7 : .7 }); }      // only the near ones make a sound
           }
         }
         if (rock.z < 0.2) d.rocks.splice(i, 1);
@@ -1145,6 +1155,7 @@
     wait = setTimeout(done, 10000);
     impact.onplaying = () => {
       clearTimeout(wait);
+      snd.follow(impact, 'impact');
       game.classList.add('fade');
       setTimeout(() => { game.hidden = true; }, 160);
     };
@@ -1163,6 +1174,7 @@
   function done() {
     if (state === 'gone') return;
     state = 'gone';
+    snd.stop();
     if (os) os.stop();
     if (first) first.stop();
     clearTimeout(wait);
@@ -1183,6 +1195,9 @@
   function launch() {
     if (state !== 'menu') return;
     state = 'os';
+    snd.start(stage);
+    snd.play('notice', { vol: .35 });
+    snd.loop('computer', .16);
     go.hidden = skip.hidden = true;
     go.disabled = skip.disabled = true;
     load();
@@ -1196,6 +1211,8 @@
       if (state !== 'os') return;
       if (!ok) { done(); return; }
       state = 'film-pre';
+      snd.loop(null);
+      snd.follow(film, 'launch');
       box.focus();
       film.onended = done;
       raf = requestAnimationFrame(watchPreFilm);
@@ -1215,6 +1232,8 @@
         film.hidden = false;
         osc.hidden = true;
         if (first) first.stop();
+        snd.loop(null);
+        snd.follow(film, 'launch');
         raf = requestAnimationFrame(watchPreFilm);
       };
       raf = requestAnimationFrame(reveal);
@@ -1266,6 +1285,8 @@
     osc.hidden = go.hidden = skip.hidden = true;
     go.disabled = skip.disabled = true;
     load();
+    addEventListener('pointerdown', () => snd.start(stage), { once: true, capture: true });
+    addEventListener('keydown', () => snd.start(stage), { once: true, capture: true });
     startDodge(true);
   }
 })();
