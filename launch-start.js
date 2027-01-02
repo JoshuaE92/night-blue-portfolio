@@ -1,7 +1,7 @@
-// The start screen: the robot's camera eye in the dark, one glowing line, two choices. launch.js runs it, launch-screen.js makes it look like a screen.
+// The start screen: a small one-eyed robot cat in the dark, one glowing line, two choices. launch.js runs it, launch-screen.js makes it look like a screen.
 // From Barbatos' start-up: the single line, and the lines and circle that open after you press. From Signalis: the wire shape, and the
-// tenth-of-a-second amber breaks with long calm gaps. From NieR: the thin line under the words, and letters that come apart.
-// The eye is ours: it follows the mouse, blinks, looks around when nothing happens, and turns into the J.O.S.H. emblem's ring.
+// tenth-of-a-second breaks with long calm gaps. From NieR: the thin line under the words, and letters that come apart.
+// The cat is ours: only its eye moves. It follows the mouse, blinks, looks around when nothing happens, and its ring becomes the J.O.S.H. emblem's ring.
 
 window.launchStart = (screen, box) => {
   const { g, W, H } = screen;
@@ -49,7 +49,7 @@ window.launchStart = (screen, box) => {
   // ---------- what it is doing right now ----------
   let pick = 0, raf = 0, last = performance.now();
   const born = last;
-  const eye = { x: 0, y: 0, tx: 0, ty: 0, lid: calm ? 1 : 0, pupil: 1, spin: 0, mouse: -9, wander: 3, blink: 4, twice: false };
+  const eye = { x: 0, y: 0, tx: 0, ty: 0, lid: calm ? 1 : 0, pupil: 1, open: 1, mouse: -9, wander: 3, blink: 4, twice: false };
   const light = { x: EX, y: 330 };
   const pulse = { at: 0, every: 2.6 };
   const voice = { text: '', from: 0, next: 8, n: 0 };
@@ -76,11 +76,11 @@ window.launchStart = (screen, box) => {
     }
     eye.x = ease(eye.x, eye.tx, 11); eye.y = ease(eye.y, eye.ty, 11);
     eye.pupil = ease(eye.pupil, pick === 1 ? 1.5 : pick === 2 ? .75 : 1, 7);
-    eye.spin += dt * (pick === 1 ? .55 : .16);
     // blinking: down and up in about a sixth of a second, sometimes twice
     if (t > eye.blink + .17) { eye.twice = !eye.twice && Math.random() < .25; eye.blink = t + (eye.twice ? .08 : any(2.2, 6.5)); }
     const shut = t > eye.blink ? Math.sin(clamp((t - eye.blink) / .17) * Math.PI) : 0;
-    eye.lid = ramp(.35, .95, t) * (pick === 2 ? .72 : 1) * (1 - shut);
+    eye.open = ease(eye.open, pick === 2 ? .72 : 1, 9);
+    eye.lid = ramp(.35, .95, t) * eye.open * (1 - shut);
 
     light.x = ease(light.x, light.tx || EX, 2.5); light.y = ease(light.y, light.ty || 330, 2.5);
     pulse.every = ease(pulse.every, pick === 1 ? 1.15 : pick === 2 ? 3.6 : 2.6, 3);
@@ -95,7 +95,7 @@ window.launchStart = (screen, box) => {
       voice.next = t + (line.startsWith("Let's") ? 4.6 : any(10, 15));
     } else if (voice.text && t - voice.from > 4.2) say('', t);
 
-    // the amber break: a tenth of a second, then calm for a while. now and then a second one right after
+    // the whole screen breaks: a tenth of a second, then calm for a while. now and then a second one right after
     if (t > glitch.at) {
       glitch.until = t + any(.09, .15);
       glitch.slip = Math.random() < .4 ? SLIPS[Math.floor(Math.random() * SLIPS.length)] : '';
@@ -112,41 +112,96 @@ window.launchStart = (screen, box) => {
     g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); g.globalAlpha = 1;
   }
 
-  // grow: 1 is normal, bigger while it opens into the emblem
-  function drawEye(t, a = 1, grow = 1) {
+  // the wire shape never moves, so it only has to be worked out once
+  const BODY = (() => {
+    const ct = Math.cos(.35), st = Math.sin(.35), put = ([x, y, z]) => [x * 84, (y * ct - z * st) * 84, y * st + z * ct];
+    return SHAPE.map(([p, q]) => { const A = put(p), B = put(q); return [A, B, clamp((A[2] + B[2]) / 4 + .5)]; });
+  })();
+
+  // cat ears: they stand on the ring. up: 1 is standing, 0 is folded into the ring
+  function ears(a, up) {
+    if (up <= 0) return;
+    const on = (q, r) => [Math.cos(q) * r, Math.sin(q) * r];
+    g.lineJoin = 'round';
+    [-1, 1].forEach(s => {
+      const ear = (from, to, foot, tip) => {
+        const q = d => -Math.PI / 2 + s * d, [x1, y1] = on(q(from), foot), [x2, y2] = on(q(to), foot), [x3, y3] = on(q(.63), mix(foot, tip, up));
+        const [c1, d1] = on(q(mix(from, .63, .42)), mix(foot, tip, up * .62)), [c2, d2] = on(q(mix(to, .63, .3)), mix(foot, tip, up * .62));
+        g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo(c1, d1, x3, y3); g.quadraticCurveTo(c2, d2, x2, y2);
+      };
+      ear(.3, .98, ER, 170); g.globalAlpha = a * .95; g.strokeStyle = BLU; g.lineWidth = 2.2; g.stroke();
+      ear(.44, .86, ER + 5, 154); g.globalAlpha = a * .13; g.fillStyle = BLU; g.fill(); g.globalAlpha = a * .45; g.lineWidth = 1.3; g.stroke();
+    });
+  }
+
+  // the tail: starts at the lower right, curls up, sways slowly. out: 1 is all of it, 0 is pulled in
+  function tail(t, a, out) {
+    if (out <= 0) return;
+    const sway = calm ? 0 : Math.sin(t * 1.1) * .8 + Math.sin(t * .47) * .4, N = 30, mid = [];
+    let [x, y] = [Math.cos(.82) * ER, Math.sin(.82) * ER], q = .5;
+    for (let n = 0; n <= N; n++) {
+      const u = n / N;
+      mid.push([x, y, q, mix(8.5, 4.5, u)]);
+      // right, then up, then the tip curls over. the sway grows toward the tip
+      q -= (u < .62 ? .098 : -.135) + sway * .03 * u;
+      x += Math.cos(q) * 6.6; y += Math.sin(q) * 6.6;
+    }
+    const len = Math.max(1, Math.round(N * out)), side = (n, s) => { const [x, y, q, w] = mid[n]; return [x - Math.sin(q) * w * s, y + Math.cos(q) * w * s]; };
+    g.beginPath(); g.moveTo(...side(0, 1));
+    for (let n = 1; n <= len; n++) g.lineTo(...side(n, 1));
+    const [tx, ty, tq, tw] = mid[len]; g.arc(tx, ty, tw, tq + Math.PI / 2, tq - Math.PI / 2, true);
+    for (let n = len; n >= 0; n--) g.lineTo(...side(n, -1));
+    g.lineJoin = 'round'; g.strokeStyle = BLU; g.globalAlpha = a * .95; g.lineWidth = 2.2; g.stroke();
+    g.globalAlpha = a * .4; g.lineWidth = 1.3;
+    for (let n = 5; n < len; n += 5) seg(...side(n, 1), ...side(n, -1));       // stripes
+  }
+
+  // One eye in a body that holds still. From WALL-E's AUTO: a round shell with a dark round socket in the middle. From HAL 9000: the glass
+  // ring and the soft light around a small bright center. From Portal's Wheatley: the eye slides in its socket, and lids close over it.
+  // grow: 1 is normal, bigger while it opens into the emblem. cat: 1 is ears and tail out, 0 is tucked into the ring
+  function drawEye(t, a = 1, grow = 1, cat = 1) {
     if (a <= 0) return;
-    const lid = Math.max(.012, eye.lid), sx = eye.x, sy = eye.y;
-    g.save(); g.translate(EX, EY); g.scale(grow, grow * lid);
-    // the small marks around it turn slowly, like a lens finding focus
+    const lid = clamp(eye.lid), here = a * (calm ? 1 : ramp(.1, .7, t)), EYE = 47;
+    g.save(); g.translate(EX, EY); g.scale(grow, grow);
+    // the body: ears, tail, shell, marks, wire shape
+    tail(t, here, cat); ears(here, cat);
+    g.globalAlpha = here * .6 * cat; g.strokeStyle = BLU; g.lineWidth = 1.6; g.beginPath(); g.arc(0, 0, ER, 0, 7); g.stroke();
     g.strokeStyle = DIM;
     for (let n = 0; n < 60; n++) {
-      const q = n * Math.PI / 30 + eye.spin * .35, big = n % 15 === 0;
-      g.globalAlpha = a * (big ? .9 : .4); g.lineWidth = big ? 2.4 : 1.3;
+      const q = n * Math.PI / 30, big = n % 15 === 0;
+      g.globalAlpha = here * (big ? .9 : .4); g.lineWidth = big ? 2.4 : 1.3;
       seg(Math.cos(q) * (ER - 7), Math.sin(q) * (ER - 7), Math.cos(q) * (ER - (big ? 19 : 13)), Math.sin(q) * (ER - (big ? 19 : 13)));
     }
-    // the wire shape turns toward what it looks at
-    const yaw = sx * .75 + eye.spin, tilt = -sy * .65 + .35, cy = Math.cos(yaw), syw = Math.sin(yaw), ct = Math.cos(tilt), st = Math.sin(tilt);
-    const put = ([x, y, z]) => { const x1 = x * cy + z * syw, z1 = z * cy - x * syw; return [x1 * 76 + sx * 11, (y * ct - z1 * st) * 76 + sy * 11, y * st + z1 * ct]; };
     g.strokeStyle = BLU;
-    SHAPE.forEach(([p, q]) => {
-      const A = put(p), B = put(q), near = clamp((A[2] + B[2]) / 4 + .5);
-      g.globalAlpha = a * mix(.1, .85, near); g.lineWidth = mix(1, 1.9, near);
-      seg(A[0], A[1], B[0], B[1]);
-    });
-    // the pupil: a hole in the shape with a bright rim
-    const px = sx * 34, py = sy * 34, r = 17 * eye.pupil * (1 + .05 * Math.sin(t * 1.9));
-    g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(px, py, r + 5, 0, 7); g.fill();
+    BODY.forEach(([A, B, near]) => { g.globalAlpha = here * mix(.08, .7, near); g.lineWidth = mix(1, 1.8, near); seg(A[0], A[1], B[0], B[1]); });
+    // the socket: a dark hole in the body with a ring around it
+    g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(0, 0, EYE + 5, 0, 7); g.fill();
     g.globalCompositeOperation = 'source-over';
-    g.globalAlpha = a; g.strokeStyle = WHT; g.lineWidth = 2.6; g.beginPath(); g.arc(px, py, r, 0, 7); g.stroke();
-    g.fillStyle = WHT; g.beginPath(); g.arc(px - r * .3, py - r * .34, 3.6, 0, 7); g.fill();
+    g.globalAlpha = here * .9; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, EYE + 5, 0, 7); g.stroke();
+
+    // the lids: only what is between them shows. the eye behind them keeps its shape
+    const gap = Math.max(.01, lid) * EYE, px = eye.x * 25, py = eye.y * 25 * mix(.1, 1, eye.open), r = 15 * eye.pupil * (1 + .04 * Math.sin(t * 1.9));
+    g.save(); g.beginPath(); g.ellipse(0, 0, EYE, gap, 0, 0, 7); g.clip();
+    const shine = g.createRadialGradient(px, py, 0, px, py, 50);
+    shine.addColorStop(0, 'rgba(169,195,234,.5)'); shine.addColorStop(.55, 'rgba(110,145,200,.2)'); shine.addColorStop(1, 'rgba(110,145,200,.03)');
+    g.globalAlpha = a; g.fillStyle = shine; g.fillRect(-EYE, -EYE, EYE * 2, EYE * 2);
+    g.strokeStyle = BLU; g.lineWidth = 1.6; g.globalAlpha = a * .75; const R = Math.max(31, r + 8); g.beginPath(); g.arc(px, py, R, 0, 7); g.stroke();
+    g.globalAlpha = a * .4; g.lineWidth = 1.2;
+    for (let n = 0; n < 28; n++) { const q = n * Math.PI / 14; seg(px + Math.cos(q) * (r + 5), py + Math.sin(q) * (r + 5), px + Math.cos(q) * (R - 3), py + Math.sin(q) * (R - 3)); }
+    g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(px, py, r, 0, 7); g.fill();
+    g.globalCompositeOperation = 'source-over';
+    g.globalAlpha = a; g.strokeStyle = WHT; g.lineWidth = 2.8; g.beginPath(); g.arc(px, py, r, 0, 7); g.stroke();
+    g.fillStyle = WHT; g.beginPath(); g.arc(px - r * .3, py - r * .34, 3.8, 0, 7); g.fill();
     g.restore();
-    // shut, it is only a line of light
-    const shut = 1 - clamp(eye.lid / .22);
-    if (shut > 0) {
-      const half = ER * grow * (calm ? 1 : ramp(0, .35, t));
-      g.globalAlpha = a * shut; g.strokeStyle = WHT; g.lineWidth = 2.6; seg(EX - half, EY, EX + half, EY);
+    // the edge of the lids. shut, it is a line of light across the socket
+    const shut = 1 - clamp(lid / .25);
+    if (lid < .98) {
+      g.globalAlpha = here * .16; g.fillStyle = BLU; g.beginPath(); g.arc(0, 0, EYE + 5, 0, 7); g.ellipse(0, 0, EYE, gap, 0, 0, 7); g.fill('evenodd');
+      const half = EYE * (calm ? 1 : ramp(0, .35, t));
+      g.globalAlpha = a * mix(.7, 1, shut); g.strokeStyle = shut > 0 ? WHT : BLU; g.lineWidth = mix(1.8, 2.8, shut);
+      g.beginPath(); g.ellipse(0, 0, half, gap, 0, 0, 7); g.stroke();
     }
-    g.globalAlpha = 1;
+    g.restore(); g.globalAlpha = 1;
   }
 
   function prompt(t, a, slip) {
@@ -218,13 +273,13 @@ window.launchStart = (screen, box) => {
   };
   raf = requestAnimationFrame(tick);
 
-  // ---------- after you press start: it breaks hard, lines and the circle open from the middle, the circle goes to where J.O.S.H. needs it ----------
+  // ---------- after you press start: no glitch from here on. the ears and tail tuck into the ring, lines and the circle open from the middle, the circle goes to where J.O.S.H. needs it ----------
   const OPEN = 1.75;
   function open(t, to) {
     const now = clock(), e = ramp(.2, .7, t), go = ramp(1.1, 1.7, t), gone = 1 - ramp(.18, .42, t), out = ramp(.28, .8, t), fade = 1 - ramp(1, 1.4, t);
-    if (!calm) { eye.lid = mix(eye.lid, 1.06, .3); eye.x *= .85; eye.y *= .85; eye.pupil = mix(eye.pupil, 2.1, .12); eye.spin += .03; }
+    if (!calm) { eye.lid = mix(eye.lid, 1.06, .3); eye.x *= .85; eye.y *= .85; eye.pupil = mix(eye.pupil, 2.1, .12); }
     screen.clear();
-    drawEye(now, 1 - ramp(.25, .62, t), 1 + e * .9);
+    drawEye(now, 1 - ramp(.25, .62, t), 1 + e * .9, 1 - ramp(0, .28, t));
     prompt(99, gone); heartbeat(99, gone); picks(99, gone, ramp(.15, .42, t));
     const cx = mix(EX, to.x, go), cy = mix(mix(EY, 360, e), to.y, go), r = mix(mix(ER, 196, e), to.r, go);
     if (t > .15) ring(cx, cy, r, mix(2, 4, go), ramp(.15, .3, t));
@@ -244,7 +299,7 @@ window.launchStart = (screen, box) => {
       spaced(0); g.globalAlpha = 1;
     }
     const k = ramp(.3, 1.6, t);
-    screen.show({ heat: mix(.2, .34, k), gx: mix(light.x, 580, k), gy: mix(light.y, 360, k), hit: calm ? 0 : t < .3 ? 1 : 0, seed: shake(now) });
+    screen.show({ heat: mix(.2, .34, k), gx: mix(light.x, 580, k), gy: mix(light.y, 360, k) });
   }
 
   const stop = () => { cancelAnimationFrame(raf); removeEventListener('pointermove', move); };

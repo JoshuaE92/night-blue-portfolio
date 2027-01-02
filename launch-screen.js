@@ -34,10 +34,12 @@ void main() {
   p.x += torn * (rnd(band + 50.) - .5) * .075 * hit;
   p.y += torn * (rnd(band + 90.) - .5) * .022;
   vec3 c = ink(p);
-  float ghost = 0.;
+  float left = 0., right = 0.;
   if (hit > 0.) {
     c *= 1. - step(.86, rnd(band + 20.)) * hit;   // some strips go missing
-    ghost = max(ink(p + vec2(.011, .012) * hit).b, ink(p - vec2(.02, .004) * hit).b * .6);
+    left = ink(p + vec2(.011, .012) * hit).b; right = ink(p - vec2(.02, .004) * hit).b;
+    // some strips also show a piece of the picture that belongs somewhere else, so the sides of the screen break too
+    c += ink(vec2(fract(p.x + .2 + .6 * rnd(band + 130.)), p.y)) * step(.66, rnd(band + 110.)) * .5 * hit;
   }
 
   // glow: light from the bright pixels around this one. smaller copies of the picture (mipmaps) make a wide blur cheap
@@ -51,22 +53,36 @@ void main() {
   }
   vec3 light = c * .94 + near / 8. * vec3(.36, .45, .6) + far / 8. * vec3(.42, .56, .84);
 
-  // while it glitches the light turns amber, with a darker copy beside it
+  // while it glitches the light goes cold silver, with a sea-blue copy on one side and a slate one on the other
   float lum = dot(light, vec3(.3, .5, .2));
-  light = mix(light, lum * vec3(1.16, .84, .5) + ghost * vec3(.34, .2, .09), min(1., hit * 1.3));
+  light = mix(light, lum * vec3(.84, .93, .98) + left * vec3(.08, .27, .33) + right * vec3(.2, .2, .38), min(1., hit * 1.3));
 
   // scan lines: dark gaps between the rows, strongest through the letters
   float row = .5 + .5 * cos(at.y * 6.28318 / 3.);
   light *= 1. - .46 * row;
 
   // the dark blue glass behind it, with a little moving grain so it never looks like a still
-  float d = length((at - glow) / vec2(820., 760.));
+  // (in a glitch, strips of the glass slide sideways too)
+  float slab = floor(p.y * 13. + rnd(3.)), slide = hit * (step(.5, rnd(slab + 200.)) * (rnd(slab + 210.) - .5) * 900. + torn * (rnd(band + 50.) - .5) * 300.);
+  float d = length((at + vec2(slide, 0.) - glow) / vec2(820., 760.));
   vec3 back = vec3(.0235, .047, .094) + vec3(.243, .384, .612) * heat * (1. - smoothstep(0., 1., d)) * .85;
   back *= 1. - .1 * row;
   back += (fract(sin(dot(floor(at / 1.5), vec2(12.99, 78.23)) + time * 7.) * 43758.5) - .5) * .014;
 
+  // the glitch on the empty glass, edge to edge: uneven strips, static, and short dashes of lost signal. about as much darker as lighter, so it never flashes
+  if (hit > 0.) {
+    vec3 steel = vec3(.27, .36, .47);
+    float fuzz = fract(sin(dot(floor(at / vec2(5., 2.)), vec2(12.99, 78.23)) + seed * 3.7) * 43758.5);
+    back *= 1. + (rnd(band + 33.) - .5) * 1.1 * hit;
+    back += steel * (fuzz - .5) * mix(.1, .42, step(.72, rnd(slab + 220.))) * hit;
+    vec2 cell = floor(vec2(p.x * mix(7., 46., rnd(band + 70.)) + rnd(band + 60.) * 9., p.y * 96.));
+    back += steel * step(.965, rnd(cell.x * 3.1 + cell.y * 7.7)) * mix(.2, .8, rnd(cell.y + 300.)) * hit;
+    back += steel * step(.955, rnd(floor(p.y * 240.) + 400.)) * .4 * hit;
+    back = max(back, 0.);
+  }
+
   vec3 all = back + light * (1. - back * .5);
-  all *= 1. - .62 * smoothstep(420., 800., length(at - size * .5));
+  all *= 1. - mix(.62, .34, hit) * smoothstep(420., 800., length(at - size * .5));
   color = vec4(all, 1.);
 }`;
 

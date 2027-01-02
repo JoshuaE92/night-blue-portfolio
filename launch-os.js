@@ -96,12 +96,10 @@ window.launchOS = (screen, robot, film, end, start) => {
 
     // the cut to the film: a slanted white line. launch-screen.js opens the picture on both sides of it
     if (cut) { g.strokeStyle = WHT; g.lineWidth = 8; g.beginPath(); g.moveTo(780, 0); g.lineTo(780 - .394 * H, H); g.stroke(); }
-    // the name tears for a moment as it lands, like NieR's title
-    const torn = !calm && t > T.join + .36 && t < T.join + .5;
-    screen.show({ heat, hit: torn ? .75 : 0, seed: 1 + Math.floor(t * 20), cut });
+    screen.show({ heat, cut });
   }
 
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, before = start ? start.OPEN : 0;
+  const before = start ? start.OPEN : 0;
   let raf = 0, t0 = performance.now(), t = 0, leaving = 0, cut = 0;
   const MENU = .25, CUT = .17;     // the film's first quarter second still shows the menu: keep it covered
   const leave = () => { if (!leaving) { leaving = performance.now(); film.hidden = false; film.play().catch(() => end(false)); } };
