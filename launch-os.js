@@ -64,16 +64,19 @@ window.launchOS = (canvas, robot, film, end) => {
     g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   }
 
-  function draw(t) {
-    g.setTransform(k, 0, 0, k, 0, 0);
-    g.globalAlpha = 1;
-    // the screen: dark, then a blue glow behind the name
+  // the screen: dark, then a blue glow behind the name. launch.css (.ls-blue) paints the same one behind the boot menu
+  function screen(heat) {
     g.fillStyle = '#060c18'; g.fillRect(0, 0, W, H);
-    const big = ramp(T.name, .7, t) * (1 - ramp(T.head - .15, T.head + .2, t)), join = ramp(T.join, T.join + .45, t);
-    const heat = .34 + .5 * Math.max(big, join * (1 - .4 * ramp(T.join + .5, T.out, t)));
     const glow = g.createRadialGradient(520, 360, 40, 620, 360, 820);
     glow.addColorStop(0, `rgba(62,98,156,${heat})`); glow.addColorStop(.55, `rgba(34,58,102,${heat * .8})`); glow.addColorStop(1, 'rgba(8,16,32,0)');
     g.fillStyle = glow; g.fillRect(0, 0, W, H);
+  }
+
+  function draw(t) {
+    g.setTransform(k, 0, 0, k, 0, 0);
+    g.globalAlpha = 1;
+    const big = ramp(T.name, .7, t) * (1 - ramp(T.head - .15, T.head + .2, t)), join = ramp(T.join, T.join + .45, t);
+    screen(.34 + .5 * Math.max(big, join * (1 - .4 * ramp(T.join + .5, T.out, t))));
 
     emblem(t);
 
@@ -115,7 +118,7 @@ window.launchOS = (canvas, robot, film, end) => {
     v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
 
     // the first moment: a bar of light opens up, then fades off the screen
-    if (t < .2) { g.fillStyle = '#03060c'; g.fillRect(0, 0, W, H); }
+    if (t < .2) screen(.34);
     if (t < .55) { const o = ramp(0, .2, t); g.globalAlpha = .8 * (1 - ramp(.2, .55, t)); g.fillStyle = '#8fa6c9'; g.fillRect(0, H / 2 * (1 - Math.max(.01, o)), W, H * Math.max(.01, o)); g.globalAlpha = 1; }
   }
 

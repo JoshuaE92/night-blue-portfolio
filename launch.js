@@ -13,11 +13,12 @@
   const initSpeed = Math.min(2, Math.max(0.1, parseFloat(qs.get('speed')) || 1));
 
   box.innerHTML = `<div class="ls-stage">
-    <img class="ls-m0" src="${A}menu0.jpg" alt=""><img class="ls-m1" src="${A}menu1.jpg" alt="" hidden><img class="ls-m2" src="${A}menu2.jpg" alt="" hidden>
+    <div class="ls-blue"></div>
+    <div class="ls-bios"><img class="ls-m0" src="${A}menu0.jpg" alt=""><img class="ls-m1" src="${A}menu1.jpg" alt="" hidden><img class="ls-m2" src="${A}menu2.jpg" alt="" hidden>
     <video class="ls-spin" src="${A}spin.mp4" muted loop playsinline preload="auto"></video>
+    <video class="ls-start" src="${A}start.mp4" muted playsinline autoplay></video></div>
     <video class="ls-film" muted playsinline preload="none" hidden></video>
     <video class="ls-impact" muted playsinline preload="none" hidden></video>
-    <video class="ls-start" src="${A}start.mp4" muted playsinline autoplay></video>
     <canvas class="ls-game" width="${W}" height="${H}" hidden></canvas>
     <canvas class="ls-os" hidden></canvas>
     <button type="button" class="ls-next" aria-label="The robot's operating system is loading. Skip to the launch" hidden></button>
@@ -1207,9 +1208,15 @@
     box.focus();
     film.onplaying = () => {
       clearTimeout(wait);
-      film.hidden = false;
-      spin.hidden = true;
-      raf = requestAnimationFrame(watchPreFilm);
+      // the film's first quarter second still shows the old black menu: keep the blue one up until then
+      const reveal = () => {
+        if (state !== 'film-pre') return;
+        if (film.currentTime < .25) { raf = requestAnimationFrame(reveal); return; }
+        film.hidden = false;
+        spin.hidden = true;
+        raf = requestAnimationFrame(watchPreFilm);
+      };
+      raf = requestAnimationFrame(reveal);
     };
     film.onended = film.onerror = done;
     wait = setTimeout(done, 8000);                       // slow internet: don't keep anyone waiting
