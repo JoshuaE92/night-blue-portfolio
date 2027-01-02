@@ -9,8 +9,9 @@ window.launchStart = (screen, box) => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;      // /?launch can still bring someone here: no glitch, no moving around
   const EX = 640, EY = 222, ER = 112;                                       // the eye
   const LINE = 'Press any key to start', LX0 = 372, LX1 = 908, LY = 462;
-  // launch.css puts the real buttons on the same spots
-  const PICKS = [['Start', 372, 548, 252, 56], ['Skip to the site', 656, 548, 252, 56]];
+  // the two choices are a pair of wings: Start is the left one, Skip the right one. WY is the top of the big feather, MID how far its words
+  // sit from the middle of the screen. launch.css cuts the real buttons to the same shape
+  const PICKS = [['Start', -1], ['Skip to the site', 1]], WY = 540, MID = 141, lift = [0, 0];
   const ON_PICK = ['', 'Ready when you are. It takes about 30 seconds.', "That's okay. I'll be here."];
   const IDLE = ['No rush.', 'Any key works. Even that one.', "Let's see who blinks first.", 'I lost.', 'Still here. You too, I see.'];
   const SLIPS = ['It is dark in here', 'Is someone there?', 'Please press a key'];      // what it says when it breaks for a moment
@@ -74,13 +75,14 @@ window.launchStart = (screen, box) => {
     const ease = (from, to, speed) => mix(from, to, 1 - Math.exp(-dt * speed));
     if (calm) return;
     // where it looks: the choice you are on, then the mouse, then around the room
-    if (pick) { const [, x, y, w, h] = PICKS[pick - 1]; aim(x + w / 2, y + h / 2); }
+    if (pick) { aim(EX + PICKS[pick - 1][1] * MID, WY + 22); }
     else if (t - eye.mouse > 3.5 && t > eye.wander) {
       Math.random() < .35 ? aim(EX, EY) : aim(EX + any(-420, 420), EY + any(-160, 330));
       eye.wander = t + any(.7, 2.6);
     }
     eye.x = ease(eye.x, eye.tx, 16); eye.y = ease(eye.y, eye.ty, 16);      // quick, so it locks on
     eye.pupil = ease(eye.pupil, pick === 1 ? 1.5 : pick === 2 ? .75 : 1, 7);
+    lift.forEach((v, i) => { lift[i] = ease(v, pick === i + 1 ? 1 : 0, 13); });
     eye.spin += dt * (pick === 1 ? .55 : .22);      // the cage. nothing to do with where the eye looks
     // blinking: down and up in about a sixth of a second, sometimes twice
     if (t > eye.blink + .17) { eye.twice = !eye.twice && Math.random() < .25; eye.blink = t + (eye.twice ? .08 : any(2.2, 6.5)); }
@@ -195,21 +197,48 @@ window.launchStart = (screen, box) => {
     g.globalAlpha = a; g.strokeStyle = fade; g.lineWidth = 1.8; seg(mid - half, LY, mid + half, LY); g.globalAlpha = 1;
   }
 
-  // leave: 0 to 1, the two boxes slide apart
+  // Shapes are [how far from the middle, how far down]; the right wing is the same thing mirrored. From the Extreme Vs. menu: the slanted ends,
+  // the notches, the thick slash at the tip, and the chosen one sliding out. From a wing: a long front edge that kicks up, feathers that get shorter.
+  const BLADE = [[24, 44], [60, 4], [112, 4], [117, 0], [286, 0], [246, 44], [150, 44], [146, 40], [98, 40], [94, 44]];
+  const SLASH = [[286, 0], [258, 0], [218, 44], [246, 44]];
+  const EDGE = [[128, -8], [284, -8], [322, -50], [297, -13], [286, -4], [132, -4]];             // the front edge, up to the wing tip
+  const TIPS = [[[300, -2], [306, -9], [264, 37], [258, 37]], [[316, -10], [321, -16], [288, 21], [283, 21]]];
+  const FEATHERS = [[[66, 51], [236, 51], [226, 62], [112, 62], [107, 57], [61, 57]], [[126, 69], [214, 69], [207, 77], [158, 77], [154, 74], [122, 74]]];
+  const shape = (pts, x = 0, y = 0) => { g.beginPath(); pts.forEach(([u, v]) => g.lineTo(u + x, v + y)); g.closePath(); };
+
+  // leave: 0 to 1, the wings beat once and slide apart
   function picks(t, a, leave = 0) {
-    PICKS.forEach(([label, x, y, w, h], i) => {
-      const lit = pick === i + 1, dx = (i ? 1 : -1) * leave * 150;
-      g.globalAlpha = a * (calm ? 1 : ramp(.25 + i * .12, .6 + i * .12, t));
-      type(21); g.textAlign = 'center';
-      // the one you point at lights up from inside, with a mark on each side
-      const A = g.globalAlpha;
-      if (lit) {
-        g.globalAlpha = A * .2; g.fillStyle = BLU; g.fillRect(x + dx, y, w, h); g.globalAlpha = A;
-        g.fillRect(x + dx + 12, y + h / 2 - 5, 5, 10); g.fillRect(x + dx + w - 17, y + h / 2 - 5, 5, 10);
+    PICKS.forEach(([label, side], i) => {
+      const up = calm ? +(pick === i + 1) : lift[i], from = .25 + i * .12;
+      const grow = n => calm ? 1 : ramp(from + n * .1, from + .4 + n * .1, t);                  // it unfolds from the middle, feather by feather
+      const out = up * 9 + leave * 150, rise = -leave * 46, fan = up * 4 + leave * 14;
+      const on = (v, n = 0) => { g.globalAlpha = a * v * grow(n); };
+      g.save(); g.translate(EX + side * out, WY + rise); g.scale(side, 1); g.lineJoin = 'miter';
+      const back = n => -26 * (1 - grow(n));
+
+      // the big feather: dark glass, and light that fills it from the middle outward when you point at it
+      shape(BLADE, back(0)); on(.1); g.fillStyle = BLU; g.fill();
+      if (up > .01) {
+        const sweep = g.createLinearGradient(24, 0, 286, 0), edge = clamp(up * 1.15);
+        sweep.addColorStop(0, 'rgba(169,195,234,.5)'); sweep.addColorStop(Math.max(.01, edge - .15), 'rgba(169,195,234,.26)'); sweep.addColorStop(edge, 'rgba(169,195,234,0)');
+        on(1); g.fillStyle = up > .985 ? 'rgba(169,195,234,.3)' : sweep; g.fill();
       }
-      g.strokeStyle = lit ? WHT : i ? '#4a6490' : '#7f9cc9'; g.lineWidth = lit ? 2.4 : 1.8; g.strokeRect(x + dx, y, w, h);
-      g.fillStyle = lit || !i ? WHT : BLU; g.fillText(caps(label), x + dx + w / 2, y + 34);
-      g.textAlign = 'left';
+      on(mix(i ? .6 : .85, 1, up)); g.strokeStyle = up > .5 ? WHT : BLU; g.lineWidth = mix(1.5, 2, up); g.stroke();
+      shape(SLASH, back(0)); on(mix(i ? .38 : .6, 1, up)); g.fillStyle = up > .5 ? WHT : BLU; g.fill();
+
+      // the front edge and the tips spread a little when it is picked, and so do the small feathers under it
+      g.fillStyle = BLU;
+      shape(EDGE, back(1) + fan * .6, -fan * .8); on(mix(i ? .5 : .7, 1, up), 1); g.fill();
+      TIPS.forEach((f, n) => { shape(f, back(2) + fan * (n + 1), -fan * .5 * (n + 1)); on(mix(.5 - n * .15, .95, up), 2); g.fill(); });
+      g.lineWidth = 1.3;
+      FEATHERS.forEach((f, n) => {
+        shape(f, back(n + 1) + fan * .5 * (n + 1), fan * .6 * (n + 1));
+        on(mix(.1, .34, up), n + 1); g.fill(); on(mix(.55 - n * .12, .95, up), n + 1); g.stroke();
+      });
+      g.restore();
+
+      on(1); type(18); g.textAlign = 'center'; g.fillStyle = up > .5 || !i ? WHT : BLU;
+      g.fillText(caps(label), EX + side * (MID + out), WY + rise + 27.5); g.textAlign = 'left';
     });
     g.globalAlpha = 1;
   }

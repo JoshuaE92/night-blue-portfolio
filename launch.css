@@ -21,10 +21,10 @@ html.launching #launch { display: block; position: fixed; inset: 0; z-index: 214
 #launch .ls-stage > .ls-os { z-index: 3; }
 #launch .ls-next { inset: 0; z-index: 4; width: 100%; height: 100%; }
 #launch .ls-next:focus { outline: none; }   /* "click to skip" is written on the screen */
-/* the two choices, right on top of the ones launch-start.js draws (PICKS). without the drawing they show their own words */
-#launch .ls-go, #launch .ls-skip { top: 76.11%; z-index: 4; width: 19.69%; height: 7.78%; border: 1px solid #7f9cc9; color: #e6eefb; font: calc(21 * var(--u))/1 Achron, monospace; text-transform: uppercase; }
-#launch .ls-go { left: 29.06%; }
-#launch .ls-skip { left: 51.25%; }
+/* the two choices, cut to the wings launch-start.js draws (BLADE and friends). without the drawing they show their own words */
+#launch .ls-go, #launch .ls-skip { top: 68.06%; z-index: 4; width: 23.75%; height: 17.78%; padding-top: calc(16 * var(--u)); background: #1b2a45; color: #e6eefb; font: calc(18 * var(--u))/1 Achron, monospace; text-transform: uppercase; }
+#launch .ls-go { left: 24.69%; padding-left: calc(31 * var(--u)); clip-path: polygon(100.0% 75.0%, 86.8% 39.1%, 65.8% 31.2%, 13.2% 29.7%, 0.7% 0.0%, 0.0% 28.1%, 24.3% 87.5%, 38.8% 100.0%, 66.4% 100.0%, 86.8% 85.9%); }
+#launch .ls-skip { left: 51.56%; padding-right: calc(31 * var(--u)); clip-path: polygon(0.0% 75.0%, 13.2% 39.1%, 34.2% 31.2%, 86.8% 29.7%, 99.3% 0.0%, 100.0% 28.1%, 75.7% 87.5%, 61.2% 100.0%, 33.6% 100.0%, 13.2% 85.9%); }
 #launch .ls-go.lit, #launch .ls-skip.lit { background: #b4c2da; color: #0a1220; }
-#launch .drawn .ls-go, #launch .drawn .ls-skip { border-color: transparent; background: none; color: transparent; }
+#launch .drawn .ls-go, #launch .drawn .ls-skip { background: none; color: transparent; }
 #launch button:not(.ls-next):focus-visible { outline: 2px solid #a9c3ea; outline-offset: 4px; }
