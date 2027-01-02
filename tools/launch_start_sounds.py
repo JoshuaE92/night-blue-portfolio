@@ -75,7 +75,7 @@ def save(name, x, top, peak=.7, rate='64k'):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', str(len(x)), '-i', '-', '-map_metadata', '-1', '-c:a', 'libmp3lame', '-b:a', rate, str(OUT / f'{name}.mp3')],
                    input=x.T.astype(np.float32).tobytes(), check=True)
 
-def whoosh(low=36, bright=210):
+def whoosh(low=29, bright=140):
     # low: its note in Hz. bright: how far up the overtones reach, which is what makes it sound high or deep
     # a blade of light swung past you, low and short: the hum bends up as it comes and down as it leaves (lightsaber: a projector motor plus a TV's buzz)
     global rng
@@ -149,7 +149,7 @@ NOTES = [110, 164.8, 220, 246.9]      # A E A B: open, not happy and not sad. th
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     rng.uniform(size=36); rng.standard_normal(55125); rng.standard_normal(55125); rng.standard_normal(int(.35 * 3 * SR))      # the first whoosh's dice rolls: keeps the sounds below as they are
-    save('whoosh', whoosh(), 500)
+    save('whoosh', whoosh(), 350)
     for n in (1, 2, 3): save(f'glitch{n}', glitch(1.1, .8), 2000 if n == 2 else 1400)
     for n in (1, 2): save(f'poke{n}', glitch(.6, 0), 1600)
     save('boot', boot(), 5500, .7, '96k')
