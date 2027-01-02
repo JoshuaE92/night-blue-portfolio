@@ -1,6 +1,10 @@
 [
  {
   "date": "01.02.27",
+  "text": "the launch film sounds like a heavy machine now, and the asteroid hit has a real danger alarm"
+ },
+ {
+  "date": "01.02.27",
   "text": "the start screen has sound, and you can hear the robot's system load word by word"
  },
  {
@@ -26,9 +30,5 @@
  {
   "date": "12.27.26",
   "text": "there's a loading screen now: launch a giant robot, hit a rock, and crash into my site"
- },
- {
-  "date": "12.27.26",
-  "text": "the update log is a road work sign floating in space now"
  }
 ]
