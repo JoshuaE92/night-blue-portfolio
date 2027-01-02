@@ -1,4 +1,4 @@
-// The loading screen: robot boot menu, launch into space, playable cockpit asteroid dodge, then crash landing on the homepage.
+// The loading screen: start screen, the robot's operating system, launch into space, playable cockpit asteroid dodge, then crash landing on the homepage.
 // index.html's head decides who sees it.
 (() => {
   const root = document.documentElement, box = document.getElementById('launch');
@@ -12,28 +12,32 @@
   const playTest = qs.get('launch') === 'play' || qs.has('play');
   const initSpeed = Math.min(2, Math.max(0.1, parseFloat(qs.get('speed')) || 1));
 
+  // the start screen: launch-start.js draws it. these are the real buttons, on top of the drawn ones. their words only show if the drawing can't
   box.innerHTML = `<div class="ls-stage">
-    <img class="ls-m0" src="${A}menu0.jpg" alt=""><img class="ls-m1" src="${A}menu1.jpg" alt="" hidden><img class="ls-m2" src="${A}menu2.jpg" alt="" hidden>
-    <video class="ls-spin" src="${A}spin.mp4" muted loop playsinline preload="auto"></video>
+    <video class="ls-spin" src="${A}spin.mp4" muted loop playsinline preload="auto" hidden></video>
     <video class="ls-film" muted playsinline preload="none" hidden></video>
     <video class="ls-impact" muted playsinline preload="none" hidden></video>
-    <video class="ls-start" src="${A}start.mp4" muted playsinline autoplay></video>
     <canvas class="ls-game" width="${W}" height="${H}" hidden></canvas>
-    <button type="button" class="ls-go" aria-label="Launch the robot. Full intro, interactive asteroid dodge"></button>
-    <button type="button" class="ls-skip" aria-label="Go to the site. No intro, opens right away"></button></div>`;
+    <canvas class="ls-os" aria-hidden="true"></canvas>
+    <button type="button" class="ls-next" aria-label="The robot's operating system is loading. Skip to the launch" hidden></button>
+    <button type="button" class="ls-go">Start</button>
+    <button type="button" class="ls-skip">Skip to the site</button></div>`;
 
   const $ = s => box.querySelector(s);
   const stage = $('.ls-stage'), go = $('.ls-go'), skip = $('.ls-skip');
-  const film = $('.ls-film'), impact = $('.ls-impact'), start = $('.ls-start'), spin = $('.ls-spin'), game = $('.ls-game');
+  const film = $('.ls-film'), impact = $('.ls-impact'), spin = $('.ls-spin'), game = $('.ls-game');
+  const osc = $('.ls-os'), next = $('.ls-next');
   const ctx = game.getContext('2d');
   const quiet = v => v.play().catch(() => {});
-  let state = 'menu', wait, raf = 0, devBar = null;
+  let state = 'menu', wait, raf = 0, os = null, devBar = null;
   let timeScale = playTest ? initSpeed : 1, paused = false, endless = playTest;
 
-  const show = n => [0, 1, 2].forEach(i => { $('.ls-m' + i).hidden = i !== n; });
-  const menu = () => { if (start.hidden) return; start.hidden = true; quiet(spin); };
-  start.onended = start.onerror = menu;
-  start.play().catch(menu);
+  const screen = window.launchScreen && window.launchStart && !playTest ? launchScreen(osc) : null;
+  const first = screen && launchStart(screen, stage);
+  if (first) stage.classList.add('drawn');
+  osc.addEventListener('webglcontextlost', () => stage.classList.remove('drawn'));
+  const show = n => { [go, skip].forEach((b, i) => b.classList.toggle('lit', i + 1 === n)); if (first) first.look(n); };
+  quiet(spin);      // the robot in the J.O.S.H. emblem
 
   // nothing behind the loading screen can be clicked, tabbed to or read out until it is gone
   const rest = on => [...document.body.children].forEach(el => { if (el !== box) el.inert = on; });
@@ -1159,6 +1163,8 @@
   function done() {
     if (state === 'gone') return;
     state = 'gone';
+    if (os) os.stop();
+    if (first) first.stop();
     clearTimeout(wait);
     stopDodgeListeners();
     try { localStorage.setItem('launched', '1'); } catch (e) {}
@@ -1176,16 +1182,42 @@
 
   function launch() {
     if (state !== 'menu') return;
-    state = 'film-pre';
-    menu(); show(1);
+    state = 'os';
     go.hidden = skip.hidden = true;
     go.disabled = skip.disabled = true;
+    load();
+    if (!window.launchOS || !first) { playFilm(); return; }        // launch-os.js never came: straight to the film
+    first.stop();
+    next.hidden = false;
+    next.focus({ preventScroll: true });
+    film.onerror = done;
+    os = launchOS(screen, spin, film, ok => {
+      osc.hidden = next.hidden = true;
+      if (state !== 'os') return;
+      if (!ok) { done(); return; }
+      state = 'film-pre';
+      box.focus();
+      film.onended = done;
+      raf = requestAnimationFrame(watchPreFilm);
+    }, first);
+    next.onclick = os.skip;
+  }
+
+  function playFilm() {
+    state = 'film-pre';
     box.focus();
     film.onplaying = () => {
       clearTimeout(wait);
-      film.hidden = false;
-      spin.hidden = true;
-      raf = requestAnimationFrame(watchPreFilm);
+      // the film's first quarter second still shows the old black menu: keep the start screen up until then
+      const reveal = () => {
+        if (state !== 'film-pre') return;
+        if (film.currentTime < .25) { raf = requestAnimationFrame(reveal); return; }
+        film.hidden = false;
+        osc.hidden = true;
+        if (first) first.stop();
+        raf = requestAnimationFrame(watchPreFilm);
+      };
+      raf = requestAnimationFrame(reveal);
     };
     film.onended = film.onerror = done;
     wait = setTimeout(done, 8000);                       // slow internet: don't keep anyone waiting
@@ -1195,6 +1227,10 @@
 
   function keys(e) {
     if (e.key === 'Escape') { done(); return; }
+    if (state === 'os' && e.repeat) { e.preventDefault(); return; }       // still holding the key that started it
+    // "press any key": letters, numbers, space, enter. not shortcuts, and not when a button already has the key
+    const plain = (e.key.length === 1 || e.key === 'Enter') && !e.ctrlKey && !e.metaKey && !e.altKey;
+    if (state === 'menu' && plain && !(/^( |Enter)$/.test(e.key) && [go, skip].includes(document.activeElement))) { e.preventDefault(); launch(); return; }
     if (state === 'menu' && /^Arrow/.test(e.key)) {
       e.preventDefault();
       (/Up|Left/.test(e.key) ? go : skip).focus();
@@ -1217,16 +1253,17 @@
   }
 
   [[go, 1], [skip, 2]].forEach(([b, n]) => {
-    b.onmouseenter = b.onfocus = () => { if (state === 'menu') { menu(); show(n); } };
+    b.onmouseenter = b.onfocus = () => { if (state === 'menu') show(n); };
     b.onmouseleave = b.onblur = () => { if (state === 'menu') show(0); };
   });
   go.onclick = launch;
+  stage.addEventListener('click', e => { if (e.target === stage || e.target === osc) launch(); });      // clicking anywhere on the dark counts too
   skip.onclick = done;
   addEventListener('keydown', keys);
   addEventListener('keyup', keyup);
 
   if (playTest) {
-    start.hidden = spin.hidden = go.hidden = skip.hidden = true;
+    osc.hidden = go.hidden = skip.hidden = true;
     go.disabled = skip.disabled = true;
     load();
     startDodge(true);

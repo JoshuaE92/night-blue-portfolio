@@ -141,6 +141,7 @@ Badge clip: assets/badge/clip-hook.png is cut out of a museum photo of an orange
 - metal, paint, plastic and dirt surfaces: [ambientCG](https://ambientcg.com) (Metal009, Metal032, Metal046B, PaintedMetal006, Plastic013A, SurfaceImperfections013), CC0. Edited: recoloured, cut into parts, lit
 - light on the metal: "Studio Small 09", [Poly Haven](https://polyhaven.com/a/studio_small_09), CC0
 - Goldman and Chakra Petch fonts, and the DSEG7 number font: SIL Open Font License, licences in `assets/fonts/`
+- loading screen lettering: Symtext by Neale Davidson, [Pixel Sagas](http://www.pixelsagas.com), free for personal, non-commercial use, licence in `assets/fonts/symtext-LICENSE.txt`
 - the shapes, the record and the background: made for this site
 - covers (assets/select/covers/), all recoloured and cut out:
   - paypals: ["Gold stater"](https://www.metmuseum.org/art/collection/search/330140), The Metropolitan Museum of Art, CC0
@@ -200,6 +201,8 @@ Real asteroid photos, cut out, outlines eased, evened out and toned dark gray. F
 - `assets/sign/sign.webp`: cut from "Church Street closed 3 weeks 2025-09-26", photo by Andy Li, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Church_Street_closed_3_weeks_2025-09-26.jpg). Edited with `tools/sign.py`: cut out, old message and graffiti removed, pole shortened, recolored to blue-gray
 
 ## Loading screen (assets/launch/)
+Start screen and J.O.S.H. lettering: Achron by Gostaf Norista, [Fontesk](https://fontesk.com/achron-font/), free for personal and commercial projects, file unchanged, licence in `assets/fonts/achron-LICENSE.pdf`.
+
 The film was made in three.js. The cat photos in it are cropped, tinted and drawn over with lines. The two CC BY-SA photos keep that licence as they appear in the film.
 - the lookout cat: photo by Magnus Bråth, CC BY 2.0, [source](https://www.flickr.com/photos/38867588@N05/5390274881)
 - the screaming cat: photo by Pancakeman88, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Blini58673737.jpg)

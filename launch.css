@@ -1,11 +1,12 @@
 /* the loading screen (launch.js). the little script in index.html's head turns it on */
+@font-face { font-family: Achron; src: url(assets/fonts/achron.otf); font-display: block; }
 #launch { display: none; }
 html.launching { overflow: hidden; background: #000; }
 html.launching #launch { display: block; position: fixed; inset: 0; z-index: 2147483000; background: #000; outline: none; transition: opacity .4s; }
 #launch.off { opacity: 0 !important; pointer-events: none; }
-/* a 16:9 stage. the menu and the film are pictures, so the buttons are clear boxes on top of them */
-#launch .ls-stage { position: absolute; inset: 0; margin: auto; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; }
-#launch .ls-stage > img, #launch .ls-stage > video, #launch .ls-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* a 16:9 stage. everything on it is placed in its 1280x720 pixels */
+#launch .ls-stage { --u: calc(min(100vw, 177.78vh) / 1280); position: absolute; inset: 0; margin: auto; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; }
+#launch .ls-stage img, #launch .ls-stage video, #launch .ls-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #launch .ls-stage > .ls-game { z-index: 3; cursor: none; touch-action: none; transition: opacity .15s ease-out; }
 #launch .ls-stage > .ls-game.fade { opacity: 0; pointer-events: none; }
 #launch .ls-dev { position: absolute; left: 2.5%; bottom: 3%; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; background: #070c16; border: 2px solid #a9c3ea; font: 18px/1 'VT323', monospace; color: #e6eefb; cursor: default; }
@@ -14,9 +15,16 @@ html.launching #launch { display: block; position: fixed; inset: 0; z-index: 214
 #launch .ls-dev button.on { background: #a9c3ea; color: #0a1220; border-color: #e6eefb; }
 #launch .ls-dev button.warn { border-color: #a32c29; color: #e0665c; }
 #launch .ls-dev button.warn:hover { background: #3b1212; }
-#launch .ls-stage > .ls-spin { inset: auto; left: 66.25%; top: 8.0556%; width: 23.4375%; height: 62.2222%; }
-#launch .ls-stage > [hidden] { display: none; }
-#launch button { position: absolute; top: 73.5%; width: 40.22%; height: 16.5%; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
-#launch .ls-go { left: 8.94%; }
-#launch .ls-skip { left: 50.84%; }
-#launch button:focus-visible { outline: 2px solid #a9c3ea; outline-offset: 4px; }
+#launch .ls-stage { background: #060c18; }
+#launch .ls-stage [hidden] { display: none; }
+#launch button { position: absolute; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+#launch .ls-stage > .ls-os { z-index: 3; }
+#launch .ls-next { inset: 0; z-index: 4; width: 100%; height: 100%; }
+#launch .ls-next:focus { outline: none; }   /* "click to skip" is written on the screen */
+/* the two choices, cut to the wings launch-start.js draws (BLADE and friends). without the drawing they show their own words */
+#launch .ls-go, #launch .ls-skip { top: 68.06%; z-index: 4; width: 23.75%; height: 17.78%; padding-top: calc(16 * var(--u)); background: #1b2a45; color: #e6eefb; font: calc(18 * var(--u))/1 Achron, monospace; text-transform: uppercase; }
+#launch .ls-go { left: 24.69%; padding-left: calc(31 * var(--u)); clip-path: polygon(100.0% 75.0%, 86.8% 39.1%, 65.8% 31.2%, 13.2% 29.7%, 0.7% 0.0%, 0.0% 28.1%, 24.3% 87.5%, 38.8% 100.0%, 66.4% 100.0%, 86.8% 85.9%); }
+#launch .ls-skip { left: 51.56%; padding-right: calc(31 * var(--u)); clip-path: polygon(0.0% 75.0%, 13.2% 39.1%, 34.2% 31.2%, 86.8% 29.7%, 99.3% 0.0%, 100.0% 28.1%, 75.7% 87.5%, 61.2% 100.0%, 33.6% 100.0%, 13.2% 85.9%); }
+#launch .ls-go.lit, #launch .ls-skip.lit { background: #b4c2da; color: #0a1220; }
+#launch .drawn .ls-go, #launch .drawn .ls-skip { background: none; color: transparent; }
+#launch button:not(.ls-next):focus-visible { outline: 2px solid #a9c3ea; outline-offset: 4px; }
