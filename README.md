@@ -29,6 +29,8 @@ How each part ended up the way it is: what I was looking at, what I tried, and w
 
 **Didn't work:** three cats with jobs in the cockpit. Once the one-eyed robot was the one flying, they made no sense. Now there is one window and only he talks, in the asteroid game too, where he watches the nearest rock and complains when he gets hit.
 
+**Later, sound on the start screen.** The first sounds were too beepy. Measured against real robot start-ups (Barbatos, Strike Freedom), the difference was clear: theirs are mostly deep bass, mine was nearly all beep. Now a heavy switch flips, a hum climbs, and every word of J.O.S.H. lands with its own low note. Pointing at a button got three rounds, each one deeper, and the deepest won.
+
 **Still to do:** a version for phones. It asks once. [Play it again](https://jestime.dev/?launch).
 
 ## The layout
