@@ -52,7 +52,7 @@ window.launchStart = (screen, box) => {
   const light = { x: EX, y: 330 };
   const voice = { text: '', from: 0, next: 5, n: 0, picked: 0, count: [0, 0, 0], swaps: [], roll: -9 };
   const glitch = { at: 9, from: -9, until: 0, slip: '', back: 0, scratch: 1 };
-  // he goes with the glitch, for longer than the screen does: a scratch pulls him out of shape, holds him a moment, and he comes back together
+  // he goes with the glitch, for longer than the screen does: he breaks into squares along a scratch, holds a moment, and comes back together
   const OUT = .4, HOLD = .8, IN = 1.3, buzz = t => { const q = t - glitch.from; return q < 0 || q > IN ? 0 : q < HOLD ? ramp(0, OUT, q) : 1 - ramp(HOLD, IN, q); };
   let seed = 1, seedAt = 0;
 

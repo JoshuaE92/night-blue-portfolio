@@ -5,7 +5,7 @@
 //
 // x, y, r: his middle and his outer edge, on any 2D canvas, over any background
 // lookX, lookY: -1 to 1, together no longer than 1    lid: 0 shut, 1 open    pupil: 1 is normal    spin: the cage's angle, keep adding to it
-// buzz: 0 is fine, 1 is the worst: a big scratch pulls him sideways and some of him drains away, but he is always still there
+// buzz: 0 is fine, 1 is the worst: he breaks into squares along a big scratch and some of them drain away, but he is always still there
 // seed: change it about every .05 seconds while he buzzes    scratch: any number, where the scratch runs. a new one for every glitch
 
 window.launchEye = (() => {
@@ -30,6 +30,7 @@ window.launchEye = (() => {
 
   // his own hidden sheet: the drawing rubs parts out again, and that must not make holes in what is behind him
   const sheet = document.createElement('canvas'), g = sheet.getContext('2d');
+  const sheet2 = document.createElement('canvas'), g2 = sheet2.getContext('2d');      // only for when he glitches
   function seg(x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
 
   // Two parts. The cage outside turns at its own pace and never reacts to you. The orb inside is the eye's body: it turns toward what it
@@ -43,7 +44,8 @@ window.launchEye = (() => {
       g.globalAlpha = here * (big ? .9 : .4); g.lineWidth = big ? 2.4 : 1.3;
       seg(Math.cos(q) * (ER - 7), Math.sin(q) * (ER - 7), Math.cos(q) * (ER - (big ? 19 : 13)), Math.sin(q) * (ER - (big ? 19 : 13)));
     }
-    const far = Math.min(1, Math.hypot(lookX, lookY)), turn = far * .95, way = Math.atan2(lookY, lookX), ux = Math.cos(way), uy = Math.sin(way), c = Math.cos(turn), d = Math.sin(turn);
+    const off = Math.hypot(lookX, lookY), far = off < .002 ? 0 : Math.min(1, off);      // almost straight ahead counts as straight: a tiny lean makes the browser flash the glow
+    const turn = far * .95, way = Math.atan2(lookY, lookX), ux = Math.cos(way), uy = Math.sin(way), c = Math.cos(turn), d = Math.sin(turn);
     const ox = ux * far * 9, oy = uy * far * 9;                             // it also leans a little that way
     const lines = (list, size, put, from, to, front) => list.forEach(([p, q]) => {
       const A = put(p), B = put(q), z = (A[2] + B[2]) / 2 / size;
@@ -93,42 +95,44 @@ window.launchEye = (() => {
   const rnd = (n, seed) => { const v = Math.sin(n * 91.7 + seed * 13.1) * 4375.5; return v - Math.floor(v); };
 
   function draw(to, x, y, r, look = {}) {
-    const { buzz = 0, seed = 1, scratch = 1, alpha = 1 } = look, tilt = buzz > 0 ? mix(-.3, -.12, rnd(6, scratch)) : 0, size = r / ER, m = to.getTransform();
+    const { buzz = 0, seed = 1, scratch = 1, alpha = 1 } = look, size = r / ER, m = to.getTransform();
     if (alpha <= 0) return;
     const sharp = Math.min(4, Math.ceil(Math.hypot(m.a, m.b) * size * 2) / 2), px = Math.round(HALF * 2 * sharp);
     if (sheet.width !== px) sheet.width = sheet.height = px;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, px, px); g.setTransform(sharp, 0, 0, sharp, px / 2, px / 2);
-    g.rotate(-tilt);                                                        // the scratch runs at a slant: he is drawn turned, then turned back
-    paint(look); g.rotate(tilt);
+    paint(look);
     to.save(); to.translate(x, y); to.scale(size, size);
     if (buzz <= 0) { to.globalAlpha = alpha; to.drawImage(sheet, -HALF, -HALF, HALF * 2, HALF * 2); to.restore(); return; }
-    // buzzing: one big scratch runs through him and pulls him sideways. Every row is stretched, not cut loose: the side away from the pull
-    // stays where it is, so all his lines still meet. Everything here follows `scratch`, so it grows and heals in place; `seed` only makes it tremble
-    const way = rnd(1, scratch) < .5 ? -1 : 1, mid = (rnd(2, scratch) < .5 ? -1 : 1) * mix(16, 34, rnd(3, scratch)), pull = buzz * (62 + (rnd(4, seed) - .5) * 14);
-    const near = v => Math.exp(-Math.abs(v - mid) / 24), STEP = 3;
-    // parts of him drain away in small blocks, first along the scratch, and fill back in the same order. the eye itself keeps its light
-    g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000';
-    for (let v = -HALF, n = 0; v < HALF; v += STEP * 2) for (let u = -HALF; u < HALF; u += 14, n++) {
-      const lost = clamp((buzz * mix(.3, .8, near(v)) - rnd(n + 200, scratch)) * 5) * (Math.hypot(u + 7, v) < 40 ? .3 : .88);
-      if (lost > 0) { g.globalAlpha = lost; g.fillRect(u, v, 14, STEP * 2); }
+    // buzzing: one big scratch runs through him at a slant, and he breaks along it in squares. A square slides sideways in whole steps and is
+    // never bent; some drain away and leave only their frame. Everything follows `scratch`, so he breaks and heals in place; `seed` makes it tremble
+    const way = rnd(1, scratch) < .5 ? -1 : 1, mid = (rnd(2, scratch) < .5 ? -1 : 1) * mix(12, 30, rnd(3, scratch)), slant = mix(.2, .45, rnd(4, scratch)) * (rnd(5, scratch) < .5 ? -1 : 1);
+    const moved = [], BIG = 28, STEP = 7;
+    const cell = (u, v, z, n) => {
+      const cu = u + z / 2, cv = v + z / 2, near = Math.exp(-(((cv - mid - cu * slant) / 30) ** 2)), eye = Math.hypot(cu, cv) < 40;
+      const go = clamp(buzz * 1.5 - rnd(n + 300, scratch) * .5), shake = rnd(n, seed) < .08 * buzz ? STEP : 0;       // they don't all leave at once
+      const off = way * (Math.round(go * near * mix(.35, 1, rnd(n + 400, scratch)) * (eye ? 14 : 42) / STEP) * STEP + shake * (near > .3));
+      const lost = clamp((buzz * mix(.12, .62, near) - rnd(n + 500, scratch)) * 6) * (eye ? .25 : .9);
+      if (off || lost) moved.push({ u, v, z, off, lost, frame: !eye && near > .25 && rnd(n + 600, scratch) < .5 });
+    };
+    for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) {
+      const u = i * BIG - HALF, v = j * BIG - HALF, n = (j * 9 + i) * 4;
+      if (rnd(n + 700, scratch) < .45) cell(u, v, BIG, n); else for (let q = 0; q < 4; q++) cell(u + q % 2 * 14, v + (q >> 1) * 14, 14, n + q);      // big and small squares
     }
-    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-    to.rotate(tilt);
-    for (let v = -HALF, n = 0; v < HALF; v += STEP, n++) {
-      const k = near(v), far = Math.round(pull * k / 3) * 3 + (rnd(n, seed) < .12 ? 5 * buzz : 0), row = [0, (v + HALF) * sharp, px, STEP * sharp];
-      const put = d => to.drawImage(sheet, ...row, way > 0 ? -HALF : -HALF - d, v, HALF * 2 + d, STEP);
-      to.globalAlpha = alpha * .3 * buzz * k; put(far * 1.5);                       // a faint trail, pulled further
-      to.globalAlpha = alpha * mix(1, .88, buzz); put(far);
-    }
-    // the scratch: a thin line of light, brightest in the middle, and a few loose bits of him on the side he is pulled to
-    const shine = to.createLinearGradient(-130, 0, 130, 0);
-    [[0, 0], [.5, .8], [1, 0]].forEach(([at, v]) => shine.addColorStop(at, `rgba(169,195,234,${v})`));
-    to.globalAlpha = alpha * buzz * mix(.6, 1, rnd(5, seed)); to.fillStyle = shine; to.fillRect(-130 * buzz + way * 20, mid - .8, 260 * buzz, 1.6);
-    to.fillStyle = BLU;
-    for (let n = 0; n < 8; n++) {
-      to.globalAlpha = alpha * buzz * mix(.2, .6, rnd(n + 120, seed));
-      to.fillRect(way * (70 + buzz * (10 + rnd(n + 140, scratch) * 62)), mid + (rnd(n + 160, scratch) - .5) * 52, 3 + rnd(n + 180, scratch) * 11, 2);
-    }
+    // put him together again on a second sheet: first everything that stayed, then the squares that slid, each one covering what it lands on
+    if (sheet2.width !== px) sheet2.width = sheet2.height = px;
+    g2.setTransform(1, 0, 0, 1, 0, 0); g2.globalAlpha = 1; g2.clearRect(0, 0, px, px); g2.drawImage(sheet, 0, 0);
+    const at = x => Math.round((x + HALF) * sharp);
+    moved.forEach(({ u, v, z }) => g2.clearRect(at(u), at(v), at(u + z) - at(u), at(v + z) - at(v)));
+    moved.forEach(({ u, v, z, off, lost }) => {
+      const x = at(u), y = at(v), w = at(u + z) - x, h = at(v + z) - y, to = at(u + off);
+      g2.clearRect(to, y, w, h); g2.globalAlpha = 1 - lost; g2.drawImage(sheet, x, y, w, h, to, y, w, h); g2.globalAlpha = 1;
+    });
+    to.globalAlpha = alpha; to.drawImage(sheet2, -HALF, -HALF, HALF * 2, HALF * 2);
+    to.strokeStyle = BLU; to.lineWidth = 1.2;
+    moved.forEach(({ u, v, z, off, frame }, n) => {
+      if (!frame || Math.hypot(u + z / 2, v + z / 2) > ER) return;
+      to.globalAlpha = alpha * buzz * mix(.25, .7, rnd(n + 120, seed)); to.strokeRect(u + off + 1, v + 1, z - 2, z - 2);
+    });
     to.restore();
   }
 
